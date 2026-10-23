@@ -7,6 +7,7 @@ import urllib.parse
 
 from runtime import ServiceError, load_json, save_json, request_json
 from verification import booking_quote
+from destination_search import DestinationQueue, label_fare, fare_identity, coverage, BY_CODE, STATUS_TEXT
 
 CITY_AIRPORTS = {'TYO': ['NRT', 'HND'], 'OSA': ['KIX', 'ITM'], 'SPK': ['CTS', 'OKD'],
                  'SEL': ['ICN', 'GMP'], 'BKK': ['BKK', 'DMK'], 'JKT': ['CGK', 'HLP'],
@@ -73,7 +74,7 @@ class Provider:
         return payload
 
     def verify(self, candidate):
-        airports = CITY_AIRPORTS.get(candidate['dest_airport'], [candidate['dest_airport']])
+        airports = candidate.get('search_airports') or CITY_AIRPORTS.get(candidate['dest_airport'], [candidate['dest_airport']])
         params = {'departure_id': candidate['origin_airport'], 'arrival_id': ','.join(airports),
                   'outbound_date': candidate['depart'], 'return_date': candidate['return'],
                   'type': 1, 'travel_class': 1, 'adults': 1, 'children': 0,
@@ -119,68 +120,71 @@ def verify_candidates(fares, directory, config):
                    or len(v['flights']) != 2 or not all(isinstance(x,str) for x in v['flights']) for k,v in watchlist.items())):
         raise ServiceError('查核輪替紀錄結構不符，已保留原檔')
     records, verified, failures = [], [], 0
-    def identity(f):
-        return '|'.join(f[k] for k in ('origin_airport', 'dest_airport', 'depart', 'return'))
     unique = {}
-    for f in fares:
-        if f['origin_airport'] in {'TPE', 'RMQ'}:
-            key = identity(f)
-            if key not in unique or f['price'] < unique[key]['price']:
+    def priority(f):
+        return (f.get('candidate_kind') != 'cache', f['price'] if type(f.get('price')) in (int,float) else math.inf)
+    for fare in fares:
+        f = fare if 'destination_group' in fare else label_fare(fare)
+        if f['origin_airport'] in {'TPE','RMQ'}:
+            key = fare_identity(f)
+            if key not in unique or priority(f) < priority(unique[key]):
                 unique[key] = f
     if 'watchlist' not in previous:
         try:
             for quote in previous.get('quotes', []):
-                key = identity(quote)
+                key = fare_identity(quote)
                 if key in unique:
                     watchlist[key] = {'price': quote['price'], 'at': quote['verification']['checked_at'],
                                       'flights': [s['flight_number'] for s in quote['verification']['itinerary']]}
         except (KeyError, TypeError, ValueError):
             raise ServiceError('舊版查核紀錄無法轉為監控清單，已保留原檔') from None
-    # One continuing observation plus one exploration: a blind sweep of hundreds of
-    # candidates would never build comparable multi-day history on the free quota.
-    watched = [key for key in unique if key in watchlist]
-    monitor = min(watched, key=lambda key: visits.get(key, {}).get('at', '')) if watched else None
-    remaining = sorted(unique.items(), key=lambda row: (row[0] != monitor, visits.get(row[0], {}).get('at', ''), row[1]['price']))
-    last_origin = previous.get('last_origin')
+    plans = list(unique.values())
+    queue = DestinationQueue(plans, {**previous, 'watchlist':watchlist})
     provider = Provider(directory, config)
-    while remaining and provider.available() >= 3:
-        at_index = next((i for i, (_, f) in enumerate(remaining) if f['origin_airport'] != last_origin), 0)
-        if monitor and visits.get(monitor, {}).get('day', visits.get(monitor, {}).get('at', '')[:10]) < provider.day:
-            at_index = next((i for i, (key, _) in enumerate(remaining) if key == monitor), at_index)
-        key, candidate = remaining.pop(at_index)
+    while queue.remaining and provider.available() >= 3:
+        candidate = queue.choose()
+        key = fare_identity(candidate)
         old = visits.get(key, {})
-        last_origin = candidate['origin_airport']
         stamp = dt.datetime.now(dt.timezone.utc).isoformat()
-        visits[key] = {'at': stamp, 'day': provider.day, 'count': old.get('count', 0) + 1}
-        # Save selection before querying, so a crash cannot endlessly prefer one route.
-        save_json(audit_path, {'visits': visits, 'last_origin': last_origin, 'watchlist': watchlist})
+        visits[key] = {'at': stamp, 'day':provider.day, 'count':old.get('count',0)+1}
+        # Rotation and visit progress survive a timeout or interrupted request.
+        save_json(audit_path, {'visits':visits, 'watchlist':watchlist, 'rotation':queue.rotation})
         try:
             preferred = watchlist.get(key, {}).get('flights', [])
-            quote, reason = provider.verify({**candidate, '_visit': old.get('count', 0), '_preferred_flights': preferred})
+            quote, reason = provider.verify({**candidate, '_visit':old.get('count',0), '_preferred_flights':preferred})
         except ServiceError as exc:
             quote, reason = None, str(exc)
             failures += 1
-        records.append({'candidate': key, 'at': stamp, 'status': reason})
+        records.append({'candidate':key, 'at':stamp, 'status':reason, 'status_text':STATUS_TEXT.get(reason,reason),
+                        'group':candidate['destination_group'], 'city':candidate['destination_city'],
+                        'city_name':candidate['destination_label'], 'origin':candidate['origin_airport'],
+                        'kind':candidate['candidate_kind']})
         if quote:
-            quote.pop('_visit', None)
-            quote.pop('_preferred_flights', None)
+            quote.pop('_visit',None)
+            quote.pop('_preferred_flights',None)
             verified.append(quote)
-            watchlist[key] = {'price': quote['price'], 'at': stamp,
-                              'flights': [s['flight_number'] for s in quote['verification']['itinerary']]}
-    watchlist = {k:v for k,v in watchlist.items() if k.split('|')[2] >= provider.day}
-    # Keep the cheapest verified itinerary per origin so limited monitoring can
-    # revisit the same flight often enough to build useful history.
+            watchlist[fare_identity(quote)] = {'price':quote['price'], 'at':stamp,
+                              'flights':[s['flight_number'] for s in quote['verification']['itinerary']]}
+    # Retain a monitor for EACH city/origin, without giving it priority over other cities.
     keep = {}
-    for key, value in watchlist.items():
-        origin = key.split('|')[0]
-        if origin not in keep or value['price'] < keep[origin][1]['price']:
-            keep[origin] = (key, value)
+    for key,value in watchlist.items():
+        if key.split('|')[2] < provider.day:
+            continue
+        airport = key.split('|')[1]
+        city = BY_CODE.get(airport,{}).get('id',airport)
+        slot = key.split('|')[0]+'|'+city
+        if slot not in keep or value['price'] < keep[slot][1]['price']:
+            keep[slot] = (key,value)
     watchlist = dict(keep.values())
-    audit = {'at': dt.datetime.now(dt.timezone.utc).isoformat(), 'visits': visits,
-             'last_origin': last_origin, 'candidate_count': len(unique), 'attempted': len(records),
-             'verified': len(verified), 'queries': provider.used, 'remaining_run_budget': provider.available(),
-             'failed': failures, 'quotes': verified, 'watchlist': watchlist,
-             'unverified_candidates': len(unique) - len(verified), 'records': records,
-             'coverage': '有限額度輪流抽查；未查核與未通過均不推播'}
-    save_json(audit_path, audit)
-    return verified, audit
+    # Visits for past departures do not affect future rotation; prune them.
+    visits = {k:v for k,v in visits.items() if k.split('|')[2] >= provider.day}
+    audit = {'at':dt.datetime.now(dt.timezone.utc).isoformat(), 'visits':visits,
+             'candidate_count':len(plans), 'cache_candidates':sum(p['candidate_kind']=='cache' for p in plans),
+             'attempted':len(records), 'verified':len(verified), 'queries':provider.used,
+             'remaining_run_budget':provider.available(), 'failed':failures, 'quotes':verified,
+             'watchlist':watchlist, 'rotation':queue.rotation, 'groups':coverage(plans,records),
+             'unverified_candidates':len(plans)-len(verified), 'records':records,
+             'skip_reason':'不足完整三次查核額度，保留待查計畫' if not records and plans else '',
+             'coverage':'六群組與各城市輪替；搜尋計畫沒有票價，未核對不推票'}
+    save_json(audit_path,audit)
+    return verified,audit

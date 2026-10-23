@@ -1,7 +1,7 @@
 name: Taiwan round-trip fares to Discord
 on:
   schedule:
-    - cron: '17 */2 * * *'
+    - cron: '17 0,2,4,12 * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -35,7 +35,7 @@ jobs:
           found="$(git ls-remote --heads origin flight-state)"
           if [ -n "$found" ]; then
             git fetch --depth=1 origin flight-state
-            for f in baseline.json seen.json state.json last_run.json cities.json verified_baseline.json verified_seen.json verified_state.json verification_budget.json verification_audit.json; do
+            for f in baseline.json seen.json state.json last_run.json cities.json verified_baseline.json verified_seen.json verified_state.json verification_budget.json verification_audit.json candidate_coverage.json; do
               if git cat-file -e "FETCH_HEAD:data/$f" 2>/dev/null; then
                 git show "FETCH_HEAD:data/$f" > "data/$f"
               fi
@@ -68,7 +68,7 @@ jobs:
           git config user.email flight-watch-bot@users.noreply.github.com
           export GIT_INDEX_FILE="$RUNNER_TEMP/flight-state-index"
           git read-tree --empty
-          for f in baseline.json seen.json state.json last_run.json cities.json verified_baseline.json verified_seen.json verified_state.json verification_budget.json verification_audit.json; do
+          for f in baseline.json seen.json state.json last_run.json cities.json verified_baseline.json verified_seen.json verified_state.json verification_budget.json verification_audit.json candidate_coverage.json; do
             if [ -f "data/$f" ]; then git add -f "data/$f"; fi
           done
           tree="$(git write-tree)"

@@ -16,6 +16,7 @@ from runtime import ServiceError, load_env, load_json, save_json, request_json, 
 from discord_notify import deliver, webhook_url
 from serpapi_provider import verify_candidates
 from verification import ready_to_send
+from destination_search import (CITIES, BY_CODE, GROUPS, AIRPORT_NAMES, build_search_plans, coverage, validate_catalog)
 
 ROOT = Path(__file__).resolve().parent
 load_env(ROOT / ".env")
@@ -66,6 +67,10 @@ AIRLINES = {
 
 
 CITY["TSA"] = ("松山", "台灣")
+for _city in CITIES:
+    for _code in [_city['id'], *_city['airports']]:
+        CITY[_code] = (AIRPORT_NAMES.get(_code,_city['name']), GROUPS.get(_city['country'],_city.get('country_name',_city['country'])))
+CITY['TPE'] = ('台北桃園','台灣')
 CATALOG = {}
 FETCH_STATS = {}
 
@@ -80,8 +85,13 @@ def validate_config():
         value = verification.get(key)
         if type(value) is not int or not 3 <= value <= upper:
             raise ServiceError(f"verification.{key} 必須為 3–{upper} 的整數")
-    if type(verification.get("alert_hour")) is not int or not 0 <= verification["alert_hour"] <= 23:
-        raise ServiceError("verification.alert_hour 必須為 0–23 的整數")
+    for key in ('candidate_hours','verification_hours'):
+        hours = CONFIG.get('schedule',{}).get(key)
+        if not isinstance(hours,list) or not hours or any(type(h) is not int or not 0<=h<=23 for h in hours) or len(hours)!=len(set(hours)):
+            raise ServiceError(f"schedule.{key} 必須為不重複的 0–23 小時清單")
+    if len(CONFIG['schedule']['verification_hours'])>2 or not set(CONFIG['schedule']['verification_hours'])<=set(CONFIG['schedule']['candidate_hours']):
+        raise ServiceError('免費方案每日最多兩個驗證時段，且須包含在候選搜尋時段')
+    validate_catalog(CONFIG)
     if CONFIG["max_transfers"] != 0:
         raise ServiceError("含托運驗證目前僅接受雙向直飛")
     for key, lo, hi in (("min_days_ahead", 0, 365), ("max_days_ahead", 1, 365),
@@ -240,14 +250,15 @@ def normalize_fare(t, origin, payload_currency=None):
     dest = t.get("destination")
     if not isinstance(dest, str) or not re.fullmatch(r"[A-Z]{3}", dest):
         return None
-    region = city_to_region().get(dest, "其他國際")
+    dest_city = BY_CODE.get(dest)
+    region = dest_city['region'] if dest_city else city_to_region().get(dest, "其他國際")
     source_country = CATALOG.get(dest, {}).get("country_code")
     if dest in {"TPE", "TSA", "KHH", "RMQ"} or source_country == "TW" or country(dest) == "台灣":
         return None
     if not country(dest) and not source_country:
         return None
     destinations = CONFIG.get("destinations", [])
-    if destinations and dest not in destinations:
+    if destinations and dest not in destinations and not (dest_city and set(destinations)&{dest_city['id'],*dest_city['airports']}):
         return None
     for key in ("transfers", "return_transfers"):
         if type(t.get(key)) is not int or not 0 <= t[key] <= CONFIG["max_transfers"]:
@@ -272,6 +283,12 @@ def normalize_fare(t, origin, payload_currency=None):
         return None
     dest_airport = t.get("destination_airport") or dest
     if not re.fullmatch(r"[A-Z]{3}", str(dest_airport or "")):
+        return None
+    if dest_city and t.get('destination_airport') and dest_airport not in dest_city['airports']:
+        return None
+    if destinations and dest_city and dest_city['id'] not in destinations and dest_airport not in destinations:
+        return None
+    if dest_airport in {'ITM','OKD'}:
         return None
     expiry = parse_timestamp(t.get("expires_at"))
     found = parse_timestamp(t.get("found_at"))
@@ -302,7 +319,8 @@ def normalize_fare(t, origin, payload_currency=None):
          "currency": "twd", "market": CONFIG.get("market", ""), "link": source_link,
          "found_at": found.isoformat() if found else None, "expires_at": expiry.isoformat() if expiry else None,
          "source_search_date": search_date.isoformat() if search_date else None,
-         "airport_confirmed": bool(t.get("origin_airport") and t.get("destination_airport"))}
+         "airport_confirmed": bool(t.get("origin_airport") and t.get("destination_airport")),
+         "country_code": nation_of(dest), "destination_label": name(dest)}
     ok, days = trip_ok(f)
     if not ok:
         return None
@@ -412,6 +430,16 @@ def validate_state(baseline, seen, state):
                 raise ValueError()
         if state.get("last_daily"):
             dt.date.fromisoformat(state["last_daily"])
+        slots=state.get('delivered_slots',[])
+        if not isinstance(slots,list):
+            raise ValueError()
+        for slot in slots:
+            if not isinstance(slot,str):
+                raise ValueError()
+            day, hour=slot.split('|')
+            dt.date.fromisoformat(day)
+            if not hour.isdigit() or not 0<=int(hour)<=23:
+                raise ValueError()
     except (ValueError, TypeError, KeyError):
         raise ServiceError("歷史／已通知狀態結構不符，已保留原檔；請勿帶入作者或舊版的狀態檔") from None
 
@@ -460,8 +488,10 @@ def skyscanner_link(f):
 def deal_lines(i, d):
     from_label = name(d["origin_airport"]) if d["airport_confirmed"] else name(d["origin"]) + "（機場待確認）"
     status = "雙向直飛" if d["transfers"] == d["return_transfers"] == 0 else f"去程轉機 {d['transfers']} 次／回程轉機 {d['return_transfers']} 次"
-    out = [f"{i}. {d['tag']}｜{from_label} → {name(d['dest'])}（{country(d['dest'])}）",
+    destination_label = d.get('destination_label') or name(d['dest'])
+    out = [f"{i}. {d['tag']}｜{from_label} → {destination_label}（{country(d['dest'])}）",
            f"單人來回 NT${d['price']:,}｜{status}",
+           f"實際機場 {name(d['origin_airport'])} {d['origin_airport']} ⇄ {name(d['dest_airport'])} {d['dest_airport']}",
            f"{d['depart']} 出發 → {d['return']} 回程起飛｜含首尾 {d['days']} 天",
            f"{d['flight']}｜經濟艙"]
     if d["base"]:
@@ -521,6 +551,10 @@ def parse_args(argv=None):
     return args
 
 
+def current_hour():
+    return dt.datetime.now(TZ).hour
+
+
 def run(args):
     validate_config()
     if args.check_config:
@@ -533,7 +567,8 @@ def run(args):
         print(json.dumps({"origins": CONFIG["origins"], "horizon_days": CONFIG["max_days_ahead"],
                           "token_configured": token_ok, "discord_configured": discord_ok,
                           "serpapi_configured": bool(os.environ.get("SERPAPI_KEY", "").strip()),
-                          "verification_limits": CONFIG["verification"]}, ensure_ascii=False, indent=2))
+                          "verification_limits": CONFIG["verification"], "schedule":CONFIG['schedule'],
+                          "priority_cities":len(CITIES)}, ensure_ascii=False, indent=2))
         return 0 if token_ok and discord_ok and os.environ.get("SERPAPI_KEY", "").strip() else 2
     if args.test_discord:
         deliver("✅ 台灣來回機票監控已連上 Discord", [], "這是連線測試，尚未驗證票價來源。")
@@ -541,11 +576,17 @@ def run(args):
         return 0
     dry = args.dry_run or args.demo or args.mode == "preview"
     mode = "alert" if args.alert_only else args.mode
+    hour = current_hour()
+    auto = mode == 'auto'
     if mode in {"auto", "preview"}:
-        mode = "daily" if args.mode == "preview" or dt.datetime.now(TZ).hour == 8 else "alert"
+        mode = "daily" if args.mode == "preview" or hour in CONFIG['schedule']['verification_hours'] else "alert"
+    if auto and hour not in CONFIG['schedule']['candidate_hours']:
+        print('目前不在設定的候選搜尋時段，未查詢 API')
+        return 0
     state = load_json(STATE_FILE, {}) if not args.demo else {}
-    if mode == "daily" and state.get("last_daily") == TODAY_S and not dry:
-        print("今天的日報已送達，不重複推播")
+    slot = TODAY_S + '|' + str(hour)
+    if mode == "daily" and slot in state.get('delivered_slots',[]) and not dry:
+        print("這個時段的摘要已送達，不重複推播")
         return 0
     if not dry:
         webhook_url()
@@ -560,15 +601,21 @@ def run(args):
         fares, fetch_errors = fetch_direct_fares(token)
         errors += fetch_errors
         candidate_count = len(fares)
+        plans = build_search_plans(fares,CONFIG,TODAY,trip_ok,load_json(DATA_DIR/'verification_audit.json',{}))
+        group_coverage = coverage(plans)
         try:
-            if mode == "alert" and dt.datetime.now(TZ).hour != CONFIG["verification"]["alert_hour"]:
+            if mode == "alert" and hour not in CONFIG['schedule']['verification_hours']:
                 fares, audit = [], {"candidate_count": candidate_count, "attempted": 0, "verified": 0, "queries": 0,
-                                    "skip_reason": f"保留免費額度，晚間 {CONFIG['verification']['alert_hour']:02d} 點時段才做快報即時核對"}
+                                    "groups":group_coverage,
+                                    "skip_reason": "保留免費額度，此時段只蒐集候選；10／20 點時段才做含托運驗證"}
+                save_json(DATA_DIR/'candidate_coverage.json', {'at':dt.datetime.now(TZ).isoformat(),
+                          'cache_candidates':candidate_count, 'groups':group_coverage,
+                          'planned_routes':sum(g['planned_routes'] for g in group_coverage.values())})
             else:
                 # Reserve one three-request chain for the daily digest and another
                 # for the evening check, rather than spending the quota at midnight.
                 limits = {**CONFIG["verification"], "run_limit": min(3, CONFIG["verification"]["run_limit"])}
-                fares, audit = verify_candidates(fares, DATA_DIR, limits)
+                fares, audit = verify_candidates(plans, DATA_DIR, limits)
             if audit.get("failed"):
                 errors.append(f"{audit['failed']} 組即時查核失敗，詳見 verification_audit.json")
         except ServiceError as exc:
@@ -589,9 +636,14 @@ def run(args):
     prefix = "【示範假資料／未發送】" if args.demo else ("【預覽／未發送】" if dry else "")
     heading = prefix + f"✈ 台灣出發來回機票{'日報' if mode == 'daily' else '降價快報'} {TODAY_S}"
     at = dt.datetime.now(TZ).isoformat(timespec="minutes")
-    footer = (f"查詢時間：{at}｜候選 {audit['candidate_count']} 筆，查核 {audit['attempted']} 組，"
+    footer = (f"查詢時間：{at}｜快取候選 {audit.get('cache_candidates',audit['candidate_count'])} 筆，查核 {audit['attempted']} 組，"
               f"通過含托運驗證 {len(fares)} 筆，選出 {len(top)} 筆。\n"
               f"本輪 SerpAPI 查詢 {audit['queries']} 次；免費額度內輪流抽查，未覆蓋所有航班／平台，非全市場最低價。")
+    if audit.get('groups'):
+        footer += '\n各地快取候選：' + '、'.join(f"{g['name']} {g['cache_candidates']}" for g in audit['groups'].values())
+        footer += '\n已排入城市／出發機場查詢計畫；沒有快取不代表沒有航班，尚未查核不代表含行李。'
+    if audit.get('records'):
+        footer += '\n本輪查核：' + '；'.join(f"{r['origin']}→{r['city_name']}：{r.get('status_text',r['status'])}" for r in audit['records'])
     if audit.get("skip_reason"):
         footer += "\n" + audit["skip_reason"]
     if not fares:
@@ -642,6 +694,7 @@ def run(args):
         raise
     if mode == "daily":
         state["last_daily"] = TODAY_S
+        state['delivered_slots'] = [s for s in state.get('delivered_slots',[]) if s.startswith(TODAY_S+'|')] + [slot]
     state["problem"], state["problem_date"] = problem, TODAY_S
     save_json(STATE_FILE, state)
     info["status"] = "partial" if errors else "sent"

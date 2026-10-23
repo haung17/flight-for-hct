@@ -7,16 +7,24 @@
 - 僅桃園 TPE、台中 RMQ 出發；松山、高雄與實際機場未核對的票不推播。
 - 7–180 天後出發，去程起飛到回程起飛含首尾 3–14 天；雙向直飛、單人經濟艙來回，新台幣報價；每人雙向至少一件已含於報價的托運，重量依票規。
 - 不限定國家；可辨識國別的國際目的地均可參加。城市目錄更新失敗時退回已知目的地並標示資料不完整。
-- 每天台北時間約 08:17 一份摘要；每兩小時搜尋候選；只有額度允許時才能即時核對降價。一般一組來回需 3 次 SerpAPI 查詢，免費方案每天約可完整核對 2 組，不是每兩小時全面即時比價。首次合格票列為低價觀察。
+- 每天台北時間約 08:17、10:17、12:17、20:17 搜尋候選；10:17 與 20:17 各核對一組來回及行李，有新合格票就推播。兩個時段分開去重，晚間也能推新低價觀察。
 - 至少三個不同觀測日，與相同去回日期、雙向班次、機場、艙等、售票商、票種及行李條款相比，下降至少 10% 且 NT$500 才推降價快報。舊版未核對行李的歷史已隔離，不混比。
 - 同一行程五天內不重複通知；若相對上次通知價又降 10% 且 NT$500 可再次通知。日報與快報分開記錄。當天日報送達後不重送。
 - 不把快取消失稱作真錯價；不把估算行李或單人價乘二當成可訂總價。
-- 每個出發機場保留一組最低已核對價行程，優先重查原班次以累積可比較歷史；其餘額度輪替探索新候選。已查過不代表永遠合格，每次推播都重新核對時效。
-- 例行即時核對分配在 08 點日報與 20 點快報，各最多一組來回／3 次搜尋，避免半夜先耗盡額度。其餘每兩小時搜尋候選，不呼叫 SerpAPI。可用 `verification.alert_hour` 調整晚間核對時段。
+- 六群組（日本、韓國、馬來西亞、泰國、越南、其他國際）及群組內各城市、出發機場輪替；既有追蹤僅在輪到該城市時優先，避免香港或最低價地區佔住額度。
+- 目前明確規劃 32 個城市、36 個機場；指定城市沒有快取也排入無票價的查詢計畫。計畫不能當成可售票，必須取得並通過來源／托運查核才可推播。
 
 **Travelpayouts／Aviasales 快取只用來找候選。最終推播價來自 Google Flights 訂票選項，透過第三方 SerpAPI 查核。** 必須核對雙向實際機場、日期、班次、單人 TWD 來回總價與該選項明列的免費托運。只含手提、需加購、未知行李、拆票或資料不完整均排除，不以航空公司名稱猜測。
 
 每則票價顯示賣家、票種（來源有提供時）、行李原文、查核時間及 Google 行程連結。沒有直接進入賣家結帳，也沒有獨立查核 Trip.com／Skyscanner 的全部票庫；即使 Google 列出 Trip.com 賣家，也只代表 Google 訂票資料中的該選項。價格及庫存仍會變動，不保證全市場最低價。來源差異與查核規則見 [設計](docs/VERIFIED_BAGGAGE_DESIGN.md)。
+
+## 多目的地與查價時間依據
+
+`destinations.json` 是明確城市與機場目錄：日本 17 城市（含東京成田／羽田、大阪關西／神戶、沖繩那霸、北海道札幌／函館、福岡、名古屋、仙台及其他既有航點），韓國首爾仁川／金浦、釜山、濟州、大邱，馬來西亞吉隆坡／檳城／亞庇，泰國曼谷兩機場／清邁／普吉，越南河內／胡志明／峴港／芽莊／富國島。其他可辨識國際候選繼續參與。搜尋計畫不保證各出發點都有直飛航班。
+
+先輪國家、再輪城市與出發機場。每天兩組完整查核，六群組都有計畫時約三天輪一次群組；每個城市的完整輪替會更久，無法每天全面即時查所有機票。廣泛探索也會降低同一航班的歷史樣本數；不足三個觀測日仍只標低價觀察。沒有快取的航點輪替搜尋未來日期，重新遵守起訖、排除日與行程天數；已核對行程可沿用原日期重查。
+
+[完整論壇與官方研究](docs/DESTINATIONS_AND_SEARCH_TIMING.md)區分購買時機、起飛日期與一天的查詢時段。實務上建議提前 2–6 個月開始觀察，日韓東南亞留意出發前 1–3 個月；旺季盡早比較。10:17／20:17 的安排兼顧已公布過的促銷時間與免費額度，並無固定小時必定最低價的保證。特定促銷仍以其公布時區及開賣時間為準。
 
 ## Windows 開始使用
 
@@ -71,7 +79,8 @@ DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/你的ID/你的密鑰
 | budgets | 目的地上限，例如 {"TYO":8000,"SEL":6000}，優先於全域上限 |
 | max_transfers | 目前必須為 0：雙向直飛；未知仍排除 |
 | verification | 每月最多 240、每天 8、每輪 3 次，可調低；查詢失敗也保守計數，不盲目重試 |
-| market | 預設空白沿用 API 市場；不同市場價格不可混比 |
+| schedule | candidate_hours=[8,10,12,20]、verification_hours=[10,20]；改動時須同步 workflow cron，測試會檢查兩者一致 |
+| market | 候選 API 市場；最終 Google Flights 查核使用台灣市場／TWD |
 | departure_from / departure_to | 可選 YYYY-MM-DD，限出去日期範圍 |
 | excluded_departure_dates / excluded_return_dates | 可選日期清單，排除不方便的出發或回程日 |
 | ranking | 通知筆數、最低降幅、最低節省金額、最低歷史觀測天數 |
@@ -86,7 +95,7 @@ DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/你的ID/你的密鑰
 1. 新增 repository Secrets：`TRAVELPAYOUTS_TOKEN`、`DISCORD_WEBHOOK_URL`、`SERPAPI_KEY`。不要把本機 .env 上傳。
 2. Actions →「Taiwan round-trip fares to Discord」→ Run workflow，先選 preview，再選 test-discord，最後 daily。
 3. 確認執行成功、Discord 接收，且 `flight-state` 狀態分支已建立。它只保存 data/，不覆寫主分支程式。preview 也會保存用量與查核紀錄，以免額度遺失。
-4. 保持工作流程位於預設分支，之後每兩小時約第 17 分執行。08 點時段送日報，其餘時段只送新降價或新的故障／恢復狀態。
+4. 保持工作流程位於預設分支；UTC 00:17／02:17／04:17／12:17，對應台北 08:17／10:17／12:17／20:17。08、12 點只蒐集候選，10、20 點各核對一組並提供摘要。
 
 同一 repository 的工作流程序列執行，避免兩次同時發相同通知。GitHub 排程可能延遲／漏跑，不保證準點；公開 repository 長期無活動也可能停用排程。免費額度與費用依你的帳號方案和執行量，沒有宣稱永久零成本。
 
@@ -98,6 +107,7 @@ DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/你的ID/你的密鑰
 - data/last_run.json：抓取筆數、截斷與錯誤、已確認發送筆數。沒有 Token 或 Webhook。
 - data/verification_budget.json：每個帳號額度週期與台北日曆日的保守查詢計數；preview 也保存，以免重跑繞過額度。
 - data/verification_audit.json：本輪候選／查核／通過數、未通過原因、合格報價證據及輪替進度。只保存允許的欄位，排除 API Key 與賣家 POST 訂票資料。
+- data/candidate_coverage.json：候選蒐集時段的各群組／城市／路線計畫數；沒有快取的城市仍可見。
 - data/cities.json：官方城市／國別目錄快取。
 - `.run.lock`：單機執行鎖。若程式異常中止留下檔案，先確認沒有 Python 程式正在執行，才手動刪除。狀態 JSON 損壞會停止並保留原檔，不默默重置。
 
@@ -107,6 +117,6 @@ Discord 429 依 retry_after 有限重試；Webhook 失效不無限嘗試。送�
 
 ## 部署與查核紀錄
 
-原私有 repository：[haung17/flight-for-hct](https://github.com/haung17/flight-for-hct)。初版部署紀錄保留在 [LIVE_VERIFICATION.md](docs/LIVE_VERIFICATION.md)，該版未驗證行李，不能用作本版完成證據。新版驗證紀錄見 [VERIFIED_BAGGAGE_STATUS.md](docs/VERIFIED_BAGGAGE_STATUS.md)。
+原私有 repository：[haung17/flight-for-hct](https://github.com/haung17/flight-for-hct)。初版部署紀錄保留在 [LIVE_VERIFICATION.md](docs/LIVE_VERIFICATION.md)，該版未驗證行李，不能用作本版完成證據。含托運版紀錄見 [VERIFIED_BAGGAGE_STATUS.md](docs/VERIFIED_BAGGAGE_STATUS.md)，本次多目的地驗證見 [MULTI_DESTINATION_STATUS.md](docs/MULTI_DESTINATION_STATUS.md)。
 
 日常請使用 GitHub Actions，避免同時執行本機與雲端例行掃描，造成獨立的去重／每日額度紀錄。帳號月用量仍會與 SerpAPI 核對。GitHub 排程可能延遲；查核失敗、額度不足或沒有合格票都不會推未驗證票湊數。

@@ -190,7 +190,18 @@
   "verification": {
     "month_limit": 240,
     "day_limit": 8,
-    "run_limit": 3,
-    "alert_hour": 20
+    "run_limit": 3
+  },
+  "schedule": {
+    "candidate_hours": [
+      8,
+      10,
+      12,
+      20
+    ],
+    "verification_hours": [
+      10,
+      20
+    ]
   }
 }

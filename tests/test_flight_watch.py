@@ -260,8 +260,7 @@ class WatchTests(unittest.TestCase):
         self.assertEqual(runtime.load_json(f.LAST_RUN_FILE, {})["status"], "no-new-alerts")
 
     def test_alert_outside_window_reserves_quota_and_still_fetches_candidates(self):
-        f.CONFIG['verification']['alert_hour']=(dt.datetime.now(f.TZ).hour+1)%24
-        with patch.object(f,'load_catalog',return_value=[]), patch.object(f,'fetch_direct_fares',return_value=([self.fare()],[])) as fetch, patch.object(f,'verify_candidates',side_effect=AssertionError('spent reserved quota')), patch.object(f,'deliver',side_effect=AssertionError('send')), self.quiet():
+        with patch.object(f,'current_hour',return_value=9), patch.object(f,'load_catalog',return_value=[]), patch.object(f,'fetch_direct_fares',return_value=([self.fare()],[])) as fetch, patch.object(f,'verify_candidates',side_effect=AssertionError('spent reserved quota')), patch.object(f,'deliver',side_effect=AssertionError('send')), self.quiet():
             self.assertEqual(f.main(['--mode','alert']),0)
         fetch.assert_called_once()
         audit=runtime.load_json(f.LAST_RUN_FILE,{})['verification']
@@ -296,6 +295,35 @@ class WatchTests(unittest.TestCase):
         self.assertEqual(send.call_count, 1)
         self.assertEqual(len(runtime.load_json(f.SEEN_FILE, {})), 1)
         self.assertEqual(runtime.load_json(f.STATE_FILE, {})["last_daily"], f.TODAY_S)
+
+    def test_morning_and_evening_both_send_new_qualified_observations(self):
+        received=[]
+        first,second=self.fare(),self.fare(destination='PUS',destination_airport='PUS')
+        def deliver(heading,entries,footer,on_sent):
+            received.append(entries)
+            on_sent([key for key,_ in entries])
+        with patch.object(f,'current_hour',side_effect=[10,20]), patch.object(f,'load_catalog',return_value=[]), patch.object(f,'fetch_direct_fares',side_effect=[([first],[]),([second],[])]), patch.object(f,'deliver',side_effect=deliver), self.quiet():
+            self.assertEqual(f.main(['--mode','auto']),0)
+            self.assertEqual(f.main(['--mode','auto']),0)
+        self.assertEqual(len(received),2)
+        self.assertEqual([len(entries) for entries in received],[1,1])
+        state=runtime.load_json(f.STATE_FILE,{})
+        self.assertEqual(set(state['delivered_slots']),{'2026-10-23|10','2026-10-23|20'})
+        self.assertEqual(len(runtime.load_json(f.SEEN_FILE,{})),2)
+
+    def test_candidate_only_slots_save_all_country_coverage_without_live_queries(self):
+        with patch.object(f,'current_hour',side_effect=[8,12]), patch.object(f,'load_catalog',return_value=[]), patch.object(f,'fetch_direct_fares',return_value=([self.fare()],[])), patch.object(f,'verify_candidates',side_effect=AssertionError('SerpAPI quota')), patch.object(f,'deliver',side_effect=AssertionError('send')), self.quiet():
+            self.assertEqual(f.main(['--mode','auto']),0)
+            self.assertEqual(f.main(['--mode','auto']),0)
+        data=runtime.load_json(f.DATA_DIR/'candidate_coverage.json',{})
+        self.assertEqual(set(data['groups']),{'JP','KR','MY','TH','VN','OTHER'})
+        self.assertIn('KUL',data['groups']['MY']['cities'])
+        self.assertEqual(data['groups']['MY']['cache_candidates'],0)
+        self.assertFalse(f.SEEN_FILE.exists())
+
+    def test_auto_outside_configured_slots_does_not_call_any_source(self):
+        with patch.object(f,'current_hour',return_value=16), patch.object(f,'fetch_direct_fares',side_effect=AssertionError('query')), patch.object(f,'load_catalog',side_effect=AssertionError('query')), self.quiet():
+            self.assertEqual(f.main(['--mode','auto']),0)
 
     def test_delivery_failure_never_marks_daily_complete(self):
         with patch.object(f, "load_catalog", return_value=[]), patch.object(f, "fetch_direct_fares", return_value=([self.fare()], [])), patch.object(f, "deliver", side_effect=runtime.ServiceError("POST HTTP 404")), self.quiet(), contextlib.redirect_stderr(io.StringIO()):

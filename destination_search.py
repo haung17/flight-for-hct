@@ -1,0 +1,171 @@
+"""Destination coverage, unpriced query plans, and persistent fair selection."""
+import datetime as dt
+import math
+from pathlib import Path
+import re
+
+from runtime import ServiceError, load_json
+
+DESTINATIONS = load_json(Path(__file__).with_name('destinations.json'), {})
+GROUPS = DESTINATIONS['groups']
+CITIES = DESTINATIONS['cities']
+AIRPORT_NAMES = DESTINATIONS.get('airport_names',{})
+BY_CODE = {code: city for city in CITIES for code in [city['id'], *city['airports']]}
+STATUS_TEXT = {'verified':'已核對含雙向托運', 'no-outbound-results':'這組日期未取得直飛去程',
+               'no-return-results':'這組日期未取得直飛回程', 'itinerary-unconfirmed':'去回航班或機場無法核對',
+               'currency-or-passengers-unconfirmed':'幣別或旅客數無法核對',
+               'booking-context-missing':'缺少可核對的訂票行程連結',
+               'no-option-with-included-checked-bag':'未找到明確含雙向托運的訂票選項',
+               'stale-source-response':'來源報價時間過舊', 'source-time-unconfirmed':'來源報價時間不明',
+               'invalid-source-schema':'來源資料格式不完整'}
+
+
+def validate_catalog(config):
+    seen = set()
+    if list(GROUPS) != ['JP', 'KR', 'MY', 'TH', 'VN', 'OTHER']:
+        raise ServiceError('目的地群組設定不符')
+    for city in CITIES:
+        if (not re.fullmatch(r'[A-Z]{3}', city.get('id', '')) or not city.get('name')
+                or not re.fullmatch(r'[A-Z]{2}',city.get('country','')) or city.get('country')=='TW'
+                or city.get('region') not in config['regions']
+                or not isinstance(city.get('airports'), list) or not city['airports']):
+            raise ServiceError('目的地城市設定不完整')
+        for code in set([city['id'], *city['airports']]):
+            if not re.fullmatch(r'[A-Z]{3}', code) or code in seen or code in {'TPE','RMQ','TSA','KHH','ITM','OKD'}:
+                raise ServiceError('目的地城市／機場代碼重複或不支援')
+            seen.add(code)
+
+
+def label_fare(fare):
+    city = BY_CODE.get(fare['dest_airport']) or BY_CODE.get(fare['dest'])
+    nation = city['country'] if city else fare.get('country_code', '')
+    return {**fare, 'destination_group': nation if nation in GROUPS else 'OTHER',
+            'destination_city': city['id'] if city else fare['dest'],
+            'destination_label': city['name'] if city else fare.get('destination_label',fare['dest']),
+            # Search all configured airports in the same city; the quote must
+            # subsequently identify the actual airport and use it both ways.
+            'search_airports': city['airports'] if city else [fare['dest_airport']],
+            'candidate_kind': fare.get('candidate_kind', 'cache')}
+
+
+def route_slot(fare):
+    return fare['origin_airport'] + '|' + fare['destination_city']
+
+
+def fare_identity(fare):
+    return '|'.join(fare[k] for k in ('origin_airport','dest_airport','depart','return'))
+
+
+def read_rotation(previous):
+    rotation = previous.get('rotation', {'groups': {}, 'cities': {}, 'routes': {}, 'origins': {}})
+    if not isinstance(rotation, dict) or set(rotation) != {'groups','cities','routes','origins'}:
+        raise ServiceError('目的地輪替紀錄格式錯誤，已保留原檔')
+    for bucket in rotation.values():
+        if not isinstance(bucket, dict) or any(not isinstance(k,str) or type(v) is not int or v < 0 for k,v in bucket.items()):
+            raise ServiceError('目的地輪替計數錯誤，已保留原檔')
+    return rotation
+
+
+def build_search_plans(fares, config, today, trip_check, previous=None):
+    """A probe has price=None. It is a search request, never an available ticket."""
+    previous = previous or {}
+    rotation = read_rotation(previous)
+    plans = [label_fare(f) for f in fares]
+    requested = set(config.get('destinations', []))
+    for plan in plans:
+        if requested and plan['destination_city'] not in requested:
+            plan['search_airports'] = [a for a in plan['search_airports'] if a in requested]
+    plans = [p for p in plans if p['search_airports']]
+    def allowed(city):
+        return not requested or bool(requested & {city['id'], *city['airports']})
+    for city in CITIES:
+        if not allowed(city):
+            continue
+        airports = [a for a in city['airports'] if not requested or city['id'] in requested or a in requested]
+        for origin in config['origins']:
+            count = rotation['routes'].get(origin+'|'+city['id'], 0)
+            lo, hi = config['min_days_ahead'], config['max_days_ahead']
+            target = max(lo, min(hi, [45,75,105,135,165,15][count % 6]))
+            durations = config['regions'][city['region']]['trip_days']
+            days = max(durations[0], min(durations[1], [6,8,4,11][count % 4]))
+            # Try every eligible departure date around this visit's target, including
+            # fixed-date constraints and excluded departure/return dates.
+            offsets = sorted(range(lo, hi+1), key=lambda n: (abs(n-target), n))
+            for ahead in offsets:
+                dep = today+dt.timedelta(days=ahead)
+                ret = dep+dt.timedelta(days=days-1)
+                f = {'origin': origin, 'origin_airport': origin, 'dest': city['id'], 'dest_airport': airports[0],
+                     'region': city['region'], 'depart': dep.isoformat(), 'return': ret.isoformat(), 'days': days,
+                     'price': None, 'airline': '', 'flight': '', 'transfers':0, 'return_transfers':0,
+                     'cabin':'economy', 'currency':'twd', 'market':'tw', 'airport_confirmed':False,
+                     'found_at':None, 'source_search_date':None, 'link':'', 'candidate_kind':'probe',
+                     'destination_group':city['country'] if city['country'] in GROUPS else 'OTHER', 'destination_city':city['id'],
+                     'destination_label':city['name'], 'search_airports':airports}
+                if trip_check(f)[0]:
+                    plans.append(f)
+                    break
+    # Retain exact dates of previously verified flights without pretending the old
+    # price is current. Constraints are checked again before any new API query.
+    watchlist = previous.get('watchlist', {})
+    if not isinstance(watchlist, dict):
+        raise ServiceError('既有查核清單格式錯誤')
+    for key in watchlist:
+        parts = key.split('|')
+        if len(parts) != 4:
+            raise ServiceError('既有查核清單航線格式錯誤')
+        origin, airport, dep, ret = parts
+        template = next((p for p in plans if p['origin_airport']==origin and airport in p['search_airports']), None)
+        if template:
+            f = {**template, 'dest_airport':airport, 'search_airports':[airport], 'depart':dep,
+                 'return':ret, 'price':None, 'candidate_kind':'monitor'}
+            ok, days = trip_check(f)
+            if ok:
+                plans.append({**f, 'days':days})
+    return plans
+
+
+class DestinationQueue:
+    def __init__(self, plans, previous):
+        self.remaining = list(plans)
+        self.rotation = read_rotation(previous)
+        self.watchlist = previous.get('watchlist', {})
+
+    def choose(self):
+        if not self.remaining:
+            return None
+        r = self.rotation
+        group = min({f['destination_group'] for f in self.remaining},
+                    key=lambda g:(r['groups'].get(g,0),list(GROUPS).index(g)))
+        pool = [f for f in self.remaining if f['destination_group']==group]
+        order = {c['id']:i for i,c in enumerate(CITIES)}
+        city = min({f['destination_city'] for f in pool},
+                   key=lambda c:(r['cities'].get(c,0),order.get(c,len(order)),c))
+        pool = [f for f in pool if f['destination_city']==city]
+        origin = min({f['origin_airport'] for f in pool}, key=lambda o:(r['routes'].get(o+'|'+city,0),
+                     r['origins'].get(o,0),o != 'TPE'))
+        pool = [f for f in pool if f['origin_airport']==origin]
+        def priority(f):
+            identity = fare_identity(f)
+            monitored = identity in self.watchlist
+            return (not monitored, f['candidate_kind']!='cache',
+                    f['price'] if type(f.get('price')) in (int,float) and math.isfinite(f['price']) else math.inf,
+                    f['depart'],f['dest_airport'])
+        chosen = min(pool, key=priority)
+        # One route slot per run; dates/airport aliases must not buy extra turns.
+        self.remaining = [f for f in self.remaining if route_slot(f)!=route_slot(chosen)]
+        for bucket,key in [('groups',group),('cities',city),('routes',origin+'|'+city),('origins',origin)]:
+            r[bucket][key] = r[bucket].get(key,0)+1
+        return chosen
+
+
+def coverage(plans, records=None):
+    records = records or []
+    result = {}
+    for group,name in GROUPS.items():
+        rows = [f for f in plans if f['destination_group']==group]
+        result[group] = {'name':name, 'cache_candidates':sum(f['candidate_kind']=='cache' for f in rows),
+                         'cities':sorted({f['destination_city'] for f in rows}),
+                         'planned_routes':len({route_slot(f) for f in rows}),
+                         'attempted':sum(r.get('group')==group for r in records),
+                         'verified':sum(r.get('group')==group and r.get('status')=='verified' for r in records)}
+    return result
