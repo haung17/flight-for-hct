@@ -19,9 +19,9 @@ def checked_bag(policy):
             continue
         if re.search(r'\b(?:no|not|unknown|may|varies|unavailable)\b', text):
             return None
-        positive = (re.fullmatch(r'[1-9]\d* free checked bags?(?: up to .+)?', text)
+        positive = (re.fullmatch(r'[1-9]\d* free checked bags?(?: up to \d+(?:\.\d+)?\s*(?:kg|lb|lbs))?', text)
                     or re.fullmatch(r'(?:1st|first|[1-9]\d*) checked bags?(?: up to \d+(?:\.\d+)?\s*(?:kg|lb|lbs))? (?:free|included)', text)
-                    or re.fullmatch(r'(?:1st|first) checked bag:\s*(?:[a-z$ ]*)0(?:\.00)?', text))
+                    or re.fullmatch(r'(?:1st|first) checked bag:\s*(?:(?:twd|usd|nt\$|\$)\s*)?0(?:\.00)?', text))
         if not positive:
             return None
         evidence.append(raw)
@@ -134,7 +134,7 @@ def booking_quote(payload, candidate, airports, now=None):
                     'bag_scope': 'together', 'policy': fare['baggage_prices'],
                     'seller_checkout_checked': False}
         quotes.append({**candidate, 'price': int(math.ceil(price)), 'link': link,
-                       'origin': itinerary[0]['departure'], 'dest_airport': itinerary[0]['arrival'],
+                       'origin': itinerary[0]['departure'], 'dest_airport': itinerary[0]['arrival'], 'market': 'tw',
                        'airline': itinerary[0]['flight_number'].split()[0][:2],
                        'flight': ' / '.join(x['flight_number'] for x in itinerary),
                        'airport_confirmed': True, 'found_at': now.isoformat(), 'verification': evidence})

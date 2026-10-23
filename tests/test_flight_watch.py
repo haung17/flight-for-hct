@@ -213,6 +213,19 @@ class WatchTests(unittest.TestCase):
         seen[key] = {"date": "2026-10-18", "price": 6200}
         self.assertTrue(f.fresh_deal(fare, seen, "alert"))
 
+    def test_seller_baggage_and_return_flight_are_part_of_comparison(self):
+        fare = self.fare()
+        quote, _ = booking_quote(response(fare), fare, {fare['dest_airport']})
+        key = f.comparison_key(quote)
+        self.assertNotEqual(key, f.comparison_key(fare))
+        for field, value in [('seller','Other seller'),('policy',['2 free checked bags'])]:
+            other=copy.deepcopy(quote)
+            other['verification'][field]=value
+            self.assertNotEqual(key,f.comparison_key(other))
+        other=copy.deepcopy(quote)
+        other['flight']='CI 100 / CI 102'
+        self.assertNotEqual(key,f.comparison_key(other))
+
     def test_country_quota_unifies_city_and_new_airport_codes(self):
         f.CATALOG["NRT"] = {"country_code": "JP", "name": "Narita"}
         self.assertEqual(f.nation_of("TYO"), f.nation_of("NRT"))

@@ -1,5 +1,6 @@
 """Quota-limited Google Flights search and booking evidence via SerpAPI."""
 import datetime as dt
+import math
 import os
 import re
 import urllib.parse
@@ -66,7 +67,8 @@ class Provider:
         query = {**params, 'engine': 'google_flights', 'api_key': self.key, 'no_cache': 'true'}
         payload = self.request('https://serpapi.com/search.json?' + urllib.parse.urlencode(query), attempts=1, timeout=60)
         if (not isinstance(payload, dict) or payload.get('error')
-                or payload.get('search_metadata', {}).get('status') != 'Success'):
+                or not isinstance(payload.get('search_metadata'), dict)
+                or payload['search_metadata'].get('status') != 'Success'):
             raise ServiceError('SerpAPI 查價失敗或結果未完成（已隱藏回應內容）')
         return payload
 
@@ -83,17 +85,22 @@ class Provider:
             rows = groups[0] + groups[1]
             return sorted((r for r in rows if isinstance(r, dict) and r.get(token)
                            and type(r.get('price')) in (int, float) and r['price'] > 0
-                           and len(r.get('flights', [])) == 1), key=lambda r: r['price'])
+                           and isinstance(r.get('flights'), list) and len(r['flights']) == 1
+                           and isinstance(r['flights'][0], dict)), key=lambda r: r['price'])
         outbound = choices(self.search(params), 'departure_token')
         if not outbound:
             return None, 'no-outbound-results'
         # Rotate flight selections on later visits; cheapest basic fare cannot starve all others.
         index = candidate.get('_visit', 0)
-        outgoing = outbound[index % len(outbound)]
+        preferred = candidate.get('_preferred_flights', [])
+        def flight_numbers(option):
+            return [segment.get('flight_number') for segment in option.get('flights', [])]
+        outgoing = next((o for o in outbound if preferred and flight_numbers(o) == [preferred[0]]), outbound[index % len(outbound)])
         returning = choices(self.search({**params, 'departure_token': outgoing['departure_token']}), 'booking_token')
         if not returning:
             return None, 'no-return-results'
-        booking = self.search({**params, 'booking_token': returning[index % len(returning)]['booking_token']})
+        incoming = next((o for o in returning if len(preferred) == 2 and flight_numbers(o) == [preferred[1]]), returning[index % len(returning)])
+        booking = self.search({**params, 'booking_token': incoming['booking_token']})
         return booking_quote(booking, candidate, set(airports))
 
 
@@ -101,6 +108,16 @@ def verify_candidates(fares, directory, config):
     audit_path = directory / 'verification_audit.json'
     previous = load_json(audit_path, {})
     visits = previous.get('visits', {})
+    watchlist = previous.get('watchlist', {})
+    def valid_key(key):
+        return isinstance(key, str) and bool(re.fullmatch(r'(?:TPE|RMQ)\|[A-Z]{3}\|\d{4}-\d{2}-\d{2}\|\d{4}-\d{2}-\d{2}', key))
+    if (not isinstance(visits, dict) or not isinstance(watchlist, dict)
+            or any(not valid_key(k) or not isinstance(v, dict) or type(v.get('count')) is not int
+                   or v['count'] < 0 or not isinstance(v.get('at'), str) for k,v in visits.items())
+            or any(not valid_key(k) or not isinstance(v, dict) or type(v.get('price')) not in (int,float)
+                   or not math.isfinite(v['price']) or v['price'] <= 0 or not isinstance(v.get('flights'), list)
+                   or len(v['flights']) != 2 or not all(isinstance(x,str) for x in v['flights']) for k,v in watchlist.items())):
+        raise ServiceError('查核輪替紀錄結構不符，已保留原檔')
     records, verified, failures = [], [], 0
     def identity(f):
         return '|'.join(f[k] for k in ('origin_airport', 'dest_airport', 'depart', 'return'))
@@ -110,32 +127,59 @@ def verify_candidates(fares, directory, config):
             key = identity(f)
             if key not in unique or f['price'] < unique[key]['price']:
                 unique[key] = f
-    # Oldest attempts first, alternate origins using the persistent last-origin cursor.
-    remaining = sorted(unique.items(), key=lambda row: (visits.get(row[0], {}).get('at', ''), row[1]['price']))
+    if 'watchlist' not in previous:
+        try:
+            for quote in previous.get('quotes', []):
+                key = identity(quote)
+                if key in unique:
+                    watchlist[key] = {'price': quote['price'], 'at': quote['verification']['checked_at'],
+                                      'flights': [s['flight_number'] for s in quote['verification']['itinerary']]}
+        except (KeyError, TypeError, ValueError):
+            raise ServiceError('舊版查核紀錄無法轉為監控清單，已保留原檔') from None
+    # One continuing observation plus one exploration: a blind sweep of hundreds of
+    # candidates would never build comparable multi-day history on the free quota.
+    watched = [key for key in unique if key in watchlist]
+    monitor = min(watched, key=lambda key: visits.get(key, {}).get('at', '')) if watched else None
+    remaining = sorted(unique.items(), key=lambda row: (row[0] != monitor, visits.get(row[0], {}).get('at', ''), row[1]['price']))
     last_origin = previous.get('last_origin')
     provider = Provider(directory, config)
     while remaining and provider.available() >= 3:
         at_index = next((i for i, (_, f) in enumerate(remaining) if f['origin_airport'] != last_origin), 0)
+        if monitor and visits.get(monitor, {}).get('day', visits.get(monitor, {}).get('at', '')[:10]) < provider.day:
+            at_index = next((i for i, (key, _) in enumerate(remaining) if key == monitor), at_index)
         key, candidate = remaining.pop(at_index)
         old = visits.get(key, {})
         last_origin = candidate['origin_airport']
         stamp = dt.datetime.now(dt.timezone.utc).isoformat()
-        visits[key] = {'at': stamp, 'count': old.get('count', 0) + 1}
+        visits[key] = {'at': stamp, 'day': provider.day, 'count': old.get('count', 0) + 1}
         # Save selection before querying, so a crash cannot endlessly prefer one route.
-        save_json(audit_path, {'visits': visits, 'last_origin': last_origin})
+        save_json(audit_path, {'visits': visits, 'last_origin': last_origin, 'watchlist': watchlist})
         try:
-            quote, reason = provider.verify({**candidate, '_visit': old.get('count', 0)})
+            preferred = watchlist.get(key, {}).get('flights', [])
+            quote, reason = provider.verify({**candidate, '_visit': old.get('count', 0), '_preferred_flights': preferred})
         except ServiceError as exc:
             quote, reason = None, str(exc)
             failures += 1
         records.append({'candidate': key, 'at': stamp, 'status': reason})
         if quote:
             quote.pop('_visit', None)
+            quote.pop('_preferred_flights', None)
             verified.append(quote)
+            watchlist[key] = {'price': quote['price'], 'at': stamp,
+                              'flights': [s['flight_number'] for s in quote['verification']['itinerary']]}
+    watchlist = {k:v for k,v in watchlist.items() if k.split('|')[2] >= provider.day}
+    # Keep the cheapest verified itinerary per origin so limited monitoring can
+    # revisit the same flight often enough to build useful history.
+    keep = {}
+    for key, value in watchlist.items():
+        origin = key.split('|')[0]
+        if origin not in keep or value['price'] < keep[origin][1]['price']:
+            keep[origin] = (key, value)
+    watchlist = dict(keep.values())
     audit = {'at': dt.datetime.now(dt.timezone.utc).isoformat(), 'visits': visits,
              'last_origin': last_origin, 'candidate_count': len(unique), 'attempted': len(records),
              'verified': len(verified), 'queries': provider.used, 'remaining_run_budget': provider.available(),
-             'failed': failures, 'quotes': verified,
+             'failed': failures, 'quotes': verified, 'watchlist': watchlist,
              'unverified_candidates': len(unique) - len(verified), 'records': records,
              'coverage': '有限額度輪流抽查；未查核與未通過均不推播'}
     save_json(audit_path, audit)

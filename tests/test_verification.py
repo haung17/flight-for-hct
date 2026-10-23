@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 import urllib.parse
 
-from runtime import ServiceError, load_json
+from runtime import ServiceError, load_json, save_json
 from serpapi_provider import Provider, verify_candidates
 from verification import booking_quote, checked_bag, ready_to_send
 
@@ -44,7 +44,8 @@ class EvidenceTests(unittest.TestCase):
     def test_unknown_carry_on_negative_and_extra_cost_never_qualify(self):
         for policy in [None, [], ['1 free carry-on'], ['No checked bags'], ['1st checked bag: 900'],
                        ['1st checked bag not free'], ['23kg baggage included'], ['checked bag may be free'],
-                       ['1 free checked bag', '1st checked bag: 900'], ['0 free checked bags']]:
+                       ['1 free checked bag', '1st checked bag: 900'], ['0 free checked bags'],
+                       ['1 free checked bag up to 23kg for a fee']]:
             self.assertIsNone(checked_bag(policy), policy)
 
     def test_fare_specific_not_global_or_airline_baggage(self):
@@ -149,6 +150,7 @@ class BudgetTests(unittest.TestCase):
     def test_rotation_alternates_origins_and_keeps_rejection_reasons(self):
         class Stub:
             used = 0
+            day = dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).date().isoformat()
             def available(self):
                 return 6 - self.used
             def verify(self, fare):
@@ -162,6 +164,36 @@ class BudgetTests(unittest.TestCase):
         self.assertEqual([r['candidate'][:3] for r in audit['records']], ['TPE','RMQ'])
         self.assertEqual(audit['queries'], 6)
         self.assertEqual(audit['failed'], 0)
+
+    def test_verified_monitor_survives_zero_quota_and_precedes_new_exploration(self):
+        fare = {'origin_airport': 'TPE', 'dest_airport': 'NRT', 'depart': '2026-12-03', 'return': '2026-12-09', 'price': 8000}
+        quote, _ = booking_quote(response(fare), fare, {'NRT'})
+        key = 'TPE|NRT|2026-12-03|2026-12-09'
+        save_json(self.directory/'verification_audit.json', {'quotes': [quote], 'visits': {key: {'at':'2026-10-22T07:00:00+00:00','count':1}}, 'last_origin':'TPE'})
+        class Stub:
+            used = 0
+            day = '2026-10-23'
+            limit = 0
+            def available(self): return self.limit-self.used
+            def verify(self, f):
+                self.used += 3
+                self.preferred = f['_preferred_flights']
+                return quote, 'verified'
+        stub=Stub()
+        with patch('serpapi_provider.Provider', return_value=stub):
+            _, audit = verify_candidates([fare], self.directory, self.config)
+            self.assertIn(key, audit['watchlist'])
+            stub.limit=3
+            other={**fare,'origin_airport':'RMQ','price':5000}
+            quotes, audit = verify_candidates([fare,other], self.directory, self.config)
+        self.assertEqual(audit['records'][0]['candidate'], key)
+        self.assertEqual(stub.preferred, ['CI 100','CI 101'])
+        self.assertEqual(len(quotes),1)
+
+    def test_corrupt_rotation_state_stops_before_api(self):
+        save_json(self.directory/'verification_audit.json', {'visits':{'invalid-key':{'count':1,'at':'2026-10-23'}}})
+        with patch('serpapi_provider.Provider', side_effect=AssertionError('network')), self.assertRaises(ServiceError):
+            verify_candidates([], self.directory, self.config)
 
     def test_documented_three_stage_chain_and_no_key_in_saved_evidence(self):
         candidate = {'origin_airport': 'TPE', 'dest_airport': 'NRT', 'depart': '2026-12-03', 'return': '2026-12-09', 'price': 8000}
