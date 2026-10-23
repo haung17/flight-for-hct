@@ -17,4 +17,7 @@
 
 - [雲端預覽 39912892028](https://github.com/haung17/flight-for-hct/actions/runs/39912892028)：success；37 項測試成功、成功讀回既有狀態，真實抓價 256 筆；預覽不發送、不保存新狀態。
 - [雲端 Discord 測試 39913015704](https://github.com/haung17/flight-for-hct/actions/runs/39913015704)：success；Search and notify 步驟成功，由雲端發送連線測試，驗證 repository Secrets 可用。
-- 初次雲端執行發現舊上游 Actions 版本會被強制切換 Node.js 24 並警告，因此改用已核對官方 tag 的 checkout v7.0.1、setup-python v7.1.0，固定至完整 commit SHA，兩者均原生使用 node24。正式自動模式的狀態保存驗證仍在進行。
+- 初次雲端執行發現舊上游 Actions 版本會被強制切換 Node.js 24 並警告，因此改用已核對官方 tag 的 checkout v7.0.1、setup-python v7.1.0，固定至完整 commit SHA，兩者均原生使用 node24。
+- [正式 auto 39913180498](https://github.com/haung17/flight-for-hct/actions/runs/39913180498)：success，執行時間台北 14:42–14:43；37 項測試、恢復歷史、真實查價、保存狀態與推送狀態分支全部成功。查價成功 21 次、失敗 0、符合 256 筆、選出 0 筆；沒有新降價，因此沒有重複通知。
+- 從遠端 flight-state 再讀回驗證：10 個確認通知、256 組歷史觀測、last_daily=2026-10-23、last_run.status=no-new-alerts、sent=0、errors=[]、truncated=0。狀態樹只包含五個 data/*.json，沒有 .env。
+- repository 仍為 private，預設分支 main，daily.yml 為 active。每兩小時第 17 分（UTC）約略執行，換算台北偶數小時第 17 分；台北 08 點時段為日報。未來排程不保證準點，不將設定啟用冒稱為已觀察到未來事件。

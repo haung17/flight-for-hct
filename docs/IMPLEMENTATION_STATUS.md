@@ -13,8 +13,12 @@
 - 14:31 真實預覽取得 583 筆，發現搜尋連結有較舊快取，新增過濾後於 14:33 取得 256 筆；21 次價格查詢全部成功，沒有截斷，選出 10 筆，Discord 確認送達全部項目。
 - 當天重跑 daily 直接跳過；14:35 真實 alert 沿用 256 筆條件資料、沒有新的可證實降價，保持安靜。詳見 LIVE_VERIFICATION.md。
 
-尚未完成：
+雲端部署已驗證：
 
-- 使用者已選定私有 repository `haung17/flight-for-hct`（已確認空倉庫且具 ADMIN 權限），正在部署 GitHub Actions；尚未以雲端執行結果證明排程可用。
+- 私有 repository `haung17/flight-for-hct` 的 main 已部署程式；兩項 Actions Secrets 已設定；專用 flight-state 分支已帶入本機觀測與 10 筆已通知紀錄。
+- 雲端預覽 39912892028、雲端 Discord 測試 39913015704、正式 auto 39913180498 全部 success。
+- 正式 auto 使用固定 SHA 的官方 Node.js 24 Actions，37 項測試成功；讀取狀態、21 次真實查價與狀態提交／推送步驟均成功。
+- 雲端狀態再次讀回：256 組觀測、10 筆已通知、last_daily=2026-10-23、最後狀態 no-new-alerts，送出 0 筆、錯誤 0、截斷 0，符合沒有新降價就不重複推播的要求。
+- 工作流程為 active、預設分支為 main；cron `17 */2 * * *`，台北 08 點時段執行日報，其餘時段為快報。GitHub 排程可能延遲，尚未聲稱已觀察到下一次未來排程事件。
 
-雲端部署仍須設定 Secrets、帶入已通知紀錄、執行並檢查 workflow。不能以本機測試代替雲端驗證。
+詳細 run 連結與真實驗證記錄見 LIVE_VERIFICATION.md。未註冊 Windows 排程；日常執行由 GitHub Actions 負責。

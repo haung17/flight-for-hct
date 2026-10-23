@@ -100,4 +100,6 @@ Discord 429 依 retry_after 有限重試；Webhook 失效不無限嘗試。送�
 
 ## 目前交付邊界
 
-離線示範與自動測試可在無憑證時執行。只有實際設定 Token、Webhook、跑過真實查價並在 Discord 確認接收，才能算真實推播完成；只有部署至你的 repository 並驗證工作流程，才能算雲端排程上線。
+本使用者版本已部署至私有 repository [haung17/flight-for-hct](https://github.com/haung17/flight-for-hct)，完成真實查價、第一份 10 筆日報與雲端 Discord 測試；37 項自動測試及正式雲端 auto 已成功。詳見 [真實驗證紀錄](docs/LIVE_VERIFICATION.md)。
+
+日常請使用 GitHub Actions；本機保留獨立狀態，避免同時啟動本機與雲端例行掃描而各自通知。後續修改 GitHub main 分支的 config.json，下次排程便會採用新條件。若複製到另一個 repository，仍須自行設定 Secrets 並驗證，不能沿用這份部署完成聲明。
