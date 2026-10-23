@@ -80,6 +80,8 @@ def validate_config():
         value = verification.get(key)
         if type(value) is not int or not 3 <= value <= upper:
             raise ServiceError(f"verification.{key} 必須為 3–{upper} 的整數")
+    if type(verification.get("alert_hour")) is not int or not 0 <= verification["alert_hour"] <= 23:
+        raise ServiceError("verification.alert_hour 必須為 0–23 的整數")
     if CONFIG["max_transfers"] != 0:
         raise ServiceError("含托運驗證目前僅接受雙向直飛")
     for key, lo, hi in (("min_days_ahead", 0, 365), ("max_days_ahead", 1, 365),
@@ -559,7 +561,14 @@ def run(args):
         errors += fetch_errors
         candidate_count = len(fares)
         try:
-            fares, audit = verify_candidates(fares, DATA_DIR, CONFIG["verification"])
+            if mode == "alert" and dt.datetime.now(TZ).hour != CONFIG["verification"]["alert_hour"]:
+                fares, audit = [], {"candidate_count": candidate_count, "attempted": 0, "verified": 0, "queries": 0,
+                                    "skip_reason": f"保留免費額度，晚間 {CONFIG['verification']['alert_hour']:02d} 點時段才做快報即時核對"}
+            else:
+                # Reserve one three-request chain for the daily digest and another
+                # for the evening check, rather than spending the quota at midnight.
+                limits = {**CONFIG["verification"], "run_limit": min(3, CONFIG["verification"]["run_limit"])}
+                fares, audit = verify_candidates(fares, DATA_DIR, limits)
             if audit.get("failed"):
                 errors.append(f"{audit['failed']} 組即時查核失敗，詳見 verification_audit.json")
         except ServiceError as exc:
@@ -583,6 +592,8 @@ def run(args):
     footer = (f"查詢時間：{at}｜候選 {audit['candidate_count']} 筆，查核 {audit['attempted']} 組，"
               f"通過含托運驗證 {len(fares)} 筆，選出 {len(top)} 筆。\n"
               f"本輪 SerpAPI 查詢 {audit['queries']} 次；免費額度內輪流抽查，未覆蓋所有航班／平台，非全市場最低價。")
+    if audit.get("skip_reason"):
+        footer += "\n" + audit["skip_reason"]
     if not fares:
         footer += "\n" + ("未取得符合條件的票價；不代表市場沒有機票。" if not errors else "抓取不完整或失敗，不能判定沒有便宜票。")
     elif not top:

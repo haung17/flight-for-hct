@@ -12,6 +12,7 @@
 - 同一行程五天內不重複通知；若相對上次通知價又降 10% 且 NT$500 可再次通知。日報與快報分開記錄。當天日報送達後不重送。
 - 不把快取消失稱作真錯價；不把估算行李或單人價乘二當成可訂總價。
 - 每個出發機場保留一組最低已核對價行程，優先重查原班次以累積可比較歷史；其餘額度輪替探索新候選。已查過不代表永遠合格，每次推播都重新核對時效。
+- 例行即時核對分配在 08 點日報與 20 點快報，各最多一組來回／3 次搜尋，避免半夜先耗盡額度。其餘每兩小時搜尋候選，不呼叫 SerpAPI。可用 `verification.alert_hour` 調整晚間核對時段。
 
 **Travelpayouts／Aviasales 快取只用來找候選。最終推播價來自 Google Flights 訂票選項，透過第三方 SerpAPI 查核。** 必須核對雙向實際機場、日期、班次、單人 TWD 來回總價與該選項明列的免費托運。只含手提、需加購、未知行李、拆票或資料不完整均排除，不以航空公司名稱猜測。
 
@@ -69,7 +70,7 @@ DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/你的ID/你的密鑰
 | max_price | 單人來回上限；null 為不限制 |
 | budgets | 目的地上限，例如 {"TYO":8000,"SEL":6000}，優先於全域上限 |
 | max_transfers | 目前必須為 0：雙向直飛；未知仍排除 |
-| verification | 每月最多 240、每天 8、每輪 6 次，可調低；查詢失敗也保守計數，不盲目重試 |
+| verification | 每月最多 240、每天 8、每輪 3 次，可調低；查詢失敗也保守計數，不盲目重試 |
 | market | 預設空白沿用 API 市場；不同市場價格不可混比 |
 | departure_from / departure_to | 可選 YYYY-MM-DD，限出去日期範圍 |
 | excluded_departure_dates / excluded_return_dates | 可選日期清單，排除不方便的出發或回程日 |

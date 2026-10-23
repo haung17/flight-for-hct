@@ -259,6 +259,20 @@ class WatchTests(unittest.TestCase):
         self.assertFalse(f.SEEN_FILE.exists())
         self.assertEqual(runtime.load_json(f.LAST_RUN_FILE, {})["status"], "no-new-alerts")
 
+    def test_alert_outside_window_reserves_quota_and_still_fetches_candidates(self):
+        f.CONFIG['verification']['alert_hour']=(dt.datetime.now(f.TZ).hour+1)%24
+        with patch.object(f,'load_catalog',return_value=[]), patch.object(f,'fetch_direct_fares',return_value=([self.fare()],[])) as fetch, patch.object(f,'verify_candidates',side_effect=AssertionError('spent reserved quota')), patch.object(f,'deliver',side_effect=AssertionError('send')), self.quiet():
+            self.assertEqual(f.main(['--mode','alert']),0)
+        fetch.assert_called_once()
+        audit=runtime.load_json(f.LAST_RUN_FILE,{})['verification']
+        self.assertEqual(audit['queries'],0)
+        self.assertIn('保留免費額度',audit['skip_reason'])
+
+    def test_daily_reserves_only_one_three_request_chain(self):
+        with patch.object(f,'load_catalog',return_value=[]), patch.object(f,'fetch_direct_fares',return_value=([],[])), patch.object(f,'verify_candidates',return_value=([],{'candidate_count':0,'attempted':0,'queries':0})) as verify, patch.object(f,'deliver'), self.quiet():
+            self.assertEqual(f.main(['--mode','daily']),0)
+        self.assertEqual(verify.call_args.args[2]['run_limit'],3)
+
     def test_raw_candidates_can_never_bypass_baggage_gate(self):
         received = []
         with patch.object(f, 'load_catalog', return_value=[]), patch.object(f, 'fetch_direct_fares', return_value=([self.fare()], [])), patch.object(f, 'verify_candidates', return_value=([self.fare()], {'candidate_count':1,'attempted':1,'queries':3})), patch.object(f, 'deliver', side_effect=lambda heading, entries, footer, on_sent: received.extend(entries)), self.quiet():
