@@ -13,4 +13,8 @@
 
 ## 雲端
 
-部署目標為使用者提供的私有 repository：https://github.com/haung17/flight-for-hct 。本機已確認該倉庫初始為空，且登入帳號具 ADMIN 權限；雲端 Secrets、狀態帶入與 workflow 結果將於部署完成後補記。未註冊 Windows 排程。
+部署目標為使用者提供的私有 repository：https://github.com/haung17/flight-for-hct 。已確認初始為空且具 ADMIN 權限，已推送 main，設定兩項 Actions Secrets，並建立只有 data/ 的 flight-state 分支，帶入本機已確認通知與歷史。未註冊 Windows 排程。
+
+- [雲端預覽 39912892028](https://github.com/haung17/flight-for-hct/actions/runs/39912892028)：success；37 項測試成功、成功讀回既有狀態，真實抓價 256 筆；預覽不發送、不保存新狀態。
+- [雲端 Discord 測試 39913015704](https://github.com/haung17/flight-for-hct/actions/runs/39913015704)：success；Search and notify 步驟成功，由雲端發送連線測試，驗證 repository Secrets 可用。
+- 初次雲端執行發現舊上游 Actions 版本會被強制切換 Node.js 24 並警告，因此改用已核對官方 tag 的 checkout v7.0.1、setup-python v7.1.0，固定至完整 commit SHA，兩者均原生使用 node24。正式自動模式的狀態保存驗證仍在進行。
