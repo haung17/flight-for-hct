@@ -24,7 +24,7 @@ def load_env(path):
             continue
         key, sep, value = line.partition("=")
         key, value = key.strip(), value.strip()
-        if not sep or key not in {"TRAVELPAYOUTS_TOKEN", "DISCORD_WEBHOOK_URL"}:
+        if not sep or key not in {"TRAVELPAYOUTS_TOKEN", "DISCORD_WEBHOOK_URL", "SERPAPI_KEY"}:
             raise ServiceError(f".env 第 {number} 行格式或變數名稱不支援")
         if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
             value = value[1:-1]

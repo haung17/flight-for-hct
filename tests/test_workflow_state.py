@@ -60,6 +60,7 @@ class WorkflowStateTests(unittest.TestCase):
             data = working / "data"
             (data / "last_run.json").write_text('{"status":"sent"}', encoding="utf-8")
             (data / "seen.json").write_text('{"ticket":{"date":"2026-10-23","price":6200}}', encoding="utf-8")
+            (data / "unapproved-debug.txt").write_text('do not upload raw data', encoding='utf-8')
             run(BASH, "-c", save)
             first = run("git", "rev-parse", "origin/flight-state")
             files = run("git", "ls-tree", "-r", "--name-only", first).splitlines()

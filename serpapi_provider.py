@@ -1,0 +1,142 @@
+"""Quota-limited Google Flights search and booking evidence via SerpAPI."""
+import datetime as dt
+import os
+import re
+import urllib.parse
+
+from runtime import ServiceError, load_json, save_json, request_json
+from verification import booking_quote
+
+CITY_AIRPORTS = {'TYO': ['NRT', 'HND'], 'OSA': ['KIX', 'ITM'], 'SPK': ['CTS', 'OKD'],
+                 'SEL': ['ICN', 'GMP'], 'BKK': ['BKK', 'DMK'], 'JKT': ['CGK', 'HLP'],
+                 'NYC': ['JFK', 'EWR', 'LGA'], 'CHI': ['ORD', 'MDW'], 'YTO': ['YYZ', 'YTZ'],
+                 'LON': ['LHR', 'LGW', 'STN', 'LTN', 'LCY', 'SEN'], 'PAR': ['CDG', 'ORY'],
+                 'MIL': ['MXP', 'LIN', 'BGY'], 'ROM': ['FCO', 'CIA']}
+
+
+class QuotaError(ServiceError):
+    pass
+
+
+class Provider:
+    def __init__(self, directory, config, request=request_json):
+        self.directory, self.config, self.request = directory, config, request
+        self.key = os.environ.get('SERPAPI_KEY', '').strip()
+        if not self.key:
+            raise ServiceError('缺少 SERPAPI_KEY；已停止未驗證票價推播')
+        self.now = dt.datetime.now(dt.timezone(dt.timedelta(hours=8)))
+        self.day = self.now.date().isoformat()
+        self.path = directory / 'verification_budget.json'
+        self.ledger = load_json(self.path, {})
+        self.used = 0
+        self.account = self.request('https://serpapi.com/account.json?' + urllib.parse.urlencode({'api_key': self.key}), attempts=1)
+        account = self.account
+        if not isinstance(account, dict) or type(account.get('plan_monthly_price')) not in (int, float) or account['plan_monthly_price'] != 0:
+            raise ServiceError('無法確認 SerpAPI 免費方案，已停止查詢；不會更改帳務方案')
+        for key in ('total_searches_left', 'this_month_usage', 'searches_per_month'):
+            if type(account.get(key)) is not int or account[key] < 0:
+                raise ServiceError('SerpAPI 額度資料不完整，已停止查詢')
+        cycle = str(account.get('plan_renewal_date', ''))
+        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', cycle):
+            raise ServiceError('SerpAPI 額度重置日期不明，已停止查詢')
+        if self.ledger.get('cycle') != cycle:
+            self.ledger = {'cycle': cycle, 'used': 0, 'days': {}}
+        if type(self.ledger.get('used')) is not int or not isinstance(self.ledger.get('days'), dict):
+            raise ServiceError('查詢額度紀錄無法驗證，已保留原檔')
+        if self.ledger['used'] < 0 or any(not re.fullmatch(r'\d{4}-\d{2}-\d{2}', k)
+                or type(v) is not int or v < 0 for k, v in self.ledger['days'].items()):
+            raise ServiceError('查詢額度紀錄無法驗證，已保留原檔')
+        self.ledger['used'] = max(self.ledger['used'], account['this_month_usage'])
+        self.server_left = account['total_searches_left']
+
+    def available(self):
+        return max(0, min(self.config['run_limit'] - self.used,
+                          self.config['day_limit'] - self.ledger['days'].get(self.day, 0),
+                          self.config['month_limit'] - self.ledger['used'], self.server_left - 10))
+
+    def search(self, params):
+        if self.available() < 1:
+            raise QuotaError('免費查詢預算已達上限，保留未驗證狀態')
+        # Charge conservatively BEFORE the request, including timeout/failure. No retries.
+        self.used += 1
+        self.server_left -= 1
+        self.ledger['used'] += 1
+        self.ledger['days'][self.day] = self.ledger['days'].get(self.day, 0) + 1
+        save_json(self.path, self.ledger)
+        query = {**params, 'engine': 'google_flights', 'api_key': self.key, 'no_cache': 'true'}
+        payload = self.request('https://serpapi.com/search.json?' + urllib.parse.urlencode(query), attempts=1, timeout=60)
+        if (not isinstance(payload, dict) or payload.get('error')
+                or payload.get('search_metadata', {}).get('status') != 'Success'):
+            raise ServiceError('SerpAPI 查價失敗或結果未完成（已隱藏回應內容）')
+        return payload
+
+    def verify(self, candidate):
+        airports = CITY_AIRPORTS.get(candidate['dest_airport'], [candidate['dest_airport']])
+        params = {'departure_id': candidate['origin_airport'], 'arrival_id': ','.join(airports),
+                  'outbound_date': candidate['depart'], 'return_date': candidate['return'],
+                  'type': 1, 'travel_class': 1, 'adults': 1, 'children': 0,
+                  'currency': 'TWD', 'hl': 'en', 'gl': 'tw', 'stops': 1}
+        def choices(payload, token):
+            groups = [payload.get('best_flights', []), payload.get('other_flights', [])]
+            if any(not isinstance(g, list) for g in groups):
+                raise ServiceError('SerpAPI 航班欄位格式不符，已停止此組查核')
+            rows = groups[0] + groups[1]
+            return sorted((r for r in rows if isinstance(r, dict) and r.get(token)
+                           and type(r.get('price')) in (int, float) and r['price'] > 0
+                           and len(r.get('flights', [])) == 1), key=lambda r: r['price'])
+        outbound = choices(self.search(params), 'departure_token')
+        if not outbound:
+            return None, 'no-outbound-results'
+        # Rotate flight selections on later visits; cheapest basic fare cannot starve all others.
+        index = candidate.get('_visit', 0)
+        outgoing = outbound[index % len(outbound)]
+        returning = choices(self.search({**params, 'departure_token': outgoing['departure_token']}), 'booking_token')
+        if not returning:
+            return None, 'no-return-results'
+        booking = self.search({**params, 'booking_token': returning[index % len(returning)]['booking_token']})
+        return booking_quote(booking, candidate, set(airports))
+
+
+def verify_candidates(fares, directory, config):
+    audit_path = directory / 'verification_audit.json'
+    previous = load_json(audit_path, {})
+    visits = previous.get('visits', {})
+    records, verified, failures = [], [], 0
+    def identity(f):
+        return '|'.join(f[k] for k in ('origin_airport', 'dest_airport', 'depart', 'return'))
+    unique = {}
+    for f in fares:
+        if f['origin_airport'] in {'TPE', 'RMQ'}:
+            key = identity(f)
+            if key not in unique or f['price'] < unique[key]['price']:
+                unique[key] = f
+    # Oldest attempts first, alternate origins using the persistent last-origin cursor.
+    remaining = sorted(unique.items(), key=lambda row: (visits.get(row[0], {}).get('at', ''), row[1]['price']))
+    last_origin = previous.get('last_origin')
+    provider = Provider(directory, config)
+    while remaining and provider.available() >= 3:
+        at_index = next((i for i, (_, f) in enumerate(remaining) if f['origin_airport'] != last_origin), 0)
+        key, candidate = remaining.pop(at_index)
+        old = visits.get(key, {})
+        last_origin = candidate['origin_airport']
+        stamp = dt.datetime.now(dt.timezone.utc).isoformat()
+        visits[key] = {'at': stamp, 'count': old.get('count', 0) + 1}
+        # Save selection before querying, so a crash cannot endlessly prefer one route.
+        save_json(audit_path, {'visits': visits, 'last_origin': last_origin})
+        try:
+            quote, reason = provider.verify({**candidate, '_visit': old.get('count', 0)})
+        except ServiceError as exc:
+            quote, reason = None, str(exc)
+            failures += 1
+        records.append({'candidate': key, 'at': stamp, 'status': reason})
+        if quote:
+            quote.pop('_visit', None)
+            verified.append(quote)
+    audit = {'at': dt.datetime.now(dt.timezone.utc).isoformat(), 'visits': visits,
+             'last_origin': last_origin, 'candidate_count': len(unique), 'attempted': len(records),
+             'verified': len(verified), 'queries': provider.used, 'remaining_run_budget': provider.available(),
+             'failed': failures, 'quotes': verified,
+             'unverified_candidates': len(unique) - len(verified), 'records': records,
+             'coverage': '有限額度輪流抽查；未查核與未通過均不推播'}
+    save_json(audit_path, audit)
+    return verified, audit

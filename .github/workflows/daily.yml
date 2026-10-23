@@ -35,7 +35,7 @@ jobs:
           found="$(git ls-remote --heads origin flight-state)"
           if [ -n "$found" ]; then
             git fetch --depth=1 origin flight-state
-            for f in baseline.json seen.json state.json last_run.json cities.json; do
+            for f in baseline.json seen.json state.json last_run.json cities.json verified_baseline.json verified_seen.json verified_state.json verification_budget.json verification_audit.json; do
               if git cat-file -e "FETCH_HEAD:data/$f" 2>/dev/null; then
                 git show "FETCH_HEAD:data/$f" > "data/$f"
               fi
@@ -46,6 +46,7 @@ jobs:
         id: scan
         env:
           TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           SELECTED_MODE: ${{ inputs.mode || 'auto' }}
           PYTHONUTF8: '1'
@@ -58,16 +59,18 @@ jobs:
             python flight_watch.py --mode "$SELECTED_MODE"
           fi
       - name: Save acknowledged notifications and observations
-        if: always() && steps.scan.outcome != 'skipped' && inputs.mode != 'preview' && inputs.mode != 'test-discord'
+        if: always() && steps.scan.outcome != 'skipped' && inputs.mode != 'test-discord'
         shell: bash
         run: |
           set -euo pipefail
-          if [ ! -f data/last_run.json ]; then exit 0; fi
+          if [ ! -f data/last_run.json ] && [ ! -f data/verification_budget.json ]; then exit 0; fi
           git config user.name flight-watch-bot
           git config user.email flight-watch-bot@users.noreply.github.com
           export GIT_INDEX_FILE="$RUNNER_TEMP/flight-state-index"
           git read-tree --empty
-          git add -f data/
+          for f in baseline.json seen.json state.json last_run.json cities.json verified_baseline.json verified_seen.json verified_state.json verification_budget.json verification_audit.json; do
+            if [ -f "data/$f" ]; then git add -f "data/$f"; fi
+          done
           tree="$(git write-tree)"
           if [ -f "$RUNNER_TEMP/flight-state-parent" ]; then
             parent="$(cat "$RUNNER_TEMP/flight-state-parent")"

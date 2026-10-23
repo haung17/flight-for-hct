@@ -14,6 +14,8 @@ import urllib.parse
 import discord_notify as discord
 import flight_watch as f
 import runtime
+from test_verification import response
+from verification import booking_quote
 
 WEBHOOK = "https://discord.com/api/webhooks/123456/test-only-not-a-real-token"
 
@@ -36,6 +38,12 @@ class WatchTests(unittest.TestCase):
         self.env = patch.dict(os.environ, {"TRAVELPAYOUTS_TOKEN": "test-only", "DISCORD_WEBHOOK_URL": WEBHOOK})
         self.env.start()
         self.addCleanup(self.env.stop)
+        def verified(fares, directory, config):
+            quotes = [booking_quote(response(fare), fare, {fare['dest_airport']})[0] for fare in fares]
+            return quotes, {'candidate_count': len(fares), 'attempted': len(fares), 'verified': len(quotes), 'queries': 0}
+        verifier = patch.object(f, 'verify_candidates', side_effect=verified)
+        verifier.start()
+        self.addCleanup(verifier.stop)
 
     def row(self, **changes):
         row = {"origin": "TPE", "origin_airport": "TPE", "destination": "TYO", "destination_airport": "NRT",
@@ -119,7 +127,7 @@ class WatchTests(unittest.TestCase):
         fare = self.fare(link="/search/test?search_date=22102026")
         self.assertEqual(fare["source_search_date"], "2026-10-22")
         ranked = f.rank_deals([fare], {}, {})[0]
-        self.assertIn("僅日期", "\n".join(f.deal_lines(1, ranked)))
+        self.assertIn("未通過托運驗證", "\n".join(f.deal_lines(1, ranked)))
 
     def test_two_pages_deduplicate_without_token_in_url(self):
         f.CONFIG["page_limit"] = 2
@@ -227,7 +235,7 @@ class WatchTests(unittest.TestCase):
         with patch.object(f, "request_json", side_effect=AssertionError("network")), patch.object(f, "save_json", side_effect=AssertionError("write")), patch.object(f, "deliver", side_effect=AssertionError("send")), self.quiet():
             self.assertEqual(f.main(["--demo", "--mode", "daily"]), 0)
 
-    def test_preview_does_not_send_or_write(self):
+    def test_preview_does_not_send_or_write_notification_history(self):
         with patch.object(f, "load_catalog", return_value=[]), patch.object(f, "fetch_direct_fares", return_value=([self.fare()], [])), patch.object(f, "save_json", side_effect=AssertionError("write")), patch.object(f, "deliver", side_effect=AssertionError("send")), self.quiet():
             self.assertEqual(f.main(["--mode", "preview"]), 0)
 
@@ -237,6 +245,19 @@ class WatchTests(unittest.TestCase):
         self.assertTrue(f.BASELINE_FILE.exists())
         self.assertFalse(f.SEEN_FILE.exists())
         self.assertEqual(runtime.load_json(f.LAST_RUN_FILE, {})["status"], "no-new-alerts")
+
+    def test_raw_candidates_can_never_bypass_baggage_gate(self):
+        received = []
+        with patch.object(f, 'load_catalog', return_value=[]), patch.object(f, 'fetch_direct_fares', return_value=([self.fare()], [])), patch.object(f, 'verify_candidates', return_value=([self.fare()], {'candidate_count':1,'attempted':1,'queries':3})), patch.object(f, 'deliver', side_effect=lambda heading, entries, footer, on_sent: received.extend(entries)), self.quiet():
+            self.assertEqual(f.main(['--mode','daily']), 0)
+        self.assertEqual(received, [])
+        self.assertEqual(runtime.load_json(f.LAST_RUN_FILE, {})['fares'], 0)
+
+    def test_missing_verifier_credential_sends_problem_only_no_tickets(self):
+        received = []
+        with patch.object(f, 'load_catalog', return_value=[]), patch.object(f, 'fetch_direct_fares', return_value=([self.fare()], [])), patch.object(f, 'verify_candidates', side_effect=runtime.ServiceError('缺少 SERPAPI_KEY')), patch.object(f, 'deliver', side_effect=lambda heading, entries, footer, on_sent: received.extend(entries)), self.quiet():
+            self.assertEqual(f.main(['--mode','daily']), 1)
+        self.assertEqual(received, [])
 
     def test_daily_delivery_persists_ack_and_blocks_duplicate_day(self):
         def delivered(heading, entries, footer, on_sent):
@@ -271,7 +292,7 @@ class WatchTests(unittest.TestCase):
         with patch.object(f, "load_catalog", return_value=[]), patch.object(f, "fetch_direct_fares", return_value=(fares, [])), patch.object(f, "deliver", side_effect=send), self.quiet(), contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(f.main(["--mode", "daily"]), 1)
         self.assertEqual(len(received), 2)
-        self.assertEqual(len(runtime.load_json(f.SEEN_FILE, {})), 5)
+        self.assertEqual(len(runtime.load_json(f.SEEN_FILE, {})), len(received[0]["embeds"]))
         self.assertFalse(f.STATE_FILE.exists())
 
     def test_bad_config_and_incompatible_flags_fail(self):

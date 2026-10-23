@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Taiwan round-trip prices -> Discord. Adapted from flight-watch; see UPSTREAM.md."""
 import argparse
+import hashlib
 import datetime as dt
 import json
 import math
@@ -13,6 +14,8 @@ from pathlib import Path
 
 from runtime import ServiceError, load_env, load_json, save_json, request_json, run_lock
 from discord_notify import deliver, webhook_url
+from serpapi_provider import verify_candidates
+from verification import ready_to_send
 
 ROOT = Path(__file__).resolve().parent
 load_env(ROOT / ".env")
@@ -21,9 +24,9 @@ DATA_DIR = ROOT / "data"
 TZ = dt.timezone(dt.timedelta(hours=8))
 TODAY = dt.datetime.now(TZ).date()
 TODAY_S = TODAY.isoformat()
-BASELINE_FILE = DATA_DIR / "baseline.json"
-SEEN_FILE = DATA_DIR / "seen.json"
-STATE_FILE = DATA_DIR / "state.json"
+BASELINE_FILE = DATA_DIR / "verified_baseline.json"
+SEEN_FILE = DATA_DIR / "verified_seen.json"
+STATE_FILE = DATA_DIR / "verified_state.json"
 LAST_RUN_FILE = DATA_DIR / "last_run.json"
 
 CITY = {  # 代碼: (中文名, 國家)
@@ -70,8 +73,15 @@ FETCH_STATS = {}
 def validate_config():
     if CONFIG.get("one_way") is not False or CONFIG.get("currency", "").lower() != "twd":
         raise ServiceError("此版本只支援 one_way=false 與 currency=twd")
-    if not CONFIG.get("origins") or any(o not in {"TPE", "TSA", "KHH", "RMQ"} for o in CONFIG["origins"]):
-        raise ServiceError("origins 請使用 TPE、TSA、KHH、RMQ")
+    if not CONFIG.get("origins") or any(o not in {"TPE", "RMQ"} for o in CONFIG["origins"]):
+        raise ServiceError("origins 僅支援 TPE（桃園）、RMQ（台中）")
+    verification = CONFIG.get("verification", {})
+    for key, upper in (("month_limit", 240), ("day_limit", 8), ("run_limit", 6)):
+        value = verification.get(key)
+        if type(value) is not int or not 3 <= value <= upper:
+            raise ServiceError(f"verification.{key} 必須為 3–{upper} 的整數")
+    if CONFIG["max_transfers"] != 0:
+        raise ServiceError("含托運驗證目前僅接受雙向直飛")
     for key, lo, hi in (("min_days_ahead", 0, 365), ("max_days_ahead", 1, 365),
                         ("page_limit", 1, 1000), ("max_pages", 1, 20), ("dedupe_days", 1, 90),
                         ("max_transfers", 0, 2)):
@@ -193,8 +203,13 @@ def route_of(f):
 
 
 def comparison_key(f):
+    proof = f.get("verification")
+    signature = ""
+    if proof:
+        signature = "#" + hashlib.sha256(json.dumps([proof.get("seller"), proof.get("fare_name"), proof.get("policy")],
+                                                   ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
     return "|".join([route_of(f), f["depart"][:7], f["depart"], f["return"],
-                     f["airline"], f["flight"], str(f["transfers"]), str(f["return_transfers"]),
+                     f["airline"], f["flight"].replace("|", "/") + signature, str(f["transfers"]), str(f["return_transfers"]),
                      f.get("cabin", "economy"), f["currency"], f["market"]])
 
 
@@ -246,12 +261,12 @@ def normalize_fare(t, origin, payload_currency=None):
     origin_code = t.get("origin") or origin
     if not isinstance(origin_code, str):
         return None
-    if origin_code not in ({"TPE", "TSA"} if origin in {"TPE", "TSA"} else {origin}):
+    if origin_code != origin or origin not in CONFIG["origins"]:
         return None
     origin_airport = t.get("origin_airport") or origin_code
     if not isinstance(origin_airport, str):
         return None
-    if origin_airport not in {"TPE", "TSA", "KHH", "RMQ"}:
+    if origin_airport != origin or origin_airport not in {"TPE", "RMQ"}:
         return None
     dest_airport = t.get("destination_airport") or dest
     if not re.fullmatch(r"[A-Z]{3}", str(dest_airport or "")):
@@ -444,17 +459,23 @@ def deal_lines(i, d):
     from_label = name(d["origin_airport"]) if d["airport_confirmed"] else name(d["origin"]) + "（機場待確認）"
     status = "雙向直飛" if d["transfers"] == d["return_transfers"] == 0 else f"去程轉機 {d['transfers']} 次／回程轉機 {d['return_transfers']} 次"
     out = [f"{i}. {d['tag']}｜{from_label} → {name(d['dest'])}（{country(d['dest'])}）",
-           f"單人來回參考價 NT${d['price']:,}｜{status}",
+           f"單人來回 NT${d['price']:,}｜{status}",
            f"{d['depart']} 出發 → {d['return']} 回程起飛｜含首尾 {d['days']} 天",
-           f"{airline_name(d['airline'])} {d['airline']}{d['flight']}｜經濟艙"]
+           f"{d['flight']}｜經濟艙"]
     if d["base"]:
         out.append(f"相同可辨識條件歷史中位數 NT${d['base']:,}（{d['n']} 個觀測日）；差額 {d['base'] - d['price']:+,}，低 {d['drop']:.0%}")
     else:
         out.append(f"歷史不足（{d['n']} 個觀測日），本筆為低價觀察，尚無降價證據")
-    time_note = d["found_at"] or ("連結標示搜尋日 " + d["source_search_date"] + "（僅日期，非精確時間）" if d.get("source_search_date") else "未提供；本次抓取不等於即時報價")
-    out += ["來源未提供完整回程班次；行李／付款總額／多人同價席位待訂票頁確認",
-            "來源報價時間：" + time_note,
-            skyscanner_link(d)]
+    proof = d.get("verification")
+    if proof:
+        out += [f"賣家：{proof['seller']}｜票種：{proof['fare_name']}",
+                f"去程托運：{proof['outbound_baggage']}；回程托運：{proof['return_baggage']}",
+                "每位成人至少一件；重量依票規。來源將此條款標示為整趟來回適用。",
+                f"Google Flights 報價／SerpAPI 查核：{proof['checked_at']}",
+                "已核對去回班次、機場與此訂票選項行李；未進入賣家結帳，付款附加費與最終庫存仍須訂購前確認。",
+                d['link']]
+    else:
+        out += ["示範候選資料，未通過托運驗證，不可推播。"]
     return out
 
 
@@ -472,7 +493,7 @@ def fresh_deal(d, seen, mode):
 
 def demo_fares():
     result = []
-    for origin, dest, airport, price in [("TPE", "TYO", "NRT", 6200), ("KHH", "SEL", "ICN", 5400), ("RMQ", "BKK", "BKK", 5800)]:
+    for origin, dest, airport, price in [("TPE", "TYO", "NRT", 6200), ("RMQ", "SEL", "ICN", 5400), ("RMQ", "BKK", "BKK", 5800)]:
         dep, ret = TODAY + dt.timedelta(days=30), TODAY + dt.timedelta(days=35)
         f = normalize_fare({"origin": origin, "origin_airport": origin, "destination": dest,
                             "destination_airport": airport, "departure_at": dep.isoformat(),
@@ -508,8 +529,10 @@ def run(args):
         except ServiceError:
             discord_ok = False
         print(json.dumps({"origins": CONFIG["origins"], "horizon_days": CONFIG["max_days_ahead"],
-                          "token_configured": token_ok, "discord_configured": discord_ok}, ensure_ascii=False, indent=2))
-        return 0 if token_ok and discord_ok else 2
+                          "token_configured": token_ok, "discord_configured": discord_ok,
+                          "serpapi_configured": bool(os.environ.get("SERPAPI_KEY", "").strip()),
+                          "verification_limits": CONFIG["verification"]}, ensure_ascii=False, indent=2))
+        return 0 if token_ok and discord_ok and os.environ.get("SERPAPI_KEY", "").strip() else 2
     if args.test_discord:
         deliver("✅ 台灣來回機票監控已連上 Discord", [], "這是連線測試，尚未驗證票價來源。")
         print("Discord 已確認收到測試通知")
@@ -527,12 +550,23 @@ def run(args):
     token = os.environ.get("TRAVELPAYOUTS_TOKEN", "").strip()
     if not args.demo and not token:
         raise ServiceError("缺少 TRAVELPAYOUTS_TOKEN；請依 README 在本機 .env 設定")
+    audit = {"candidate_count": 0, "attempted": 0, "verified": 0, "queries": 0}
     if args.demo:
         fares, errors, baseline, seen = demo_fares(), [], {}, {}
     else:
         errors = load_catalog(dry)
         fares, fetch_errors = fetch_direct_fares(token)
         errors += fetch_errors
+        candidate_count = len(fares)
+        try:
+            fares, audit = verify_candidates(fares, DATA_DIR, CONFIG["verification"])
+            if audit.get("failed"):
+                errors.append(f"{audit['failed']} 組即時查核失敗，詳見 verification_audit.json")
+        except ServiceError as exc:
+            fares, audit = [], {"candidate_count": candidate_count, "attempted": 0, "verified": 0, "queries": 0}
+            errors.append(str(exc))
+        fares = [f for f in fares if ready_to_send(f) and (CONFIG.get("budgets", {}).get(f["dest"], CONFIG.get("max_price")) is None
+                 or f["price"] <= CONFIG.get("budgets", {}).get(f["dest"], CONFIG.get("max_price")))]
         baseline, seen = load_json(BASELINE_FILE, {}), load_json(SEEN_FILE, {})
         validate_state(baseline, seen, state)
         cutoff = (TODAY - dt.timedelta(days=CONFIG["dedupe_days"])).isoformat()
@@ -546,7 +580,9 @@ def run(args):
     prefix = "【示範假資料／未發送】" if args.demo else ("【預覽／未發送】" if dry else "")
     heading = prefix + f"✈ 台灣出發來回機票{'日報' if mode == 'daily' else '降價快報'} {TODAY_S}"
     at = dt.datetime.now(TZ).isoformat(timespec="minutes")
-    footer = f"查詢時間：{at}｜符合條件 {len(fares)} 筆，選出 {len(top)} 筆。\nAviasales 快取參考價；不是即時或全市場最低報價，請點連結重查。"
+    footer = (f"查詢時間：{at}｜候選 {audit['candidate_count']} 筆，查核 {audit['attempted']} 組，"
+              f"通過含托運驗證 {len(fares)} 筆，選出 {len(top)} 筆。\n"
+              f"本輪 SerpAPI 查詢 {audit['queries']} 次；免費額度內輪流抽查，未覆蓋所有航班／平台，非全市場最低價。")
     if not fares:
         footer += "\n" + ("未取得符合條件的票價；不代表市場沒有機票。" if not errors else "抓取不完整或失敗，不能判定沒有便宜票。")
     elif not top:
@@ -562,7 +598,7 @@ def run(args):
     if dry:
         return 1 if errors else 0
     info = {"at": at, "mode": mode, "fares": len(fares), "selected": len(top), "sent": 0,
-            "errors": errors, "fetch": FETCH_STATS, "status": "pending"}
+            "errors": errors, "fetch": FETCH_STATS, "verification": audit, "status": "pending"}
     save_json(BASELINE_FILE, update_baseline(baseline, groups))
     save_json(LAST_RUN_FILE, info)
     problem = "partial-data" if errors else None
@@ -574,6 +610,9 @@ def run(args):
         return 1 if errors else 0
     if recovery:
         footer += "\n✅ 資料來源已恢復。"
+    # Validate freshness again immediately before external delivery.
+    if any(not ready_to_send(d) for d in top):
+        raise ServiceError("查核證據過期或不完整，已停止本輪票價推播")
     entries = [(mode + "|" + comparison_key(d), "\n".join(deal_lines(i, d))) for i, d in enumerate(top, 1)]
     selected = {mode + "|" + comparison_key(d): d for d in top}
 
@@ -603,7 +642,7 @@ def run(args):
 def main(argv=None):
     args = parse_args(argv)
     try:
-        if args.check_config or args.demo or args.dry_run or args.mode == "preview" or args.test_discord:
+        if args.check_config or args.demo or args.test_discord:
             return run(args)
         with run_lock(ROOT / ".run.lock"):
             return run(args)
