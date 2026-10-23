@@ -1,13 +1,13 @@
 {
-  "at": "2026-10-23T07:39:27.988183+00:00",
+  "at": "2026-10-23T08:16:22.558162+00:00",
   "visits": {
     "TPE|HKG|2026-12-03|2026-12-07": {
       "at": "2026-10-23T07:30:11.394091+00:00",
       "count": 1
     }
   },
-  "last_origin": "TPE",
-  "candidate_count": 190,
+  "candidate_count": 255,
+  "cache_candidates": 192,
   "attempted": 0,
   "verified": 0,
   "queries": 0,
@@ -24,7 +24,122 @@
       ]
     }
   },
-  "unverified_candidates": 190,
+  "rotation": {
+    "groups": {},
+    "cities": {},
+    "routes": {},
+    "origins": {}
+  },
+  "groups": {
+    "JP": {
+      "name": "日本",
+      "cache_candidates": 106,
+      "cities": [
+        "AOJ",
+        "FSZ",
+        "FUK",
+        "HIJ",
+        "HKD",
+        "IBR",
+        "ISG",
+        "KIJ",
+        "KMJ",
+        "KOJ",
+        "MYJ",
+        "NGO",
+        "OKA",
+        "OKJ",
+        "OSA",
+        "SDJ",
+        "SPK",
+        "TAK",
+        "TYO"
+      ],
+      "planned_routes": 36,
+      "attempted": 0,
+      "verified": 0
+    },
+    "KR": {
+      "name": "韓國",
+      "cache_candidates": 14,
+      "cities": [
+        "CJU",
+        "PUS",
+        "SEL",
+        "TAE"
+      ],
+      "planned_routes": 8,
+      "attempted": 0,
+      "verified": 0
+    },
+    "MY": {
+      "name": "馬來西亞",
+      "cache_candidates": 2,
+      "cities": [
+        "BKI",
+        "KUL",
+        "PEN"
+      ],
+      "planned_routes": 6,
+      "attempted": 0,
+      "verified": 0
+    },
+    "TH": {
+      "name": "泰國",
+      "cache_candidates": 16,
+      "cities": [
+        "BKK",
+        "CNX",
+        "HKT"
+      ],
+      "planned_routes": 6,
+      "attempted": 0,
+      "verified": 0
+    },
+    "VN": {
+      "name": "越南",
+      "cache_candidates": 12,
+      "cities": [
+        "CXR",
+        "DAD",
+        "HAN",
+        "PQC",
+        "SGN"
+      ],
+      "planned_routes": 10,
+      "attempted": 0,
+      "verified": 0
+    },
+    "OTHER": {
+      "name": "其他國際",
+      "cache_candidates": 42,
+      "cities": [
+        "AKL",
+        "BJS",
+        "CAN",
+        "CRK",
+        "DPS",
+        "DXB",
+        "FRA",
+        "HGH",
+        "HKG",
+        "IST",
+        "MEL",
+        "MFM",
+        "MNL",
+        "PAR",
+        "PRG",
+        "ROR",
+        "SFO",
+        "SHA"
+      ],
+      "planned_routes": 19,
+      "attempted": 0,
+      "verified": 0
+    }
+  },
+  "unverified_candidates": 255,
   "records": [],
-  "coverage": "有限額度輪流抽查；未查核與未通過均不推播"
+  "skip_reason": "不足完整三次查核額度，保留待查計畫",
+  "coverage": "六群組與各城市輪替；搜尋計畫沒有票價，未核對不推票"
 }
