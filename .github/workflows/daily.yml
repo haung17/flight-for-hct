@@ -1,0 +1,78 @@
+name: Taiwan round-trip fares to Discord
+on:
+  schedule:
+    - cron: '17 */2 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'preview: no delivery; test-discord: connectivity only; daily/alert: real delivery'
+        type: choice
+        options: [preview, test-discord, daily, alert, auto]
+        default: preview
+permissions:
+  contents: write
+concurrency:
+  group: flight-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Core tests
+        run: python -m unittest discover -s tests -v
+      - name: Restore private observation state
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p data
+          found="$(git ls-remote --heads origin flight-state)"
+          if [ -n "$found" ]; then
+            git fetch --depth=1 origin flight-state
+            for f in baseline.json seen.json state.json last_run.json cities.json; do
+              if git cat-file -e "FETCH_HEAD:data/$f" 2>/dev/null; then
+                git show "FETCH_HEAD:data/$f" > "data/$f"
+              fi
+            done
+            git rev-parse FETCH_HEAD > "$RUNNER_TEMP/flight-state-parent"
+          fi
+      - name: Search and notify
+        id: scan
+        env:
+          TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          SELECTED_MODE: ${{ inputs.mode || 'auto' }}
+          PYTHONUTF8: '1'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$SELECTED_MODE" = "test-discord" ]; then
+            python flight_watch.py --test-discord
+          else
+            python flight_watch.py --mode "$SELECTED_MODE"
+          fi
+      - name: Save acknowledged notifications and observations
+        if: always() && steps.scan.outcome != 'skipped' && inputs.mode != 'preview' && inputs.mode != 'test-discord'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -f data/last_run.json ]; then exit 0; fi
+          git config user.name flight-watch-bot
+          git config user.email flight-watch-bot@users.noreply.github.com
+          export GIT_INDEX_FILE="$RUNNER_TEMP/flight-state-index"
+          git read-tree --empty
+          git add -f data/
+          tree="$(git write-tree)"
+          if [ -f "$RUNNER_TEMP/flight-state-parent" ]; then
+            parent="$(cat "$RUNNER_TEMP/flight-state-parent")"
+            commit="$(git commit-tree "$tree" -p "$parent" -m 'Save flight observations and delivery acknowledgements')"
+          else
+            commit="$(git commit-tree "$tree" -m 'Initialize flight observation state')"
+          fi
+          git push origin "$commit:refs/heads/flight-state"

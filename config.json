@@ -1,0 +1,191 @@
+{
+  "origins": [
+    "TPE",
+    "KHH",
+    "RMQ"
+  ],
+  "one_way": false,
+  "currency": "twd",
+  "market": "",
+  "dedupe_days": 5,
+  "min_days_ahead": 7,
+  "ranking": {
+    "top_n": 10,
+    "min_drop": 0.1,
+    "min_saving": 500,
+    "big_drop": 0.3,
+    "min_history_days": 3
+  },
+  "diversity": {
+    "max_per_country": 2
+  },
+  "regions": {
+    "日本": {
+      "long_haul": false,
+      "trip_days": [
+        3,
+        14
+      ],
+      "cities": [
+        "TYO",
+        "OSA",
+        "NGO",
+        "FUK",
+        "OKA",
+        "SPK",
+        "SDJ",
+        "KMJ",
+        "HKD",
+        "KOJ",
+        "OKJ",
+        "TAK",
+        "KIJ",
+        "HIJ",
+        "AOJ",
+        "IBR",
+        "FSZ"
+      ]
+    },
+    "韓國": {
+      "long_haul": false,
+      "trip_days": [
+        3,
+        14
+      ],
+      "cities": [
+        "SEL",
+        "PUS",
+        "CJU",
+        "TAE"
+      ]
+    },
+    "港澳": {
+      "long_haul": false,
+      "trip_days": [
+        3,
+        14
+      ],
+      "cities": [
+        "HKG",
+        "MFM"
+      ]
+    },
+    "東南亞": {
+      "long_haul": false,
+      "trip_days": [
+        3,
+        14
+      ],
+      "cities": [
+        "BKK",
+        "CNX",
+        "HKT",
+        "SIN",
+        "KUL",
+        "PEN",
+        "BKI",
+        "SGN",
+        "HAN",
+        "DAD",
+        "CXR",
+        "PQC",
+        "MNL",
+        "CEB",
+        "CRK",
+        "JKT",
+        "SUB",
+        "DPS",
+        "PNH",
+        "RGN"
+      ]
+    },
+    "太平洋海島": {
+      "long_haul": false,
+      "trip_days": [
+        3,
+        14
+      ],
+      "cities": [
+        "GUM",
+        "ROR"
+      ]
+    },
+    "北美": {
+      "long_haul": true,
+      "trip_days": [
+        3,
+        14
+      ],
+      "cities": [
+        "LAX",
+        "SFO",
+        "SEA",
+        "NYC",
+        "ONT",
+        "DFW",
+        "IAH",
+        "CHI",
+        "PHX",
+        "YVR",
+        "YTO"
+      ]
+    },
+    "歐洲": {
+      "long_haul": true,
+      "trip_days": [
+        3,
+        14
+      ],
+      "cities": [
+        "LON",
+        "PAR",
+        "AMS",
+        "VIE",
+        "MUC",
+        "FRA",
+        "PRG",
+        "MIL",
+        "ROM",
+        "IST"
+      ]
+    },
+    "中東": {
+      "long_haul": true,
+      "trip_days": [
+        3,
+        14
+      ],
+      "cities": [
+        "DXB"
+      ]
+    },
+    "澳紐": {
+      "long_haul": true,
+      "trip_days": [
+        3,
+        14
+      ],
+      "cities": [
+        "SYD",
+        "BNE",
+        "MEL",
+        "AKL"
+      ]
+    },
+    "其他國際": {
+      "long_haul": false,
+      "trip_days": [
+        3,
+        14
+      ],
+      "cities": []
+    }
+  },
+  "max_days_ahead": 180,
+  "page_limit": 1000,
+  "max_pages": 5,
+  "max_transfers": 0,
+  "destinations": [],
+  "max_price": null,
+  "budgets": {}
+}
