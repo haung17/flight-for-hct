@@ -1,102 +1,161 @@
 {
-  "at": "2026-10-23T15:30+08:00",
+  "at": "2026-10-23T16:18+08:00",
   "mode": "daily",
-  "fares": 1,
-  "selected": 1,
-  "sent": 1,
+  "fares": 0,
+  "selected": 0,
+  "sent": 0,
   "errors": [],
   "fetch": {
     "requests": 14,
     "successful_queries": 14,
     "failed_queries": 0,
-    "rejected": 338,
+    "rejected": 337,
     "truncated": 0
   },
   "verification": {
-    "at": "2026-10-23T07:30:21.484304+00:00",
+    "at": "2026-10-23T08:18:15.463932+00:00",
     "visits": {
       "TPE|HKG|2026-12-03|2026-12-07": {
         "at": "2026-10-23T07:30:11.394091+00:00",
         "count": 1
       }
     },
-    "last_origin": "TPE",
-    "candidate_count": 189,
-    "attempted": 1,
-    "verified": 1,
-    "queries": 3,
+    "candidate_count": 255,
+    "cache_candidates": 192,
+    "attempted": 0,
+    "verified": 0,
+    "queries": 0,
     "remaining_run_budget": 2,
     "failed": 0,
-    "quotes": [
-      {
-        "origin": "TPE",
-        "origin_airport": "TPE",
-        "dest": "HKG",
-        "dest_airport": "HKG",
-        "region": "港澳",
+    "quotes": [],
+    "watchlist": {
+      "TPE|HKG|2026-12-03|2026-12-07": {
         "price": 9172,
-        "airline": "UO",
-        "flight": "UO 111 / UO 114",
-        "depart": "2026-12-03",
-        "return": "2026-12-07",
-        "transfers": 0,
-        "return_transfers": 0,
-        "cabin": "economy",
-        "currency": "twd",
-        "market": "",
-        "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAhpBEgoyMDI2LTEyLTAzIh8KA1RQRRIKMjAyNi0xMi0wMxoDSEtHKgJVTzIDMTExKABqBwgBEgNUUEVyBwgBEgNIS0caQRIKMjAyNi0xMi0wNyIfCgNIS0cSCjIwMjYtMTItMDcaA1RQRSoCVU8yAzExNCgAagcIARIDSEtHcgcIARIDVFBFQAFIAXABmAEB&tfu=EgIIAQ",
-        "found_at": "2026-10-23T07:30:21.483394+00:00",
-        "expires_at": null,
-        "source_search_date": "2026-10-22",
-        "airport_confirmed": true,
-        "days": 5,
-        "verification": {
-          "provider": "serpapi-google-flights",
-          "checked_at": "2026-10-23T07:30:21.483394+00:00",
-          "search_id": "6adb0d0645a66a2c040f2a3f",
-          "source_at": "2026-10-23T07:30:14+00:00",
-          "seller": "ezTravel",
-          "fare_name": "票種名稱未提供",
-          "currency": "TWD",
-          "adults": 1,
-          "itinerary": [
-            {
-              "departure": "TPE",
-              "arrival": "HKG",
-              "departure_time": "2026-12-03 13:55",
-              "arrival_time": "2026-12-03 16:00",
-              "flight_number": "UO 111",
-              "airline": "Hong Kong Express"
-            },
-            {
-              "departure": "HKG",
-              "arrival": "TPE",
-              "departure_time": "2026-12-07 15:00",
-              "arrival_time": "2026-12-07 16:45",
-              "flight_number": "UO 114",
-              "airline": "Hong Kong Express"
-            }
-          ],
-          "outbound_baggage": "1st checked bag free",
-          "return_baggage": "1st checked bag free",
-          "bag_scope": "together",
-          "policy": [
-            "1 free carry-on",
-            "1st checked bag free"
-          ],
-          "seller_checkout_checked": false
-        }
+        "at": "2026-10-23T07:30:21.483394+00:00",
+        "flights": [
+          "UO 111",
+          "UO 114"
+        ]
       }
-    ],
-    "unverified_candidates": 188,
-    "records": [
-      {
-        "candidate": "TPE|HKG|2026-12-03|2026-12-07",
-        "at": "2026-10-23T07:30:11.394091+00:00",
-        "status": "verified"
+    },
+    "rotation": {
+      "groups": {},
+      "cities": {},
+      "routes": {},
+      "origins": {}
+    },
+    "groups": {
+      "JP": {
+        "name": "日本",
+        "cache_candidates": 106,
+        "cities": [
+          "AOJ",
+          "FSZ",
+          "FUK",
+          "HIJ",
+          "HKD",
+          "IBR",
+          "ISG",
+          "KIJ",
+          "KMJ",
+          "KOJ",
+          "MYJ",
+          "NGO",
+          "OKA",
+          "OKJ",
+          "OSA",
+          "SDJ",
+          "SPK",
+          "TAK",
+          "TYO"
+        ],
+        "planned_routes": 36,
+        "attempted": 0,
+        "verified": 0
+      },
+      "KR": {
+        "name": "韓國",
+        "cache_candidates": 14,
+        "cities": [
+          "CJU",
+          "PUS",
+          "SEL",
+          "TAE"
+        ],
+        "planned_routes": 8,
+        "attempted": 0,
+        "verified": 0
+      },
+      "MY": {
+        "name": "馬來西亞",
+        "cache_candidates": 2,
+        "cities": [
+          "BKI",
+          "KUL",
+          "PEN"
+        ],
+        "planned_routes": 6,
+        "attempted": 0,
+        "verified": 0
+      },
+      "TH": {
+        "name": "泰國",
+        "cache_candidates": 16,
+        "cities": [
+          "BKK",
+          "CNX",
+          "HKT"
+        ],
+        "planned_routes": 6,
+        "attempted": 0,
+        "verified": 0
+      },
+      "VN": {
+        "name": "越南",
+        "cache_candidates": 12,
+        "cities": [
+          "CXR",
+          "DAD",
+          "HAN",
+          "PQC",
+          "SGN"
+        ],
+        "planned_routes": 10,
+        "attempted": 0,
+        "verified": 0
+      },
+      "OTHER": {
+        "name": "其他國際",
+        "cache_candidates": 42,
+        "cities": [
+          "AKL",
+          "BJS",
+          "CAN",
+          "CRK",
+          "DPS",
+          "DXB",
+          "FRA",
+          "HGH",
+          "HKG",
+          "IST",
+          "MEL",
+          "MFM",
+          "MNL",
+          "PAR",
+          "PRG",
+          "ROR",
+          "SFO",
+          "SHA"
+        ],
+        "planned_routes": 19,
+        "attempted": 0,
+        "verified": 0
       }
-    ],
-    "coverage": "有限額度輪流抽查；未查核與未通過均不推播"
+    },
+    "unverified_candidates": 255,
+    "records": [],
+    "skip_reason": "不足完整三次查核額度，保留待查計畫",
+    "coverage": "六群組與各城市輪替；搜尋計畫沒有票價，未核對不推票"
   },
   "status": "sent"
 }
