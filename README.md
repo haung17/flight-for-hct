@@ -14,6 +14,8 @@
 
 **來源是 Aviasales 使用者搜尋快取，並非即時報價、完整航班庫或保證全市場最低價。** 缺少回程／轉機資訊、國內線、不符日期天數、無效價格或幣別不符均排除。滿頁會繼續翻頁，到上限會警告截斷。實際行李、付款總額和可售席位請到訂票頁確認。
 
+若 API 有 found_at，排除超過 48 小時的觀測；未提供時，若搜尋連結有 search_date，排除超過兩個台北日曆日的項目，並明示它只有日期精度。兩者都沒有時標示時間未知，不將本次查詢時間冒充報價時間。真實預覽發現連結可能比端點說明的快取時效更舊，因此程式會另外檢查。
+
 ## Windows 開始使用
 
 本機已驗證可執行的 Python 3.12 可由 Run.ps1 自動尋找；程式只用標準函式庫，不需 pip 或 venv。PowerShell 5.1 可用；若公司政策封鎖 .ps1，不要更改公司政策，直接呼叫可用的 python.exe 與同樣參數即可。
@@ -30,7 +32,7 @@
 
 1. 註冊 [Travelpayouts](https://www.travelpayouts.com/)，到 Profile 的 API token 區域取得 Data API Token。[官方存取說明](https://support.travelpayouts.com/hc/en-us/articles/203956083-Requirements-for-Aviasales-data-API-access)。這不是需要額外申請的即時 Search API。
 2. 在 Discord **目標伺服器的文字頻道** → 編輯頻道 → 整合 → Webhooks → 建立 Webhook → 複製 URL。這是推送到頻道，並非個人私訊；不需要 Discord Bot Token。若你沒有管理 Webhook 的權限，需由該伺服器管理者建立。
-3. 將 `.env.example` 複製成 `.env`，在本機編輯以下兩行；**不要把真實值貼到聊天、README 或 GitHub 提交**：
+3. 本機已有 `.env` 時直接編輯它；只有檔案不存在時才把 `.env.example` 複製成 `.env`。請填寫 `.env`，不要把密鑰填進會提交的 `.env.example`。**不要把真實值貼到聊天、README 或 GitHub 提交**：
 
 ```dotenv
 TRAVELPAYOUTS_TOKEN=你的token

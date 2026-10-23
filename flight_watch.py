@@ -258,13 +258,24 @@ def normalize_fare(t, origin, payload_currency=None):
         return None
     expiry = parse_timestamp(t.get("expires_at"))
     found = parse_timestamp(t.get("found_at"))
+    link = t.get("link", "")
+    search_date = None
+    if isinstance(link, str):
+        query = urllib.parse.parse_qs(urllib.parse.urlsplit(link).query)
+        value = query.get("search_date", [""])[0]
+        if re.fullmatch(r"\d{8}", value):
+            try:
+                search_date = dt.datetime.strptime(value, "%d%m%Y").date()
+            except ValueError:
+                pass
     now = dt.datetime.now(dt.timezone.utc)
     if t.get("expires_at") and (expiry is None or expiry <= now):
         return None
     if t.get("found_at") and (found is None or found > now + dt.timedelta(minutes=5)
                                or now - found > dt.timedelta(hours=48)):
         return None
-    link = t.get("link", "")
+    if found is None and search_date and not 0 <= (TODAY - search_date).days <= 2:
+        return None
     source_link = "https://www.aviasales.com" + link if isinstance(link, str) and link.startswith("/search/") else ""
     f = {"origin": origin_code, "origin_airport": origin_airport, "dest": dest,
          "dest_airport": dest_airport, "region": region, "price": int(round(price)),
@@ -273,6 +284,7 @@ def normalize_fare(t, origin, payload_currency=None):
          "transfers": t["transfers"], "return_transfers": t["return_transfers"], "cabin": "economy",
          "currency": "twd", "market": CONFIG.get("market", ""), "link": source_link,
          "found_at": found.isoformat() if found else None, "expires_at": expiry.isoformat() if expiry else None,
+         "source_search_date": search_date.isoformat() if search_date else None,
          "airport_confirmed": bool(t.get("origin_airport") and t.get("destination_airport"))}
     ok, days = trip_ok(f)
     if not ok:
@@ -439,8 +451,9 @@ def deal_lines(i, d):
         out.append(f"相同可辨識條件歷史中位數 NT${d['base']:,}（{d['n']} 個觀測日）；差額 {d['base'] - d['price']:+,}，低 {d['drop']:.0%}")
     else:
         out.append(f"歷史不足（{d['n']} 個觀測日），本筆為低價觀察，尚無降價證據")
+    time_note = d["found_at"] or ("連結標示搜尋日 " + d["source_search_date"] + "（僅日期，非精確時間）" if d.get("source_search_date") else "未提供；本次抓取不等於即時報價")
     out += ["來源未提供完整回程班次；行李／付款總額／多人同價席位待訂票頁確認",
-            "來源報價時間：" + (d["found_at"] or "未提供；本次抓取不等於即時報價"),
+            "來源報價時間：" + time_note,
             skyscanner_link(d)]
     return out
 

@@ -113,6 +113,14 @@ class WatchTests(unittest.TestCase):
         self.assertIsNone(f.normalize_fare(self.row(expires_at="garbage"), "TPE"))
         self.assertIsNone(self.fare()["found_at"])
 
+    def test_link_search_date_filters_old_cache_and_preserves_date_precision(self):
+        self.assertIsNone(f.normalize_fare(self.row(link="/search/test?search_date=18102026"), "TPE"))
+        self.assertIsNone(f.normalize_fare(self.row(link="/search/test?search_date=24102026"), "TPE"))
+        fare = self.fare(link="/search/test?search_date=22102026")
+        self.assertEqual(fare["source_search_date"], "2026-10-22")
+        ranked = f.rank_deals([fare], {}, {})[0]
+        self.assertIn("僅日期", "\n".join(f.deal_lines(1, ranked)))
+
     def test_two_pages_deduplicate_without_token_in_url(self):
         f.CONFIG["page_limit"] = 2
         first = self.row()
