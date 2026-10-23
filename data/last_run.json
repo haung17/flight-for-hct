@@ -1,16 +1,102 @@
 {
-  "at": "2026-10-23T14:43+08:00",
-  "mode": "alert",
-  "fares": 256,
-  "selected": 0,
-  "sent": 0,
+  "at": "2026-10-23T15:30+08:00",
+  "mode": "daily",
+  "fares": 1,
+  "selected": 1,
+  "sent": 1,
   "errors": [],
   "fetch": {
-    "requests": 21,
-    "successful_queries": 21,
+    "requests": 14,
+    "successful_queries": 14,
     "failed_queries": 0,
-    "rejected": 433,
+    "rejected": 338,
     "truncated": 0
   },
-  "status": "no-new-alerts"
+  "verification": {
+    "at": "2026-10-23T07:30:21.484304+00:00",
+    "visits": {
+      "TPE|HKG|2026-12-03|2026-12-07": {
+        "at": "2026-10-23T07:30:11.394091+00:00",
+        "count": 1
+      }
+    },
+    "last_origin": "TPE",
+    "candidate_count": 189,
+    "attempted": 1,
+    "verified": 1,
+    "queries": 3,
+    "remaining_run_budget": 2,
+    "failed": 0,
+    "quotes": [
+      {
+        "origin": "TPE",
+        "origin_airport": "TPE",
+        "dest": "HKG",
+        "dest_airport": "HKG",
+        "region": "港澳",
+        "price": 9172,
+        "airline": "UO",
+        "flight": "UO 111 / UO 114",
+        "depart": "2026-12-03",
+        "return": "2026-12-07",
+        "transfers": 0,
+        "return_transfers": 0,
+        "cabin": "economy",
+        "currency": "twd",
+        "market": "",
+        "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAhpBEgoyMDI2LTEyLTAzIh8KA1RQRRIKMjAyNi0xMi0wMxoDSEtHKgJVTzIDMTExKABqBwgBEgNUUEVyBwgBEgNIS0caQRIKMjAyNi0xMi0wNyIfCgNIS0cSCjIwMjYtMTItMDcaA1RQRSoCVU8yAzExNCgAagcIARIDSEtHcgcIARIDVFBFQAFIAXABmAEB&tfu=EgIIAQ",
+        "found_at": "2026-10-23T07:30:21.483394+00:00",
+        "expires_at": null,
+        "source_search_date": "2026-10-22",
+        "airport_confirmed": true,
+        "days": 5,
+        "verification": {
+          "provider": "serpapi-google-flights",
+          "checked_at": "2026-10-23T07:30:21.483394+00:00",
+          "search_id": "6adb0d0645a66a2c040f2a3f",
+          "source_at": "2026-10-23T07:30:14+00:00",
+          "seller": "ezTravel",
+          "fare_name": "票種名稱未提供",
+          "currency": "TWD",
+          "adults": 1,
+          "itinerary": [
+            {
+              "departure": "TPE",
+              "arrival": "HKG",
+              "departure_time": "2026-12-03 13:55",
+              "arrival_time": "2026-12-03 16:00",
+              "flight_number": "UO 111",
+              "airline": "Hong Kong Express"
+            },
+            {
+              "departure": "HKG",
+              "arrival": "TPE",
+              "departure_time": "2026-12-07 15:00",
+              "arrival_time": "2026-12-07 16:45",
+              "flight_number": "UO 114",
+              "airline": "Hong Kong Express"
+            }
+          ],
+          "outbound_baggage": "1st checked bag free",
+          "return_baggage": "1st checked bag free",
+          "bag_scope": "together",
+          "policy": [
+            "1 free carry-on",
+            "1st checked bag free"
+          ],
+          "seller_checkout_checked": false
+        }
+      }
+    ],
+    "unverified_candidates": 188,
+    "records": [
+      {
+        "candidate": "TPE|HKG|2026-12-03|2026-12-07",
+        "at": "2026-10-23T07:30:11.394091+00:00",
+        "status": "verified"
+      }
+    ],
+    "coverage": "有限額度輪流抽查；未查核與未通過均不推播"
+  },
+  "status": "sent"
 }
