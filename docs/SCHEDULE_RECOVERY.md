@@ -22,3 +22,14 @@
 
 GitHub 官方說明排程可能延遲或漏發，修復能處理送達的延遲事件，不能承諾 GitHub 未產生的事件準時執行：
 https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule
+
+## 部署與實際驗證結果（2026-10-27）
+
+- 修正已部署至 main，程式版本 `ce5ae3f52b1f2fdcc131a26fba73b31cf0817664`。
+- 手動以 `mode=auto` 啟動雲端驗證：[run 40501299418](https://github.com/haung17/flight-for-hct/actions/runs/40501299418)，台北時間 20:08 完成，結論 success。
+- 雲端 86 項測試通過，原排程時間的 GitHub metadata API 查詢、遠端狀態還原、真實查價、Discord 回執與狀態保存均成功。
+- 本輪取得 177 筆快取候選，使用 3 次 SerpAPI 查核 TPE–NRT、2026-11-03 至 2026-11-07 的一組來回票。訂票選項未提供明確雙向含托運證據，因此合格票價 0 筆；Discord 收到的是查核摘要，沒有將不符合條件的票推播為優惠。
+- `flight-state` 提交 `c16cf577207fe6a3ccefdb98ef2a40859c8b8bd6` 保存本輪 run ID、`status=sent`、`discord_acknowledged=true`、空錯誤清單及當日 3 次用量；遠端帳戶同時確認 Free Plan、月費 0、已用 9 次、剩餘 241 次。
+- 延遲 schedule 事件、跨日及重跑去重由自動測試驗證。本次真實雲端執行是 workflow_dispatch，尚未將部署後自然觸發的 cron 列為已觀察證據。20 點時段已由本次手動查核完成，當晚相同時段會去重，避免重複扣額度與推播。
+
+查看方式：repository → Actions → **Taiwan round-trip fares to Discord** → 點選執行 → **Summary**。摘要會列出候選數、即時查核組數、SerpAPI 次數及 Discord 送達確認；需要逐步追查時開啟 **watch → Search and notify**。
