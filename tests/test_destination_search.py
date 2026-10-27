@@ -194,8 +194,9 @@ class DestinationTests(unittest.TestCase):
 
     def test_workflow_cron_matches_taipei_hours_and_restores_coverage(self):
         source=(Path(__file__).resolve().parents[1]/'.github/workflows/daily.yml').read_text(encoding='utf-8')
-        cron=re.search(r"cron: '17 ([0-9,]+) \* \* \*'",source).group(1)
-        utc={int(x) for x in cron.split(',')}
+        cron=re.findall(r"cron: '17 ([0-9]+) \* \* \*'",source)
+        self.assertEqual(len(cron),4)
+        utc={int(x) for x in cron}
         self.assertEqual({(h+8)%24 for h in utc},set(self.config['schedule']['candidate_hours']))
         self.assertLessEqual(len(self.config['schedule']['verification_hours']),2)
         self.assertEqual(source.count('verification_audit.json candidate_coverage.json;'),2)

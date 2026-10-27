@@ -16,6 +16,7 @@ from runtime import ServiceError, load_env, load_json, save_json, request_json, 
 from discord_notify import deliver, webhook_url
 from serpapi_provider import verify_candidates
 from verification import ready_to_send
+from schedule_context import scheduled_time
 from destination_search import (CITIES, BY_CODE, GROUPS, AIRPORT_NAMES, build_search_plans, coverage, validate_catalog)
 
 ROOT = Path(__file__).resolve().parent
@@ -555,6 +556,13 @@ def current_hour():
     return dt.datetime.now(TZ).hour
 
 
+def record_run(info):
+    info.update(run_id=os.environ.get('GITHUB_RUN_ID', ''),
+                run_attempt=os.environ.get('GITHUB_RUN_ATTEMPT', ''),
+                event=os.environ.get('GITHUB_EVENT_NAME', 'local'))
+    save_json(LAST_RUN_FILE, info)
+
+
 def run(args):
     validate_config()
     if args.check_config:
@@ -576,17 +584,27 @@ def run(args):
         return 0
     dry = args.dry_run or args.demo or args.mode == "preview"
     mode = "alert" if args.alert_only else args.mode
-    hour = current_hour()
+    due = scheduled_time(CONFIG['schedule']) if mode == 'auto' and not dry else None
+    hour = due.hour if due else current_hour()
+    slot = (due.date().isoformat() if due else TODAY_S) + '|' + str(hour)
+    scheduled_for = due.isoformat(timespec='minutes') if due else None
     auto = mode == 'auto'
+    if auto and os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch':
+        mode = 'daily'
+        auto = False
     if mode in {"auto", "preview"}:
         mode = "daily" if args.mode == "preview" or hour in CONFIG['schedule']['verification_hours'] else "alert"
-    if auto and hour not in CONFIG['schedule']['candidate_hours']:
+    if auto and due is None and hour not in CONFIG['schedule']['candidate_hours']:
         print('目前不在設定的候選搜尋時段，未查詢 API')
+        if not dry:
+            record_run({'at':dt.datetime.now(TZ).isoformat(timespec='minutes'), 'mode':mode,
+                        'status':'outside-schedule', 'scheduled_for':None, 'sent':0})
         return 0
     state = load_json(STATE_FILE, {}) if not args.demo else {}
-    slot = TODAY_S + '|' + str(hour)
     if mode == "daily" and slot in state.get('delivered_slots',[]) and not dry:
         print("這個時段的摘要已送達，不重複推播")
+        record_run({'at':dt.datetime.now(TZ).isoformat(timespec='minutes'), 'mode':mode,
+                    'status':'already-delivered', 'scheduled_for':scheduled_for, 'slot':slot, 'sent':0})
         return 0
     if not dry:
         webhook_url()
@@ -647,11 +665,18 @@ def run(args):
     if audit.get("skip_reason"):
         footer += "\n" + audit["skip_reason"]
     if not fares:
-        footer += "\n" + ("未取得符合條件的票價；不代表市場沒有機票。" if not errors else "抓取不完整或失敗，不能判定沒有便宜票。")
+        if errors:
+            footer += "\n抓取不完整或失敗，不能判定沒有便宜票。"
+        elif audit.get('attempted', 0) == 0:
+            footer += "\n本輪尚未即時核對新票價，不能判定沒有便宜票。"
+        else:
+            footer += "\n本輪已查核，但未取得符合含托運條件的票價；不代表市場沒有機票。"
     elif not top:
         footer += "\n目前沒有新的符合通知條件項目（可能已通知或尚無明顯降價）。"
     if errors:
         footer += f"\n⚠ {len(errors)} 項資料來源問題／截斷；此次不是完整搜尋，請查看執行紀錄。"
+    if scheduled_for:
+        footer += '\n原排程時段：' + scheduled_for + '（依此時段執行，允許 GitHub 延遲啟動）'
     print(heading)
     for i, d in enumerate(top, 1):
         print("\n".join(deal_lines(i, d)))
@@ -661,15 +686,16 @@ def run(args):
     if dry:
         return 1 if errors else 0
     info = {"at": at, "mode": mode, "fares": len(fares), "selected": len(top), "sent": 0,
-            "errors": errors, "fetch": FETCH_STATS, "verification": audit, "status": "pending"}
+            "errors": errors, "fetch": FETCH_STATS, "verification": audit, "status": "pending",
+            "scheduled_for":scheduled_for, "slot":slot, "discord_acknowledged":False}
     save_json(BASELINE_FILE, update_baseline(baseline, groups))
-    save_json(LAST_RUN_FILE, info)
+    record_run(info)
     problem = "partial-data" if errors else None
     notify_problem = problem and (state.get("problem") != problem or state.get("problem_date") != TODAY_S)
     recovery = not problem and bool(state.get("problem"))
     if not (mode == "daily" or top or notify_problem or recovery):
         info["status"] = "partial" if errors else "no-new-alerts"
-        save_json(LAST_RUN_FILE, info)
+        record_run(info)
         return 1 if errors else 0
     if recovery:
         footer += "\n✅ 資料來源已恢復。"
@@ -684,21 +710,23 @@ def run(args):
             seen[key] = {"date": TODAY_S, "price": selected[key]["price"]}
         save_json(SEEN_FILE, seen)
         info["sent"] += len(keys)
-        save_json(LAST_RUN_FILE, info)
+        info['discord_acknowledged'] = True
+        record_run(info)
 
     try:
         deliver(heading, entries, footer, on_sent=confirmed)
     except ServiceError:
         info["status"] = "delivery-failed"
-        save_json(LAST_RUN_FILE, info)
+        record_run(info)
         raise
     if mode == "daily":
         state["last_daily"] = TODAY_S
-        state['delivered_slots'] = [s for s in state.get('delivered_slots',[]) if s.startswith(TODAY_S+'|')] + [slot]
+        slot_cutoff = (TODAY - dt.timedelta(days=2)).isoformat()
+        state['delivered_slots'] = [s for s in state.get('delivered_slots',[]) if s.split('|')[0] >= slot_cutoff] + [slot]
     state["problem"], state["problem_date"] = problem, TODAY_S
     save_json(STATE_FILE, state)
     info["status"] = "partial" if errors else "sent"
-    save_json(LAST_RUN_FILE, info)
+    record_run(info)
     print("Discord 已確認收到本次通知")
     return 1 if errors else 0
 

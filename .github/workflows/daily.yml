@@ -1,16 +1,21 @@
 name: Taiwan round-trip fares to Discord
 on:
   schedule:
-    - cron: '17 0,2,4,12 * * *'
+    # Separate expressions preserve the intended slot when GitHub starts late.
+    - cron: '17 0 * * *'
+    - cron: '17 2 * * *'
+    - cron: '17 4 * * *'
+    - cron: '17 12 * * *'
   workflow_dispatch:
     inputs:
       mode:
         description: 'preview: no delivery; test-discord: connectivity only; daily/alert: real delivery'
         type: choice
         options: [preview, test-discord, daily, alert, auto]
-        default: preview
+        default: daily
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: flight-watch
   cancel-in-progress: false
@@ -27,6 +32,16 @@ jobs:
           python-version: '3.12'
       - name: Core tests
         run: python -m unittest discover -s tests -v
+      - name: Resolve original schedule time
+        id: schedule
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          created_at="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)"
+          echo "created_at=$created_at" >> "$GITHUB_OUTPUT"
       - name: Restore private observation state
         shell: bash
         run: |
@@ -49,6 +64,8 @@ jobs:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           SELECTED_MODE: ${{ inputs.mode || 'auto' }}
+          FLIGHT_SCHEDULE_CRON: ${{ github.event.schedule }}
+          FLIGHT_RUN_CREATED_AT: ${{ steps.schedule.outputs.created_at }}
           PYTHONUTF8: '1'
         shell: bash
         run: |
@@ -79,3 +96,13 @@ jobs:
             commit="$(git commit-tree "$tree" -m 'Initialize flight observation state')"
           fi
           git push origin "$commit:refs/heads/flight-state"
+      - name: Write execution summary
+        if: always()
+        env:
+          SCAN_OUTCOME: ${{ steps.scan.outcome }}
+        run: python workflow_report.py
+      - name: Notify workflow failure
+        if: failure()
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python workflow_report.py --notify-failure

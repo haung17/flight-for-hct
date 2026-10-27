@@ -93,18 +93,22 @@ DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/你的ID/你的密鑰
 把 **flight-watch 資料夾內的內容**放到你自己的 repository 根目錄（含 `.github`）。建議用私有 repository 保存個人搜尋紀錄；先確認上游授權，勿直接對外發布改作。
 
 1. 新增 repository Secrets：`TRAVELPAYOUTS_TOKEN`、`DISCORD_WEBHOOK_URL`、`SERPAPI_KEY`。不要把本機 .env 上傳。
-2. Actions →「Taiwan round-trip fares to Discord」→ Run workflow，先選 preview，再選 test-discord，最後 daily。
+2. Actions →「Taiwan round-trip fares to Discord」→ Run workflow。預設 daily 會實際查價與推播；preview 會扣查詢額度但不推播，test-discord 只送連線測試。手動 auto 也會立即執行一次日報。
 3. 確認執行成功、Discord 接收，且 `flight-state` 狀態分支已建立。它只保存 data/，不覆寫主分支程式。preview 也會保存用量與查核紀錄，以免額度遺失。
 4. 保持工作流程位於預設分支；UTC 00:17／02:17／04:17／12:17，對應台北 08:17／10:17／12:17／20:17。08、12 點只蒐集候選，10、20 點各核對一組並提供摘要。
 
 同一 repository 的工作流程序列執行，避免兩次同時發相同通知。GitHub 排程可能延遲／漏跑，不保證準點；公開 repository 長期無活動也可能停用排程。免費額度與費用依你的帳號方案和執行量，沒有宣稱永久零成本。
+
+排程延遲時依 **原事件時段** 執行：10:17 的事件延至 13 點仍會查核，不會因實際啟動小時錯過而跳過。四個 cron 分開宣告，並用 Actions run 的建立時間還原原日期；跨午夜或重跑仍用原時段去重。超過 24 小時的舊排程會明確失敗，請改執行新的 daily。查價與額度以實際執行當日計算，免費上限不變。
+
+每次執行的 **Summary → 機票監控執行結果** 會顯示原排程、實際時間、查核數、SerpAPI 次數、票價卡片數及 Discord 回執；沒有本輪紀錄時會明示，不能把舊狀態當成新成功。查價、測試或狀態保存失敗會嘗試透過 Discord 發送附執行連結的故障通知（runner 或 checkout 本身故障時可能無法通知）。[延遲排程修復與驗證](docs/SCHEDULE_RECOVERY.md)。
 
 ## 資料、故障與隱私
 
 - data/verified_baseline.json：最近 30 天、每天最後一次掃描中相同可辨識條件的價格中位數。資料變少不代表沒有其他更便宜機票。
 - data/verified_seen.json：每批送達後立即保存的通知紀錄；失敗批次保留待重試。
 - data/verified_state.json：當日日報與來源故障通知狀態。
-- data/last_run.json：抓取筆數、截斷與錯誤、已確認發送筆數。沒有 Token 或 Webhook。
+- data/last_run.json：本輪 run ID／attempt、原排程、抓取筆數、截斷與錯誤、已確認發送筆數及 Discord 回執。沒有 Token 或 Webhook。
 - data/verification_budget.json：每個帳號額度週期與台北日曆日的保守查詢計數；preview 也保存，以免重跑繞過額度。
 - data/verification_audit.json：本輪候選／查核／通過數、未通過原因、合格報價證據及輪替進度。只保存允許的欄位，排除 API Key 與賣家 POST 訂票資料。
 - data/candidate_coverage.json：候選蒐集時段的各群組／城市／路線計畫數；沒有快取的城市仍可見。

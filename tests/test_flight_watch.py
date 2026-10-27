@@ -35,7 +35,8 @@ class WatchTests(unittest.TestCase):
         p = patch.multiple(f, **updates)
         p.start()
         self.addCleanup(p.stop)
-        self.env = patch.dict(os.environ, {"TRAVELPAYOUTS_TOKEN": "test-only", "DISCORD_WEBHOOK_URL": WEBHOOK})
+        self.env = patch.dict(os.environ, {"TRAVELPAYOUTS_TOKEN": "test-only", "DISCORD_WEBHOOK_URL": WEBHOOK,
+                                         "GITHUB_EVENT_NAME":"", "GITHUB_RUN_ID":"", "GITHUB_RUN_ATTEMPT":""})
         self.env.start()
         self.addCleanup(self.env.stop)
         def verified(fares, directory, config):
@@ -324,6 +325,65 @@ class WatchTests(unittest.TestCase):
     def test_auto_outside_configured_slots_does_not_call_any_source(self):
         with patch.object(f,'current_hour',return_value=16), patch.object(f,'fetch_direct_fares',side_effect=AssertionError('query')), patch.object(f,'load_catalog',side_effect=AssertionError('query')), self.quiet():
             self.assertEqual(f.main(['--mode','auto']),0)
+
+    # EDGE CASES: real schedule resolution plus the normal notification pipeline.
+    def test_delayed_morning_schedule_still_verifies_and_rerun_is_deduplicated(self):
+        from schedule_context import scheduled_time
+        env = {'GITHUB_EVENT_NAME':'schedule', 'FLIGHT_SCHEDULE_CRON':'17 2 * * *',
+               'FLIGHT_RUN_CREATED_AT':'2026-10-23T05:10:00Z', 'GITHUB_RUN_ID':'123', 'GITHUB_RUN_ATTEMPT':'1'}
+        now = dt.datetime(2026,10,23,13,10,tzinfo=f.TZ)
+        received=[]
+        def send(heading,entries,footer,on_sent):
+            received.append(footer)
+            on_sent([key for key,_ in entries])
+        with patch.dict(os.environ,env), patch.object(f,'current_hour',return_value=13), patch.object(f,'scheduled_time',side_effect=lambda cfg:scheduled_time(cfg,now=now)), patch.object(f,'load_catalog',return_value=[]), patch.object(f,'fetch_direct_fares',return_value=([self.fare()],[])) as fetch, patch.object(f,'deliver',side_effect=send), self.quiet():
+            self.assertEqual(f.main(['--mode','auto']),0)
+            first = runtime.load_json(f.LAST_RUN_FILE,{})
+            self.assertTrue(first['discord_acknowledged'])
+            self.assertEqual(first['scheduled_for'],'2026-10-23T10:17+08:00')
+            self.assertEqual(first['fares'],1)
+            os.environ['GITHUB_RUN_ATTEMPT']='2'
+            self.assertEqual(f.main(['--mode','auto']),0)
+        self.assertEqual(fetch.call_count,1)
+        self.assertEqual(len(received),1)
+        self.assertIn('2026-10-23T10:17+08:00',received[0])
+        self.assertEqual(runtime.load_json(f.LAST_RUN_FILE,{})['status'],'already-delivered')
+
+    def test_previous_evening_slot_survives_midnight_and_later_morning(self):
+        from schedule_context import scheduled_time
+        env = {'GITHUB_EVENT_NAME':'schedule', 'FLIGHT_SCHEDULE_CRON':'17 12 * * *',
+               'FLIGHT_RUN_CREATED_AT':'2026-10-22T18:42:00Z'}
+        now = dt.datetime(2026,10,23,2,42,tzinfo=f.TZ)
+        def send(heading,entries,footer,on_sent):
+            on_sent([key for key,_ in entries])
+        with patch.dict(os.environ,env), patch.object(f,'scheduled_time',side_effect=lambda cfg:scheduled_time(cfg,now=now)), patch.object(f,'load_catalog',return_value=[]), patch.object(f,'fetch_direct_fares',return_value=([self.fare()],[])), patch.object(f,'deliver',side_effect=send), self.quiet():
+            self.assertEqual(f.main(['--mode','auto']),0)
+        with patch.object(f,'current_hour',return_value=10), patch.object(f,'load_catalog',return_value=[]), patch.object(f,'fetch_direct_fares',return_value=([self.fare()],[])), patch.object(f,'deliver',side_effect=send), self.quiet():
+            self.assertEqual(f.main(['--mode','daily']),0)
+        self.assertEqual(set(runtime.load_json(f.STATE_FILE,{})['delivered_slots']),{'2026-10-22|20','2026-10-23|10'})
+
+    def test_delayed_candidate_slot_never_spends_verification_quota(self):
+        from schedule_context import scheduled_time
+        env = {'GITHUB_EVENT_NAME':'schedule', 'FLIGHT_SCHEDULE_CRON':'17 0 * * *',
+               'FLIGHT_RUN_CREATED_AT':'2026-10-23T02:42:00Z'}
+        now = dt.datetime(2026,10,23,10,42,tzinfo=f.TZ)
+        with patch.dict(os.environ,env), patch.object(f,'current_hour',return_value=10), patch.object(f,'scheduled_time',side_effect=lambda cfg:scheduled_time(cfg,now=now)), patch.object(f,'load_catalog',return_value=[]), patch.object(f,'fetch_direct_fares',return_value=([self.fare()],[])) as fetch, patch.object(f,'verify_candidates',side_effect=AssertionError('quota')), patch.object(f,'deliver',side_effect=AssertionError('send')), self.quiet():
+            self.assertEqual(f.main(['--mode','auto']),0)
+        fetch.assert_called_once()
+        self.assertEqual(runtime.load_json(f.LAST_RUN_FILE,{})['verification']['queries'],0)
+
+    def test_manual_actions_auto_runs_at_an_unscheduled_hour(self):
+        with patch.dict(os.environ,{'GITHUB_EVENT_NAME':'workflow_dispatch'}), patch.object(f,'current_hour',return_value=15), patch.object(f,'load_catalog',return_value=[]), patch.object(f,'fetch_direct_fares',return_value=([self.fare()],[])) as fetch, patch.object(f,'deliver') as send, self.quiet():
+            self.assertEqual(f.main(['--mode','auto']),0)
+        fetch.assert_called_once()
+        send.assert_called_once()
+
+    def test_no_verification_is_not_reported_as_no_qualified_quotes(self):
+        audit={'candidate_count':1,'attempted':0,'queries':0,'skip_reason':'不足完整三次查核額度'}
+        with patch.object(f,'load_catalog',return_value=[]), patch.object(f,'fetch_direct_fares',return_value=([],[])), patch.object(f,'verify_candidates',return_value=([],audit)), patch.object(f,'deliver') as send, self.quiet():
+            self.assertEqual(f.main(['--mode','daily']),0)
+        self.assertIn('尚未即時核對新票價',send.call_args.args[2])
+        self.assertNotIn('已查核，但未取得',send.call_args.args[2])
 
     def test_delivery_failure_never_marks_daily_complete(self):
         with patch.object(f, "load_catalog", return_value=[]), patch.object(f, "fetch_direct_fares", return_value=([self.fare()], [])), patch.object(f, "deliver", side_effect=runtime.ServiceError("POST HTTP 404")), self.quiet(), contextlib.redirect_stderr(io.StringIO()):
