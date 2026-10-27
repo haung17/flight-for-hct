@@ -17,6 +17,7 @@ from discord_notify import deliver, webhook_url
 from serpapi_provider import verify_candidates
 from verification import ready_to_send
 from schedule_context import scheduled_time
+import manual_review
 from destination_search import (CITIES, BY_CODE, GROUPS, AIRPORT_NAMES, build_search_plans, coverage, validate_catalog)
 
 ROOT = Path(__file__).resolve().parent
@@ -316,6 +317,7 @@ def normalize_fare(t, origin, payload_currency=None):
          "dest_airport": dest_airport, "region": region, "price": int(round(price)),
          "airline": str(t.get("airline") or ""), "flight": str(t.get("flight_number") or ""),
          "depart": str(t.get("departure_at") or "")[:10], "return": str(t.get("return_at") or "")[:10],
+         "departure_at": str(t.get("departure_at") or ""), "return_at": str(t.get("return_at") or ""),
          "transfers": t["transfers"], "return_transfers": t["return_transfers"], "cabin": "economy",
          "currency": "twd", "market": CONFIG.get("market", ""), "link": source_link,
          "found_at": found.isoformat() if found else None, "expires_at": expiry.isoformat() if expiry else None,
@@ -539,7 +541,7 @@ def demo_fares():
 
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(description="台灣出發來回低價機票 → Discord（flight-watch 改造版）")
-    parser.add_argument("--mode", choices=["auto", "daily", "alert", "preview"], default=os.environ.get("MODE", "auto"))
+    parser.add_argument("--mode", choices=["auto", "daily", "alert", "preview", "manual-review"], default=os.environ.get("MODE", "auto"))
     parser.add_argument("--alert-only", action="store_true")
     parser.add_argument("--dry-run", action="store_true", help="不發送、不保存狀態")
     special = parser.add_mutually_exclusive_group()
@@ -612,23 +614,28 @@ def run(args):
     if not args.demo and not token:
         raise ServiceError("缺少 TRAVELPAYOUTS_TOKEN；請依 README 在本機 .env 設定")
     audit = {"candidate_count": 0, "attempted": 0, "verified": 0, "queries": 0}
+    review_fares = []
     if args.demo:
         fares, errors, baseline, seen = demo_fares(), [], {}, {}
+        review_fares = list(fares)
     else:
         errors = load_catalog(dry)
         fares, fetch_errors = fetch_direct_fares(token)
         errors += fetch_errors
+        review_fares = list(fares)
         candidate_count = len(fares)
         plans = build_search_plans(fares,CONFIG,TODAY,trip_ok,load_json(DATA_DIR/'verification_audit.json',{}))
         group_coverage = coverage(plans)
         try:
-            if mode == "alert" and hour not in CONFIG['schedule']['verification_hours']:
+            if mode == 'manual-review' or (mode == "alert" and hour not in CONFIG['schedule']['verification_hours']):
                 fares, audit = [], {"candidate_count": candidate_count, "attempted": 0, "verified": 0, "queries": 0,
                                     "groups":group_coverage,
-                                    "skip_reason": "保留免費額度，此時段只蒐集候選；10／20 點時段才做含托運驗證"}
-                save_json(DATA_DIR/'candidate_coverage.json', {'at':dt.datetime.now(TZ).isoformat(),
-                          'cache_candidates':candidate_count, 'groups':group_coverage,
-                          'planned_routes':sum(g['planned_routes'] for g in group_coverage.values())})
+                                    "skip_reason": ('手動比價模式，只取得快取候選，不使用 SerpAPI 額度' if mode == 'manual-review' else
+                                                    "保留免費額度，此時段只蒐集候選；10／20 點時段才做含托運驗證")}
+                if not dry:
+                    save_json(DATA_DIR/'candidate_coverage.json', {'at':dt.datetime.now(TZ).isoformat(),
+                              'cache_candidates':candidate_count, 'groups':group_coverage,
+                              'planned_routes':sum(g['planned_routes'] for g in group_coverage.values())})
             else:
                 # Reserve one three-request chain for the daily digest and another
                 # for the evening check, rather than spending the quota at midnight.
@@ -652,8 +659,15 @@ def run(args):
         fresh = [d for d in fresh if d["is_drop"]]
     top = diversify(fresh, CONFIG["ranking"]["top_n"])
     prefix = "【示範假資料／未發送】" if args.demo else ("【預覽／未發送】" if dry else "")
-    heading = prefix + f"✈ 台灣出發來回機票{'日報' if mode == 'daily' else '降價快報'} {TODAY_S}"
+    heading = prefix + f"✈ 台灣出發來回機票{ {'daily':'日報','manual-review':'手動比價清單'}.get(mode,'降價快報')} {TODAY_S}"
     at = dt.datetime.now(TZ).isoformat(timespec="minutes")
+    review = manual_review.build_report(review_fares, at, name=name, airline_name=airline_name,
+                                        errors=errors, run_id=os.environ.get('GITHUB_RUN_ID',''),
+                                        run_attempt=os.environ.get('GITHUB_RUN_ATTEMPT',''))
+    review_entries = manual_review.entries(review) if mode in {'daily','manual-review'} else []
+    if not dry:
+        save_json(DATA_DIR/'manual_review.json', review)
+        (DATA_DIR/'manual_review.md').write_text(manual_review.markdown(review), encoding='utf-8')
     footer = (f"查詢時間：{at}｜快取候選 {audit.get('cache_candidates',audit['candidate_count'])} 筆，查核 {audit['attempted']} 組，"
               f"通過含托運驗證 {len(fares)} 筆，選出 {len(top)} 筆。\n"
               f"本輪 SerpAPI 查詢 {audit['queries']} 次；免費額度內輪流抽查，未覆蓋所有航班／平台，非全市場最低價。")
@@ -677,9 +691,13 @@ def run(args):
         footer += f"\n⚠ {len(errors)} 項資料來源問題／截斷；此次不是完整搜尋，請查看執行紀錄。"
     if scheduled_for:
         footer += '\n原排程時段：' + scheduled_for + '（依此時段執行，允許 GitHub 延遲啟動）'
+    if mode in {'daily','manual-review'}:
+        footer += f"\n另附手動比價：{len(review['cities'])} 城市、{review['options_count']} 組日期；快取參考價，雙向托運未確認。"
     print(heading)
     for i, d in enumerate(top, 1):
         print("\n".join(deal_lines(i, d)))
+    for _, card in review_entries:
+        print(card)
     print(footer)
     for error in errors:
         print("WARNING:", error)
@@ -687,13 +705,16 @@ def run(args):
         return 1 if errors else 0
     info = {"at": at, "mode": mode, "fares": len(fares), "selected": len(top), "sent": 0,
             "errors": errors, "fetch": FETCH_STATS, "verification": audit, "status": "pending",
-            "scheduled_for":scheduled_for, "slot":slot, "discord_acknowledged":False}
-    save_json(BASELINE_FILE, update_baseline(baseline, groups))
+            "scheduled_for":scheduled_for, "slot":slot, "discord_acknowledged":False,
+            "review_cities":len(review['cities']), "review_options":review['options_count'],
+            "review_selected":len(review_entries), "review_sent":0}
+    if mode != 'manual-review':
+        save_json(BASELINE_FILE, update_baseline(baseline, groups))
     record_run(info)
     problem = "partial-data" if errors else None
     notify_problem = problem and (state.get("problem") != problem or state.get("problem_date") != TODAY_S)
-    recovery = not problem and bool(state.get("problem"))
-    if not (mode == "daily" or top or notify_problem or recovery):
+    recovery = mode != 'manual-review' and not problem and bool(state.get("problem"))
+    if not (mode in {"daily", "manual-review"} or top or notify_problem or recovery):
         info["status"] = "partial" if errors else "no-new-alerts"
         record_run(info)
         return 1 if errors else 0
@@ -702,14 +723,17 @@ def run(args):
     # Validate freshness again immediately before external delivery.
     if any(not ready_to_send(d) for d in top):
         raise ServiceError("查核證據過期或不完整，已停止本輪票價推播")
-    entries = [(mode + "|" + comparison_key(d), "\n".join(deal_lines(i, d))) for i, d in enumerate(top, 1)]
+    entries = [(mode + "|" + comparison_key(d), "\n".join(deal_lines(i, d))) for i, d in enumerate(top, 1)] + review_entries
     selected = {mode + "|" + comparison_key(d): d for d in top}
 
     def confirmed(keys):
-        for key in keys:
+        verified_keys = [key for key in keys if key in selected]
+        for key in verified_keys:
             seen[key] = {"date": TODAY_S, "price": selected[key]["price"]}
-        save_json(SEEN_FILE, seen)
-        info["sent"] += len(keys)
+        if verified_keys:
+            save_json(SEEN_FILE, seen)
+        info["sent"] += len(verified_keys)
+        info['review_sent'] += sum(key.startswith('manual-review|') for key in keys)
         info['discord_acknowledged'] = True
         record_run(info)
 
@@ -723,8 +747,9 @@ def run(args):
         state["last_daily"] = TODAY_S
         slot_cutoff = (TODAY - dt.timedelta(days=2)).isoformat()
         state['delivered_slots'] = [s for s in state.get('delivered_slots',[]) if s.split('|')[0] >= slot_cutoff] + [slot]
-    state["problem"], state["problem_date"] = problem, TODAY_S
-    save_json(STATE_FILE, state)
+    if mode != 'manual-review':
+        state["problem"], state["problem_date"] = problem, TODAY_S
+        save_json(STATE_FILE, state)
     info["status"] = "partial" if errors else "sent"
     record_run(info)
     print("Discord 已確認收到本次通知")

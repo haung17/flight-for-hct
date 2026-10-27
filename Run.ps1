@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('preview','daily','alert','demo','check','test-discord','tests','auto')]
+    [ValidateSet('preview','daily','alert','demo','check','test-discord','tests','auto','manual-review')]
     [string]$Mode = 'preview'
 )
 $ErrorActionPreference = 'Stop'

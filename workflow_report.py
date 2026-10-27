@@ -6,6 +6,7 @@ import sys
 
 from discord_notify import deliver
 from runtime import ServiceError, load_json
+import manual_review
 
 
 def report(info, env):
@@ -26,6 +27,7 @@ def report(info, env):
               f"候選票價：{audit.get('cache_candidates', audit.get('candidate_count', 0))} 筆",
               f"即時查核：{audit.get('attempted', 0)} 組；SerpAPI：{audit.get('queries', 0)} 次",
               f"合格票價：{info.get('fares', 0)} 筆；已送票價卡片：{info.get('sent', 0)} 筆",
+              f"手動比價：{info.get('review_cities', 0)} 城市／{info.get('review_options', 0)} 組日期；參考城市卡片已送 {info.get('review_sent', 0)}／{info.get('review_selected', 0)} 張（托運未確認）",
               f"Discord 送達確認：{'有' if info.get('discord_acknowledged') else '本輪無'}",
               f"資料來源問題：{len(info.get('errors', []))} 項"]
     if audit.get('skip_reason'):
@@ -52,6 +54,13 @@ def main():
     except ServiceError:
         info = {}
     content = report(info, os.environ)
+    try:
+        review = load_json(Path(__file__).resolve().parent / 'data/manual_review.json', {})
+        if (os.environ.get('GITHUB_RUN_ID') and review.get('run_id') == os.environ['GITHUB_RUN_ID']
+                and review.get('run_attempt') == os.environ.get('GITHUB_RUN_ATTEMPT')):
+            content += '\n' + manual_review.markdown(review)
+    except ServiceError:
+        content += '\n本輪手動比價清單讀取失敗。\n'
     print(content)
     if os.environ.get('GITHUB_STEP_SUMMARY'):
         with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as handle:

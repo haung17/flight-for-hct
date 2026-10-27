@@ -277,14 +277,19 @@ class WatchTests(unittest.TestCase):
         received = []
         with patch.object(f, 'load_catalog', return_value=[]), patch.object(f, 'fetch_direct_fares', return_value=([self.fare()], [])), patch.object(f, 'verify_candidates', return_value=([self.fare()], {'candidate_count':1,'attempted':1,'queries':3})), patch.object(f, 'deliver', side_effect=lambda heading, entries, footer, on_sent: received.extend(entries)), self.quiet():
             self.assertEqual(f.main(['--mode','daily']), 0)
-        self.assertEqual(received, [])
+        self.assertEqual(len(received), 1)
+        self.assertTrue(received[0][0].startswith('manual-review|'))
+        self.assertIn('雙向托運未確認', received[0][1])
         self.assertEqual(runtime.load_json(f.LAST_RUN_FILE, {})['fares'], 0)
 
-    def test_missing_verifier_credential_sends_problem_only_no_tickets(self):
+    def test_missing_verifier_credential_still_shows_reference_prices_not_verified_tickets(self):
         received = []
         with patch.object(f, 'load_catalog', return_value=[]), patch.object(f, 'fetch_direct_fares', return_value=([self.fare()], [])), patch.object(f, 'verify_candidates', side_effect=runtime.ServiceError('缺少 SERPAPI_KEY')), patch.object(f, 'deliver', side_effect=lambda heading, entries, footer, on_sent: received.extend(entries)), self.quiet():
             self.assertEqual(f.main(['--mode','daily']), 1)
-        self.assertEqual(received, [])
+        self.assertEqual(len(received), 1)
+        self.assertTrue(received[0][0].startswith('manual-review|'))
+        self.assertIn('雙向托運未確認', received[0][1])
+        self.assertEqual(runtime.load_json(f.LAST_RUN_FILE, {})['fares'], 0)
 
     def test_daily_delivery_persists_ack_and_blocks_duplicate_day(self):
         def delivered(heading, entries, footer, on_sent):
@@ -307,7 +312,7 @@ class WatchTests(unittest.TestCase):
             self.assertEqual(f.main(['--mode','auto']),0)
             self.assertEqual(f.main(['--mode','auto']),0)
         self.assertEqual(len(received),2)
-        self.assertEqual([len(entries) for entries in received],[1,1])
+        self.assertEqual([len(entries) for entries in received],[2,2])
         state=runtime.load_json(f.STATE_FILE,{})
         self.assertEqual(set(state['delivered_slots']),{'2026-10-23|10','2026-10-23|20'})
         self.assertEqual(len(runtime.load_json(f.SEEN_FILE,{})),2)
@@ -391,6 +396,62 @@ class WatchTests(unittest.TestCase):
         self.assertFalse(f.SEEN_FILE.exists())
         self.assertFalse(f.STATE_FILE.exists())
         self.assertEqual(runtime.load_json(f.LAST_RUN_FILE, {})["status"], "delivery-failed")
+
+    def test_manual_review_preserves_verified_slot_and_history_without_serpapi(self):
+        fare = self.fare()
+        state = {'last_daily':f.TODAY_S, 'delivered_slots':[f.TODAY_S+'|20'], 'problem':'partial-data'}
+        runtime.save_json(f.STATE_FILE,state)
+        prior_seen={'daily|'+f.comparison_key(fare):{'date':f.TODAY_S,'price':9999}}
+        runtime.save_json(f.SEEN_FILE,prior_seen)
+        prior_baseline={f.comparison_key(fare):[{'d':f.TODAY_S,'med':9999,'min':9999,'n':1}]}
+        runtime.save_json(f.BASELINE_FILE,prior_baseline)
+        received=[]
+        def send(heading,entries,footer,on_sent):
+            self.assertNotIn('資料來源已恢復',footer)
+            received.extend(entries)
+            on_sent([key for key,_ in entries])
+        with patch.object(f,'current_hour',return_value=20), patch.object(f,'load_catalog',return_value=[]), patch.object(f,'fetch_direct_fares',return_value=([fare],[])), patch.object(f,'verify_candidates',side_effect=AssertionError('SerpAPI forbidden')), patch.object(f,'deliver',side_effect=send), self.quiet():
+            self.assertEqual(f.main(['--mode','manual-review']),0)
+        self.assertEqual(len(received),1)
+        self.assertEqual(runtime.load_json(f.STATE_FILE,{}),state)
+        self.assertEqual(runtime.load_json(f.SEEN_FILE,{}),prior_seen)
+        self.assertEqual(runtime.load_json(f.BASELINE_FILE,{}),prior_baseline)
+        info=runtime.load_json(f.LAST_RUN_FILE,{})
+        self.assertEqual((info['sent'],info['review_sent'],info['verification']['queries']),(0,1,0))
+        self.assertTrue(info['discord_acknowledged'])
+        report=runtime.load_json(f.DATA_DIR/'manual_review.json',{})
+        self.assertEqual(report['cities'][0]['options'][0]['price'],6200)
+        self.assertIn('2026-11-20 10:00', (f.DATA_DIR/'manual_review.md').read_text(encoding='utf-8'))
+
+    def test_zero_quota_still_delivers_three_distinct_dates_per_city(self):
+        fares=[self.fare(departure_at=f'2026-11-{d:02d}T10:00:00+08:00',return_at=f'2026-11-{d+4:02d}T11:00:00+09:00',price=p)
+               for d,p in [(15,5000),(16,4000),(17,6000),(18,3000)]]
+        audit={'candidate_count':4,'attempted':0,'queries':0,'skip_reason':'不足完整三次查核額度'}
+        def send(heading,entries,footer,on_sent):
+            on_sent([key for key,_ in entries])
+        with patch.object(f,'load_catalog',return_value=[]), patch.object(f,'fetch_direct_fares',return_value=(fares,[])), patch.object(f,'verify_candidates',return_value=([],audit)), patch.object(f,'deliver',side_effect=send), self.quiet():
+            self.assertEqual(f.main(['--mode','daily']),0)
+        options=runtime.load_json(f.DATA_DIR/'manual_review.json',{})['cities'][0]['options']
+        self.assertEqual([o['price'] for o in options],[3000,4000,5000])
+        self.assertEqual(runtime.load_json(f.SEEN_FILE,{}),{})
+        info=runtime.load_json(f.LAST_RUN_FILE,{})
+        self.assertEqual((info['fares'],info['sent'],info['review_sent'],info['review_options']),(0,0,1,3))
+
+    def test_partial_reference_delivery_does_not_claim_complete_or_pollute_history(self):
+        fares=[self.fare(destination=code,destination_airport=code) for code in ('HKG','KUL','SIN','BKK','PUS','DAD')]
+        def send(heading,entries,footer,on_sent):
+            on_sent([entries[0][0]])
+            raise runtime.ServiceError('POST HTTP 404')
+        with patch.object(f,'load_catalog',return_value=[]), patch.object(f,'fetch_direct_fares',return_value=(fares,[])), patch.object(f,'verify_candidates',side_effect=AssertionError('quota')), patch.object(f,'deliver',side_effect=send), self.quiet(), contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(f.main(['--mode','manual-review']),1)
+        info=runtime.load_json(f.LAST_RUN_FILE,{})
+        self.assertEqual((info['status'],info['review_sent'],info['review_selected']),('delivery-failed',1,6))
+        self.assertEqual(runtime.load_json(f.SEEN_FILE,{}),{})
+        self.assertFalse(f.STATE_FILE.exists())
+
+    def test_manual_review_dry_run_does_not_write_send_or_use_verifier(self):
+        with patch.object(f,'load_catalog',return_value=[]), patch.object(f,'fetch_direct_fares',return_value=([self.fare()],[])), patch.object(f,'save_json',side_effect=AssertionError('write')), patch.object(f,'verify_candidates',side_effect=AssertionError('quota')), patch.object(f,'deliver',side_effect=AssertionError('send')), self.quiet():
+            self.assertEqual(f.main(['--mode','manual-review','--dry-run']),0)
 
     def test_partial_delivery_saves_only_acknowledged_batch(self):
         fares = [self.fare(destination=dest, destination_airport=airport, flight_number=i)

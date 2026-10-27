@@ -9,9 +9,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'preview: no delivery; test-discord: connectivity only; daily/alert: real delivery'
+        description: 'manual-review: cached prices, 3 date pairs/city, no SerpAPI; daily: baggage check + comparison'
         type: choice
-        options: [preview, test-discord, daily, alert, auto]
+        options: [preview, test-discord, daily, alert, auto, manual-review]
         default: daily
 permissions:
   contents: write
@@ -50,7 +50,7 @@ jobs:
           found="$(git ls-remote --heads origin flight-state)"
           if [ -n "$found" ]; then
             git fetch --depth=1 origin flight-state
-            for f in baseline.json seen.json state.json last_run.json cities.json verified_baseline.json verified_seen.json verified_state.json verification_budget.json verification_audit.json candidate_coverage.json; do
+            for f in baseline.json seen.json state.json last_run.json cities.json verified_baseline.json verified_seen.json verified_state.json verification_budget.json verification_audit.json candidate_coverage.json manual_review.json manual_review.md; do
               if git cat-file -e "FETCH_HEAD:data/$f" 2>/dev/null; then
                 git show "FETCH_HEAD:data/$f" > "data/$f"
               fi
@@ -85,7 +85,7 @@ jobs:
           git config user.email flight-watch-bot@users.noreply.github.com
           export GIT_INDEX_FILE="$RUNNER_TEMP/flight-state-index"
           git read-tree --empty
-          for f in baseline.json seen.json state.json last_run.json cities.json verified_baseline.json verified_seen.json verified_state.json verification_budget.json verification_audit.json candidate_coverage.json; do
+          for f in baseline.json seen.json state.json last_run.json cities.json verified_baseline.json verified_seen.json verified_state.json verification_budget.json verification_audit.json candidate_coverage.json manual_review.json manual_review.md; do
             if [ -f "data/$f" ]; then git add -f "data/$f"; fi
           done
           tree="$(git write-tree)"

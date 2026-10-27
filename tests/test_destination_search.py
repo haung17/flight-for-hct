@@ -199,7 +199,7 @@ class DestinationTests(unittest.TestCase):
         utc={int(x) for x in cron}
         self.assertEqual({(h+8)%24 for h in utc},set(self.config['schedule']['candidate_hours']))
         self.assertLessEqual(len(self.config['schedule']['verification_hours']),2)
-        self.assertEqual(source.count('verification_audit.json candidate_coverage.json;'),2)
+        self.assertEqual(source.count('verification_audit.json candidate_coverage.json manual_review.json manual_review.md;'),2)
 
 
 if __name__=='__main__':
