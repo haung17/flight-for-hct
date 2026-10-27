@@ -1,5 +1,5 @@
 {
-  "at": "2026-10-27T21:02+08:00",
+  "at": "2026-10-28T01:07+08:00",
   "mode": "manual-review",
   "fares": 0,
   "selected": 0,
@@ -9,18 +9,18 @@
     "requests": 14,
     "successful_queries": 14,
     "failed_queries": 0,
-    "rejected": 389,
+    "rejected": 434,
     "truncated": 0
   },
   "verification": {
-    "candidate_count": 178,
+    "candidate_count": 128,
     "attempted": 0,
     "verified": 0,
     "queries": 0,
     "groups": {
       "JP": {
         "name": "日本",
-        "cache_candidates": 104,
+        "cache_candidates": 69,
         "cities": [
           "AOJ",
           "FSZ",
@@ -28,6 +28,7 @@
           "HIJ",
           "HKD",
           "IBR",
+          "ISG",
           "KIJ",
           "KMJ",
           "KOJ",
@@ -40,13 +41,13 @@
           "TAK",
           "TYO"
         ],
-        "planned_routes": 34,
+        "planned_routes": 35,
         "attempted": 0,
         "verified": 0
       },
       "KR": {
         "name": "韓國",
-        "cache_candidates": 14,
+        "cache_candidates": 10,
         "cities": [
           "CJU",
           "PUS",
@@ -59,7 +60,7 @@
       },
       "MY": {
         "name": "馬來西亞",
-        "cache_candidates": 4,
+        "cache_candidates": 0,
         "cities": [
           "BKI",
           "KUL",
@@ -71,7 +72,7 @@
       },
       "TH": {
         "name": "泰國",
-        "cache_candidates": 6,
+        "cache_candidates": 8,
         "cities": [
           "BKK",
           "CNX",
@@ -83,7 +84,7 @@
       },
       "VN": {
         "name": "越南",
-        "cache_candidates": 10,
+        "cache_candidates": 3,
         "cities": [
           "CXR",
           "DAD",
@@ -97,11 +98,10 @@
       },
       "OTHER": {
         "name": "其他國際",
-        "cache_candidates": 40,
+        "cache_candidates": 38,
         "cities": [
           "AKL",
           "CAN",
-          "CRK",
           "DPS",
           "HGH",
           "HKG",
@@ -113,9 +113,11 @@
           "NYC",
           "PAR",
           "ROR",
-          "SHA"
+          "SHA",
+          "SIN",
+          "VIE"
         ],
-        "planned_routes": 15,
+        "planned_routes": 16,
         "attempted": 0,
         "verified": 0
       }
@@ -124,13 +126,20 @@
   },
   "status": "sent",
   "scheduled_for": null,
-  "slot": "2026-10-27|21",
+  "slot": "2026-10-28|1",
   "discord_acknowledged": true,
-  "review_cities": 32,
-  "review_options": 68,
-  "review_selected": 32,
-  "review_sent": 32,
-  "run_id": "40508587216",
+  "review_cities": 31,
+  "review_options": 60,
+  "review_selected": 31,
+  "review_sent": 31,
+  "history_routes": 38,
+  "history_new_lows": 10,
+  "dashboard_sent": true,
+  "run_id": "40547555430",
   "run_attempt": "1",
-  "event": "workflow_dispatch"
+  "event": "workflow_dispatch",
+  "dashboard_receipt": {
+    "message_id": "1564687028078252064",
+    "filename": "flight-prices.html"
+  }
 }
