@@ -69,7 +69,7 @@ class WorkflowReportTests(unittest.TestCase):
                 self.assertNotIn('結果：已送達摘要',text)
 
     def test_failure_notification_links_to_run_without_sending_logs_or_secrets(self):
-        with patch('workflow_report.deliver') as send:
+        with patch('workflow_report.deliver') as send, patch('builtins.print'):
             notify_failure({'GITHUB_REPOSITORY':'haung17/flight-for-hct','GITHUB_RUN_ID':'123',
                             'SERPAPI_KEY':'test-secret-do-not-send'})
         self.assertIn('https://github.com/haung17/flight-for-hct/actions/runs/123',send.call_args.args[2])
