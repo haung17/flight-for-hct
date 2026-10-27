@@ -1,6 +1,6 @@
 {
-  "at": "2026-10-27T20:08+08:00",
-  "mode": "daily",
+  "at": "2026-10-27T21:02+08:00",
+  "mode": "manual-review",
   "fares": 0,
   "selected": 0,
   "sent": 0,
@@ -9,58 +9,18 @@
     "requests": 14,
     "successful_queries": 14,
     "failed_queries": 0,
-    "rejected": 383,
+    "rejected": 389,
     "truncated": 0
   },
   "verification": {
-    "at": "2026-10-27T12:08:01.642625+00:00",
-    "visits": {
-      "TPE|HKG|2026-12-03|2026-12-07": {
-        "at": "2026-10-23T07:30:11.394091+00:00",
-        "count": 1
-      },
-      "TPE|NRT|2026-11-03|2026-11-07": {
-        "at": "2026-10-27T12:07:43.690163+00:00",
-        "day": "2026-10-27",
-        "count": 1
-      }
-    },
-    "candidate_count": 240,
-    "cache_candidates": 177,
-    "attempted": 1,
+    "candidate_count": 178,
+    "attempted": 0,
     "verified": 0,
-    "queries": 3,
-    "remaining_run_budget": 0,
-    "failed": 0,
-    "quotes": [],
-    "watchlist": {
-      "TPE|HKG|2026-12-03|2026-12-07": {
-        "price": 9172,
-        "at": "2026-10-23T07:30:21.483394+00:00",
-        "flights": [
-          "UO 111",
-          "UO 114"
-        ]
-      }
-    },
-    "rotation": {
-      "groups": {
-        "JP": 1
-      },
-      "cities": {
-        "TYO": 1
-      },
-      "routes": {
-        "TPE|TYO": 1
-      },
-      "origins": {
-        "TPE": 1
-      }
-    },
+    "queries": 0,
     "groups": {
       "JP": {
         "name": "日本",
-        "cache_candidates": 103,
+        "cache_candidates": 104,
         "cities": [
           "AOJ",
           "FSZ",
@@ -81,7 +41,7 @@
           "TYO"
         ],
         "planned_routes": 34,
-        "attempted": 1,
+        "attempted": 0,
         "verified": 0
       },
       "KR": {
@@ -160,28 +120,17 @@
         "verified": 0
       }
     },
-    "unverified_candidates": 240,
-    "records": [
-      {
-        "candidate": "TPE|NRT|2026-11-03|2026-11-07",
-        "at": "2026-10-27T12:07:43.690163+00:00",
-        "status": "no-option-with-included-checked-bag",
-        "status_text": "未找到明確含雙向托運的訂票選項",
-        "group": "JP",
-        "city": "TYO",
-        "city_name": "東京",
-        "origin": "TPE",
-        "kind": "cache"
-      }
-    ],
-    "skip_reason": "",
-    "coverage": "六群組與各城市輪替；搜尋計畫沒有票價，未核對不推票"
+    "skip_reason": "手動比價模式，只取得快取候選，不使用 SerpAPI 額度"
   },
   "status": "sent",
   "scheduled_for": null,
-  "slot": "2026-10-27|20",
+  "slot": "2026-10-27|21",
   "discord_acknowledged": true,
-  "run_id": "40501299418",
+  "review_cities": 32,
+  "review_options": 68,
+  "review_selected": 32,
+  "review_sent": 32,
+  "run_id": "40508587216",
   "run_attempt": "1",
   "event": "workflow_dispatch"
 }
