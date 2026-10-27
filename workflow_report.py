@@ -29,6 +29,7 @@ def report(info, env):
               f"合格票價：{info.get('fares', 0)} 筆；已送票價卡片：{info.get('sent', 0)} 筆",
               f"手動比價：{info.get('review_cities', 0)} 城市／{info.get('review_options', 0)} 組日期；參考城市卡片已送 {info.get('review_sent', 0)}／{info.get('review_selected', 0)} 張（托運未確認）",
               f"Discord 送達確認：{'有' if info.get('discord_acknowledged') else '本輪無'}",
+              f"互動表格附件：{'已確認送達' if info.get('dashboard_sent') else '本輪未送達'}；歷史路線 {info.get('history_routes',0)} 條；觀測新低 {info.get('history_new_lows',0)} 條",
               f"資料來源問題：{len(info.get('errors', []))} 項"]
     if audit.get('skip_reason'):
         lines += ['', '未查核原因：' + audit['skip_reason']]

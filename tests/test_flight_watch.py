@@ -45,6 +45,9 @@ class WatchTests(unittest.TestCase):
         verifier = patch.object(f, 'verify_candidates', side_effect=verified)
         verifier.start()
         self.addCleanup(verifier.stop)
+        attachment = patch.object(f,'deliver_dashboard',return_value={'message_id':'fixture','filename':'flight-prices.html'})
+        attachment.start()
+        self.addCleanup(attachment.stop)
 
     def row(self, **changes):
         row = {"origin": "TPE", "origin_airport": "TPE", "destination": "TYO", "destination_airport": "NRT",
@@ -452,6 +455,33 @@ class WatchTests(unittest.TestCase):
     def test_manual_review_dry_run_does_not_write_send_or_use_verifier(self):
         with patch.object(f,'load_catalog',return_value=[]), patch.object(f,'fetch_direct_fares',return_value=([self.fare()],[])), patch.object(f,'save_json',side_effect=AssertionError('write')), patch.object(f,'verify_candidates',side_effect=AssertionError('quota')), patch.object(f,'deliver',side_effect=AssertionError('send')), self.quiet():
             self.assertEqual(f.main(['--mode','manual-review','--dry-run']),0)
+
+    def test_attachment_failure_keeps_price_observation_but_not_completed_slot(self):
+        def send(heading,entries,footer,on_sent):
+            on_sent([key for key,_ in entries])
+        with patch.object(f,'load_catalog',return_value=[]), patch.object(f,'fetch_direct_fares',return_value=([self.fare()],[])), patch.object(f,'deliver',side_effect=send), patch.object(f,'deliver_dashboard',side_effect=runtime.ServiceError('attachment failed')), self.quiet(), contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(f.main(['--mode','daily']),1)
+        self.assertFalse(f.STATE_FILE.exists())
+        info=runtime.load_json(f.LAST_RUN_FILE,{})
+        self.assertEqual(info['status'],'delivery-failed')
+        self.assertFalse(info['dashboard_sent'])
+        history=runtime.load_json(f.DATA_DIR/'destination_history.json',{})
+        self.assertEqual(history['routes']['TPE|TYO']['best']['price'],6200)
+
+    def test_later_cloud_run_compares_saved_destination_low_before_updating(self):
+        def send(heading,entries,footer,on_sent):
+            on_sent([key for key,_ in entries])
+        with patch.dict(os.environ,{'GITHUB_RUN_ID':'first','GITHUB_RUN_ATTEMPT':'1'}), patch.object(f,'load_catalog',return_value=[]), patch.object(f,'fetch_direct_fares',return_value=([self.fare(price=6000)],[])), patch.object(f,'deliver',side_effect=send), self.quiet():
+            self.assertEqual(f.main(['--mode','manual-review']),0)
+        with patch.dict(os.environ,{'GITHUB_RUN_ID':'second','GITHUB_RUN_ATTEMPT':'1'}), patch.object(f,'load_catalog',return_value=[]), patch.object(f,'fetch_direct_fares',return_value=([self.fare(price=5000)],[])), patch.object(f,'deliver',side_effect=send), self.quiet():
+            self.assertEqual(f.main(['--mode','manual-review']),0)
+        report=runtime.load_json(f.DATA_DIR/'manual_review.json',{})
+        row=report['route_comparisons'][0]
+        self.assertEqual((row['previous_low']['price'],row['current']['price'],row['delta']),(6000,5000,-1000))
+        info=runtime.load_json(f.LAST_RUN_FILE,{})
+        self.assertTrue(info['dashboard_sent'])
+        self.assertEqual(info['history_new_lows'],1)
+        self.assertIn('先前歷史最低',(f.DATA_DIR/'manual_review.md').read_text(encoding='utf-8'))
 
     def test_partial_delivery_saves_only_acknowledged_batch(self):
         fares = [self.fare(destination=dest, destination_airport=airport, flight_number=i)

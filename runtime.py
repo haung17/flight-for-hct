@@ -58,12 +58,14 @@ def save_json(path, value):
             tmp.unlink()
 
 
-def request_json(url, *, headers=None, body=None, timeout=30, attempts=3):
+def request_json(url, *, headers=None, body=None, raw_body=None, timeout=30, attempts=3):
     """Do not include request URLs, tokens, or response bodies in exceptions."""
-    method = "POST" if body is not None else "GET"
+    if raw_body is not None and (body is not None or not isinstance(raw_body,bytes)):
+        raise ServiceError('HTTP 本文格式錯誤')
+    method = "POST" if body is not None or raw_body is not None else "GET"
     request_headers = {"User-Agent": "Taiwan-Flight-Watch/1.0", "Accept-Encoding": "gzip"}
     request_headers.update(headers or {})
-    data = None
+    data = raw_body
     if body is not None:
         data = json.dumps(body, ensure_ascii=False).encode("utf-8")
         request_headers["Content-Type"] = "application/json"

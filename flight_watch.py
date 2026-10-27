@@ -13,11 +13,13 @@ import urllib.parse
 from pathlib import Path
 
 from runtime import ServiceError, load_env, load_json, save_json, request_json, run_lock
-from discord_notify import deliver, webhook_url
+from discord_notify import deliver, webhook_url, deliver_dashboard
 from serpapi_provider import verify_candidates
 from verification import ready_to_send
 from schedule_context import scheduled_time
 import manual_review
+from price_history import with_history
+from price_dashboard import render as render_dashboard
 from destination_search import (CITIES, BY_CODE, GROUPS, AIRPORT_NAMES, build_search_plans, coverage, validate_catalog)
 
 ROOT = Path(__file__).resolve().parent
@@ -664,10 +666,16 @@ def run(args):
     review = manual_review.build_report(review_fares, at, name=name, airline_name=airline_name,
                                         errors=errors, run_id=os.environ.get('GITHUB_RUN_ID',''),
                                         run_attempt=os.environ.get('GITHUB_RUN_ATTEMPT',''))
+    history = load_json(DATA_DIR/'destination_history.json',{}) if not args.demo else {}
+    previous_review = load_json(DATA_DIR/'manual_review.json',{}) if not args.demo else {}
+    history, review = with_history(history,review,previous_review)
+    dashboard = render_dashboard(review)
     review_entries = manual_review.entries(review) if mode in {'daily','manual-review'} else []
     if not dry:
+        save_json(DATA_DIR/'destination_history.json',history)
         save_json(DATA_DIR/'manual_review.json', review)
         (DATA_DIR/'manual_review.md').write_text(manual_review.markdown(review), encoding='utf-8')
+        (DATA_DIR/'flight-prices.html').write_text(dashboard,encoding='utf-8')
     footer = (f"查詢時間：{at}｜快取候選 {audit.get('cache_candidates',audit['candidate_count'])} 筆，查核 {audit['attempted']} 組，"
               f"通過含托運驗證 {len(fares)} 筆，選出 {len(top)} 筆。\n"
               f"本輪 SerpAPI 查詢 {audit['queries']} 次；免費額度內輪流抽查，未覆蓋所有航班／平台，非全市場最低價。")
@@ -693,6 +701,7 @@ def run(args):
         footer += '\n原排程時段：' + scheduled_for + '（依此時段執行，允許 GitHub 延遲啟動）'
     if mode in {'daily','manual-review'}:
         footer += f"\n另附手動比價：{len(review['cities'])} 城市、{review['options_count']} 組日期；快取參考價，雙向托運未確認。"
+        footer += f"\n目的地歷史比較：{review['history_new_lows']} 條路線創觀測新低；另附互動表格。"
     print(heading)
     for i, d in enumerate(top, 1):
         print("\n".join(deal_lines(i, d)))
@@ -707,7 +716,9 @@ def run(args):
             "errors": errors, "fetch": FETCH_STATS, "verification": audit, "status": "pending",
             "scheduled_for":scheduled_for, "slot":slot, "discord_acknowledged":False,
             "review_cities":len(review['cities']), "review_options":review['options_count'],
-            "review_selected":len(review_entries), "review_sent":0}
+            "review_selected":len(review_entries), "review_sent":0,
+            "history_routes":len(review['history_routes']),"history_new_lows":review['history_new_lows'],
+            "dashboard_sent":False}
     if mode != 'manual-review':
         save_json(BASELINE_FILE, update_baseline(baseline, groups))
     record_run(info)
@@ -739,6 +750,10 @@ def run(args):
 
     try:
         deliver(heading, entries, footer, on_sent=confirmed)
+        if mode in {'daily','manual-review'}:
+            info['dashboard_receipt'] = deliver_dashboard(dashboard)
+            info['dashboard_sent'] = True
+            record_run(info)
     except ServiceError:
         info["status"] = "delivery-failed"
         record_run(info)

@@ -2,6 +2,8 @@
 import os
 import re
 import urllib.parse
+import json
+import uuid
 from runtime import ServiceError, request_json
 
 
@@ -45,3 +47,24 @@ def deliver(heading, entries, footer="", *, on_sent=None, url=None, request=None
             raise ServiceError("Discord 未回傳送達確認，不記錄為已通知")
         if on_sent:
             on_sent(keys)
+
+
+def deliver_dashboard(html, *, url=None, request=None):
+    """Attach a portable report, requiring both message and attachment acknowledgement."""
+    request = request or request_json
+    filename = 'flight-prices.html'
+    data = html.encode('utf-8')
+    if len(data) > 7_000_000:
+        raise ServiceError('互動表格超過附件大小上限，未發送')
+    boundary = 'flightwatch'+uuid.uuid4().hex
+    payload = {'content':'📊 機票價格觀測表｜下載附件後以瀏覽器開啟，可篩選城市、比較歷史最低與查看三組日期。\n快取參考價，雙向托運未確認；每輪會附上更新版本。',
+               'allowed_mentions':{'parse':[]},'attachments':[{'id':0,'filename':filename,'description':'機票價格與歷史最低互動表格'}]}
+    body = (f'--{boundary}\r\nContent-Disposition: form-data; name="payload_json"\r\nContent-Type: application/json\r\n\r\n'.encode()
+            +json.dumps(payload,ensure_ascii=False).encode('utf-8')
+            +f'\r\n--{boundary}\r\nContent-Disposition: form-data; name="files[0]"; filename="{filename}"\r\nContent-Type: text/html; charset=utf-8\r\n\r\n'.encode()
+            +data+f'\r\n--{boundary}--\r\n'.encode())
+    result = request(webhook_url(url),headers={'Content-Type':'multipart/form-data; boundary='+boundary},raw_body=body)
+    if (not isinstance(result,dict) or not result.get('id')
+            or not any(a.get('filename')==filename and a.get('id') for a in result.get('attachments',[]) if isinstance(a,dict))):
+        raise ServiceError('Discord 未確認收到互動表格附件，不記錄為已完成')
+    return {'message_id':str(result['id']),'filename':filename}

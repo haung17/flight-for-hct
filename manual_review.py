@@ -5,6 +5,7 @@ import re
 import urllib.parse
 
 from destination_search import BY_CODE
+from price_history import table_markdown
 
 
 NOTICE = '快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。'
@@ -40,6 +41,20 @@ def search_links(fare):
 
 def build_report(fares, at, *, name, airline_name, errors=(), run_id='', run_attempt=''):
     groups = {}
+    routes = {}
+    def option(fare):
+        return {
+            'origin':fare['origin_airport'], 'destination':fare['dest_airport'],
+            'origin_name':safe_text(name(fare['origin_airport'])),
+            'depart':fare['depart'], 'return':fare['return'], 'price':fare['price'],
+            'departure_time':source_time(fare.get('departure_at'),fare['depart']),
+            'return_time':source_time(fare.get('return_at'),fare['return']),
+            'airline':safe_text(airline_name(fare.get('airline',''))),
+            'outbound_flight':safe_text(' '.join(filter(None,[fare.get('airline',''),fare.get('flight','')]))),
+            'airport_confirmed':bool(fare.get('airport_confirmed')),
+            'source_observed_at':safe_text(fare.get('found_at') or fare.get('source_search_date') or '來源未提供'),
+            'links':search_links(fare), 'baggage_status':'unconfirmed', 'source':'Travelpayouts / Aviasales cache',
+        }
     for fare in fares:
         price = fare.get('price')
         if (fare.get('candidate_kind', 'cache') != 'cache' or type(price) not in (int, float)
@@ -54,27 +69,18 @@ def build_report(fares, at, *, name, airline_name, errors=(), run_id='', run_att
         order = lambda f: (f['price'], f['origin_airport'], f['dest_airport'], f.get('flight',''))
         if current is None or order(fare) < order(current):
             group['by_dates'][dates] = fare
+        route_key = fare['origin_airport']+'|'+city_id
+        if route_key not in routes or order(fare) < order(routes[route_key][2]):
+            routes[route_key] = (city_id,safe_text(label),fare)
     cities = []
     for group in groups.values():
         choices = sorted(group['by_dates'].values(), key=lambda f:(f['price'],f['depart'],f['return'],f['origin_airport']))[:3]
-        options = []
-        for fare in choices:
-            options.append({
-                'origin':fare['origin_airport'], 'destination':fare['dest_airport'],
-                'origin_name':safe_text(name(fare['origin_airport'])),
-                'depart':fare['depart'], 'return':fare['return'], 'price':fare['price'],
-                'departure_time':source_time(fare.get('departure_at'),fare['depart']),
-                'return_time':source_time(fare.get('return_at'),fare['return']),
-                'airline':safe_text(airline_name(fare.get('airline',''))),
-                'outbound_flight':safe_text(' '.join(filter(None,[fare.get('airline',''),fare.get('flight','')]))),
-                'airport_confirmed':bool(fare.get('airport_confirmed')),
-                'source_observed_at':safe_text(fare.get('found_at') or fare.get('source_search_date') or '來源未提供'),
-                'links':search_links(fare), 'baggage_status':'unconfirmed', 'source':'Travelpayouts / Aviasales cache',
-            })
+        options = [option(fare) for fare in choices]
         cities.append({'id':group['id'], 'name':group['name'], 'date_pairs_found':len(group['by_dates']), 'options':options})
     cities.sort(key=lambda c:(c['options'][0]['price'],c['id']))
     return {'at':at, 'run_id':run_id, 'run_attempt':run_attempt, 'notice':NOTICE,
             'source_candidates':len(fares), 'source_errors':list(errors), 'cities':cities,
+            'route_quotes':[{'city_id':city,'city_name':label,**option(fare)} for city,label,fare in routes.values()],
             'options_count':sum(len(c['options']) for c in cities)}
 
 
@@ -94,7 +100,16 @@ def city_card(city):
 
 
 def entries(report):
-    return [('manual-review|'+city['id'], city_card(city)) for city in report['cities']]
+    result = []
+    for city in report['cities']:
+        text = city_card(city)
+        comparisons = [r for r in report.get('route_comparisons',[]) if r['city_id']==city['id']]
+        for row in comparisons:
+            prior = row['previous_low']
+            note = (f"先前最低 NT${prior['price']:,}，差額 {row['delta']:+,}" if prior else '開始累積歷史')
+            text += f"\n歷史比較 {row['origin']}：{row['label']}；{note}（跨日期參考價）"
+        result.append(('manual-review|'+city['id'],text))
+    return result
 
 
 def markdown(report):
@@ -105,6 +120,8 @@ def markdown(report):
         lines += [f"本輪 {len(report['source_errors'])} 項來源問題，結果不完整。"]
     if not report['cities']:
         lines += ['本輪沒有取得符合日期與航線條件的快取候選，無法列出三組；不代表沒有機票。']
+    if report.get('route_comparisons'):
+        lines += ['',table_markdown(report)]
     for city in report['cities']:
         lines += ['', city_card(city)]
     return '\n\n'.join(lines)+'\n'
