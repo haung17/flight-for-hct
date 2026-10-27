@@ -17,3 +17,11 @@
 選出的資料與 Markdown 保存到私有 flight-state 分支並顯示於當次 Actions Summary；Discord 按既有上限分批，分別記錄參考城市卡片及已驗證票的送達數。中途失敗不宣稱完整送達。
 
 測試涵蓋城市別名合併、價格排序、日期去重、不足三組、未知時刻／行李、分批長度、配額耗盡仍能列候選、參考卡不污染已驗證歷史、部分送達及遠端保存。部署後執行 manual-review，核對每城三組實際資料、Discord 回執、SerpAPI 零查詢，並交付可閱讀的結果檔案。
+
+## 實際驗證
+
+2026-10-27 台北 21:02，[GitHub Actions run 40508587216](https://github.com/haung17/flight-for-hct/actions/runs/40508587216) 使用版本 `14829c5` 執行 manual-review，結論 success；雲端 96 項測試通過。32 個城市共 68 組日期，32／32 張城市卡片取得 Discord 回執，來源錯誤 0，SerpAPI 查詢 0。遠端用量仍是當月 9 次／當日 3 次。
+
+已讀回遠端 `manual_review.json` 與 `last_run.json`，確認同一 run ID、所有城市選項各不超過三組、日期不重複、依參考價遞增，且全部保留托運未確認標籤。香港前三組：2026-11-19～11-23 NT$4,652、11-28～11-30 NT$4,673、12-30～2027-01-01 NT$7,645；為快取參考價，未做即時含行李總價認證。
+
+完整報告在該次 Actions Summary，以及私有 `flight-state` 分支的 `data/manual_review.md`。本機交付副本為 `E:\機票查詢\results\flight-comparison-2026-10-27.md`，附 JSON 資料檔。
