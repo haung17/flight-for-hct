@@ -1,6 +1,6 @@
 {
-  "at": "2026-10-26T12:51+08:00",
-  "mode": "alert",
+  "at": "2026-10-27T20:08+08:00",
+  "mode": "daily",
   "fares": 0,
   "selected": 0,
   "sent": 0,
@@ -9,18 +9,58 @@
     "requests": 14,
     "successful_queries": 14,
     "failed_queries": 0,
-    "rejected": 388,
+    "rejected": 383,
     "truncated": 0
   },
   "verification": {
-    "candidate_count": 168,
-    "attempted": 0,
+    "at": "2026-10-27T12:08:01.642625+00:00",
+    "visits": {
+      "TPE|HKG|2026-12-03|2026-12-07": {
+        "at": "2026-10-23T07:30:11.394091+00:00",
+        "count": 1
+      },
+      "TPE|NRT|2026-11-03|2026-11-07": {
+        "at": "2026-10-27T12:07:43.690163+00:00",
+        "day": "2026-10-27",
+        "count": 1
+      }
+    },
+    "candidate_count": 240,
+    "cache_candidates": 177,
+    "attempted": 1,
     "verified": 0,
-    "queries": 0,
+    "queries": 3,
+    "remaining_run_budget": 0,
+    "failed": 0,
+    "quotes": [],
+    "watchlist": {
+      "TPE|HKG|2026-12-03|2026-12-07": {
+        "price": 9172,
+        "at": "2026-10-23T07:30:21.483394+00:00",
+        "flights": [
+          "UO 111",
+          "UO 114"
+        ]
+      }
+    },
+    "rotation": {
+      "groups": {
+        "JP": 1
+      },
+      "cities": {
+        "TYO": 1
+      },
+      "routes": {
+        "TPE|TYO": 1
+      },
+      "origins": {
+        "TPE": 1
+      }
+    },
     "groups": {
       "JP": {
         "name": "日本",
-        "cache_candidates": 87,
+        "cache_candidates": 103,
         "cities": [
           "AOJ",
           "FSZ",
@@ -41,12 +81,12 @@
           "TYO"
         ],
         "planned_routes": 34,
-        "attempted": 0,
+        "attempted": 1,
         "verified": 0
       },
       "KR": {
         "name": "韓國",
-        "cache_candidates": 18,
+        "cache_candidates": 14,
         "cities": [
           "CJU",
           "PUS",
@@ -71,7 +111,7 @@
       },
       "TH": {
         "name": "泰國",
-        "cache_candidates": 7,
+        "cache_candidates": 6,
         "cities": [
           "BKK",
           "CNX",
@@ -83,7 +123,7 @@
       },
       "VN": {
         "name": "越南",
-        "cache_candidates": 14,
+        "cache_candidates": 10,
         "cities": [
           "CXR",
           "DAD",
@@ -97,7 +137,7 @@
       },
       "OTHER": {
         "name": "其他國際",
-        "cache_candidates": 38,
+        "cache_candidates": 40,
         "cities": [
           "AKL",
           "CAN",
@@ -105,23 +145,43 @@
           "DPS",
           "HGH",
           "HKG",
-          "JKT",
-          "LON",
+          "IST",
           "MEL",
           "MFM",
           "MNL",
+          "NKG",
           "NYC",
-          "PNH",
+          "PAR",
           "ROR",
-          "SHA",
-          "SIN"
+          "SHA"
         ],
-        "planned_routes": 16,
+        "planned_routes": 15,
         "attempted": 0,
         "verified": 0
       }
     },
-    "skip_reason": "保留免費額度，此時段只蒐集候選；10／20 點時段才做含托運驗證"
+    "unverified_candidates": 240,
+    "records": [
+      {
+        "candidate": "TPE|NRT|2026-11-03|2026-11-07",
+        "at": "2026-10-27T12:07:43.690163+00:00",
+        "status": "no-option-with-included-checked-bag",
+        "status_text": "未找到明確含雙向托運的訂票選項",
+        "group": "JP",
+        "city": "TYO",
+        "city_name": "東京",
+        "origin": "TPE",
+        "kind": "cache"
+      }
+    ],
+    "skip_reason": "",
+    "coverage": "六群組與各城市輪替；搜尋計畫沒有票價，未核對不推票"
   },
-  "status": "no-new-alerts"
+  "status": "sent",
+  "scheduled_for": null,
+  "slot": "2026-10-27|20",
+  "discord_acknowledged": true,
+  "run_id": "40501299418",
+  "run_attempt": "1",
+  "event": "workflow_dispatch"
 }

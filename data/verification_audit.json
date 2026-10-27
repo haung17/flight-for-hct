@@ -1,17 +1,22 @@
 {
-  "at": "2026-10-23T08:18:15.463932+00:00",
+  "at": "2026-10-27T12:08:01.642625+00:00",
   "visits": {
     "TPE|HKG|2026-12-03|2026-12-07": {
       "at": "2026-10-23T07:30:11.394091+00:00",
       "count": 1
+    },
+    "TPE|NRT|2026-11-03|2026-11-07": {
+      "at": "2026-10-27T12:07:43.690163+00:00",
+      "day": "2026-10-27",
+      "count": 1
     }
   },
-  "candidate_count": 255,
-  "cache_candidates": 192,
-  "attempted": 0,
+  "candidate_count": 240,
+  "cache_candidates": 177,
+  "attempted": 1,
   "verified": 0,
-  "queries": 0,
-  "remaining_run_budget": 2,
+  "queries": 3,
+  "remaining_run_budget": 0,
   "failed": 0,
   "quotes": [],
   "watchlist": {
@@ -25,15 +30,23 @@
     }
   },
   "rotation": {
-    "groups": {},
-    "cities": {},
-    "routes": {},
-    "origins": {}
+    "groups": {
+      "JP": 1
+    },
+    "cities": {
+      "TYO": 1
+    },
+    "routes": {
+      "TPE|TYO": 1
+    },
+    "origins": {
+      "TPE": 1
+    }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 106,
+      "cache_candidates": 103,
       "cities": [
         "AOJ",
         "FSZ",
@@ -41,11 +54,9 @@
         "HIJ",
         "HKD",
         "IBR",
-        "ISG",
         "KIJ",
         "KMJ",
         "KOJ",
-        "MYJ",
         "NGO",
         "OKA",
         "OKJ",
@@ -55,8 +66,8 @@
         "TAK",
         "TYO"
       ],
-      "planned_routes": 36,
-      "attempted": 0,
+      "planned_routes": 34,
+      "attempted": 1,
       "verified": 0
     },
     "KR": {
@@ -74,7 +85,7 @@
     },
     "MY": {
       "name": "馬來西亞",
-      "cache_candidates": 2,
+      "cache_candidates": 4,
       "cities": [
         "BKI",
         "KUL",
@@ -86,7 +97,7 @@
     },
     "TH": {
       "name": "泰國",
-      "cache_candidates": 16,
+      "cache_candidates": 6,
       "cities": [
         "BKK",
         "CNX",
@@ -98,7 +109,7 @@
     },
     "VN": {
       "name": "越南",
-      "cache_candidates": 12,
+      "cache_candidates": 10,
       "cities": [
         "CXR",
         "DAD",
@@ -112,34 +123,43 @@
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 42,
+      "cache_candidates": 40,
       "cities": [
         "AKL",
-        "BJS",
         "CAN",
         "CRK",
         "DPS",
-        "DXB",
-        "FRA",
         "HGH",
         "HKG",
         "IST",
         "MEL",
         "MFM",
         "MNL",
+        "NKG",
+        "NYC",
         "PAR",
-        "PRG",
         "ROR",
-        "SFO",
         "SHA"
       ],
-      "planned_routes": 19,
+      "planned_routes": 15,
       "attempted": 0,
       "verified": 0
     }
   },
-  "unverified_candidates": 255,
-  "records": [],
-  "skip_reason": "不足完整三次查核額度，保留待查計畫",
+  "unverified_candidates": 240,
+  "records": [
+    {
+      "candidate": "TPE|NRT|2026-11-03|2026-11-07",
+      "at": "2026-10-27T12:07:43.690163+00:00",
+      "status": "no-option-with-included-checked-bag",
+      "status_text": "未找到明確含雙向托運的訂票選項",
+      "group": "JP",
+      "city": "TYO",
+      "city_name": "東京",
+      "origin": "TPE",
+      "kind": "cache"
+    }
+  ],
+  "skip_reason": "",
   "coverage": "六群組與各城市輪替；搜尋計畫沒有票價，未核對不推票"
 }
