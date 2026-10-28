@@ -70,7 +70,7 @@ $('cities').textContent=report.cities.length+' 個城市';
 const prices=(report.route_comparisons||[]).map(r=>r.current.price);
 $('cheapest').textContent=prices.length?money(Math.min(...prices)):'尚無候選';
 $('new-lows').textContent=(report.history_new_lows||0)+' 條路線';
-$('provenance').textContent=`來源：Travelpayouts／Aviasales 快取 · ${report.source_candidates} 筆有效候選 · ${report.options_count} 組展示日期${report.source_errors.length?' · 部分來源失敗，結果不完整':''}`;
+$('provenance').textContent=`來源：Travelpayouts／Aviasales 快取 · ${report.source_candidates} 筆有效候選 · ${report.options_count} 組展示日期${report.incomplete||report.source_errors?.length?' · 部分來源失敗，結果不完整':''}`;
 document.querySelectorAll('.tab').forEach(button=>button.addEventListener('click',()=>{view=button.dataset.view;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));render()}));
 ['search','origin','status','sort'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
 render();
