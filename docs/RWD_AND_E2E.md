@@ -35,3 +35,11 @@ npm run test:e2e
 若本機沒有 public-dist/index.html，4 個生產成品 smoke test 會明確略過；GitHub 發布流程先建置 public-dist，32 個案例全部必須執行成功才能部署。測試自行啟停 8766 埠的測試伺服器，不能同時占用該埠。
 
 在 GitHub Actions 的 Publish public flight website → Desktop and mobile E2E gate 可查看結果；browser-test-results artifact 保留 7 天，包含 HTML 報告、畫面與失敗時的 trace。E2E 失敗會阻擋新網站發布，原線上版本保持可用。
+
+## 驗證結果
+
+- 本機既有 Python 測試：114 項通過。
+- [GitHub Actions run 40689732843](https://github.com/haung17/flight-for-hct/actions/runs/40689732843)：32 個 E2E 全數通過（29.6 秒），包含 4 個真實生產成品案例，沒有略過。測試報告 artifact 已上傳；其後 Cloudflare 部署成功。
+- 程式版本 `24afb4c`；部署網址 `https://605d301b.flight-for-hct.pages.dev`；正式入口 `https://flight-for-hct.pages.dev/`。
+- 正式網址 390px Chrome 實測：卡片 grid 顯示、寬表格隱藏、頁面無橫向溢出；桃園選項可用且結果全為 TPE（34 筆），台中結果全為 RMQ（2 筆），清除後恢復 36 筆。這些筆數取決於當次觀測資料，並非固定產品限制。
+- 手機正式畫面保存在本機 `E:\機票查詢\results\rwd-mobile-live.png`；瀏覽器尺寸已恢復。
