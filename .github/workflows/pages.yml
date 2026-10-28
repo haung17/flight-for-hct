@@ -7,7 +7,7 @@ on:
     branches: [main]
   push:
     branches: [main]
-    paths: ['public_site.py', 'price_dashboard.py', 'dashboard_template.html', '.github/workflows/pages.yml']
+    paths: ['public_site.py', 'price_dashboard.py', 'dashboard_template.html', '.github/workflows/pages.yml', 'e2e/**', 'playwright.config.js', 'package*.json', 'tests/test_public_site.py']
 permissions:
   contents: read
 concurrency:
@@ -34,6 +34,28 @@ jobs:
           git fetch --depth=1 origin flight-state
           git show FETCH_HEAD:data/manual_review.json > "$RUNNER_TEMP/public-source.json"
           python public_site.py --report "$RUNNER_TEMP/public-source.json" --output public-dist
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install pinned browser test dependencies
+        run: npm ci
+      - name: Install Chromium and WebKit
+        run: npx playwright install --with-deps chromium webkit
+      - name: Build isolated test observations
+        run: python e2e/build_fixture.py
+      - name: Desktop and mobile E2E gate
+        run: npm run test:e2e
+      - name: Save browser test report and failure traces
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: browser-test-results
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+          if-no-files-found: ignore
       - name: Deploy public files only
         uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4
         with:
