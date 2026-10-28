@@ -1,5 +1,5 @@
 {
-  "at": "2026-10-28T08:31:11.147479+00:00",
+  "at": "2026-10-28T18:21:09.994038+00:00",
   "visits": {
     "TPE|HKG|2026-12-03|2026-12-07": {
       "at": "2026-10-23T07:30:11.394091+00:00",
@@ -14,83 +14,21 @@
       "at": "2026-10-28T08:30:46.110449+00:00",
       "day": "2026-10-28",
       "count": 1
+    },
+    "TPE|KUL|2026-12-13|2026-12-18": {
+      "at": "2026-10-28T18:20:44.400139+00:00",
+      "day": "2026-10-29",
+      "count": 1
     }
   },
-  "candidate_count": 241,
-  "cache_candidates": 177,
+  "candidate_count": 184,
+  "cache_candidates": 119,
   "attempted": 1,
-  "verified": 1,
+  "verified": 0,
   "queries": 3,
   "remaining_run_budget": 0,
   "failed": 0,
-  "quotes": [
-    {
-      "origin": "RMQ",
-      "origin_airport": "RMQ",
-      "dest": "SEL",
-      "dest_airport": "ICN",
-      "region": "韓國",
-      "depart": "2026-12-12",
-      "return": "2026-12-17",
-      "days": 6,
-      "price": 7678,
-      "airline": "LJ",
-      "flight": "LJ 188 / LJ 185",
-      "transfers": 0,
-      "return_transfers": 0,
-      "cabin": "economy",
-      "currency": "twd",
-      "market": "tw",
-      "airport_confirmed": true,
-      "found_at": "2026-10-28T08:31:11.146441+00:00",
-      "source_search_date": null,
-      "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAhpKEgoyMDI2LTEyLTEyIh8KA1JNURIKMjAyNi0xMi0xMhoDSUNOKgJMSjIDMTg4KABqBwgBEgNSTVFyBwgBEgNJQ05yBwgBEgNHTVAaShIKMjAyNi0xMi0xNyIfCgNJQ04SCjIwMjYtMTItMTcaA1JNUSoCTEoyAzE4NSgAagcIARIDSUNOagcIARIDR01QcgcIARIDUk1RQAFIAXABmAEB&tfu=EgIIAQ",
-      "candidate_kind": "probe",
-      "destination_group": "KR",
-      "destination_city": "SEL",
-      "destination_label": "首爾仁川／金浦",
-      "search_airports": [
-        "ICN",
-        "GMP"
-      ],
-      "verification": {
-        "provider": "serpapi-google-flights",
-        "checked_at": "2026-10-28T08:31:11.146441+00:00",
-        "search_id": "6ae1b2b9972558777c2db6b7",
-        "source_at": "2026-10-28T08:30:49+00:00",
-        "seller": "Trip.com",
-        "fare_name": "票種名稱未提供",
-        "currency": "TWD",
-        "adults": 1,
-        "itinerary": [
-          {
-            "departure": "RMQ",
-            "arrival": "ICN",
-            "departure_time": "2026-12-12 18:30",
-            "arrival_time": "2026-12-12 22:15",
-            "flight_number": "LJ 188",
-            "airline": "Jin Air"
-          },
-          {
-            "departure": "ICN",
-            "arrival": "RMQ",
-            "departure_time": "2026-12-17 07:50",
-            "arrival_time": "2026-12-17 10:00",
-            "flight_number": "LJ 185",
-            "airline": "Jin Air"
-          }
-        ],
-        "outbound_baggage": "1st checked bag free",
-        "return_baggage": "1st checked bag free",
-        "bag_scope": "together",
-        "policy": [
-          "1 free carry-on",
-          "1st checked bag free"
-        ],
-        "seller_checkout_checked": false
-      }
-    }
-  ],
+  "quotes": [],
   "watchlist": {
     "TPE|HKG|2026-12-03|2026-12-07": {
       "price": 9172,
@@ -112,25 +50,28 @@
   "rotation": {
     "groups": {
       "JP": 1,
-      "KR": 1
+      "KR": 1,
+      "MY": 1
     },
     "cities": {
       "TYO": 1,
-      "SEL": 1
+      "SEL": 1,
+      "KUL": 1
     },
     "routes": {
       "TPE|TYO": 1,
-      "RMQ|SEL": 1
+      "RMQ|SEL": 1,
+      "TPE|KUL": 1
     },
     "origins": {
-      "TPE": 1,
+      "TPE": 2,
       "RMQ": 1
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 101,
+      "cache_candidates": 63,
       "cities": [
         "AOJ",
         "FSZ",
@@ -157,7 +98,7 @@
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 11,
+      "cache_candidates": 6,
       "cities": [
         "CJU",
         "PUS",
@@ -165,8 +106,8 @@
         "TAE"
       ],
       "planned_routes": 8,
-      "attempted": 1,
-      "verified": 1
+      "attempted": 0,
+      "verified": 0
     },
     "MY": {
       "name": "馬來西亞",
@@ -177,7 +118,7 @@
         "PEN"
       ],
       "planned_routes": 6,
-      "attempted": 0,
+      "attempted": 1,
       "verified": 0
     },
     "TH": {
@@ -194,7 +135,7 @@
     },
     "VN": {
       "name": "越南",
-      "cache_candidates": 6,
+      "cache_candidates": 5,
       "cities": [
         "CXR",
         "DAD",
@@ -208,20 +149,16 @@
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 48,
+      "cache_candidates": 34,
       "cities": [
         "AKL",
+        "AMS",
         "CAN",
         "DPS",
         "FRA",
         "HGH",
         "HKG",
-        "IST",
-        "MEL",
-        "MFM",
         "MNL",
-        "NKG",
-        "NYC",
         "PAR",
         "PRG",
         "ROR",
@@ -229,22 +166,22 @@
         "SIN",
         "VIE"
       ],
-      "planned_routes": 18,
+      "planned_routes": 14,
       "attempted": 0,
       "verified": 0
     }
   },
-  "unverified_candidates": 240,
+  "unverified_candidates": 184,
   "records": [
     {
-      "candidate": "RMQ|ICN|2026-12-12|2026-12-17",
-      "at": "2026-10-28T08:30:46.110449+00:00",
-      "status": "verified",
-      "status_text": "已核對含雙向托運",
-      "group": "KR",
-      "city": "SEL",
-      "city_name": "首爾仁川／金浦",
-      "origin": "RMQ",
+      "candidate": "TPE|KUL|2026-12-13|2026-12-18",
+      "at": "2026-10-28T18:20:44.400139+00:00",
+      "status": "no-option-with-included-checked-bag",
+      "status_text": "未找到明確含雙向托運的訂票選項",
+      "group": "MY",
+      "city": "KUL",
+      "city_name": "吉隆坡",
+      "origin": "TPE",
       "kind": "probe"
     }
   ],
