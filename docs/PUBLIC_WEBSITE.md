@@ -1,6 +1,6 @@
 # Cloudflare Pages 公開機票網站
 
-2026-10-28：使用者已選 Cloudflare Pages 免費方案，帳號註冊完成。沿用既有互動表格，使用平台網址 `https://flight-for-hct.pages.dev`，GitHub 專案保持私有。
+2026-10-28：Cloudflare Pages 免費網站與 GitHub Actions 自動部署均已上線。沿用既有互動表格，使用平台網址 `https://flight-for-hct.pages.dev`，GitHub 專案保持私有。
 
 ## 資料與更新
 
@@ -23,3 +23,13 @@
 執行 `python -m unittest discover -s tests -v`。公開匯出測試涵蓋巢狀欄位隔離、連結限制、HTML 跳脫、無效資料拒絕與輸出目錄隔離。部署後以未登入瀏覽器檢查公開網址的搜尋、分頁、歷史及資料時間。
 
 官方部署文件：https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/
+
+## 已完成驗證（2026-10-28）
+
+- 本機 114 項測試通過；GitHub 的公開匯出測試、建置及部署成功。
+- 首次自動發布：[Actions run 40684777001](https://github.com/haung17/flight-for-hct/actions/runs/40684777001)，程式版本 `a61463f`；部署網址 `https://a56fed38.flight-for-hct.pages.dev`。
+- 正式網址匿名 HTTPS 200，公開成品內容與本機版本一致（Windows/Linux 換行差異已排除），安全標頭生效。
+- 網站初版資料時間 2026-10-28 18:38（台灣），34 城市、71 組日期、36 筆本輪路線比較。這是資料觀測時間，不是部署時間。
+- 正式網站測過東京搜尋、三組日期、歷史日表展開、台中出發篩選、價格反向排序；未出現瀏覽器 JavaScript 錯誤。
+- Chrome 390px 手機寬度驗證：控制項重排、頁面無水平溢出，寬表格在自身容器內水平捲動；測試結束已恢復瀏覽器尺寸。
+- 使用者明確批准本帳號 Pages Write、無到期日的部署 Token。憑證僅存入 GitHub Secrets，未寫入本機專案或網站；網站訪客不需 Cloudflare 或 GitHub 帳號。
