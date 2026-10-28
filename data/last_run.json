@@ -1,150 +1,26 @@
 {
-  "at": "2026-10-28T16:31+08:00",
-  "mode": "daily",
-  "fares": 1,
-  "selected": 1,
-  "sent": 1,
+  "at": "2026-10-28T18:38+08:00",
+  "mode": "alert",
+  "fares": 0,
+  "selected": 0,
+  "sent": 0,
   "errors": [],
   "fetch": {
     "requests": 14,
     "successful_queries": 14,
     "failed_queries": 0,
-    "rejected": 378,
+    "rejected": 367,
     "truncated": 0
   },
   "verification": {
-    "at": "2026-10-28T08:31:11.147479+00:00",
-    "visits": {
-      "TPE|HKG|2026-12-03|2026-12-07": {
-        "at": "2026-10-23T07:30:11.394091+00:00",
-        "count": 1
-      },
-      "TPE|NRT|2026-11-03|2026-11-07": {
-        "at": "2026-10-27T12:07:43.690163+00:00",
-        "day": "2026-10-27",
-        "count": 1
-      },
-      "RMQ|ICN|2026-12-12|2026-12-17": {
-        "at": "2026-10-28T08:30:46.110449+00:00",
-        "day": "2026-10-28",
-        "count": 1
-      }
-    },
-    "candidate_count": 241,
-    "cache_candidates": 177,
-    "attempted": 1,
-    "verified": 1,
-    "queries": 3,
-    "remaining_run_budget": 0,
-    "failed": 0,
-    "quotes": [
-      {
-        "origin": "RMQ",
-        "origin_airport": "RMQ",
-        "dest": "SEL",
-        "dest_airport": "ICN",
-        "region": "韓國",
-        "depart": "2026-12-12",
-        "return": "2026-12-17",
-        "days": 6,
-        "price": 7678,
-        "airline": "LJ",
-        "flight": "LJ 188 / LJ 185",
-        "transfers": 0,
-        "return_transfers": 0,
-        "cabin": "economy",
-        "currency": "twd",
-        "market": "tw",
-        "airport_confirmed": true,
-        "found_at": "2026-10-28T08:31:11.146441+00:00",
-        "source_search_date": null,
-        "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAhpKEgoyMDI2LTEyLTEyIh8KA1JNURIKMjAyNi0xMi0xMhoDSUNOKgJMSjIDMTg4KABqBwgBEgNSTVFyBwgBEgNJQ05yBwgBEgNHTVAaShIKMjAyNi0xMi0xNyIfCgNJQ04SCjIwMjYtMTItMTcaA1JNUSoCTEoyAzE4NSgAagcIARIDSUNOagcIARIDR01QcgcIARIDUk1RQAFIAXABmAEB&tfu=EgIIAQ",
-        "candidate_kind": "probe",
-        "destination_group": "KR",
-        "destination_city": "SEL",
-        "destination_label": "首爾仁川／金浦",
-        "search_airports": [
-          "ICN",
-          "GMP"
-        ],
-        "verification": {
-          "provider": "serpapi-google-flights",
-          "checked_at": "2026-10-28T08:31:11.146441+00:00",
-          "search_id": "6ae1b2b9972558777c2db6b7",
-          "source_at": "2026-10-28T08:30:49+00:00",
-          "seller": "Trip.com",
-          "fare_name": "票種名稱未提供",
-          "currency": "TWD",
-          "adults": 1,
-          "itinerary": [
-            {
-              "departure": "RMQ",
-              "arrival": "ICN",
-              "departure_time": "2026-12-12 18:30",
-              "arrival_time": "2026-12-12 22:15",
-              "flight_number": "LJ 188",
-              "airline": "Jin Air"
-            },
-            {
-              "departure": "ICN",
-              "arrival": "RMQ",
-              "departure_time": "2026-12-17 07:50",
-              "arrival_time": "2026-12-17 10:00",
-              "flight_number": "LJ 185",
-              "airline": "Jin Air"
-            }
-          ],
-          "outbound_baggage": "1st checked bag free",
-          "return_baggage": "1st checked bag free",
-          "bag_scope": "together",
-          "policy": [
-            "1 free carry-on",
-            "1st checked bag free"
-          ],
-          "seller_checkout_checked": false
-        }
-      }
-    ],
-    "watchlist": {
-      "TPE|HKG|2026-12-03|2026-12-07": {
-        "price": 9172,
-        "at": "2026-10-23T07:30:21.483394+00:00",
-        "flights": [
-          "UO 111",
-          "UO 114"
-        ]
-      },
-      "RMQ|ICN|2026-12-12|2026-12-17": {
-        "price": 7678,
-        "at": "2026-10-28T08:30:46.110449+00:00",
-        "flights": [
-          "LJ 188",
-          "LJ 185"
-        ]
-      }
-    },
-    "rotation": {
-      "groups": {
-        "JP": 1,
-        "KR": 1
-      },
-      "cities": {
-        "TYO": 1,
-        "SEL": 1
-      },
-      "routes": {
-        "TPE|TYO": 1,
-        "RMQ|SEL": 1
-      },
-      "origins": {
-        "TPE": 1,
-        "RMQ": 1
-      }
-    },
+    "candidate_count": 181,
+    "attempted": 0,
+    "verified": 0,
+    "queries": 0,
     "groups": {
       "JP": {
         "name": "日本",
-        "cache_candidates": 101,
+        "cache_candidates": 103,
         "cities": [
           "AOJ",
           "FSZ",
@@ -179,8 +55,8 @@
           "TAE"
         ],
         "planned_routes": 8,
-        "attempted": 1,
-        "verified": 1
+        "attempted": 0,
+        "verified": 0
       },
       "MY": {
         "name": "馬來西亞",
@@ -222,7 +98,7 @@
       },
       "OTHER": {
         "name": "其他國際",
-        "cache_candidates": 48,
+        "cache_candidates": 50,
         "cities": [
           "AKL",
           "CAN",
@@ -248,39 +124,20 @@
         "verified": 0
       }
     },
-    "unverified_candidates": 240,
-    "records": [
-      {
-        "candidate": "RMQ|ICN|2026-12-12|2026-12-17",
-        "at": "2026-10-28T08:30:46.110449+00:00",
-        "status": "verified",
-        "status_text": "已核對含雙向托運",
-        "group": "KR",
-        "city": "SEL",
-        "city_name": "首爾仁川／金浦",
-        "origin": "RMQ",
-        "kind": "probe"
-      }
-    ],
-    "skip_reason": "",
-    "coverage": "六群組與各城市輪替；搜尋計畫沒有票價，未核對不推票"
+    "skip_reason": "保留免費額度，此時段只蒐集候選；10／20 點時段才做含托運驗證"
   },
-  "status": "sent",
-  "scheduled_for": "2026-10-28T10:17+08:00",
-  "slot": "2026-10-28|10",
-  "discord_acknowledged": true,
+  "status": "no-new-alerts",
+  "scheduled_for": "2026-10-28T12:17+08:00",
+  "slot": "2026-10-28|12",
+  "discord_acknowledged": false,
   "review_cities": 34,
   "review_options": 71,
-  "review_selected": 34,
-  "review_sent": 34,
+  "review_selected": 0,
+  "review_sent": 0,
   "history_routes": 41,
-  "history_new_lows": 1,
-  "dashboard_sent": true,
-  "run_id": "40657288773",
+  "history_new_lows": 2,
+  "dashboard_sent": false,
+  "run_id": "40673684825",
   "run_attempt": "1",
-  "event": "schedule",
-  "dashboard_receipt": {
-    "message_id": "1564919457774698557",
-    "filename": "flight-prices.html"
-  }
+  "event": "schedule"
 }
