@@ -1,6 +1,6 @@
 {
-  "at": "2026-10-29T02:21+08:00",
-  "mode": "daily",
+  "at": "2026-10-29T13:50+08:00",
+  "mode": "alert",
   "fares": 0,
   "selected": 0,
   "sent": 0,
@@ -9,83 +9,18 @@
     "requests": 14,
     "successful_queries": 14,
     "failed_queries": 0,
-    "rejected": 431,
+    "rejected": 397,
     "truncated": 0
   },
   "verification": {
-    "at": "2026-10-28T18:21:09.994038+00:00",
-    "visits": {
-      "TPE|HKG|2026-12-03|2026-12-07": {
-        "at": "2026-10-23T07:30:11.394091+00:00",
-        "count": 1
-      },
-      "TPE|NRT|2026-11-03|2026-11-07": {
-        "at": "2026-10-27T12:07:43.690163+00:00",
-        "day": "2026-10-27",
-        "count": 1
-      },
-      "RMQ|ICN|2026-12-12|2026-12-17": {
-        "at": "2026-10-28T08:30:46.110449+00:00",
-        "day": "2026-10-28",
-        "count": 1
-      },
-      "TPE|KUL|2026-12-13|2026-12-18": {
-        "at": "2026-10-28T18:20:44.400139+00:00",
-        "day": "2026-10-29",
-        "count": 1
-      }
-    },
-    "candidate_count": 184,
-    "cache_candidates": 119,
-    "attempted": 1,
+    "candidate_count": 149,
+    "attempted": 0,
     "verified": 0,
-    "queries": 3,
-    "remaining_run_budget": 0,
-    "failed": 0,
-    "quotes": [],
-    "watchlist": {
-      "TPE|HKG|2026-12-03|2026-12-07": {
-        "price": 9172,
-        "at": "2026-10-23T07:30:21.483394+00:00",
-        "flights": [
-          "UO 111",
-          "UO 114"
-        ]
-      },
-      "RMQ|ICN|2026-12-12|2026-12-17": {
-        "price": 7678,
-        "at": "2026-10-28T08:30:46.110449+00:00",
-        "flights": [
-          "LJ 188",
-          "LJ 185"
-        ]
-      }
-    },
-    "rotation": {
-      "groups": {
-        "JP": 1,
-        "KR": 1,
-        "MY": 1
-      },
-      "cities": {
-        "TYO": 1,
-        "SEL": 1,
-        "KUL": 1
-      },
-      "routes": {
-        "TPE|TYO": 1,
-        "RMQ|SEL": 1,
-        "TPE|KUL": 1
-      },
-      "origins": {
-        "TPE": 2,
-        "RMQ": 1
-      }
-    },
+    "queries": 0,
     "groups": {
       "JP": {
         "name": "日本",
-        "cache_candidates": 63,
+        "cache_candidates": 85,
         "cities": [
           "AOJ",
           "FSZ",
@@ -112,7 +47,7 @@
       },
       "KR": {
         "name": "韓國",
-        "cache_candidates": 6,
+        "cache_candidates": 7,
         "cities": [
           "CJU",
           "PUS",
@@ -125,19 +60,19 @@
       },
       "MY": {
         "name": "馬來西亞",
-        "cache_candidates": 1,
+        "cache_candidates": 2,
         "cities": [
           "BKI",
           "KUL",
           "PEN"
         ],
         "planned_routes": 6,
-        "attempted": 1,
+        "attempted": 0,
         "verified": 0
       },
       "TH": {
         "name": "泰國",
-        "cache_candidates": 10,
+        "cache_candidates": 12,
         "cities": [
           "BKK",
           "CNX",
@@ -163,11 +98,12 @@
       },
       "OTHER": {
         "name": "其他國際",
-        "cache_candidates": 34,
+        "cache_candidates": 38,
         "cities": [
           "AKL",
           "AMS",
           "CAN",
+          "CRK",
           "DPS",
           "FRA",
           "HGH",
@@ -178,46 +114,28 @@
           "ROR",
           "SHA",
           "SIN",
+          "SZX",
           "VIE"
         ],
-        "planned_routes": 14,
+        "planned_routes": 16,
         "attempted": 0,
         "verified": 0
       }
     },
-    "unverified_candidates": 184,
-    "records": [
-      {
-        "candidate": "TPE|KUL|2026-12-13|2026-12-18",
-        "at": "2026-10-28T18:20:44.400139+00:00",
-        "status": "no-option-with-included-checked-bag",
-        "status_text": "未找到明確含雙向托運的訂票選項",
-        "group": "MY",
-        "city": "KUL",
-        "city_name": "吉隆坡",
-        "origin": "TPE",
-        "kind": "probe"
-      }
-    ],
-    "skip_reason": "",
-    "coverage": "六群組與各城市輪替；搜尋計畫沒有票價，未核對不推票"
+    "skip_reason": "保留免費額度，此時段只蒐集候選；10／20 點時段才做含托運驗證"
   },
-  "status": "sent",
-  "scheduled_for": "2026-10-28T20:17+08:00",
-  "slot": "2026-10-28|20",
-  "discord_acknowledged": true,
-  "review_cities": 27,
-  "review_options": 55,
-  "review_selected": 27,
-  "review_sent": 27,
-  "history_routes": 42,
-  "history_new_lows": 2,
-  "dashboard_sent": true,
-  "run_id": "40744192028",
+  "status": "no-new-alerts",
+  "scheduled_for": "2026-10-29T08:17+08:00",
+  "slot": "2026-10-29|8",
+  "discord_acknowledged": false,
+  "review_cities": 31,
+  "review_options": 63,
+  "review_selected": 0,
+  "review_sent": 0,
+  "history_routes": 45,
+  "history_new_lows": 9,
+  "dashboard_sent": false,
+  "run_id": "40825725990",
   "run_attempt": "1",
-  "event": "schedule",
-  "dashboard_receipt": {
-    "message_id": "1565067930893291661",
-    "filename": "flight-prices.html"
-  }
+  "event": "schedule"
 }
