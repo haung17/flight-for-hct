@@ -1,26 +1,117 @@
 {
-  "at": "2026-10-30T13:52+08:00",
-  "mode": "alert",
+  "at": "2026-10-30T16:39+08:00",
+  "mode": "daily",
   "fares": 0,
   "selected": 0,
   "sent": 0,
-  "errors": [],
+  "errors": [
+    "1 組即時查核失敗，詳見 verification_audit.json"
+  ],
   "fetch": {
     "requests": 14,
     "successful_queries": 14,
     "failed_queries": 0,
-    "rejected": 392,
+    "rejected": 384,
     "truncated": 0
   },
   "verification": {
-    "candidate_count": 142,
-    "attempted": 0,
+    "at": "2026-10-30T08:39:10.322119+00:00",
+    "visits": {
+      "TPE|HKG|2026-12-03|2026-12-07": {
+        "at": "2026-10-23T07:30:11.394091+00:00",
+        "count": 1
+      },
+      "TPE|NRT|2026-11-03|2026-11-07": {
+        "at": "2026-10-27T12:07:43.690163+00:00",
+        "day": "2026-10-27",
+        "count": 1
+      },
+      "RMQ|ICN|2026-12-12|2026-12-17": {
+        "at": "2026-10-28T08:30:46.110449+00:00",
+        "day": "2026-10-28",
+        "count": 1
+      },
+      "TPE|KUL|2026-12-13|2026-12-18": {
+        "at": "2026-10-28T18:20:44.400139+00:00",
+        "day": "2026-10-29",
+        "count": 1
+      },
+      "RMQ|BKK|2026-12-13|2026-12-18": {
+        "at": "2026-10-29T08:28:37.329112+00:00",
+        "day": "2026-10-29",
+        "count": 1
+      },
+      "TPE|HAN|2026-11-09|2026-11-16": {
+        "at": "2026-10-29T18:27:50.079812+00:00",
+        "day": "2026-10-30",
+        "count": 1
+      },
+      "TPE|AKL|2027-03-29|2027-04-10": {
+        "at": "2026-10-30T08:39:06.545840+00:00",
+        "day": "2026-10-30",
+        "count": 1
+      }
+    },
+    "candidate_count": 226,
+    "cache_candidates": 160,
+    "attempted": 1,
     "verified": 0,
-    "queries": 0,
+    "queries": 1,
+    "remaining_run_budget": 2,
+    "failed": 1,
+    "quotes": [],
+    "watchlist": {
+      "TPE|HKG|2026-12-03|2026-12-07": {
+        "price": 9172,
+        "at": "2026-10-23T07:30:21.483394+00:00",
+        "flights": [
+          "UO 111",
+          "UO 114"
+        ]
+      },
+      "RMQ|ICN|2026-12-12|2026-12-17": {
+        "price": 7678,
+        "at": "2026-10-28T08:30:46.110449+00:00",
+        "flights": [
+          "LJ 188",
+          "LJ 185"
+        ]
+      }
+    },
+    "rotation": {
+      "groups": {
+        "JP": 1,
+        "KR": 1,
+        "MY": 1,
+        "TH": 1,
+        "VN": 1,
+        "OTHER": 1
+      },
+      "cities": {
+        "TYO": 1,
+        "SEL": 1,
+        "KUL": 1,
+        "BKK": 1,
+        "HAN": 1,
+        "AKL": 1
+      },
+      "routes": {
+        "TPE|TYO": 1,
+        "RMQ|SEL": 1,
+        "TPE|KUL": 1,
+        "RMQ|BKK": 1,
+        "TPE|HAN": 1,
+        "TPE|AKL": 1
+      },
+      "origins": {
+        "TPE": 4,
+        "RMQ": 2
+      }
+    },
     "groups": {
       "JP": {
         "name": "日本",
-        "cache_candidates": 89,
+        "cache_candidates": 94,
         "cities": [
           "AOJ",
           "FSZ",
@@ -46,7 +137,7 @@
       },
       "KR": {
         "name": "韓國",
-        "cache_candidates": 7,
+        "cache_candidates": 8,
         "cities": [
           "CJU",
           "PUS",
@@ -97,10 +188,11 @@
       },
       "OTHER": {
         "name": "其他國際",
-        "cache_candidates": 29,
+        "cache_candidates": 41,
         "cities": [
           "AKL",
           "AMS",
+          "CEB",
           "CRK",
           "DPS",
           "FRA",
@@ -114,25 +206,44 @@
           "SZX",
           "VIE"
         ],
-        "planned_routes": 15,
-        "attempted": 0,
+        "planned_routes": 16,
+        "attempted": 1,
         "verified": 0
       }
     },
-    "skip_reason": "保留免費額度，此時段只蒐集候選；10／20 點時段才做含托運驗證"
+    "unverified_candidates": 226,
+    "records": [
+      {
+        "candidate": "TPE|AKL|2027-03-29|2027-04-10",
+        "at": "2026-10-30T08:39:06.545840+00:00",
+        "status": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
+        "status_text": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
+        "group": "OTHER",
+        "city": "AKL",
+        "city_name": "奧克蘭",
+        "origin": "TPE",
+        "kind": "cache"
+      }
+    ],
+    "skip_reason": "",
+    "coverage": "六群組與各城市輪替；搜尋計畫沒有票價，未核對不推票"
   },
-  "status": "no-new-alerts",
-  "scheduled_for": "2026-10-30T08:17+08:00",
-  "slot": "2026-10-30|8",
-  "discord_acknowledged": false,
-  "review_cities": 28,
-  "review_options": 53,
-  "review_selected": 0,
-  "review_sent": 0,
-  "history_routes": 46,
-  "history_new_lows": 2,
-  "dashboard_sent": false,
-  "run_id": "41010800933",
+  "status": "partial",
+  "scheduled_for": "2026-10-30T10:17+08:00",
+  "slot": "2026-10-30|10",
+  "discord_acknowledged": true,
+  "review_cities": 29,
+  "review_options": 57,
+  "review_selected": 29,
+  "review_sent": 29,
+  "history_routes": 47,
+  "history_new_lows": 1,
+  "dashboard_sent": true,
+  "run_id": "41027849168",
   "run_attempt": "1",
-  "event": "schedule"
+  "event": "schedule",
+  "dashboard_receipt": {
+    "message_id": "1565646242367930368",
+    "filename": "flight-prices.html"
+  }
 }
