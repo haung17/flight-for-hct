@@ -1,6 +1,6 @@
 {
-  "at": "2026-10-31T01:59+08:00",
-  "mode": "daily",
+  "at": "2026-10-31T13:45+08:00",
+  "mode": "alert",
   "fares": 0,
   "selected": 0,
   "sent": 0,
@@ -9,114 +9,18 @@
     "requests": 14,
     "successful_queries": 14,
     "failed_queries": 0,
-    "rejected": 409,
+    "rejected": 362,
     "truncated": 0
   },
   "verification": {
-    "at": "2026-10-30T17:59:58.924159+00:00",
-    "visits": {
-      "TPE|HKG|2026-12-03|2026-12-07": {
-        "at": "2026-10-23T07:30:11.394091+00:00",
-        "count": 1
-      },
-      "TPE|NRT|2026-11-03|2026-11-07": {
-        "at": "2026-10-27T12:07:43.690163+00:00",
-        "day": "2026-10-27",
-        "count": 1
-      },
-      "RMQ|ICN|2026-12-12|2026-12-17": {
-        "at": "2026-10-28T08:30:46.110449+00:00",
-        "day": "2026-10-28",
-        "count": 1
-      },
-      "TPE|KUL|2026-12-13|2026-12-18": {
-        "at": "2026-10-28T18:20:44.400139+00:00",
-        "day": "2026-10-29",
-        "count": 1
-      },
-      "RMQ|BKK|2026-12-13|2026-12-18": {
-        "at": "2026-10-29T08:28:37.329112+00:00",
-        "day": "2026-10-29",
-        "count": 1
-      },
-      "TPE|HAN|2026-11-09|2026-11-16": {
-        "at": "2026-10-29T18:27:50.079812+00:00",
-        "day": "2026-10-30",
-        "count": 1
-      },
-      "TPE|AKL|2027-03-29|2027-04-10": {
-        "at": "2026-10-30T08:39:06.545840+00:00",
-        "day": "2026-10-30",
-        "count": 1
-      },
-      "RMQ|OKA|2026-11-30|2026-12-03": {
-        "at": "2026-10-30T17:59:43.991112+00:00",
-        "day": "2026-10-31",
-        "count": 1
-      }
-    },
-    "candidate_count": 184,
-    "cache_candidates": 120,
-    "attempted": 1,
+    "candidate_count": 150,
+    "attempted": 0,
     "verified": 0,
-    "queries": 3,
-    "remaining_run_budget": 0,
-    "failed": 0,
-    "quotes": [],
-    "watchlist": {
-      "TPE|HKG|2026-12-03|2026-12-07": {
-        "price": 9172,
-        "at": "2026-10-23T07:30:21.483394+00:00",
-        "flights": [
-          "UO 111",
-          "UO 114"
-        ]
-      },
-      "RMQ|ICN|2026-12-12|2026-12-17": {
-        "price": 7678,
-        "at": "2026-10-28T08:30:46.110449+00:00",
-        "flights": [
-          "LJ 188",
-          "LJ 185"
-        ]
-      }
-    },
-    "rotation": {
-      "groups": {
-        "JP": 2,
-        "KR": 1,
-        "MY": 1,
-        "TH": 1,
-        "VN": 1,
-        "OTHER": 1
-      },
-      "cities": {
-        "TYO": 1,
-        "SEL": 1,
-        "KUL": 1,
-        "BKK": 1,
-        "HAN": 1,
-        "AKL": 1,
-        "OKA": 1
-      },
-      "routes": {
-        "TPE|TYO": 1,
-        "RMQ|SEL": 1,
-        "TPE|KUL": 1,
-        "RMQ|BKK": 1,
-        "TPE|HAN": 1,
-        "TPE|AKL": 1,
-        "RMQ|OKA": 1
-      },
-      "origins": {
-        "TPE": 4,
-        "RMQ": 3
-      }
-    },
+    "queries": 0,
     "groups": {
       "JP": {
         "name": "日本",
-        "cache_candidates": 61,
+        "cache_candidates": 83,
         "cities": [
           "AOJ",
           "FSZ",
@@ -137,12 +41,12 @@
           "TYO"
         ],
         "planned_routes": 34,
-        "attempted": 1,
+        "attempted": 0,
         "verified": 0
       },
       "KR": {
         "name": "韓國",
-        "cache_candidates": 9,
+        "cache_candidates": 10,
         "cities": [
           "CJU",
           "PUS",
@@ -155,7 +59,7 @@
       },
       "MY": {
         "name": "馬來西亞",
-        "cache_candidates": 2,
+        "cache_candidates": 3,
         "cities": [
           "BKI",
           "KUL",
@@ -193,7 +97,7 @@
       },
       "OTHER": {
         "name": "其他國際",
-        "cache_candidates": 34,
+        "cache_candidates": 40,
         "cities": [
           "AMS",
           "BWN",
@@ -214,39 +118,20 @@
         "verified": 0
       }
     },
-    "unverified_candidates": 184,
-    "records": [
-      {
-        "candidate": "RMQ|OKA|2026-11-30|2026-12-03",
-        "at": "2026-10-30T17:59:43.991112+00:00",
-        "status": "no-option-with-included-checked-bag",
-        "status_text": "未找到明確含雙向托運的訂票選項",
-        "group": "JP",
-        "city": "OKA",
-        "city_name": "沖繩那霸",
-        "origin": "RMQ",
-        "kind": "cache"
-      }
-    ],
-    "skip_reason": "",
-    "coverage": "六群組與各城市輪替；搜尋計畫沒有票價，未核對不推票"
+    "skip_reason": "保留免費額度，此時段只蒐集候選；10／20 點時段才做含托運驗證"
   },
-  "status": "sent",
-  "scheduled_for": "2026-10-30T20:17+08:00",
-  "slot": "2026-10-30|20",
-  "discord_acknowledged": true,
-  "review_cities": 28,
-  "review_options": 58,
-  "review_selected": 28,
-  "review_sent": 28,
+  "status": "no-new-alerts",
+  "scheduled_for": "2026-10-31T08:17+08:00",
+  "slot": "2026-10-31|8",
+  "discord_acknowledged": false,
+  "review_cities": 29,
+  "review_options": 61,
+  "review_selected": 0,
+  "review_sent": 0,
   "history_routes": 50,
-  "history_new_lows": 2,
-  "dashboard_sent": true,
-  "run_id": "41102978494",
+  "history_new_lows": 1,
+  "dashboard_sent": false,
+  "run_id": "41173819653",
   "run_attempt": "1",
-  "event": "schedule",
-  "dashboard_receipt": {
-    "message_id": "1565787376972726508",
-    "filename": "flight-prices.html"
-  }
+  "event": "schedule"
 }
