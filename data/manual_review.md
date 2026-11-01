@@ -2,13 +2,15 @@
 
 
 
-擷取時間：2026-11-01T14:09+08:00
+擷取時間：2026-11-01T17:15+08:00
 
-有效快取候選 150 筆；30 個城市；62 組日期。
+有效快取候選 167 筆；32 個城市；66 組日期。
 
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
 每城市按本輪找到的參考價排序，最多三組不同去回日期；不是全市場最低價。連結是查詢入口，不保證重現快取票價或班次。
+
+本輪 1 項來源問題，結果不完整。
 
 
 
@@ -30,17 +32,19 @@
 | TPE → Shanghai | NT$6,312 | NT$6,187 | +125 | 高於歷史最低 | 2026-12-13 ～ 2026-12-20 |
 | TPE → 首爾仁川／金浦 | NT$7,154 | NT$5,848 | +1,306 | 高於歷史最低 | 2026-12-01 ～ 2026-12-07 |
 | RMQ → 澳門 | NT$7,520 | NT$7,520 | +0 | 持平歷史最低 | 2027-02-19 ～ 2027-02-21 |
-| TPE → 宿霧 | NT$7,620 | NT$7,500 | +120 | 高於歷史最低 | 2026-11-27 ～ 2026-12-06 |
+| TPE → 宿霧 | NT$7,786 | NT$7,500 | +286 | 高於歷史最低 | 2026-11-27 ～ 2026-12-06 |
 | TPE → 大阪／神戶 | NT$8,025 | NT$6,941 | +1,084 | 高於歷史最低 | 2026-12-10 ～ 2026-12-15 |
 | TPE → 河內 | NT$8,319 | NT$5,908 | +2,411 | 高於歷史最低 | 2026-11-09 ～ 2026-11-16 |
 | TPE → 東京 | NT$8,785 | NT$7,169 | +1,616 | 高於歷史最低 | 2026-12-05 ～ 2026-12-13 |
-| TPE → 胡志明市 | NT$8,844 | 尚無 | — | 首次紀錄 | 2026-12-25 ～ 2026-12-28 |
+| TPE → 胡志明市 | NT$8,844 | NT$8,844 | +0 | 持平歷史最低 | 2026-12-25 ～ 2026-12-28 |
 | RMQ → 沖繩那霸 | NT$8,954 | NT$7,268 | +1,686 | 高於歷史最低 | 2026-11-16 ～ 2026-11-19 |
-| TPE → 北海道札幌 | NT$9,017 | NT$17,476 | -8,459 | 創觀測新低 | 2026-11-22 ～ 2026-11-25 |
+| TPE → 北海道札幌 | NT$9,017 | NT$9,017 | +0 | 持平歷史最低 | 2026-11-22 ～ 2026-11-25 |
 | TPE → 福岡 | NT$10,471 | NT$10,469 | +2 | 高於歷史最低 | 2026-12-08 ～ 2026-12-13 |
 | TPE → 吉隆坡 | NT$10,581 | NT$9,189 | +1,392 | 高於歷史最低 | 2026-12-03 ～ 2026-12-08 |
+| TPE → 克拉克 | NT$11,595 | NT$11,431 | +164 | 高於歷史最低 | 2027-01-14 ～ 2027-01-27 |
 | TPE → Bandar Seri Begawan | NT$11,994 | NT$11,991 | +3 | 高於歷史最低 | 2026-12-24 ～ 2026-12-31 |
 | RMQ → 胡志明市 | NT$12,135 | NT$12,132 | +3 | 高於歷史最低 | 2026-11-10 ～ 2026-11-20 |
+| TPE → Beijing | NT$12,135 | 尚無 | — | 首次紀錄 | 2026-11-23 ～ 2026-11-28 |
 | TPE → 峴港 | NT$12,527 | NT$6,472 | +6,055 | 高於歷史最低 | 2027-02-18 ～ 2027-03-01 |
 | TPE → Shenzhen | NT$12,632 | NT$10,567 | +2,065 | 高於歷史最低 | 2027-03-01 ～ 2027-03-04 |
 | TPE → 北海道函館 | NT$13,081 | NT$13,003 | +78 | 高於歷史最低 | 2027-03-24 ～ 2027-03-29 |
@@ -93,19 +97,19 @@
 來源標示雙向直飛；快取觀測時間：2026-10-30
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+OKA+round+trip+2026-11-18+return+2026-11-25+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/oka/261118/261125/?adults=1&cabinclass=economy&preferdirects=true)
 
-**2. 單人經濟艙來回參考 NT$7,796**
+**2. 單人經濟艙來回參考 NT$7,187**
+台北桃園 TPE ⇄ OKA
+去程起飛：2026-12-30 18:20 UTC+0800；回程起飛：2027-01-02 09:45 UTC+0900
+來源航空：台灣虎航｜去程班號：IT 232｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-11-01
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+OKA+round+trip+2026-12-30+return+2027-01-02+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/oka/261230/270102/?adults=1&cabinclass=economy&preferdirects=true)
+
+**3. 單人經濟艙來回參考 NT$7,796**
 台北桃園 TPE ⇄ OKA
 去程起飛：2026-12-26 18:20 UTC+0800；回程起飛：2027-01-03 08:15 UTC+0900
 來源航空：台灣虎航｜去程班號：IT 232｜回程班號未提供
 來源標示雙向直飛；快取觀測時間：2026-10-30
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+OKA+round+trip+2026-12-26+return+2027-01-03+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/oka/261226/270103/?adults=1&cabinclass=economy&preferdirects=true)
-
-**3. 單人經濟艙來回參考 NT$8,954**
-台中 RMQ ⇄ OKA
-去程起飛：2026-11-16 07:10 UTC+0800；回程起飛：2026-11-19 21:05 UTC+0900
-來源航空：台灣虎航｜去程班號：IT 792｜回程班號未提供
-來源標示雙向直飛；快取觀測時間：2026-11-01
-[Google Flights 查詢](https://www.google.com/travel/flights?q=RMQ+to+OKA+round+trip+2026-11-16+return+2026-11-19+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/rmq/oka/261116/261119/?adults=1&cabinclass=economy&preferdirects=true)
 
 
 
@@ -270,7 +274,7 @@
 
 
 
-**手動比價｜首爾仁川／金浦 SEL｜僅找到 2 組不同日期，未湊滿 3 組**
+**手動比價｜首爾仁川／金浦 SEL｜3 組最低參考價日期**
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
 **1. 單人經濟艙來回參考 NT$7,154**
@@ -287,31 +291,38 @@
 來源標示雙向直飛；快取觀測時間：2026-10-30
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+ICN+round+trip+2026-11-13+return+2026-11-19+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/icn/261113/261119/?adults=1&cabinclass=economy&preferdirects=true)
 
+**3. 單人經濟艙來回參考 NT$10,146**
+台北桃園 TPE ⇄ ICN
+去程起飛：2026-12-25 19:25 UTC+0800；回程起飛：2027-01-02 09:00 UTC+0900
+來源航空：大韓｜去程班號：KE 2030｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-11-01
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+ICN+round+trip+2026-12-25+return+2027-01-02+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/icn/261225/270102/?adults=1&cabinclass=economy&preferdirects=true)
+
 
 
 **手動比價｜宿霧 CEB｜3 組最低參考價日期**
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
-**1. 單人經濟艙來回參考 NT$7,620**
+**1. 單人經濟艙來回參考 NT$7,786**
 台北桃園 TPE ⇄ CEB
 去程起飛：2026-11-27 15:40 UTC+0800；回程起飛：2026-12-06 19:35 UTC+0800
 來源航空：星宇｜去程班號：JX 783｜回程班號未提供
-來源標示雙向直飛；快取觀測時間：2026-10-30
+來源標示雙向直飛；快取觀測時間：2026-11-01
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+CEB+round+trip+2026-11-27+return+2026-12-06+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/ceb/261127/261206/?adults=1&cabinclass=economy&preferdirects=true)
 
-**2. 單人經濟艙來回參考 NT$7,819**
+**2. 單人經濟艙來回參考 NT$7,820**
 台北桃園 TPE ⇄ CEB
 去程起飛：2026-11-28 08:05 UTC+0800；回程起飛：2026-12-06 12:10 UTC+0800
 來源航空：華航｜去程班號：CI 705｜回程班號未提供
-來源標示雙向直飛；快取觀測時間：2026-10-30
+來源標示雙向直飛；快取觀測時間：2026-11-01
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+CEB+round+trip+2026-11-28+return+2026-12-06+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/ceb/261128/261206/?adults=1&cabinclass=economy&preferdirects=true)
 
-**3. 單人經濟艙來回參考 NT$7,852**
+**3. 單人經濟艙來回參考 NT$7,886**
 台北桃園 TPE ⇄ CEB
-去程起飛：2026-11-27 15:40 UTC+0800；回程起飛：2026-12-04 19:35 UTC+0800
+去程起飛：2026-11-27 15:40 UTC+0800；回程起飛：2026-12-05 10:50 UTC+0800
 來源航空：星宇｜去程班號：JX 783｜回程班號未提供
-來源標示雙向直飛；快取觀測時間：2026-10-30
-[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+CEB+round+trip+2026-11-27+return+2026-12-04+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/ceb/261127/261204/?adults=1&cabinclass=economy&preferdirects=true)
+來源標示雙向直飛；快取觀測時間：2026-11-01
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+CEB+round+trip+2026-11-27+return+2026-12-05+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/ceb/261127/261205/?adults=1&cabinclass=economy&preferdirects=true)
 
 
 
@@ -351,19 +362,19 @@
 來源標示雙向直飛；快取觀測時間：2026-11-01
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+HAN+round+trip+2026-11-09+return+2026-11-16+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/han/261109/261116/?adults=1&cabinclass=economy&preferdirects=true)
 
-**2. 單人經濟艙來回參考 NT$24,898**
+**2. 單人經濟艙來回參考 NT$8,379**
+台北桃園 TPE ⇄ HAN
+去程起飛：2027-03-30 19:00 UTC+0800；回程起飛：2027-04-07 11:30 UTC+0700
+來源航空：越捷｜去程班號：VJ 943｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-11-01
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+HAN+round+trip+2027-03-30+return+2027-04-07+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/han/270330/270407/?adults=1&cabinclass=economy&preferdirects=true)
+
+**3. 單人經濟艙來回參考 NT$24,898**
 台北桃園 TPE ⇄ HAN
 去程起飛：2027-02-01 19:00 UTC+0800；回程起飛：2027-02-14 14:25 UTC+0700
 來源航空：越捷｜去程班號：VJ 943｜回程班號未提供
 來源標示雙向直飛；快取觀測時間：2026-11-01
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+HAN+round+trip+2027-02-01+return+2027-02-14+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/han/270201/270214/?adults=1&cabinclass=economy&preferdirects=true)
-
-**3. 單人經濟艙來回參考 NT$26,513**
-台北桃園 TPE ⇄ HAN
-去程起飛：2027-02-01 19:00 UTC+0800；回程起飛：2027-02-13 07:35 UTC+0700
-來源航空：越捷｜去程班號：VJ 943｜回程班號未提供
-來源標示雙向直飛；快取觀測時間：2026-11-01
-[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+HAN+round+trip+2027-02-01+return+2027-02-13+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/han/270201/270213/?adults=1&cabinclass=economy&preferdirects=true)
 
 
 
@@ -412,7 +423,7 @@
 
 
 
-**手動比價｜北海道札幌 SPK｜僅找到 1 組不同日期，未湊滿 3 組**
+**手動比價｜北海道札幌 SPK｜僅找到 2 組不同日期，未湊滿 3 組**
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
 **1. 單人經濟艙來回參考 NT$9,017**
@@ -421,6 +432,13 @@
 來源航空：酷航｜去程班號：TR 892｜回程班號未提供
 來源標示雙向直飛；快取觀測時間：2026-11-01
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+CTS+round+trip+2026-11-22+return+2026-11-25+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/cts/261122/261125/?adults=1&cabinclass=economy&preferdirects=true)
+
+**2. 單人經濟艙來回參考 NT$15,365**
+台北桃園 TPE ⇄ CTS
+去程起飛：2027-01-18 05:40 UTC+0800；回程起飛：2027-01-23 14:10 UTC+0900
+來源航空：泰越捷｜去程班號：VZ 570｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-11-01
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+CTS+round+trip+2027-01-18+return+2027-01-23+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/cts/270118/270123/?adults=1&cabinclass=economy&preferdirects=true)
 
 
 
@@ -441,12 +459,12 @@
 來源標示雙向直飛；快取觀測時間：2026-10-30
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+FUK+round+trip+2026-12-07+return+2026-12-12+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/fuk/261207/261212/?adults=1&cabinclass=economy&preferdirects=true)
 
-**3. 單人經濟艙來回參考 NT$12,866**
+**3. 單人經濟艙來回參考 NT$10,702**
 台北桃園 TPE ⇄ FUK
-去程起飛：2026-12-17 12:00 UTC+0800；回程起飛：2026-12-21 10:55 UTC+0900
-來源航空：亞航｜去程班號：AK 1510｜回程班號未提供
-來源標示雙向直飛；快取觀測時間：2026-10-31
-[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+FUK+round+trip+2026-12-17+return+2026-12-21+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/fuk/261217/261221/?adults=1&cabinclass=economy&preferdirects=true)
+去程起飛：2026-11-18 06:45 UTC+0800；回程起飛：2026-11-21 19:10 UTC+0900
+來源航空：台灣虎航｜去程班號：IT 240｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-11-01
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+FUK+round+trip+2026-11-18+return+2026-11-21+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/fuk/261118/261121/?adults=1&cabinclass=economy&preferdirects=true)
 
 
 
@@ -462,6 +480,18 @@
 
 
 
+**手動比價｜克拉克 CRK｜僅找到 1 組不同日期，未湊滿 3 組**
+快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
+
+**1. 單人經濟艙來回參考 NT$11,595**
+台北桃園 TPE ⇄ CRK
+去程起飛：2027-01-14 17:10 UTC+0800；回程起飛：2027-01-27 12:05 UTC+0800
+來源航空：星宇｜去程班號：JX 791｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-11-01
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+CRK+round+trip+2027-01-14+return+2027-01-27+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/crk/270114/270127/?adults=1&cabinclass=economy&preferdirects=true)
+
+
+
 **手動比價｜Bandar Seri Begawan BWN｜僅找到 1 組不同日期，未湊滿 3 組**
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
@@ -471,6 +501,18 @@
 來源航空：BI｜去程班號：BI 452｜回程班號未提供
 來源標示雙向直飛；快取觀測時間：2026-10-30
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+BWN+round+trip+2026-12-24+return+2026-12-31+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/bwn/261224/261231/?adults=1&cabinclass=economy&preferdirects=true)
+
+
+
+**手動比價｜Beijing BJS｜僅找到 1 組不同日期，未湊滿 3 組**
+快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
+
+**1. 單人經濟艙來回參考 NT$12,135**
+台北桃園 TPE ⇄ PEK
+去程起飛：2026-11-23 13:15 UTC+0800；回程起飛：2026-11-28 13:55 UTC+0800
+來源航空：CA｜去程班號：CA 186｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-11-01
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+PEK+round+trip+2026-11-23+return+2026-11-28+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/pek/261123/261128/?adults=1&cabinclass=economy&preferdirects=true)
 
 
 
@@ -553,11 +595,11 @@
 來源標示雙向直飛；快取觀測時間：2026-10-30
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+ROR+round+trip+2027-02-15+return+2027-02-20+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/ror/270215/270220/?adults=1&cabinclass=economy&preferdirects=true)
 
-**2. 單人經濟艙來回參考 NT$17,336**
+**2. 單人經濟艙來回參考 NT$17,463**
 台北桃園 TPE ⇄ ROR
 去程起飛：2026-12-30 12:25 UTC+0800；回程起飛：2027-01-09 18:10 UTC+0900
 來源航空：華航｜去程班號：CI 28｜回程班號未提供
-來源標示雙向直飛；快取觀測時間：2026-10-30
+來源標示雙向直飛；快取觀測時間：2026-11-01
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+ROR+round+trip+2026-12-30+return+2027-01-09+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/ror/261230/270109/?adults=1&cabinclass=economy&preferdirects=true)
 
 **3. 單人經濟艙來回參考 NT$17,729**

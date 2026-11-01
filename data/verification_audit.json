@@ -1,5 +1,5 @@
 {
-  "at": "2026-10-31T17:15:09.357962+00:00",
+  "at": "2026-11-01T09:15:31.477670+00:00",
   "visits": {
     "TPE|HKG|2026-12-03|2026-12-07": {
       "at": "2026-10-23T07:30:11.394091+00:00",
@@ -49,82 +49,21 @@
       "at": "2026-10-31T17:14:46.132076+00:00",
       "day": "2026-11-01",
       "count": 1
+    },
+    "RMQ|CNX|2026-12-16|2026-12-21": {
+      "at": "2026-11-01T09:15:29.982464+00:00",
+      "day": "2026-11-01",
+      "count": 1
     }
   },
-  "candidate_count": 180,
-  "cache_candidates": 114,
+  "candidate_count": 234,
+  "cache_candidates": 167,
   "attempted": 1,
-  "verified": 1,
-  "queries": 3,
-  "remaining_run_budget": 0,
-  "failed": 0,
-  "quotes": [
-    {
-      "origin": "TPE",
-      "origin_airport": "TPE",
-      "dest": "PEN",
-      "dest_airport": "PEN",
-      "region": "東南亞",
-      "depart": "2026-12-16",
-      "return": "2026-12-21",
-      "days": 6,
-      "price": 22490,
-      "airline": "CI",
-      "flight": "CI 731 / CI 732",
-      "transfers": 0,
-      "return_transfers": 0,
-      "cabin": "economy",
-      "currency": "twd",
-      "market": "tw",
-      "airport_confirmed": true,
-      "found_at": "2026-10-31T17:15:09.357205+00:00",
-      "source_search_date": null,
-      "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAhpBEgoyMDI2LTEyLTE2Ih8KA1RQRRIKMjAyNi0xMi0xNhoDUEVOKgJDSTIDNzMxKABqBwgBEgNUUEVyBwgBEgNQRU4aQRIKMjAyNi0xMi0yMSIfCgNQRU4SCjIwMjYtMTItMjEaA1RQRSoCQ0kyAzczMigAagcIARIDUEVOcgcIARIDVFBFQAFIAXABmAEB&tfu=EgIIAQ",
-      "candidate_kind": "probe",
-      "destination_group": "MY",
-      "destination_city": "PEN",
-      "destination_label": "檳城",
-      "search_airports": [
-        "PEN"
-      ],
-      "verification": {
-        "provider": "serpapi-google-flights",
-        "checked_at": "2026-10-31T17:15:09.357205+00:00",
-        "search_id": "6ae6220b6f082bf9f05e1f17",
-        "source_at": "2026-10-31T17:14:51+00:00",
-        "seller": "China Airlines",
-        "fare_name": "票種名稱未提供",
-        "currency": "TWD",
-        "adults": 1,
-        "itinerary": [
-          {
-            "departure": "TPE",
-            "arrival": "PEN",
-            "departure_time": "2026-12-16 09:30",
-            "arrival_time": "2026-12-16 14:20",
-            "flight_number": "CI 731",
-            "airline": "China Airlines"
-          },
-          {
-            "departure": "PEN",
-            "arrival": "TPE",
-            "departure_time": "2026-12-21 15:20",
-            "arrival_time": "2026-12-21 19:55",
-            "flight_number": "CI 732",
-            "airline": "China Airlines"
-          }
-        ],
-        "outbound_baggage": "2 free checked bags",
-        "return_baggage": "2 free checked bags",
-        "bag_scope": "together",
-        "policy": [
-          "1 free carry-on",
-          "2 free checked bags"
-        ],
-        "seller_checkout_checked": false
-      }
-    }
-  ],
+  "verified": 0,
+  "queries": 1,
+  "remaining_run_budget": 2,
+  "failed": 1,
+  "quotes": [],
   "watchlist": {
     "TPE|HKG|2026-12-03|2026-12-07": {
       "price": 9172,
@@ -164,7 +103,7 @@
       "JP": 2,
       "KR": 2,
       "MY": 2,
-      "TH": 1,
+      "TH": 2,
       "VN": 1,
       "OTHER": 1
     },
@@ -177,7 +116,8 @@
       "AKL": 1,
       "OKA": 1,
       "PUS": 1,
-      "PEN": 1
+      "PEN": 1,
+      "CNX": 1
     },
     "routes": {
       "TPE|TYO": 1,
@@ -188,17 +128,18 @@
       "TPE|AKL": 1,
       "RMQ|OKA": 1,
       "RMQ|PUS": 1,
-      "TPE|PEN": 1
+      "TPE|PEN": 1,
+      "RMQ|CNX": 1
     },
     "origins": {
       "TPE": 5,
-      "RMQ": 4
+      "RMQ": 5
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 58,
+      "cache_candidates": 94,
       "cities": [
         "AOJ",
         "FSZ",
@@ -224,7 +165,7 @@
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 8,
+      "cache_candidates": 10,
       "cities": [
         "CJU",
         "PUS",
@@ -244,8 +185,8 @@
         "PEN"
       ],
       "planned_routes": 6,
-      "attempted": 1,
-      "verified": 1
+      "attempted": 0,
+      "verified": 0
     },
     "TH": {
       "name": "泰國",
@@ -256,12 +197,12 @@
         "HKT"
       ],
       "planned_routes": 6,
-      "attempted": 0,
+      "attempted": 1,
       "verified": 0
     },
     "VN": {
       "name": "越南",
-      "cache_candidates": 5,
+      "cache_candidates": 9,
       "cities": [
         "CXR",
         "DAD",
@@ -275,36 +216,40 @@
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 36,
+      "cache_candidates": 47,
       "cities": [
         "AKL",
         "AMS",
+        "BJS",
         "BWN",
         "CEB",
+        "CRK",
         "DPS",
         "HKG",
         "MFM",
         "MNL",
+        "NYC",
         "ROR",
         "SFO",
-        "SHA"
+        "SHA",
+        "SZX"
       ],
-      "planned_routes": 13,
+      "planned_routes": 17,
       "attempted": 0,
       "verified": 0
     }
   },
-  "unverified_candidates": 179,
+  "unverified_candidates": 234,
   "records": [
     {
-      "candidate": "TPE|PEN|2026-12-16|2026-12-21",
-      "at": "2026-10-31T17:14:46.132076+00:00",
-      "status": "verified",
-      "status_text": "已核對含雙向托運",
-      "group": "MY",
-      "city": "PEN",
-      "city_name": "檳城",
-      "origin": "TPE",
+      "candidate": "RMQ|CNX|2026-12-16|2026-12-21",
+      "at": "2026-11-01T09:15:29.982464+00:00",
+      "status": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
+      "status_text": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
+      "group": "TH",
+      "city": "CNX",
+      "city_name": "清邁",
+      "origin": "RMQ",
       "kind": "probe"
     }
   ],
