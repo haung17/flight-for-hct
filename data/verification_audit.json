@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-01T09:15:31.477670+00:00",
+  "at": "2026-11-01T17:56:11.320180+00:00",
   "visits": {
     "TPE|HKG|2026-12-03|2026-12-07": {
       "at": "2026-10-23T07:30:11.394091+00:00",
@@ -54,16 +54,91 @@
       "at": "2026-11-01T09:15:29.982464+00:00",
       "day": "2026-11-01",
       "count": 1
+    },
+    "TPE|SGN|2026-11-22|2026-11-28": {
+      "at": "2026-11-01T17:55:37.358210+00:00",
+      "day": "2026-11-02",
+      "count": 1
     }
   },
-  "candidate_count": 234,
-  "cache_candidates": 167,
+  "candidate_count": 187,
+  "cache_candidates": 120,
   "attempted": 1,
-  "verified": 0,
-  "queries": 1,
-  "remaining_run_budget": 2,
-  "failed": 1,
-  "quotes": [],
+  "verified": 1,
+  "queries": 3,
+  "remaining_run_budget": 0,
+  "failed": 0,
+  "quotes": [
+    {
+      "origin": "TPE",
+      "origin_airport": "TPE",
+      "dest": "SGN",
+      "dest_airport": "SGN",
+      "region": "東南亞",
+      "price": 8179,
+      "airline": "VN",
+      "flight": "VN 571 / VN 570",
+      "depart": "2026-11-22",
+      "return": "2026-11-28",
+      "departure_at": "2026-11-22T19:00:00+08:00",
+      "return_at": "2026-11-28T13:35:00+07:00",
+      "transfers": 0,
+      "return_transfers": 0,
+      "cabin": "economy",
+      "currency": "twd",
+      "market": "tw",
+      "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAhpBEgoyMDI2LTExLTIyIh8KA1RQRRIKMjAyNi0xMS0yMhoDU0dOKgJWTjIDNTcxKABqBwgBEgNUUEVyBwgBEgNTR04aQRIKMjAyNi0xMS0yOCIfCgNTR04SCjIwMjYtMTEtMjgaA1RQRSoCVk4yAzU3MCgAagcIARIDU0dOcgcIARIDVFBFQAFIAXABmAEB&tfu=EgIIAQ",
+      "found_at": "2026-11-01T17:56:11.318463+00:00",
+      "expires_at": null,
+      "source_search_date": "2026-11-01",
+      "airport_confirmed": true,
+      "country_code": "VN",
+      "destination_label": "胡志明市",
+      "days": 7,
+      "destination_group": "VN",
+      "destination_city": "SGN",
+      "search_airports": [
+        "SGN"
+      ],
+      "candidate_kind": "cache",
+      "verification": {
+        "provider": "serpapi-google-flights",
+        "checked_at": "2026-11-01T17:56:11.318463+00:00",
+        "search_id": "6ae77d2615e3534c5d034ccf",
+        "source_at": "2026-11-01T17:55:50+00:00",
+        "seller": "ly.com",
+        "fare_name": "票種名稱未提供",
+        "currency": "TWD",
+        "adults": 1,
+        "itinerary": [
+          {
+            "departure": "TPE",
+            "arrival": "SGN",
+            "departure_time": "2026-11-22 07:45",
+            "arrival_time": "2026-11-22 10:25",
+            "flight_number": "VN 571",
+            "airline": "Vietnam Airlines"
+          },
+          {
+            "departure": "SGN",
+            "arrival": "TPE",
+            "departure_time": "2026-11-28 16:45",
+            "arrival_time": "2026-11-28 21:10",
+            "flight_number": "VN 570",
+            "airline": "Vietnam Airlines"
+          }
+        ],
+        "outbound_baggage": "1st checked bag free",
+        "return_baggage": "1st checked bag free",
+        "bag_scope": "together",
+        "policy": [
+          "1 free carry-on",
+          "1st checked bag free"
+        ],
+        "seller_checkout_checked": false
+      }
+    }
+  ],
   "watchlist": {
     "TPE|HKG|2026-12-03|2026-12-07": {
       "price": 9172,
@@ -96,6 +171,14 @@
         "CI 731",
         "CI 732"
       ]
+    },
+    "TPE|SGN|2026-11-22|2026-11-28": {
+      "price": 8179,
+      "at": "2026-11-01T17:55:37.358210+00:00",
+      "flights": [
+        "VN 571",
+        "VN 570"
+      ]
     }
   },
   "rotation": {
@@ -104,7 +187,7 @@
       "KR": 2,
       "MY": 2,
       "TH": 2,
-      "VN": 1,
+      "VN": 2,
       "OTHER": 1
     },
     "cities": {
@@ -117,7 +200,8 @@
       "OKA": 1,
       "PUS": 1,
       "PEN": 1,
-      "CNX": 1
+      "CNX": 1,
+      "SGN": 1
     },
     "routes": {
       "TPE|TYO": 1,
@@ -129,17 +213,18 @@
       "RMQ|OKA": 1,
       "RMQ|PUS": 1,
       "TPE|PEN": 1,
-      "RMQ|CNX": 1
+      "RMQ|CNX": 1,
+      "TPE|SGN": 1
     },
     "origins": {
-      "TPE": 5,
+      "TPE": 6,
       "RMQ": 5
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 94,
+      "cache_candidates": 62,
       "cities": [
         "AOJ",
         "FSZ",
@@ -165,7 +250,7 @@
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 10,
+      "cache_candidates": 4,
       "cities": [
         "CJU",
         "PUS",
@@ -178,7 +263,7 @@
     },
     "MY": {
       "name": "馬來西亞",
-      "cache_candidates": 3,
+      "cache_candidates": 1,
       "cities": [
         "BKI",
         "KUL",
@@ -197,12 +282,12 @@
         "HKT"
       ],
       "planned_routes": 6,
-      "attempted": 1,
+      "attempted": 0,
       "verified": 0
     },
     "VN": {
       "name": "越南",
-      "cache_candidates": 9,
+      "cache_candidates": 11,
       "cities": [
         "CXR",
         "DAD",
@@ -211,17 +296,14 @@
         "SGN"
       ],
       "planned_routes": 10,
-      "attempted": 0,
-      "verified": 0
+      "attempted": 1,
+      "verified": 1
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 47,
+      "cache_candidates": 38,
       "cities": [
         "AKL",
-        "AMS",
-        "BJS",
-        "BWN",
         "CEB",
         "CRK",
         "DPS",
@@ -230,27 +312,27 @@
         "MNL",
         "NYC",
         "ROR",
-        "SFO",
         "SHA",
+        "SYD",
         "SZX"
       ],
-      "planned_routes": 17,
+      "planned_routes": 14,
       "attempted": 0,
       "verified": 0
     }
   },
-  "unverified_candidates": 234,
+  "unverified_candidates": 186,
   "records": [
     {
-      "candidate": "RMQ|CNX|2026-12-16|2026-12-21",
-      "at": "2026-11-01T09:15:29.982464+00:00",
-      "status": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
-      "status_text": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
-      "group": "TH",
-      "city": "CNX",
-      "city_name": "清邁",
-      "origin": "RMQ",
-      "kind": "probe"
+      "candidate": "TPE|SGN|2026-11-22|2026-11-28",
+      "at": "2026-11-01T17:55:37.358210+00:00",
+      "status": "verified",
+      "status_text": "已核對含雙向托運",
+      "group": "VN",
+      "city": "SGN",
+      "city_name": "胡志明市",
+      "origin": "TPE",
+      "kind": "cache"
     }
   ],
   "skip_reason": "",
