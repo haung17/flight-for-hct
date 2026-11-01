@@ -1,218 +1,26 @@
 {
-  "at": "2026-11-01T01:15+08:00",
-  "mode": "daily",
-  "fares": 1,
-  "selected": 1,
-  "sent": 1,
+  "at": "2026-11-01T14:09+08:00",
+  "mode": "alert",
+  "fares": 0,
+  "selected": 0,
+  "sent": 0,
   "errors": [],
   "fetch": {
     "requests": 12,
     "successful_queries": 12,
     "failed_queries": 0,
-    "rejected": 377,
+    "rejected": 328,
     "truncated": 0
   },
   "verification": {
-    "at": "2026-10-31T17:15:09.357962+00:00",
-    "visits": {
-      "TPE|HKG|2026-12-03|2026-12-07": {
-        "at": "2026-10-23T07:30:11.394091+00:00",
-        "count": 1
-      },
-      "TPE|NRT|2026-11-03|2026-11-07": {
-        "at": "2026-10-27T12:07:43.690163+00:00",
-        "day": "2026-10-27",
-        "count": 1
-      },
-      "RMQ|ICN|2026-12-12|2026-12-17": {
-        "at": "2026-10-28T08:30:46.110449+00:00",
-        "day": "2026-10-28",
-        "count": 1
-      },
-      "TPE|KUL|2026-12-13|2026-12-18": {
-        "at": "2026-10-28T18:20:44.400139+00:00",
-        "day": "2026-10-29",
-        "count": 1
-      },
-      "RMQ|BKK|2026-12-13|2026-12-18": {
-        "at": "2026-10-29T08:28:37.329112+00:00",
-        "day": "2026-10-29",
-        "count": 1
-      },
-      "TPE|HAN|2026-11-09|2026-11-16": {
-        "at": "2026-10-29T18:27:50.079812+00:00",
-        "day": "2026-10-30",
-        "count": 1
-      },
-      "TPE|AKL|2027-03-29|2027-04-10": {
-        "at": "2026-10-30T08:39:06.545840+00:00",
-        "day": "2026-10-30",
-        "count": 1
-      },
-      "RMQ|OKA|2026-11-30|2026-12-03": {
-        "at": "2026-10-30T17:59:43.991112+00:00",
-        "day": "2026-10-31",
-        "count": 1
-      },
-      "RMQ|PUS|2026-12-15|2026-12-20": {
-        "at": "2026-10-31T08:25:04.142151+00:00",
-        "day": "2026-10-31",
-        "count": 1
-      },
-      "TPE|PEN|2026-12-16|2026-12-21": {
-        "at": "2026-10-31T17:14:46.132076+00:00",
-        "day": "2026-11-01",
-        "count": 1
-      }
-    },
-    "candidate_count": 180,
-    "cache_candidates": 114,
-    "attempted": 1,
-    "verified": 1,
-    "queries": 3,
-    "remaining_run_budget": 0,
-    "failed": 0,
-    "quotes": [
-      {
-        "origin": "TPE",
-        "origin_airport": "TPE",
-        "dest": "PEN",
-        "dest_airport": "PEN",
-        "region": "東南亞",
-        "depart": "2026-12-16",
-        "return": "2026-12-21",
-        "days": 6,
-        "price": 22490,
-        "airline": "CI",
-        "flight": "CI 731 / CI 732",
-        "transfers": 0,
-        "return_transfers": 0,
-        "cabin": "economy",
-        "currency": "twd",
-        "market": "tw",
-        "airport_confirmed": true,
-        "found_at": "2026-10-31T17:15:09.357205+00:00",
-        "source_search_date": null,
-        "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAhpBEgoyMDI2LTEyLTE2Ih8KA1RQRRIKMjAyNi0xMi0xNhoDUEVOKgJDSTIDNzMxKABqBwgBEgNUUEVyBwgBEgNQRU4aQRIKMjAyNi0xMi0yMSIfCgNQRU4SCjIwMjYtMTItMjEaA1RQRSoCQ0kyAzczMigAagcIARIDUEVOcgcIARIDVFBFQAFIAXABmAEB&tfu=EgIIAQ",
-        "candidate_kind": "probe",
-        "destination_group": "MY",
-        "destination_city": "PEN",
-        "destination_label": "檳城",
-        "search_airports": [
-          "PEN"
-        ],
-        "verification": {
-          "provider": "serpapi-google-flights",
-          "checked_at": "2026-10-31T17:15:09.357205+00:00",
-          "search_id": "6ae6220b6f082bf9f05e1f17",
-          "source_at": "2026-10-31T17:14:51+00:00",
-          "seller": "China Airlines",
-          "fare_name": "票種名稱未提供",
-          "currency": "TWD",
-          "adults": 1,
-          "itinerary": [
-            {
-              "departure": "TPE",
-              "arrival": "PEN",
-              "departure_time": "2026-12-16 09:30",
-              "arrival_time": "2026-12-16 14:20",
-              "flight_number": "CI 731",
-              "airline": "China Airlines"
-            },
-            {
-              "departure": "PEN",
-              "arrival": "TPE",
-              "departure_time": "2026-12-21 15:20",
-              "arrival_time": "2026-12-21 19:55",
-              "flight_number": "CI 732",
-              "airline": "China Airlines"
-            }
-          ],
-          "outbound_baggage": "2 free checked bags",
-          "return_baggage": "2 free checked bags",
-          "bag_scope": "together",
-          "policy": [
-            "1 free carry-on",
-            "2 free checked bags"
-          ],
-          "seller_checkout_checked": false
-        }
-      }
-    ],
-    "watchlist": {
-      "TPE|HKG|2026-12-03|2026-12-07": {
-        "price": 9172,
-        "at": "2026-10-23T07:30:21.483394+00:00",
-        "flights": [
-          "UO 111",
-          "UO 114"
-        ]
-      },
-      "RMQ|ICN|2026-12-12|2026-12-17": {
-        "price": 7678,
-        "at": "2026-10-28T08:30:46.110449+00:00",
-        "flights": [
-          "LJ 188",
-          "LJ 185"
-        ]
-      },
-      "RMQ|PUS|2026-12-15|2026-12-20": {
-        "price": 12405,
-        "at": "2026-10-31T08:25:04.142151+00:00",
-        "flights": [
-          "LJ 586",
-          "JX 311"
-        ]
-      },
-      "TPE|PEN|2026-12-16|2026-12-21": {
-        "price": 22490,
-        "at": "2026-10-31T17:14:46.132076+00:00",
-        "flights": [
-          "CI 731",
-          "CI 732"
-        ]
-      }
-    },
-    "rotation": {
-      "groups": {
-        "JP": 2,
-        "KR": 2,
-        "MY": 2,
-        "TH": 1,
-        "VN": 1,
-        "OTHER": 1
-      },
-      "cities": {
-        "TYO": 1,
-        "SEL": 1,
-        "KUL": 1,
-        "BKK": 1,
-        "HAN": 1,
-        "AKL": 1,
-        "OKA": 1,
-        "PUS": 1,
-        "PEN": 1
-      },
-      "routes": {
-        "TPE|TYO": 1,
-        "RMQ|SEL": 1,
-        "TPE|KUL": 1,
-        "RMQ|BKK": 1,
-        "TPE|HAN": 1,
-        "TPE|AKL": 1,
-        "RMQ|OKA": 1,
-        "RMQ|PUS": 1,
-        "TPE|PEN": 1
-      },
-      "origins": {
-        "TPE": 5,
-        "RMQ": 4
-      }
-    },
+    "candidate_count": 150,
+    "attempted": 0,
+    "verified": 0,
+    "queries": 0,
     "groups": {
       "JP": {
         "name": "日本",
-        "cache_candidates": 58,
+        "cache_candidates": 83,
         "cities": [
           "AOJ",
           "FSZ",
@@ -238,7 +46,7 @@
       },
       "KR": {
         "name": "韓國",
-        "cache_candidates": 8,
+        "cache_candidates": 9,
         "cities": [
           "CJU",
           "PUS",
@@ -258,8 +66,8 @@
           "PEN"
         ],
         "planned_routes": 6,
-        "attempted": 1,
-        "verified": 1
+        "attempted": 0,
+        "verified": 0
       },
       "TH": {
         "name": "泰國",
@@ -275,7 +83,7 @@
       },
       "VN": {
         "name": "越南",
-        "cache_candidates": 5,
+        "cache_candidates": 8,
         "cities": [
           "CXR",
           "DAD",
@@ -289,7 +97,7 @@
       },
       "OTHER": {
         "name": "其他國際",
-        "cache_candidates": 36,
+        "cache_candidates": 43,
         "cities": [
           "AKL",
           "AMS",
@@ -299,48 +107,31 @@
           "HKG",
           "MFM",
           "MNL",
+          "NYC",
           "ROR",
           "SFO",
-          "SHA"
+          "SHA",
+          "SZX"
         ],
-        "planned_routes": 13,
+        "planned_routes": 15,
         "attempted": 0,
         "verified": 0
       }
     },
-    "unverified_candidates": 179,
-    "records": [
-      {
-        "candidate": "TPE|PEN|2026-12-16|2026-12-21",
-        "at": "2026-10-31T17:14:46.132076+00:00",
-        "status": "verified",
-        "status_text": "已核對含雙向托運",
-        "group": "MY",
-        "city": "PEN",
-        "city_name": "檳城",
-        "origin": "TPE",
-        "kind": "probe"
-      }
-    ],
-    "skip_reason": "",
-    "coverage": "六群組與各城市輪替；搜尋計畫沒有票價，未核對不推票"
+    "skip_reason": "保留免費額度，此時段只蒐集候選；10／20 點時段才做含托運驗證"
   },
-  "status": "sent",
-  "scheduled_for": "2026-10-31T20:17+08:00",
-  "slot": "2026-10-31|20",
-  "discord_acknowledged": true,
-  "review_cities": 27,
-  "review_options": 54,
-  "review_selected": 27,
-  "review_sent": 27,
-  "history_routes": 51,
+  "status": "no-new-alerts",
+  "scheduled_for": "2026-11-01T08:17+08:00",
+  "slot": "2026-11-01|8",
+  "discord_acknowledged": false,
+  "review_cities": 30,
+  "review_options": 62,
+  "review_selected": 0,
+  "review_sent": 0,
+  "history_routes": 52,
   "history_new_lows": 1,
-  "dashboard_sent": true,
-  "run_id": "41223564177",
+  "dashboard_sent": false,
+  "run_id": "41279638896",
   "run_attempt": "1",
-  "event": "schedule",
-  "dashboard_receipt": {
-    "message_id": "1566138482152308788",
-    "filename": "flight-prices.html"
-  }
+  "event": "schedule"
 }
