@@ -1,26 +1,214 @@
 {
-  "at": "2026-11-04T14:26+08:00",
-  "mode": "alert",
+  "at": "2026-11-04T17:11+08:00",
+  "mode": "daily",
   "fares": 0,
   "selected": 0,
   "sent": 0,
-  "errors": [],
+  "errors": [
+    "1 組即時查核失敗，詳見 verification_audit.json"
+  ],
   "fetch": {
     "requests": 14,
     "successful_queries": 14,
     "failed_queries": 0,
-    "rejected": 306,
+    "rejected": 284,
     "truncated": 0
   },
   "verification": {
-    "candidate_count": 193,
-    "attempted": 0,
+    "at": "2026-11-04T09:11:03.222559+00:00",
+    "visits": {
+      "TPE|HKG|2026-12-03|2026-12-07": {
+        "at": "2026-10-23T07:30:11.394091+00:00",
+        "count": 1
+      },
+      "RMQ|ICN|2026-12-12|2026-12-17": {
+        "at": "2026-10-28T08:30:46.110449+00:00",
+        "day": "2026-10-28",
+        "count": 1
+      },
+      "TPE|KUL|2026-12-13|2026-12-18": {
+        "at": "2026-10-28T18:20:44.400139+00:00",
+        "day": "2026-10-29",
+        "count": 1
+      },
+      "RMQ|BKK|2026-12-13|2026-12-18": {
+        "at": "2026-10-29T08:28:37.329112+00:00",
+        "day": "2026-10-29",
+        "count": 1
+      },
+      "TPE|HAN|2026-11-09|2026-11-16": {
+        "at": "2026-10-29T18:27:50.079812+00:00",
+        "day": "2026-10-30",
+        "count": 1
+      },
+      "TPE|AKL|2027-03-29|2027-04-10": {
+        "at": "2026-10-30T08:39:06.545840+00:00",
+        "day": "2026-10-30",
+        "count": 1
+      },
+      "RMQ|OKA|2026-11-30|2026-12-03": {
+        "at": "2026-10-30T17:59:43.991112+00:00",
+        "day": "2026-10-31",
+        "count": 1
+      },
+      "RMQ|PUS|2026-12-15|2026-12-20": {
+        "at": "2026-10-31T08:25:04.142151+00:00",
+        "day": "2026-10-31",
+        "count": 1
+      },
+      "TPE|PEN|2026-12-16|2026-12-21": {
+        "at": "2026-10-31T17:14:46.132076+00:00",
+        "day": "2026-11-01",
+        "count": 1
+      },
+      "RMQ|CNX|2026-12-16|2026-12-21": {
+        "at": "2026-11-01T09:15:29.982464+00:00",
+        "day": "2026-11-01",
+        "count": 1
+      },
+      "TPE|SGN|2026-11-22|2026-11-28": {
+        "at": "2026-11-01T17:55:37.358210+00:00",
+        "day": "2026-11-02",
+        "count": 1
+      },
+      "TPE|CAN|2026-11-12|2026-11-15": {
+        "at": "2026-11-02T09:29:54.250040+00:00",
+        "day": "2026-11-02",
+        "count": 1
+      },
+      "RMQ|CTS|2026-12-18|2026-12-23": {
+        "at": "2026-11-02T21:41:48.609230+00:00",
+        "day": "2026-11-03",
+        "count": 1
+      },
+      "RMQ|CJU|2026-12-18|2026-12-23": {
+        "at": "2026-11-03T09:32:13.754949+00:00",
+        "day": "2026-11-03",
+        "count": 1
+      },
+      "TPE|BKI|2026-12-19|2026-12-24": {
+        "at": "2026-11-03T19:28:49.981883+00:00",
+        "day": "2026-11-04",
+        "count": 1
+      },
+      "RMQ|HKT|2026-12-19|2026-12-24": {
+        "at": "2026-11-04T09:10:56.427758+00:00",
+        "day": "2026-11-04",
+        "count": 1
+      }
+    },
+    "candidate_count": 270,
+    "cache_candidates": 202,
+    "attempted": 1,
     "verified": 0,
-    "queries": 0,
+    "queries": 1,
+    "remaining_run_budget": 2,
+    "failed": 1,
+    "quotes": [],
+    "watchlist": {
+      "TPE|HKG|2026-12-03|2026-12-07": {
+        "price": 9172,
+        "at": "2026-10-23T07:30:21.483394+00:00",
+        "flights": [
+          "UO 111",
+          "UO 114"
+        ]
+      },
+      "RMQ|ICN|2026-12-12|2026-12-17": {
+        "price": 7678,
+        "at": "2026-10-28T08:30:46.110449+00:00",
+        "flights": [
+          "LJ 188",
+          "LJ 185"
+        ]
+      },
+      "RMQ|PUS|2026-12-15|2026-12-20": {
+        "price": 12405,
+        "at": "2026-10-31T08:25:04.142151+00:00",
+        "flights": [
+          "LJ 586",
+          "JX 311"
+        ]
+      },
+      "TPE|PEN|2026-12-16|2026-12-21": {
+        "price": 22490,
+        "at": "2026-10-31T17:14:46.132076+00:00",
+        "flights": [
+          "CI 731",
+          "CI 732"
+        ]
+      },
+      "TPE|SGN|2026-11-22|2026-11-28": {
+        "price": 8179,
+        "at": "2026-11-01T17:55:37.358210+00:00",
+        "flights": [
+          "VN 571",
+          "VN 570"
+        ]
+      },
+      "TPE|CAN|2026-11-12|2026-11-15": {
+        "price": 19240,
+        "at": "2026-11-02T09:29:54.250040+00:00",
+        "flights": [
+          "CZ 3098",
+          "CZ 3097"
+        ]
+      }
+    },
+    "rotation": {
+      "groups": {
+        "JP": 3,
+        "KR": 3,
+        "MY": 3,
+        "TH": 3,
+        "VN": 2,
+        "OTHER": 2
+      },
+      "cities": {
+        "TYO": 1,
+        "SEL": 1,
+        "KUL": 1,
+        "BKK": 1,
+        "HAN": 1,
+        "AKL": 1,
+        "OKA": 1,
+        "PUS": 1,
+        "PEN": 1,
+        "CNX": 1,
+        "SGN": 1,
+        "CAN": 1,
+        "SPK": 1,
+        "CJU": 1,
+        "BKI": 1,
+        "HKT": 1
+      },
+      "routes": {
+        "TPE|TYO": 1,
+        "RMQ|SEL": 1,
+        "TPE|KUL": 1,
+        "RMQ|BKK": 1,
+        "TPE|HAN": 1,
+        "TPE|AKL": 1,
+        "RMQ|OKA": 1,
+        "RMQ|PUS": 1,
+        "TPE|PEN": 1,
+        "RMQ|CNX": 1,
+        "TPE|SGN": 1,
+        "TPE|CAN": 1,
+        "RMQ|SPK": 1,
+        "RMQ|CJU": 1,
+        "TPE|BKI": 1,
+        "RMQ|HKT": 1
+      },
+      "origins": {
+        "TPE": 8,
+        "RMQ": 8
+      }
+    },
     "groups": {
       "JP": {
         "name": "日本",
-        "cache_candidates": 103,
+        "cache_candidates": 108,
         "cities": [
           "AOJ",
           "FSZ",
@@ -84,7 +272,7 @@
           "HKT"
         ],
         "planned_routes": 6,
-        "attempted": 0,
+        "attempted": 1,
         "verified": 0
       },
       "VN": {
@@ -103,13 +291,14 @@
       },
       "OTHER": {
         "name": "其他國際",
-        "cache_candidates": 50,
+        "cache_candidates": 54,
         "cities": [
           "AKL",
           "AMS",
           "BNE",
           "CAN",
           "CEB",
+          "CRK",
           "DPS",
           "FRA",
           "HKG",
@@ -128,25 +317,44 @@
           "VIE",
           "YVR"
         ],
-        "planned_routes": 22,
+        "planned_routes": 23,
         "attempted": 0,
         "verified": 0
       }
     },
-    "skip_reason": "保留免費額度，此時段只蒐集候選；10／20 點時段才做含托運驗證"
+    "unverified_candidates": 270,
+    "records": [
+      {
+        "candidate": "RMQ|HKT|2026-12-19|2026-12-24",
+        "at": "2026-11-04T09:10:56.427758+00:00",
+        "status": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
+        "status_text": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
+        "group": "TH",
+        "city": "HKT",
+        "city_name": "普吉島",
+        "origin": "RMQ",
+        "kind": "probe"
+      }
+    ],
+    "skip_reason": "",
+    "coverage": "六群組與各城市輪替；搜尋計畫沒有票價，未核對不推票"
   },
-  "status": "no-new-alerts",
-  "scheduled_for": "2026-11-04T08:17+08:00",
-  "slot": "2026-11-04|8",
-  "discord_acknowledged": false,
-  "review_cities": 48,
-  "review_options": 90,
-  "review_selected": 0,
-  "review_sent": 0,
+  "status": "partial",
+  "scheduled_for": "2026-11-04T10:17+08:00",
+  "slot": "2026-11-04|10",
+  "discord_acknowledged": true,
+  "review_cities": 49,
+  "review_options": 93,
+  "review_selected": 49,
+  "review_sent": 49,
   "history_routes": 69,
-  "history_new_lows": 9,
-  "dashboard_sent": false,
-  "run_id": "41785547980",
+  "history_new_lows": 11,
+  "dashboard_sent": true,
+  "run_id": "41805307969",
   "run_attempt": "1",
-  "event": "schedule"
+  "event": "schedule",
+  "dashboard_receipt": {
+    "message_id": "1567466210637905970",
+    "filename": "flight-prices.html"
+  }
 }

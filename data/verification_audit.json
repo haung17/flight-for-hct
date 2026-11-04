@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-03T19:29:02.143841+00:00",
+  "at": "2026-11-04T09:11:03.222559+00:00",
   "visits": {
     "TPE|HKG|2026-12-03|2026-12-07": {
       "at": "2026-10-23T07:30:11.394091+00:00",
@@ -74,15 +74,20 @@
       "at": "2026-11-03T19:28:49.981883+00:00",
       "day": "2026-11-04",
       "count": 1
+    },
+    "RMQ|HKT|2026-12-19|2026-12-24": {
+      "at": "2026-11-04T09:10:56.427758+00:00",
+      "day": "2026-11-04",
+      "count": 1
     }
   },
-  "candidate_count": 205,
-  "cache_candidates": 137,
+  "candidate_count": 270,
+  "cache_candidates": 202,
   "attempted": 1,
   "verified": 0,
-  "queries": 3,
-  "remaining_run_budget": 0,
-  "failed": 0,
+  "queries": 1,
+  "remaining_run_budget": 2,
+  "failed": 1,
   "quotes": [],
   "watchlist": {
     "TPE|HKG|2026-12-03|2026-12-07": {
@@ -139,7 +144,7 @@
       "JP": 3,
       "KR": 3,
       "MY": 3,
-      "TH": 2,
+      "TH": 3,
       "VN": 2,
       "OTHER": 2
     },
@@ -158,7 +163,8 @@
       "CAN": 1,
       "SPK": 1,
       "CJU": 1,
-      "BKI": 1
+      "BKI": 1,
+      "HKT": 1
     },
     "routes": {
       "TPE|TYO": 1,
@@ -175,25 +181,30 @@
       "TPE|CAN": 1,
       "RMQ|SPK": 1,
       "RMQ|CJU": 1,
-      "TPE|BKI": 1
+      "TPE|BKI": 1,
+      "RMQ|HKT": 1
     },
     "origins": {
       "TPE": 8,
-      "RMQ": 7
+      "RMQ": 8
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 71,
+      "cache_candidates": 108,
       "cities": [
         "AOJ",
         "FSZ",
         "FUK",
         "HIJ",
         "HKD",
+        "HSG",
         "IBR",
+        "ISG",
+        "KCZ",
         "KIJ",
+        "KMI",
         "KMJ",
         "KOJ",
         "NGO",
@@ -203,15 +214,17 @@
         "SDJ",
         "SPK",
         "TAK",
-        "TYO"
+        "TOY",
+        "TYO",
+        "YGJ"
       ],
-      "planned_routes": 34,
+      "planned_routes": 40,
       "attempted": 0,
       "verified": 0
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 12,
+      "cache_candidates": 16,
       "cities": [
         "CJU",
         "PUS",
@@ -224,31 +237,31 @@
     },
     "MY": {
       "name": "馬來西亞",
-      "cache_candidates": 2,
+      "cache_candidates": 3,
       "cities": [
         "BKI",
         "KUL",
         "PEN"
       ],
       "planned_routes": 6,
-      "attempted": 1,
+      "attempted": 0,
       "verified": 0
     },
     "TH": {
       "name": "泰國",
-      "cache_candidates": 6,
+      "cache_candidates": 8,
       "cities": [
         "BKK",
         "CNX",
         "HKT"
       ],
       "planned_routes": 6,
-      "attempted": 0,
+      "attempted": 1,
       "verified": 0
     },
     "VN": {
       "name": "越南",
-      "cache_candidates": 10,
+      "cache_candidates": 13,
       "cities": [
         "CXR",
         "DAD",
@@ -262,41 +275,48 @@
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 36,
+      "cache_candidates": 54,
       "cities": [
         "AKL",
+        "AMS",
+        "BNE",
         "CAN",
         "CEB",
+        "CRK",
         "DPS",
         "FRA",
         "HKG",
-        "LAX",
+        "IST",
         "MFM",
         "MNL",
         "NYC",
+        "ONT",
+        "PAR",
         "ROR",
         "SFO",
         "SHA",
         "SIN",
+        "SYD",
         "SZX",
+        "VIE",
         "YVR"
       ],
-      "planned_routes": 16,
+      "planned_routes": 23,
       "attempted": 0,
       "verified": 0
     }
   },
-  "unverified_candidates": 205,
+  "unverified_candidates": 270,
   "records": [
     {
-      "candidate": "TPE|BKI|2026-12-19|2026-12-24",
-      "at": "2026-11-03T19:28:49.981883+00:00",
-      "status": "no-option-with-included-checked-bag",
-      "status_text": "未找到明確含雙向托運的訂票選項",
-      "group": "MY",
-      "city": "BKI",
-      "city_name": "亞庇",
-      "origin": "TPE",
+      "candidate": "RMQ|HKT|2026-12-19|2026-12-24",
+      "at": "2026-11-04T09:10:56.427758+00:00",
+      "status": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
+      "status_text": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
+      "group": "TH",
+      "city": "HKT",
+      "city_name": "普吉島",
+      "origin": "RMQ",
       "kind": "probe"
     }
   ],
