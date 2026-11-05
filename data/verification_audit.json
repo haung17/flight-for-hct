@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-04T19:43:51.327705+00:00",
+  "at": "2026-11-05T09:29:31.814019+00:00",
   "visits": {
     "TPE|HKG|2026-12-03|2026-12-07": {
       "at": "2026-10-23T07:30:11.394091+00:00",
@@ -84,82 +84,21 @@
       "at": "2026-11-04T19:43:25.043245+00:00",
       "day": "2026-11-05",
       "count": 1
+    },
+    "TPE|AMS|2026-12-05|2026-12-14": {
+      "at": "2026-11-05T09:29:04.979981+00:00",
+      "day": "2026-11-05",
+      "count": 1
     }
   },
-  "candidate_count": 232,
-  "cache_candidates": 165,
+  "candidate_count": 290,
+  "cache_candidates": 222,
   "attempted": 1,
-  "verified": 1,
+  "verified": 0,
   "queries": 3,
   "remaining_run_budget": 0,
   "failed": 0,
-  "quotes": [
-    {
-      "origin": "TPE",
-      "origin_airport": "TPE",
-      "dest": "DAD",
-      "dest_airport": "DAD",
-      "region": "東南亞",
-      "depart": "2026-12-20",
-      "return": "2026-12-25",
-      "days": 6,
-      "price": 12752,
-      "airline": "BR",
-      "flight": "BR 383 / BR 384",
-      "transfers": 0,
-      "return_transfers": 0,
-      "cabin": "economy",
-      "currency": "twd",
-      "market": "tw",
-      "airport_confirmed": true,
-      "found_at": "2026-11-04T19:43:51.326425+00:00",
-      "source_search_date": null,
-      "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAhpBEgoyMDI2LTEyLTIwIh8KA1RQRRIKMjAyNi0xMi0yMBoDREFEKgJCUjIDMzgzKABqBwgBEgNUUEVyBwgBEgNEQUQaQRIKMjAyNi0xMi0yNSIfCgNEQUQSCjIwMjYtMTItMjUaA1RQRSoCQlIyAzM4NCgAagcIARIDREFEcgcIARIDVFBFQAFIAXABmAEB&tfu=EgIIAQ",
-      "candidate_kind": "probe",
-      "destination_group": "VN",
-      "destination_city": "DAD",
-      "destination_label": "峴港",
-      "search_airports": [
-        "DAD"
-      ],
-      "verification": {
-        "provider": "serpapi-google-flights",
-        "checked_at": "2026-11-04T19:43:51.326425+00:00",
-        "search_id": "6aeb8ae6e65cad4384ea7490",
-        "source_at": "2026-11-04T19:43:34+00:00",
-        "seller": "ly.com",
-        "fare_name": "票種名稱未提供",
-        "currency": "TWD",
-        "adults": 1,
-        "itinerary": [
-          {
-            "departure": "TPE",
-            "arrival": "DAD",
-            "departure_time": "2026-12-20 09:45",
-            "arrival_time": "2026-12-20 11:40",
-            "flight_number": "BR 383",
-            "airline": "EVA Air"
-          },
-          {
-            "departure": "DAD",
-            "arrival": "TPE",
-            "departure_time": "2026-12-25 13:00",
-            "arrival_time": "2026-12-25 16:50",
-            "flight_number": "BR 384",
-            "airline": "EVA Air"
-          }
-        ],
-        "outbound_baggage": "1st checked bag free",
-        "return_baggage": "1st checked bag free",
-        "bag_scope": "together",
-        "policy": [
-          "1 free carry-on",
-          "1st checked bag free"
-        ],
-        "seller_checkout_checked": false
-      }
-    }
-  ],
+  "quotes": [],
   "watchlist": {
     "TPE|HKG|2026-12-03|2026-12-07": {
       "price": 9172,
@@ -225,7 +164,7 @@
       "MY": 3,
       "TH": 3,
       "VN": 3,
-      "OTHER": 2
+      "OTHER": 3
     },
     "cities": {
       "TYO": 1,
@@ -244,7 +183,8 @@
       "CJU": 1,
       "BKI": 1,
       "HKT": 1,
-      "DAD": 1
+      "DAD": 1,
+      "AMS": 1
     },
     "routes": {
       "TPE|TYO": 1,
@@ -263,23 +203,25 @@
       "RMQ|CJU": 1,
       "TPE|BKI": 1,
       "RMQ|HKT": 1,
-      "TPE|DAD": 1
+      "TPE|DAD": 1,
+      "TPE|AMS": 1
     },
     "origins": {
-      "TPE": 9,
+      "TPE": 10,
       "RMQ": 8
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 75,
+      "cache_candidates": 119,
       "cities": [
         "AOJ",
         "FSZ",
         "FUK",
         "HIJ",
         "HKD",
+        "HNA",
         "HSG",
         "IBR",
         "ISG",
@@ -299,13 +241,13 @@
         "TYO",
         "YGJ"
       ],
-      "planned_routes": 40,
+      "planned_routes": 41,
       "attempted": 0,
       "verified": 0
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 15,
+      "cache_candidates": 19,
       "cities": [
         "CJU",
         "PUS",
@@ -351,16 +293,17 @@
         "SGN"
       ],
       "planned_routes": 10,
-      "attempted": 1,
-      "verified": 1
+      "attempted": 0,
+      "verified": 0
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 55,
+      "cache_candidates": 64,
       "cities": [
         "AKL",
         "AMS",
         "BNE",
+        "BWN",
         "CEB",
         "CRK",
         "DPS",
@@ -381,23 +324,23 @@
         "VIE",
         "YVR"
       ],
-      "planned_routes": 23,
-      "attempted": 0,
+      "planned_routes": 24,
+      "attempted": 1,
       "verified": 0
     }
   },
-  "unverified_candidates": 231,
+  "unverified_candidates": 290,
   "records": [
     {
-      "candidate": "TPE|DAD|2026-12-20|2026-12-25",
-      "at": "2026-11-04T19:43:25.043245+00:00",
-      "status": "verified",
-      "status_text": "已核對含雙向托運",
-      "group": "VN",
-      "city": "DAD",
-      "city_name": "峴港",
+      "candidate": "TPE|AMS|2026-12-05|2026-12-14",
+      "at": "2026-11-05T09:29:04.979981+00:00",
+      "status": "no-option-with-included-checked-bag",
+      "status_text": "未找到明確含雙向托運的訂票選項",
+      "group": "OTHER",
+      "city": "AMS",
+      "city_name": "阿姆斯特丹",
       "origin": "TPE",
-      "kind": "probe"
+      "kind": "cache"
     }
   ],
   "skip_reason": "",
