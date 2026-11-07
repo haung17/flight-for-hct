@@ -2,9 +2,9 @@
 
 
 
-擷取時間：2026-11-07T16:47+08:00
+擷取時間：2026-11-07T19:07+08:00
 
-有效快取候選 233 筆；47 個城市；96 組日期。
+有效快取候選 235 筆；47 個城市；96 組日期。
 
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
@@ -23,7 +23,7 @@
 | TPE → 濟州島 | NT$4,450 | NT$4,299 | +151 | 高於歷史最低 | 2026-12-15 ～ 2026-12-19 |
 | TPE → 沖繩那霸 | NT$4,647 | NT$4,492 | +155 | 高於歷史最低 | 2026-11-16 ～ 2026-11-18 |
 | TPE → 馬尼拉 | NT$4,798 | NT$4,418 | +380 | 高於歷史最低 | 2027-04-30 ～ 2027-05-10 |
-| TPE → Ishigaki | NT$4,881 | NT$5,191 | -310 | 創觀測新低 | 2026-11-20 ～ 2026-11-27 |
+| TPE → Ishigaki | NT$4,881 | NT$4,881 | +0 | 持平歷史最低 | 2026-11-20 ～ 2026-11-27 |
 | TPE → 峴港 | NT$5,320 | NT$5,310 | +10 | 高於歷史最低 | 2026-11-19 ～ 2026-11-26 |
 | TPE → Shanghai | NT$5,387 | NT$5,377 | +10 | 高於歷史最低 | 2026-12-11 ～ 2026-12-13 |
 | TPE → 富國島 | NT$5,442 | NT$5,287 | +155 | 高於歷史最低 | 2026-12-08 ～ 2026-12-17 |
@@ -123,19 +123,19 @@
 來源標示雙向直飛；快取觀測時間：2026-11-07
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+OKA+round+trip+2026-11-16+return+2026-11-18+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/oka/261116/261118/?adults=1&cabinclass=economy&preferdirects=true)
 
-**2. 單人經濟艙來回參考 NT$5,353**
+**2. 單人經濟艙來回參考 NT$5,015**
+台北桃園 TPE ⇄ OKA
+去程起飛：2026-11-18 18:20 UTC+0800；回程起飛：2026-11-25 13:35 UTC+0900
+來源航空：樂桃｜去程班號：MM 930｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-11-07
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+OKA+round+trip+2026-11-18+return+2026-11-25+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/oka/261118/261125/?adults=1&cabinclass=economy&preferdirects=true)
+
+**3. 單人經濟艙來回參考 NT$5,353**
 台北桃園 TPE ⇄ OKA
 去程起飛：2027-01-09 18:20 UTC+0800；回程起飛：2027-01-14 09:45 UTC+0900
 來源航空：台灣虎航｜去程班號：IT 232｜回程班號未提供
 來源標示雙向直飛；快取觀測時間：2026-11-05
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+OKA+round+trip+2027-01-09+return+2027-01-14+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/oka/270109/270114/?adults=1&cabinclass=economy&preferdirects=true)
-
-**3. 單人經濟艙來回參考 NT$6,312**
-台北桃園 TPE ⇄ OKA
-去程起飛：2026-12-29 15:20 UTC+0800；回程起飛：2027-01-02 09:45 UTC+0900
-來源航空：樂桃｜去程班號：MM 926｜回程班號未提供
-來源標示雙向直飛；快取觀測時間：2026-11-05
-[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+OKA+round+trip+2026-12-29+return+2027-01-02+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/oka/261229/270102/?adults=1&cabinclass=economy&preferdirects=true)
 
 
 
