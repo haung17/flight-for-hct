@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-08T08:59:13.207688+00:00",
+  "at": "2026-11-08T17:54:58.849197+00:00",
   "visits": {
     "TPE|HKG|2026-12-03|2026-12-07": {
       "at": "2026-10-23T07:30:11.394091+00:00",
@@ -119,86 +119,21 @@
       "at": "2026-11-08T08:58:51.963685+00:00",
       "day": "2026-11-08",
       "count": 1
+    },
+    "RMQ|FUK|2026-12-24|2026-12-29": {
+      "at": "2026-11-08T17:54:57.358302+00:00",
+      "day": "2026-11-09",
+      "count": 1
     }
   },
-  "candidate_count": 267,
-  "cache_candidates": 199,
+  "candidate_count": 211,
+  "cache_candidates": 142,
   "attempted": 1,
-  "verified": 1,
-  "queries": 3,
-  "remaining_run_budget": 0,
-  "failed": 0,
-  "quotes": [
-    {
-      "origin": "TPE",
-      "origin_airport": "TPE",
-      "dest": "BJS",
-      "dest_airport": "PEK",
-      "region": "其他國際",
-      "price": 12050,
-      "airline": "HU",
-      "flight": "HU 7988 / HU 7987",
-      "depart": "2026-12-28",
-      "return": "2027-01-06",
-      "departure_at": "2026-12-28T13:05:00+08:00",
-      "return_at": "2027-01-06T08:00:00+08:00",
-      "transfers": 0,
-      "return_transfers": 0,
-      "cabin": "economy",
-      "currency": "twd",
-      "market": "tw",
-      "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAhpCEgoyMDI2LTEyLTI4IiAKA1RQRRIKMjAyNi0xMi0yOBoDUEVLKgJIVTIENzk4OCgAagcIARIDVFBFcgcIARIDUEVLGkISCjIwMjctMDEtMDYiIAoDUEVLEgoyMDI3LTAxLTA2GgNUUEUqAkhVMgQ3OTg3KABqBwgBEgNQRUtyBwgBEgNUUEVAAUgBcAGYAQE&tfu=EgIIAQ",
-      "found_at": "2026-11-08T08:59:13.206673+00:00",
-      "expires_at": null,
-      "source_search_date": "2026-11-08",
-      "airport_confirmed": true,
-      "country_code": "CN",
-      "destination_label": "Beijing",
-      "days": 10,
-      "destination_group": "OTHER",
-      "destination_city": "BJS",
-      "search_airports": [
-        "PEK"
-      ],
-      "candidate_kind": "cache",
-      "verification": {
-        "provider": "serpapi-google-flights",
-        "checked_at": "2026-11-08T08:59:13.206673+00:00",
-        "search_id": "6af039d14b9596c17efc124f",
-        "source_at": "2026-11-08T08:58:57+00:00",
-        "seller": "ezTravel",
-        "fare_name": "票種名稱未提供",
-        "currency": "TWD",
-        "adults": 1,
-        "itinerary": [
-          {
-            "departure": "TPE",
-            "arrival": "PEK",
-            "departure_time": "2026-12-28 13:05",
-            "arrival_time": "2026-12-28 16:30",
-            "flight_number": "HU 7988",
-            "airline": "Hainan"
-          },
-          {
-            "departure": "PEK",
-            "arrival": "TPE",
-            "departure_time": "2027-01-06 08:00",
-            "arrival_time": "2027-01-06 11:05",
-            "flight_number": "HU 7987",
-            "airline": "Hainan"
-          }
-        ],
-        "outbound_baggage": "1st checked bag free",
-        "return_baggage": "1st checked bag free",
-        "bag_scope": "together",
-        "policy": [
-          "1 free carry-on",
-          "1st checked bag free"
-        ],
-        "seller_checkout_checked": false
-      }
-    }
-  ],
+  "verified": 0,
+  "queries": 1,
+  "remaining_run_budget": 2,
+  "failed": 1,
+  "quotes": [],
   "watchlist": {
     "TPE|HKG|2026-12-03|2026-12-07": {
       "price": 9172,
@@ -267,7 +202,7 @@
   },
   "rotation": {
     "groups": {
-      "JP": 4,
+      "JP": 5,
       "KR": 4,
       "MY": 4,
       "TH": 4,
@@ -296,7 +231,8 @@
       "OSA": 1,
       "TAE": 1,
       "CXR": 1,
-      "BJS": 1
+      "BJS": 1,
+      "FUK": 1
     },
     "routes": {
       "TPE|TYO": 1,
@@ -322,29 +258,30 @@
       "RMQ|KUL": 1,
       "TPE|BKK": 1,
       "TPE|CXR": 1,
-      "TPE|BJS": 1
+      "TPE|BJS": 1,
+      "RMQ|FUK": 1
     },
     "origins": {
       "TPE": 13,
-      "RMQ": 11
+      "RMQ": 12
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 96,
+      "cache_candidates": 68,
       "cities": [
         "AOJ",
         "FSZ",
         "FUK",
         "HIJ",
         "HKD",
-        "HSG",
         "IBR",
         "ISG",
         "KIJ",
         "KMI",
         "KMJ",
+        "KMQ",
         "KOJ",
         "NGO",
         "OKA",
@@ -356,12 +293,12 @@
         "TYO"
       ],
       "planned_routes": 37,
-      "attempted": 0,
+      "attempted": 1,
       "verified": 0
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 12,
+      "cache_candidates": 9,
       "cities": [
         "CJU",
         "PUS",
@@ -386,7 +323,7 @@
     },
     "TH": {
       "name": "泰國",
-      "cache_candidates": 9,
+      "cache_candidates": 7,
       "cities": [
         "BKK",
         "CNX",
@@ -398,7 +335,7 @@
     },
     "VN": {
       "name": "越南",
-      "cache_candidates": 9,
+      "cache_candidates": 5,
       "cities": [
         "CXR",
         "DAD",
@@ -412,47 +349,47 @@
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 72,
+      "cache_candidates": 52,
       "cities": [
         "AKL",
         "BJS",
-        "BWN",
+        "BNE",
         "CAN",
         "CRK",
+        "DEL",
         "DPS",
         "FRA",
         "HKG",
         "IST",
+        "JKT",
         "MIL",
         "MNL",
-        "NYC",
         "PAR",
         "ROR",
         "SFO",
         "SHA",
-        "SIN",
         "SYD",
         "SZX",
         "VIE",
         "YVR"
       ],
       "planned_routes": 22,
-      "attempted": 1,
-      "verified": 1
+      "attempted": 0,
+      "verified": 0
     }
   },
-  "unverified_candidates": 266,
+  "unverified_candidates": 211,
   "records": [
     {
-      "candidate": "TPE|PEK|2026-12-28|2027-01-06",
-      "at": "2026-11-08T08:58:51.963685+00:00",
-      "status": "verified",
-      "status_text": "已核對含雙向托運",
-      "group": "OTHER",
-      "city": "BJS",
-      "city_name": "Beijing",
-      "origin": "TPE",
-      "kind": "cache"
+      "candidate": "RMQ|FUK|2026-12-24|2026-12-29",
+      "at": "2026-11-08T17:54:57.358302+00:00",
+      "status": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
+      "status_text": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
+      "group": "JP",
+      "city": "FUK",
+      "city_name": "福岡",
+      "origin": "RMQ",
+      "kind": "probe"
     }
   ],
   "skip_reason": "",
