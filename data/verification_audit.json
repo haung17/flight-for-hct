@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-07T17:44:23.173392+00:00",
+  "at": "2026-11-08T08:59:13.207688+00:00",
   "visits": {
     "TPE|HKG|2026-12-03|2026-12-07": {
       "at": "2026-10-23T07:30:11.394091+00:00",
@@ -114,16 +114,91 @@
       "at": "2026-11-07T17:44:16.572179+00:00",
       "day": "2026-11-08",
       "count": 1
+    },
+    "TPE|PEK|2026-12-28|2027-01-06": {
+      "at": "2026-11-08T08:58:51.963685+00:00",
+      "day": "2026-11-08",
+      "count": 1
     }
   },
-  "candidate_count": 221,
-  "cache_candidates": 153,
+  "candidate_count": 267,
+  "cache_candidates": 199,
   "attempted": 1,
-  "verified": 0,
-  "queries": 1,
-  "remaining_run_budget": 2,
-  "failed": 1,
-  "quotes": [],
+  "verified": 1,
+  "queries": 3,
+  "remaining_run_budget": 0,
+  "failed": 0,
+  "quotes": [
+    {
+      "origin": "TPE",
+      "origin_airport": "TPE",
+      "dest": "BJS",
+      "dest_airport": "PEK",
+      "region": "其他國際",
+      "price": 12050,
+      "airline": "HU",
+      "flight": "HU 7988 / HU 7987",
+      "depart": "2026-12-28",
+      "return": "2027-01-06",
+      "departure_at": "2026-12-28T13:05:00+08:00",
+      "return_at": "2027-01-06T08:00:00+08:00",
+      "transfers": 0,
+      "return_transfers": 0,
+      "cabin": "economy",
+      "currency": "twd",
+      "market": "tw",
+      "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAhpCEgoyMDI2LTEyLTI4IiAKA1RQRRIKMjAyNi0xMi0yOBoDUEVLKgJIVTIENzk4OCgAagcIARIDVFBFcgcIARIDUEVLGkISCjIwMjctMDEtMDYiIAoDUEVLEgoyMDI3LTAxLTA2GgNUUEUqAkhVMgQ3OTg3KABqBwgBEgNQRUtyBwgBEgNUUEVAAUgBcAGYAQE&tfu=EgIIAQ",
+      "found_at": "2026-11-08T08:59:13.206673+00:00",
+      "expires_at": null,
+      "source_search_date": "2026-11-08",
+      "airport_confirmed": true,
+      "country_code": "CN",
+      "destination_label": "Beijing",
+      "days": 10,
+      "destination_group": "OTHER",
+      "destination_city": "BJS",
+      "search_airports": [
+        "PEK"
+      ],
+      "candidate_kind": "cache",
+      "verification": {
+        "provider": "serpapi-google-flights",
+        "checked_at": "2026-11-08T08:59:13.206673+00:00",
+        "search_id": "6af039d14b9596c17efc124f",
+        "source_at": "2026-11-08T08:58:57+00:00",
+        "seller": "ezTravel",
+        "fare_name": "票種名稱未提供",
+        "currency": "TWD",
+        "adults": 1,
+        "itinerary": [
+          {
+            "departure": "TPE",
+            "arrival": "PEK",
+            "departure_time": "2026-12-28 13:05",
+            "arrival_time": "2026-12-28 16:30",
+            "flight_number": "HU 7988",
+            "airline": "Hainan"
+          },
+          {
+            "departure": "PEK",
+            "arrival": "TPE",
+            "departure_time": "2027-01-06 08:00",
+            "arrival_time": "2027-01-06 11:05",
+            "flight_number": "HU 7987",
+            "airline": "Hainan"
+          }
+        ],
+        "outbound_baggage": "1st checked bag free",
+        "return_baggage": "1st checked bag free",
+        "bag_scope": "together",
+        "policy": [
+          "1 free carry-on",
+          "1st checked bag free"
+        ],
+        "seller_checkout_checked": false
+      }
+    }
+  ],
   "watchlist": {
     "TPE|HKG|2026-12-03|2026-12-07": {
       "price": 9172,
@@ -180,6 +255,14 @@
         "BR 383",
         "BR 384"
       ]
+    },
+    "TPE|PEK|2026-12-28|2027-01-06": {
+      "price": 12050,
+      "at": "2026-11-08T08:58:51.963685+00:00",
+      "flights": [
+        "HU 7988",
+        "HU 7987"
+      ]
     }
   },
   "rotation": {
@@ -189,7 +272,7 @@
       "MY": 4,
       "TH": 4,
       "VN": 4,
-      "OTHER": 3
+      "OTHER": 4
     },
     "cities": {
       "TYO": 1,
@@ -212,7 +295,8 @@
       "AMS": 1,
       "OSA": 1,
       "TAE": 1,
-      "CXR": 1
+      "CXR": 1,
+      "BJS": 1
     },
     "routes": {
       "TPE|TYO": 1,
@@ -237,17 +321,18 @@
       "RMQ|TAE": 1,
       "RMQ|KUL": 1,
       "TPE|BKK": 1,
-      "TPE|CXR": 1
+      "TPE|CXR": 1,
+      "TPE|BJS": 1
     },
     "origins": {
-      "TPE": 12,
+      "TPE": 13,
       "RMQ": 11
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 60,
+      "cache_candidates": 96,
       "cities": [
         "AOJ",
         "FSZ",
@@ -276,7 +361,7 @@
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 9,
+      "cache_candidates": 12,
       "cities": [
         "CJU",
         "PUS",
@@ -301,7 +386,7 @@
     },
     "TH": {
       "name": "泰國",
-      "cache_candidates": 7,
+      "cache_candidates": 9,
       "cities": [
         "BKK",
         "CNX",
@@ -313,7 +398,7 @@
     },
     "VN": {
       "name": "越南",
-      "cache_candidates": 7,
+      "cache_candidates": 9,
       "cities": [
         "CXR",
         "DAD",
@@ -322,15 +407,16 @@
         "SGN"
       ],
       "planned_routes": 10,
-      "attempted": 1,
+      "attempted": 0,
       "verified": 0
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 69,
+      "cache_candidates": 72,
       "cities": [
         "AKL",
         "BJS",
+        "BWN",
         "CAN",
         "CRK",
         "DPS",
@@ -350,23 +436,23 @@
         "VIE",
         "YVR"
       ],
-      "planned_routes": 21,
-      "attempted": 0,
-      "verified": 0
+      "planned_routes": 22,
+      "attempted": 1,
+      "verified": 1
     }
   },
-  "unverified_candidates": 221,
+  "unverified_candidates": 266,
   "records": [
     {
-      "candidate": "TPE|CXR|2026-12-23|2026-12-28",
-      "at": "2026-11-07T17:44:16.572179+00:00",
-      "status": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
-      "status_text": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
-      "group": "VN",
-      "city": "CXR",
-      "city_name": "芽莊",
+      "candidate": "TPE|PEK|2026-12-28|2027-01-06",
+      "at": "2026-11-08T08:58:51.963685+00:00",
+      "status": "verified",
+      "status_text": "已核對含雙向托運",
+      "group": "OTHER",
+      "city": "BJS",
+      "city_name": "Beijing",
       "origin": "TPE",
-      "kind": "probe"
+      "kind": "cache"
     }
   ],
   "skip_reason": "",
