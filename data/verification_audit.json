@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-09T09:48:08.080907+00:00",
+  "at": "2026-11-09T22:18:58.660789+00:00",
   "visits": {
     "TPE|HKG|2026-12-03|2026-12-07": {
       "at": "2026-10-23T07:30:11.394091+00:00",
@@ -18,11 +18,6 @@
     "RMQ|BKK|2026-12-13|2026-12-18": {
       "at": "2026-10-29T08:28:37.329112+00:00",
       "day": "2026-10-29",
-      "count": 1
-    },
-    "TPE|HAN|2026-11-09|2026-11-16": {
-      "at": "2026-10-29T18:27:50.079812+00:00",
-      "day": "2026-10-30",
       "count": 1
     },
     "TPE|AKL|2027-03-29|2027-04-10": {
@@ -129,15 +124,20 @@
       "at": "2026-11-09T09:47:55.569362+00:00",
       "day": "2026-11-09",
       "count": 1
+    },
+    "RMQ|PEN|2026-12-25|2026-12-30": {
+      "at": "2026-11-09T22:18:57.609192+00:00",
+      "day": "2026-11-10",
+      "count": 1
     }
   },
-  "candidate_count": 237,
-  "cache_candidates": 168,
+  "candidate_count": 193,
+  "cache_candidates": 123,
   "attempted": 1,
   "verified": 0,
-  "queries": 3,
-  "remaining_run_budget": 0,
-  "failed": 0,
+  "queries": 1,
+  "remaining_run_budget": 2,
+  "failed": 1,
   "quotes": [],
   "watchlist": {
     "TPE|HKG|2026-12-03|2026-12-07": {
@@ -209,7 +209,7 @@
     "groups": {
       "JP": 5,
       "KR": 5,
-      "MY": 4,
+      "MY": 5,
       "TH": 4,
       "VN": 4,
       "OTHER": 4
@@ -223,7 +223,7 @@
       "AKL": 1,
       "OKA": 1,
       "PUS": 1,
-      "PEN": 1,
+      "PEN": 2,
       "CNX": 1,
       "SGN": 1,
       "CAN": 1,
@@ -265,17 +265,18 @@
       "TPE|CXR": 1,
       "TPE|BJS": 1,
       "RMQ|FUK": 1,
-      "TPE|SEL": 1
+      "TPE|SEL": 1,
+      "RMQ|PEN": 1
     },
     "origins": {
       "TPE": 14,
-      "RMQ": 12
+      "RMQ": 13
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 84,
+      "cache_candidates": 57,
       "cities": [
         "AOJ",
         "FSZ",
@@ -283,9 +284,7 @@
         "HIJ",
         "HKD",
         "IBR",
-        "ISG",
         "KIJ",
-        "KMI",
         "KMJ",
         "KMQ",
         "KOJ",
@@ -298,13 +297,13 @@
         "TAK",
         "TYO"
       ],
-      "planned_routes": 37,
+      "planned_routes": 35,
       "attempted": 0,
       "verified": 0
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 9,
+      "cache_candidates": 7,
       "cities": [
         "CJU",
         "PUS",
@@ -312,24 +311,24 @@
         "TAE"
       ],
       "planned_routes": 8,
-      "attempted": 1,
+      "attempted": 0,
       "verified": 0
     },
     "MY": {
       "name": "馬來西亞",
-      "cache_candidates": 1,
+      "cache_candidates": 3,
       "cities": [
         "BKI",
         "KUL",
         "PEN"
       ],
       "planned_routes": 6,
-      "attempted": 0,
+      "attempted": 1,
       "verified": 0
     },
     "TH": {
       "name": "泰國",
-      "cache_candidates": 8,
+      "cache_candidates": 2,
       "cities": [
         "BKK",
         "CNX",
@@ -341,7 +340,7 @@
     },
     "VN": {
       "name": "越南",
-      "cache_candidates": 6,
+      "cache_candidates": 5,
       "cities": [
         "CXR",
         "DAD",
@@ -355,48 +354,49 @@
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 60,
+      "cache_candidates": 49,
       "cities": [
         "AKL",
+        "AMS",
         "BJS",
         "BNE",
         "CAN",
         "CKG",
-        "CRK",
         "DEL",
         "DPS",
+        "DXB",
         "FRA",
         "HKG",
         "IST",
         "JKT",
         "MIL",
         "MNL",
+        "NYC",
         "PAR",
+        "PNH",
         "ROR",
         "SFO",
         "SHA",
-        "SYD",
-        "SZX",
         "VIE",
-        "YVR"
+        "YTO"
       ],
-      "planned_routes": 23,
+      "planned_routes": 24,
       "attempted": 0,
       "verified": 0
     }
   },
-  "unverified_candidates": 237,
+  "unverified_candidates": 193,
   "records": [
     {
-      "candidate": "TPE|ICN|2026-12-02|2026-12-05",
-      "at": "2026-11-09T09:47:55.569362+00:00",
-      "status": "no-option-with-included-checked-bag",
-      "status_text": "未找到明確含雙向托運的訂票選項",
-      "group": "KR",
-      "city": "SEL",
-      "city_name": "首爾仁川／金浦",
-      "origin": "TPE",
-      "kind": "cache"
+      "candidate": "RMQ|PEN|2026-12-25|2026-12-30",
+      "at": "2026-11-09T22:18:57.609192+00:00",
+      "status": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
+      "status_text": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
+      "group": "MY",
+      "city": "PEN",
+      "city_name": "檳城",
+      "origin": "RMQ",
+      "kind": "probe"
     }
   ],
   "skip_reason": "",
