@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-11T09:25:28.000838+00:00",
+  "at": "2026-11-11T19:34:27.305485+00:00",
   "visits": {
     "TPE|HKG|2026-12-03|2026-12-07": {
       "at": "2026-10-23T07:30:11.394091+00:00",
@@ -144,86 +144,21 @@
       "at": "2026-11-11T09:24:54.013412+00:00",
       "day": "2026-11-11",
       "count": 1
+    },
+    "RMQ|NGO|2026-11-20|2026-11-27": {
+      "at": "2026-11-11T19:34:12.999279+00:00",
+      "day": "2026-11-12",
+      "count": 1
     }
   },
-  "candidate_count": 282,
-  "cache_candidates": 213,
+  "candidate_count": 255,
+  "cache_candidates": 187,
   "attempted": 1,
-  "verified": 1,
+  "verified": 0,
   "queries": 3,
   "remaining_run_budget": 0,
   "failed": 0,
-  "quotes": [
-    {
-      "origin": "TPE",
-      "origin_airport": "TPE",
-      "dest": "BNE",
-      "dest_airport": "BNE",
-      "region": "澳紐",
-      "price": 27290,
-      "airline": "CI",
-      "flight": "CI 53 / CI 54",
-      "depart": "2027-02-15",
-      "return": "2027-02-23",
-      "departure_at": "2027-02-15T23:55:00+08:00",
-      "return_at": "2027-02-23T23:10:00+10:00",
-      "transfers": 0,
-      "return_transfers": 0,
-      "cabin": "economy",
-      "currency": "twd",
-      "market": "tw",
-      "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAhpAEgoyMDI3LTAyLTE1Ih4KA1RQRRIKMjAyNy0wMi0xNRoDQk5FKgJDSTICNTMoAGoHCAESA1RQRXIHCAESA0JORRpAEgoyMDI3LTAyLTIzIh4KA0JORRIKMjAyNy0wMi0yMxoDVFBFKgJDSTICNTQoAGoHCAESA0JORXIHCAESA1RQRUABSAFwAZgBAQ&tfu=EgIIAQ",
-      "found_at": "2026-11-11T09:25:27.999709+00:00",
-      "expires_at": null,
-      "source_search_date": "2026-11-11",
-      "airport_confirmed": true,
-      "country_code": "AU",
-      "destination_label": "布里斯本",
-      "days": 9,
-      "destination_group": "OTHER",
-      "destination_city": "BNE",
-      "search_airports": [
-        "BNE"
-      ],
-      "candidate_kind": "cache",
-      "verification": {
-        "provider": "serpapi-google-flights",
-        "checked_at": "2026-11-11T09:25:27.999709+00:00",
-        "search_id": "6af43474b00257922fa13fac",
-        "source_at": "2026-11-11T09:25:08+00:00",
-        "seller": "ezTravel",
-        "fare_name": "票種名稱未提供",
-        "currency": "TWD",
-        "adults": 1,
-        "itinerary": [
-          {
-            "departure": "TPE",
-            "arrival": "BNE",
-            "departure_time": "2027-02-15 23:55",
-            "arrival_time": "2027-02-16 10:45",
-            "flight_number": "CI 53",
-            "airline": "China Airlines"
-          },
-          {
-            "departure": "BNE",
-            "arrival": "TPE",
-            "departure_time": "2027-02-23 23:10",
-            "arrival_time": "2027-02-24 05:45",
-            "flight_number": "CI 54",
-            "airline": "China Airlines"
-          }
-        ],
-        "outbound_baggage": "2 free checked bags",
-        "return_baggage": "2 free checked bags",
-        "bag_scope": "together",
-        "policy": [
-          "1 free carry-on",
-          "2 free checked bags"
-        ],
-        "seller_checkout_checked": false
-      }
-    }
-  ],
+  "quotes": [],
   "watchlist": {
     "TPE|HKG|2026-12-03|2026-12-07": {
       "price": 9172,
@@ -300,7 +235,7 @@
   },
   "rotation": {
     "groups": {
-      "JP": 5,
+      "JP": 6,
       "KR": 5,
       "MY": 5,
       "TH": 5,
@@ -332,7 +267,8 @@
       "BJS": 1,
       "FUK": 1,
       "PQC": 1,
-      "BNE": 1
+      "BNE": 1,
+      "NGO": 1
     },
     "routes": {
       "TPE|TYO": 1,
@@ -364,17 +300,18 @@
       "RMQ|PEN": 1,
       "TPE|CNX": 1,
       "RMQ|PQC": 1,
-      "TPE|BNE": 1
+      "TPE|BNE": 1,
+      "RMQ|NGO": 1
     },
     "origins": {
       "TPE": 16,
-      "RMQ": 14
+      "RMQ": 15
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 106,
+      "cache_candidates": 84,
       "cities": [
         "AOJ",
         "FSZ",
@@ -386,6 +323,7 @@
         "IBR",
         "ISG",
         "KIJ",
+        "KMI",
         "KMJ",
         "KOJ",
         "NGO",
@@ -397,13 +335,13 @@
         "TAK",
         "TYO"
       ],
-      "planned_routes": 37,
-      "attempted": 0,
+      "planned_routes": 38,
+      "attempted": 1,
       "verified": 0
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 11,
+      "cache_candidates": 13,
       "cities": [
         "CJU",
         "PUS",
@@ -416,7 +354,7 @@
     },
     "MY": {
       "name": "馬來西亞",
-      "cache_candidates": 4,
+      "cache_candidates": 3,
       "cities": [
         "BKI",
         "KUL",
@@ -428,7 +366,7 @@
     },
     "TH": {
       "name": "泰國",
-      "cache_candidates": 6,
+      "cache_candidates": 8,
       "cities": [
         "BKK",
         "CNX",
@@ -454,25 +392,21 @@
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 67,
+      "cache_candidates": 60,
       "cities": [
         "AKL",
         "AMS",
         "BNE",
         "BWN",
-        "CKG",
         "CRK",
         "DPS",
         "DXB",
         "FRA",
         "HKG",
         "IST",
-        "JKT",
         "MIL",
         "MNL",
-        "NYC",
         "PAR",
-        "PNH",
         "ROR",
         "SFO",
         "SHA",
@@ -481,22 +415,22 @@
         "VIE",
         "YTO"
       ],
-      "planned_routes": 25,
-      "attempted": 1,
-      "verified": 1
+      "planned_routes": 20,
+      "attempted": 0,
+      "verified": 0
     }
   },
-  "unverified_candidates": 281,
+  "unverified_candidates": 255,
   "records": [
     {
-      "candidate": "TPE|BNE|2027-02-15|2027-02-23",
-      "at": "2026-11-11T09:24:54.013412+00:00",
-      "status": "verified",
-      "status_text": "已核對含雙向托運",
-      "group": "OTHER",
-      "city": "BNE",
-      "city_name": "布里斯本",
-      "origin": "TPE",
+      "candidate": "RMQ|NGO|2026-11-20|2026-11-27",
+      "at": "2026-11-11T19:34:12.999279+00:00",
+      "status": "no-option-with-included-checked-bag",
+      "status_text": "未找到明確含雙向托運的訂票選項",
+      "group": "JP",
+      "city": "NGO",
+      "city_name": "名古屋",
+      "origin": "RMQ",
       "kind": "cache"
     }
   ],
