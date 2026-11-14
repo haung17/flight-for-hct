@@ -2,9 +2,9 @@
 
 
 
-擷取時間：2026-11-14T16:58+08:00
+擷取時間：2026-11-14T19:33+08:00
 
-有效快取候選 206 筆；41 個城市；90 組日期。
+有效快取候選 214 筆；44 個城市；93 組日期。
 
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
@@ -41,6 +41,7 @@
 | TPE → 新加坡 | NT$8,279 | NT$8,162 | +117 | 高於歷史最低 | 2027-01-13 ～ 2027-01-17 |
 | TPE → 名古屋 | NT$8,656 | NT$8,152 | +504 | 高於歷史最低 | 2026-12-27 ～ 2026-12-31 |
 | TPE → 東京 | NT$8,874 | NT$7,169 | +1,705 | 高於歷史最低 | 2026-12-28 ～ 2027-01-01 |
+| TPE → Kochi | NT$9,193 | NT$8,101 | +1,092 | 高於歷史最低 | 2026-12-26 ～ 2027-01-06 |
 | TPE → 峇里島 | NT$9,293 | NT$9,063 | +230 | 高於歷史最低 | 2026-12-13 ～ 2026-12-17 |
 | TPE → Kitakyushu | NT$9,512 | NT$9,483 | +29 | 高於歷史最低 | 2026-12-10 ～ 2026-12-16 |
 | TPE → Hanamaki | NT$9,574 | NT$9,568 | +6 | 高於歷史最低 | 2026-11-28 ～ 2026-12-05 |
@@ -48,8 +49,9 @@
 | TPE → 吉隆坡 | NT$9,713 | NT$8,657 | +1,056 | 高於歷史最低 | 2026-12-22 ～ 2026-12-26 |
 | TPE → 北海道札幌 | NT$10,268 | NT$9,017 | +1,251 | 高於歷史最低 | 2026-11-24 ～ 2026-11-28 |
 | TPE → Beijing | NT$10,559 | NT$9,317 | +1,242 | 高於歷史最低 | 2026-12-07 ～ 2026-12-09 |
+| TPE → 熊本 | NT$11,876 | NT$9,458 | +2,418 | 高於歷史最低 | 2027-01-09 ～ 2027-01-16 |
 | TPE → Zhengzhou | NT$14,361 | NT$14,352 | +9 | 高於歷史最低 | 2026-11-25 ～ 2026-11-28 |
-| TPE → Matsuyama | NT$15,265 | 尚無 | — | 首次紀錄 | 2026-12-17 ～ 2026-12-23 |
+| TPE → Matsuyama | NT$15,265 | NT$15,265 | +0 | 持平歷史最低 | 2026-12-17 ～ 2026-12-23 |
 | TPE → 帛琉 | NT$15,484 | NT$14,151 | +1,333 | 高於歷史最低 | 2027-02-17 ～ 2027-02-20 |
 | TPE → 檳城 | NT$16,070 | NT$16,070 | +0 | 持平歷史最低 | 2027-02-15 ～ 2027-02-23 |
 | TPE → 河內 | NT$25,184 | NT$5,908 | +19,276 | 高於歷史最低 | 2027-02-01 ～ 2027-02-14 |
@@ -58,6 +60,7 @@
 | TPE → 鳳凰城 | NT$27,997 | NT$27,978 | +19 | 高於歷史最低 | 2026-12-21 ～ 2026-12-29 |
 | TPE → 安大略 | NT$29,624 | NT$26,942 | +2,682 | 高於歷史最低 | 2026-12-25 ～ 2027-01-03 |
 | TPE → 雪梨 | NT$31,326 | NT$30,682 | +644 | 高於歷史最低 | 2027-02-25 ～ 2027-03-02 |
+| TPE → Komatsu | NT$32,878 | NT$14,676 | +18,202 | 高於歷史最低 | 2026-12-23 ～ 2026-12-31 |
 | TPE → 法蘭克福 | NT$38,674 | NT$37,279 | +1,395 | 高於歷史最低 | 2026-12-29 ～ 2027-01-07 |
 | TPE → 紐約 | NT$41,151 | NT$41,123 | +28 | 高於歷史最低 | 2027-02-11 ～ 2027-02-20 |
 | TPE → 維也納 | NT$43,062 | NT$32,839 | +10,223 | 高於歷史最低 | 2026-12-04 ～ 2026-12-13 |
@@ -499,6 +502,18 @@
 
 
 
+**手動比價｜Kochi KCZ｜僅找到 1 組不同日期，未湊滿 3 組**
+快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
+
+**1. 單人經濟艙來回參考 NT$9,193**
+台北桃園 TPE ⇄ KCZ
+去程起飛：2026-12-26 08:40 UTC+0800；回程起飛：2027-01-06 14:00 UTC+0900
+來源航空：台灣虎航｜去程班號：IT 250｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-11-14
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+KCZ+round+trip+2026-12-26+return+2027-01-06+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/kcz/261226/270106/?adults=1&cabinclass=economy&preferdirects=true)
+
+
+
 **手動比價｜峇里島 DPS｜3 組最低參考價日期**
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
@@ -636,6 +651,18 @@
 來源航空：HU｜去程班號：HU 7988｜回程班號未提供
 來源標示雙向直飛；快取觀測時間：2026-11-14
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+PEK+round+trip+2026-12-28+return+2027-01-06+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/pek/261228/270106/?adults=1&cabinclass=economy&preferdirects=true)
+
+
+
+**手動比價｜熊本 KMJ｜僅找到 1 組不同日期，未湊滿 3 組**
+快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
+
+**1. 單人經濟艙來回參考 NT$11,876**
+台北桃園 TPE ⇄ KMJ
+去程起飛：2027-01-09 05:50 UTC+0800；回程起飛：2027-01-16 09:50 UTC+0900
+來源航空：華航｜去程班號：CI 394｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-11-14
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+KMJ+round+trip+2027-01-09+return+2027-01-16+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/kmj/270109/270116/?adults=1&cabinclass=economy&preferdirects=true)
 
 
 
@@ -779,6 +806,18 @@
 來源航空：華航｜去程班號：CI 051｜回程班號未提供
 來源標示雙向直飛；快取觀測時間：2026-11-13
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+SYD+round+trip+2027-02-25+return+2027-03-02+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/syd/270225/270302/?adults=1&cabinclass=economy&preferdirects=true)
+
+
+
+**手動比價｜Komatsu KMQ｜僅找到 1 組不同日期，未湊滿 3 組**
+快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
+
+**1. 單人經濟艙來回參考 NT$32,878**
+台北桃園 TPE ⇄ KMQ
+去程起飛：2026-12-23 06:35 UTC+0800；回程起飛：2026-12-31 16:45 UTC+0900
+來源航空：長榮｜去程班號：BR 158｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-11-14
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+KMQ+round+trip+2026-12-23+return+2026-12-31+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/kmq/261223/261231/?adults=1&cabinclass=economy&preferdirects=true)
 
 
 
