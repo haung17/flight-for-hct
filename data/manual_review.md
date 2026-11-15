@@ -2,9 +2,9 @@
 
 
 
-擷取時間：2026-11-15T17:25+08:00
+擷取時間：2026-11-15T19:59+08:00
 
-有效快取候選 175 筆；39 個城市；76 組日期。
+有效快取候選 177 筆；40 個城市；77 組日期。
 
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
@@ -43,6 +43,7 @@
 | TPE → Guangzhou | NT$9,964 | NT$9,964 | +0 | 持平歷史最低 | 2026-11-28 ～ 2026-12-03 |
 | TPE → Shenzhen | NT$10,400 | NT$10,176 | +224 | 高於歷史最低 | 2026-12-15 ～ 2026-12-20 |
 | TPE → Beijing | NT$10,680 | NT$9,317 | +1,363 | 高於歷史最低 | 2026-11-23 ～ 2026-11-29 |
+| RMQ → 高松 | NT$10,937 | 尚無 | — | 首次紀錄 | 2027-02-21 ～ 2027-02-26 |
 | TPE → Hangzhou | NT$11,373 | NT$11,136 | +237 | 高於歷史最低 | 2026-12-20 ～ 2026-12-22 |
 | TPE → 清邁 | NT$11,761 | NT$7,696 | +4,065 | 高於歷史最低 | 2026-12-14 ～ 2026-12-18 |
 | TPE → 熊本 | NT$11,876 | NT$9,458 | +2,418 | 高於歷史最低 | 2027-01-09 ～ 2027-01-16 |
@@ -302,12 +303,12 @@
 來源標示雙向直飛；快取觀測時間：2026-11-14
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+FUK+round+trip+2027-04-20+return+2027-04-24+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/fuk/270420/270424/?adults=1&cabinclass=economy&preferdirects=true)
 
-**3. 單人經濟艙來回參考 NT$15,295**
+**3. 單人經濟艙來回參考 NT$10,199**
 台北桃園 TPE ⇄ FUK
-去程起飛：2027-01-20 06:45 UTC+0800；回程起飛：2027-01-26 10:55 UTC+0900
-來源航空：台灣虎航｜去程班號：IT 240｜回程班號未提供
-來源標示雙向直飛；快取觀測時間：2026-11-14
-[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+FUK+round+trip+2027-01-20+return+2027-01-26+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/fuk/270120/270126/?adults=1&cabinclass=economy&preferdirects=true)
+去程起飛：2027-03-01 12:00 UTC+0800；回程起飛：2027-03-06 16:20 UTC+0900
+來源航空：亞航｜去程班號：AK 1510｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-11-15
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+FUK+round+trip+2027-03-01+return+2027-03-06+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/fuk/270301/270306/?adults=1&cabinclass=economy&preferdirects=true)
 
 
 
@@ -498,6 +499,18 @@
 來源航空：HU｜去程班號：HU 7988｜回程班號未提供
 來源標示雙向直飛；快取觀測時間：2026-11-14
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+PEK+round+trip+2027-01-01+return+2027-01-08+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/pek/270101/270108/?adults=1&cabinclass=economy&preferdirects=true)
+
+
+
+**手動比價｜高松 TAK｜僅找到 1 組不同日期，未湊滿 3 組**
+快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
+
+**1. 單人經濟艙來回參考 NT$10,937**
+台中 RMQ ⇄ TAK
+去程起飛：2027-02-21 08:50 UTC+0800；回程起飛：2027-02-26 13:20 UTC+0900
+來源航空：星宇｜去程班號：JX 300｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-11-15
+[Google Flights 查詢](https://www.google.com/travel/flights?q=RMQ+to+TAK+round+trip+2027-02-21+return+2027-02-26+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/rmq/tak/270221/270226/?adults=1&cabinclass=economy&preferdirects=true)
 
 
 
