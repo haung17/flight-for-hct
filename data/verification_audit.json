@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-17T20:53:17.326022+00:00",
+  "at": "2026-11-18T10:08:49.006585+00:00",
   "visits": {
     "TPE|HKG|2026-12-03|2026-12-07": {
       "at": "2026-10-23T07:30:11.394091+00:00",
@@ -204,86 +204,21 @@
       "at": "2026-11-17T20:52:39.689468+00:00",
       "day": "2026-11-18",
       "count": 1
+    },
+    "TPE|TAE|2027-01-02|2027-01-07": {
+      "at": "2026-11-18T10:08:37.315828+00:00",
+      "day": "2026-11-18",
+      "count": 1
     }
   },
-  "candidate_count": 212,
-  "cache_candidates": 142,
+  "candidate_count": 270,
+  "cache_candidates": 200,
   "attempted": 1,
-  "verified": 1,
+  "verified": 0,
   "queries": 3,
   "remaining_run_budget": 0,
-  "failed": 0,
-  "quotes": [
-    {
-      "origin": "TPE",
-      "origin_airport": "TPE",
-      "dest": "SDJ",
-      "dest_airport": "SDJ",
-      "region": "日本",
-      "price": 30085,
-      "airline": "BR",
-      "flight": "BR 118 / BR 117",
-      "depart": "2027-01-20",
-      "return": "2027-01-25",
-      "departure_at": "2027-01-20T11:50:00+08:00",
-      "return_at": "2027-01-25T17:25:00+09:00",
-      "transfers": 0,
-      "return_transfers": 0,
-      "cabin": "economy",
-      "currency": "twd",
-      "market": "tw",
-      "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAhpBEgoyMDI3LTAxLTIwIh8KA1RQRRIKMjAyNy0wMS0yMBoDU0RKKgJCUjIDMTE4KABqBwgBEgNUUEVyBwgBEgNTREoaQRIKMjAyNy0wMS0yNSIfCgNTREoSCjIwMjctMDEtMjUaA1RQRSoCQlIyAzExNygAagcIARIDU0RKcgcIARIDVFBFQAFIAXABmAEB&tfu=EgIIAQ",
-      "found_at": "2026-11-17T20:53:17.324767+00:00",
-      "expires_at": null,
-      "source_search_date": "2026-11-16",
-      "airport_confirmed": true,
-      "country_code": "JP",
-      "destination_label": "仙台",
-      "days": 6,
-      "destination_group": "JP",
-      "destination_city": "SDJ",
-      "search_airports": [
-        "SDJ"
-      ],
-      "candidate_kind": "cache",
-      "verification": {
-        "provider": "serpapi-google-flights",
-        "checked_at": "2026-11-17T20:53:17.324767+00:00",
-        "search_id": "6afcbea6f29655a286c2f6a5",
-        "source_at": "2026-11-17T20:52:54+00:00",
-        "seller": "EVA Air",
-        "fare_name": "票種名稱未提供",
-        "currency": "TWD",
-        "adults": 1,
-        "itinerary": [
-          {
-            "departure": "TPE",
-            "arrival": "SDJ",
-            "departure_time": "2027-01-20 10:15",
-            "arrival_time": "2027-01-20 14:25",
-            "flight_number": "BR 118",
-            "airline": "EVA Air"
-          },
-          {
-            "departure": "SDJ",
-            "arrival": "TPE",
-            "departure_time": "2027-01-25 16:15",
-            "arrival_time": "2027-01-25 19:30",
-            "flight_number": "BR 117",
-            "airline": "EVA Air"
-          }
-        ],
-        "outbound_baggage": "2 free checked bags",
-        "return_baggage": "2 free checked bags",
-        "bag_scope": "together",
-        "policy": [
-          "1 free carry-on",
-          "2 free checked bags"
-        ],
-        "seller_checkout_checked": false
-      }
-    }
-  ],
+  "failed": 1,
+  "quotes": [],
   "watchlist": {
     "TPE|HKG|2026-12-03|2026-12-07": {
       "price": 9172,
@@ -369,7 +304,7 @@
   "rotation": {
     "groups": {
       "JP": 8,
-      "KR": 7,
+      "KR": 8,
       "MY": 7,
       "TH": 7,
       "VN": 7,
@@ -395,7 +330,7 @@
       "DAD": 1,
       "AMS": 1,
       "OSA": 1,
-      "TAE": 1,
+      "TAE": 2,
       "CXR": 1,
       "BJS": 1,
       "FUK": 1,
@@ -448,17 +383,18 @@
       "TPE|CJU": 1,
       "RMQ|SGN": 1,
       "TPE|AUH": 1,
-      "TPE|SDJ": 1
+      "TPE|SDJ": 1,
+      "TPE|TAE": 1
     },
     "origins": {
-      "TPE": 22,
+      "TPE": 23,
       "RMQ": 21
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 72,
+      "cache_candidates": 103,
       "cities": [
         "AOJ",
         "FSZ",
@@ -481,12 +417,12 @@
         "TYO"
       ],
       "planned_routes": 36,
-      "attempted": 1,
-      "verified": 1
+      "attempted": 0,
+      "verified": 0
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 8,
+      "cache_candidates": 13,
       "cities": [
         "CJU",
         "PUS",
@@ -494,12 +430,12 @@
         "TAE"
       ],
       "planned_routes": 8,
-      "attempted": 0,
+      "attempted": 1,
       "verified": 0
     },
     "MY": {
       "name": "馬來西亞",
-      "cache_candidates": 5,
+      "cache_candidates": 6,
       "cities": [
         "BKI",
         "KUL",
@@ -511,7 +447,7 @@
     },
     "TH": {
       "name": "泰國",
-      "cache_candidates": 5,
+      "cache_candidates": 8,
       "cities": [
         "BKK",
         "CNX",
@@ -537,13 +473,14 @@
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 49,
+      "cache_candidates": 67,
       "cities": [
         "AKL",
         "BJS",
         "CAN",
         "CEB",
         "CTU",
+        "DPS",
         "FRA",
         "HGH",
         "HKG",
@@ -553,6 +490,8 @@
         "MEL",
         "MFM",
         "MNL",
+        "NKG",
+        "PAR",
         "PHX",
         "ROR",
         "SEA",
@@ -560,25 +499,26 @@
         "SHA",
         "SIN",
         "SYD",
+        "SZX",
         "VIE"
       ],
-      "planned_routes": 22,
+      "planned_routes": 26,
       "attempted": 0,
       "verified": 0
     }
   },
-  "unverified_candidates": 211,
+  "unverified_candidates": 270,
   "records": [
     {
-      "candidate": "TPE|SDJ|2027-01-20|2027-01-25",
-      "at": "2026-11-17T20:52:39.689468+00:00",
-      "status": "verified",
-      "status_text": "已核對含雙向托運",
-      "group": "JP",
-      "city": "SDJ",
-      "city_name": "仙台",
+      "candidate": "TPE|TAE|2027-01-02|2027-01-07",
+      "at": "2026-11-18T10:08:37.315828+00:00",
+      "status": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
+      "status_text": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
+      "group": "KR",
+      "city": "TAE",
+      "city_name": "大邱",
       "origin": "TPE",
-      "kind": "cache"
+      "kind": "probe"
     }
   ],
   "skip_reason": "",
