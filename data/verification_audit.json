@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-19T10:19:41.030999+00:00",
+  "at": "2026-11-19T20:32:33.739891+00:00",
   "visits": {
     "TPE|HKG|2026-12-03|2026-12-07": {
       "at": "2026-10-23T07:30:11.394091+00:00",
@@ -219,10 +219,15 @@
       "at": "2026-11-19T10:19:38.600399+00:00",
       "day": "2026-11-19",
       "count": 1
+    },
+    "RMQ|DAD|2027-01-04|2027-01-09": {
+      "at": "2026-11-19T20:32:27.813220+00:00",
+      "day": "2026-11-20",
+      "count": 1
     }
   },
-  "candidate_count": 321,
-  "cache_candidates": 250,
+  "candidate_count": 448,
+  "cache_candidates": 378,
   "attempted": 1,
   "verified": 0,
   "queries": 1,
@@ -317,7 +322,7 @@
       "KR": 8,
       "MY": 8,
       "TH": 8,
-      "VN": 7,
+      "VN": 8,
       "OTHER": 7
     },
     "cities": {
@@ -337,7 +342,7 @@
       "CJU": 2,
       "BKI": 2,
       "HKT": 2,
-      "DAD": 1,
+      "DAD": 2,
       "AMS": 1,
       "OSA": 1,
       "TAE": 2,
@@ -394,17 +399,18 @@
       "RMQ|SGN": 1,
       "TPE|AUH": 1,
       "TPE|SDJ": 1,
-      "TPE|TAE": 1
+      "TPE|TAE": 1,
+      "RMQ|DAD": 1
     },
     "origins": {
       "TPE": 23,
-      "RMQ": 23
+      "RMQ": 24
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 112,
+      "cache_candidates": 151,
       "cities": [
         "AOJ",
         "FSZ",
@@ -412,14 +418,17 @@
         "HIJ",
         "HKD",
         "HNA",
+        "HSG",
         "IBR",
         "ISG",
+        "KCZ",
         "KIJ",
         "KKJ",
         "KMI",
         "KMJ",
         "KMQ",
         "KOJ",
+        "MYJ",
         "NGO",
         "OKA",
         "OKJ",
@@ -428,15 +437,16 @@
         "SPK",
         "TAK",
         "TOY",
-        "TYO"
+        "TYO",
+        "YGJ"
       ],
-      "planned_routes": 40,
+      "planned_routes": 44,
       "attempted": 0,
       "verified": 0
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 24,
+      "cache_candidates": 43,
       "cities": [
         "CJU",
         "PUS",
@@ -449,7 +459,7 @@
     },
     "MY": {
       "name": "馬來西亞",
-      "cache_candidates": 6,
+      "cache_candidates": 10,
       "cities": [
         "BKI",
         "KUL",
@@ -461,19 +471,19 @@
     },
     "TH": {
       "name": "泰國",
-      "cache_candidates": 13,
+      "cache_candidates": 23,
       "cities": [
         "BKK",
         "CNX",
         "HKT"
       ],
       "planned_routes": 6,
-      "attempted": 1,
+      "attempted": 0,
       "verified": 0
     },
     "VN": {
       "name": "越南",
-      "cache_candidates": 6,
+      "cache_candidates": 13,
       "cities": [
         "CXR",
         "DAD",
@@ -482,18 +492,22 @@
         "SGN"
       ],
       "planned_routes": 10,
-      "attempted": 0,
+      "attempted": 1,
       "verified": 0
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 89,
+      "cache_candidates": 138,
       "cities": [
         "AKL",
+        "AMS",
+        "AUH",
         "BJS",
         "BNE",
+        "BWN",
         "CAN",
         "CEB",
+        "CRK",
         "CTU",
         "DEL",
         "DPS",
@@ -503,15 +517,17 @@
         "HKG",
         "IST",
         "JKT",
-        "LAX",
         "LON",
         "MEL",
         "MFM",
         "MIL",
         "MNL",
-        "NKG",
+        "NYC",
+        "ONT",
         "PAR",
         "PHX",
+        "PNH",
+        "PRG",
         "ROR",
         "SEA",
         "SFO",
@@ -519,23 +535,25 @@
         "SIN",
         "SYD",
         "SZX",
-        "VIE"
+        "VIE",
+        "YTO",
+        "YVR"
       ],
-      "planned_routes": 32,
+      "planned_routes": 41,
       "attempted": 0,
       "verified": 0
     }
   },
-  "unverified_candidates": 321,
+  "unverified_candidates": 448,
   "records": [
     {
-      "candidate": "RMQ|CNX|2027-02-02|2027-02-09",
-      "at": "2026-11-19T10:19:38.600399+00:00",
+      "candidate": "RMQ|DAD|2027-01-04|2027-01-09",
+      "at": "2026-11-19T20:32:27.813220+00:00",
       "status": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
       "status_text": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
-      "group": "TH",
-      "city": "CNX",
-      "city_name": "清邁",
+      "group": "VN",
+      "city": "DAD",
+      "city_name": "峴港",
       "origin": "RMQ",
       "kind": "probe"
     }
