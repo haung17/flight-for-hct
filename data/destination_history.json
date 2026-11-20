@@ -95,7 +95,7 @@
           "return": "2027-01-13"
         },
         "2026-11-20": {
-          "price": 6627,
+          "price": 6626,
           "depart": "2027-01-09",
           "return": "2027-01-15"
         }
@@ -2011,9 +2011,46 @@
           "delta": 509,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "RMQ|PUS",
+          "origin": "RMQ",
+          "city_id": "PUS",
+          "city_name": "釜山",
+          "current": {
+            "origin": "RMQ",
+            "origin_name": "台中",
+            "city_id": "PUS",
+            "city_name": "釜山",
+            "destination": "PUS",
+            "depart": "2027-01-09",
+            "return": "2027-01-15",
+            "price": 6626,
+            "airline": "真航空",
+            "outbound_flight": "LJ 586",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "RMQ",
+            "origin_name": "台中",
+            "city_id": "PUS",
+            "city_name": "釜山",
+            "destination": "PUS",
+            "depart": "2027-01-04",
+            "return": "2027-01-13",
+            "price": 6118,
+            "airline": "真航空",
+            "outbound_flight": "LJ 586",
+            "source_observed_at": "2026-11-08",
+            "at": "2026-11-08T16:59+08:00"
+          },
+          "delta": 508,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "RMQ",
         "origin_name": "台中",
@@ -2022,11 +2059,11 @@
         "destination": "PUS",
         "depart": "2027-01-09",
         "return": "2027-01-15",
-        "price": 6627,
+        "price": 6626,
         "airline": "真航空",
         "outbound_flight": "LJ 586",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|AKL": {
@@ -2037,13 +2074,13 @@
         "city_id": "AKL",
         "city_name": "奧克蘭",
         "destination": "AKL",
-        "depart": "2027-02-19",
-        "return": "2027-02-25",
-        "price": 28386,
+        "depart": "2027-02-20",
+        "return": "2027-03-02",
+        "price": 28384,
         "airline": "華航",
         "outbound_flight": "CI 053",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       },
       "daily": {
         "2026-10-27": {
@@ -2167,49 +2204,12 @@
           "return": "2027-04-10"
         },
         "2026-11-20": {
-          "price": 28386,
-          "depart": "2027-02-19",
-          "return": "2027-02-25"
+          "price": 28384,
+          "depart": "2027-02-20",
+          "return": "2027-03-02"
         }
       },
       "receipts": {
-        "3054d2ab7c12317d7a489d28": {
-          "key": "TPE|AKL",
-          "origin": "TPE",
-          "city_id": "AKL",
-          "city_name": "奧克蘭",
-          "current": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "AKL",
-            "city_name": "奧克蘭",
-            "destination": "AKL",
-            "depart": "2027-03-29",
-            "return": "2027-04-10",
-            "price": 46476,
-            "airline": "華航",
-            "outbound_flight": "CI 053",
-            "source_observed_at": "2026-11-03",
-            "at": "2026-11-03T19:59+08:00"
-          },
-          "previous_low": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "AKL",
-            "city_name": "奧克蘭",
-            "destination": "AKL",
-            "depart": "2027-03-29",
-            "return": "2027-04-10",
-            "price": 45051,
-            "airline": "華航",
-            "outbound_flight": "CI 053",
-            "source_observed_at": "2026-10-28",
-            "at": "2026-10-29T13:50+08:00"
-          },
-          "delta": 1425,
-          "status": "higher",
-          "label": "高於歷史最低"
-        },
         "b7e142fb8873ca6e272ae4ed": {
           "key": "TPE|AKL",
           "origin": "TPE",
@@ -4540,22 +4540,59 @@
           "delta": -88,
           "status": "new-low",
           "label": "創觀測新低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|AKL",
+          "origin": "TPE",
+          "city_id": "AKL",
+          "city_name": "奧克蘭",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "AKL",
+            "city_name": "奧克蘭",
+            "destination": "AKL",
+            "depart": "2027-02-20",
+            "return": "2027-03-02",
+            "price": 28384,
+            "airline": "華航",
+            "outbound_flight": "CI 053",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "AKL",
+            "city_name": "奧克蘭",
+            "destination": "AKL",
+            "depart": "2027-02-19",
+            "return": "2027-02-25",
+            "price": 28386,
+            "airline": "華航",
+            "outbound_flight": "CI 053",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T15:19+08:00"
+          },
+          "delta": -2,
+          "status": "new-low",
+          "label": "創觀測新低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
         "city_id": "AKL",
         "city_name": "奧克蘭",
         "destination": "AKL",
-        "depart": "2027-02-19",
-        "return": "2027-02-25",
-        "price": 28386,
+        "depart": "2027-02-20",
+        "return": "2027-03-02",
+        "price": 28384,
         "airline": "華航",
         "outbound_flight": "CI 053",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|BKI": {
@@ -6330,22 +6367,59 @@
           "delta": -12,
           "status": "new-low",
           "label": "創觀測新低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|BKI",
+          "origin": "TPE",
+          "city_id": "BKI",
+          "city_name": "亞庇",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "BKI",
+            "city_name": "亞庇",
+            "destination": "BKI",
+            "depart": "2027-01-18",
+            "return": "2027-01-25",
+            "price": 5934,
+            "airline": "亞航",
+            "outbound_flight": "AK 1511",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "BKI",
+            "city_name": "亞庇",
+            "destination": "BKI",
+            "depart": "2027-02-22",
+            "return": "2027-02-26",
+            "price": 5934,
+            "airline": "亞航",
+            "outbound_flight": "AK 1511",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T15:19+08:00"
+          },
+          "delta": 0,
+          "status": "equal",
+          "label": "持平歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
         "city_id": "BKI",
         "city_name": "亞庇",
         "destination": "BKI",
-        "depart": "2027-02-22",
-        "return": "2027-02-26",
+        "depart": "2027-01-18",
+        "return": "2027-01-25",
         "price": 5934,
         "airline": "亞航",
         "outbound_flight": "AK 1511",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|BKK": {
@@ -6492,43 +6566,6 @@
         }
       },
       "receipts": {
-        "b7e142fb8873ca6e272ae4ed": {
-          "key": "TPE|BKK",
-          "origin": "TPE",
-          "city_id": "BKK",
-          "city_name": "曼谷",
-          "current": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "BKK",
-            "city_name": "曼谷",
-            "destination": "DMK",
-            "depart": "2027-01-05",
-            "return": "2027-01-12",
-            "price": 5952,
-            "airline": "泰亞航",
-            "outbound_flight": "FD 231",
-            "source_observed_at": "2026-11-03",
-            "at": "2026-11-04T03:29+08:00"
-          },
-          "previous_low": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "BKK",
-            "city_name": "曼谷",
-            "destination": "DMK",
-            "depart": "2027-03-06",
-            "return": "2027-03-13",
-            "price": 5207,
-            "airline": "泰獅航",
-            "outbound_flight": "SL 383",
-            "source_observed_at": "2026-10-28",
-            "at": "2026-10-29T13:50+08:00"
-          },
-          "delta": 745,
-          "status": "higher",
-          "label": "高於歷史最低"
-        },
         "9cca5589e3867816cf7ca6ef": {
           "key": "TPE|BKK",
           "origin": "TPE",
@@ -8859,9 +8896,46 @@
           "delta": 859,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|BKK",
+          "origin": "TPE",
+          "city_id": "BKK",
+          "city_name": "曼谷",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "BKK",
+            "city_name": "曼谷",
+            "destination": "DMK",
+            "depart": "2027-02-18",
+            "return": "2027-02-23",
+            "price": 6066,
+            "airline": "泰獅航",
+            "outbound_flight": "SL 397",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "BKK",
+            "city_name": "曼谷",
+            "destination": "DMK",
+            "depart": "2027-03-06",
+            "return": "2027-03-13",
+            "price": 5207,
+            "airline": "泰獅航",
+            "outbound_flight": "SL 383",
+            "source_observed_at": "2026-10-28",
+            "at": "2026-10-29T13:50+08:00"
+          },
+          "delta": 859,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -8874,7 +8948,7 @@
         "airline": "泰獅航",
         "outbound_flight": "SL 397",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|CAN": {
@@ -8887,11 +8961,11 @@
         "destination": "CAN",
         "depart": "2026-11-28",
         "return": "2026-12-03",
-        "price": 9249,
+        "price": 9198,
         "airline": "HU",
         "outbound_flight": "HU 7982",
-        "source_observed_at": "2026-11-19",
-        "at": "2026-11-20T04:32+08:00"
+        "source_observed_at": "2026-11-20",
+        "at": "2026-11-20T18:01+08:00"
       },
       "daily": {
         "2026-10-27": {
@@ -8975,7 +9049,7 @@
           "return": "2026-12-03"
         },
         "2026-11-20": {
-          "price": 9249,
+          "price": 9198,
           "depart": "2026-11-28",
           "return": "2026-12-03"
         }
@@ -11150,9 +11224,46 @@
           "delta": 167,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|CAN",
+          "origin": "TPE",
+          "city_id": "CAN",
+          "city_name": "Guangzhou",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "CAN",
+            "city_name": "Guangzhou",
+            "destination": "CAN",
+            "depart": "2026-11-28",
+            "return": "2026-12-03",
+            "price": 9198,
+            "airline": "HU",
+            "outbound_flight": "HU 7982",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "CAN",
+            "city_name": "Guangzhou",
+            "destination": "CAN",
+            "depart": "2026-11-28",
+            "return": "2026-12-03",
+            "price": 9249,
+            "airline": "HU",
+            "outbound_flight": "HU 7982",
+            "source_observed_at": "2026-11-19",
+            "at": "2026-11-20T04:32+08:00"
+          },
+          "delta": -51,
+          "status": "new-low",
+          "label": "創觀測新低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -11161,11 +11272,11 @@
         "destination": "CAN",
         "depart": "2026-11-28",
         "return": "2026-12-03",
-        "price": 9416,
+        "price": 9198,
         "airline": "HU",
         "outbound_flight": "HU 7982",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|CJU": {
@@ -11312,43 +11423,6 @@
         }
       },
       "receipts": {
-        "360d6613a1073fb95b53f9b4": {
-          "key": "TPE|CJU",
-          "origin": "TPE",
-          "city_id": "CJU",
-          "city_name": "濟州島",
-          "current": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "CJU",
-            "city_name": "濟州島",
-            "destination": "CJU",
-            "depart": "2026-12-08",
-            "return": "2026-12-12",
-            "price": 4299,
-            "airline": "台灣虎航",
-            "outbound_flight": "IT 654",
-            "source_observed_at": "2026-11-03",
-            "at": "2026-11-04T17:11+08:00"
-          },
-          "previous_low": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "CJU",
-            "city_name": "濟州島",
-            "destination": "CJU",
-            "depart": "2026-12-08",
-            "return": "2026-12-12",
-            "price": 4299,
-            "airline": "台灣虎航",
-            "outbound_flight": "IT 654",
-            "source_observed_at": "2026-11-03",
-            "at": "2026-11-04T14:26+08:00"
-          },
-          "delta": 0,
-          "status": "equal",
-          "label": "持平歷史最低"
-        },
         "bf3ad5161233e33384611c44": {
           "key": "TPE|CJU",
           "origin": "TPE",
@@ -13679,9 +13753,46 @@
           "delta": -8,
           "status": "new-low",
           "label": "創觀測新低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|CJU",
+          "origin": "TPE",
+          "city_id": "CJU",
+          "city_name": "濟州島",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "CJU",
+            "city_name": "濟州島",
+            "destination": "CJU",
+            "depart": "2026-12-08",
+            "return": "2026-12-12",
+            "price": 4022,
+            "airline": "台灣虎航",
+            "outbound_flight": "IT 654",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "CJU",
+            "city_name": "濟州島",
+            "destination": "CJU",
+            "depart": "2026-12-08",
+            "return": "2026-12-12",
+            "price": 4022,
+            "airline": "台灣虎航",
+            "outbound_flight": "IT 654",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T15:19+08:00"
+          },
+          "delta": 0,
+          "status": "equal",
+          "label": "持平歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -13694,7 +13805,7 @@
         "airline": "台灣虎航",
         "outbound_flight": "IT 654",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|CRK": {
@@ -13707,11 +13818,11 @@
         "destination": "CRK",
         "depart": "2027-01-14",
         "return": "2027-01-27",
-        "price": 7451,
+        "price": 7450,
         "airline": "星宇",
         "outbound_flight": "JX 791",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       },
       "daily": {
         "2026-10-27": {
@@ -13795,7 +13906,7 @@
           "return": "2027-01-27"
         },
         "2026-11-20": {
-          "price": 7451,
+          "price": 7450,
           "depart": "2027-01-14",
           "return": "2027-01-27"
         }
@@ -15859,9 +15970,46 @@
           "delta": -180,
           "status": "new-low",
           "label": "創觀測新低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|CRK",
+          "origin": "TPE",
+          "city_id": "CRK",
+          "city_name": "克拉克",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "CRK",
+            "city_name": "克拉克",
+            "destination": "CRK",
+            "depart": "2027-01-14",
+            "return": "2027-01-27",
+            "price": 7450,
+            "airline": "星宇",
+            "outbound_flight": "JX 791",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "CRK",
+            "city_name": "克拉克",
+            "destination": "CRK",
+            "depart": "2027-01-14",
+            "return": "2027-01-27",
+            "price": 7451,
+            "airline": "星宇",
+            "outbound_flight": "JX 791",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T15:19+08:00"
+          },
+          "delta": -1,
+          "status": "new-low",
+          "label": "創觀測新低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -15870,11 +16018,11 @@
         "destination": "CRK",
         "depart": "2027-01-14",
         "return": "2027-01-27",
-        "price": 7451,
+        "price": 7450,
         "airline": "星宇",
         "outbound_flight": "JX 791",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|DAD": {
@@ -17849,9 +17997,46 @@
           "delta": 5748,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|DAD",
+          "origin": "TPE",
+          "city_id": "DAD",
+          "city_name": "峴港",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "DAD",
+            "city_name": "峴港",
+            "destination": "DAD",
+            "depart": "2026-11-30",
+            "return": "2026-12-03",
+            "price": 11058,
+            "airline": "華航",
+            "outbound_flight": "CI 3591",
+            "source_observed_at": "2026-11-18",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "DAD",
+            "city_name": "峴港",
+            "destination": "DAD",
+            "depart": "2026-11-19",
+            "return": "2026-11-26",
+            "price": 5310,
+            "airline": "台灣虎航",
+            "outbound_flight": "IT 551",
+            "source_observed_at": "2026-11-06",
+            "at": "2026-11-07T03:22+08:00"
+          },
+          "delta": 5748,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -17864,7 +18049,7 @@
         "airline": "華航",
         "outbound_flight": "CI 3591",
         "source_observed_at": "2026-11-18",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|DPS": {
@@ -18011,43 +18196,6 @@
         }
       },
       "receipts": {
-        "9cca5589e3867816cf7ca6ef": {
-          "key": "TPE|DPS",
-          "origin": "TPE",
-          "city_id": "DPS",
-          "city_name": "峇里島",
-          "current": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "DPS",
-            "city_name": "峇里島",
-            "destination": "DPS",
-            "depart": "2026-12-29",
-            "return": "2027-01-09",
-            "price": 13405,
-            "airline": "華航",
-            "outbound_flight": "CI 771",
-            "source_observed_at": "2026-11-02",
-            "at": "2026-11-04T14:26+08:00"
-          },
-          "previous_low": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "DPS",
-            "city_name": "峇里島",
-            "destination": "DPS",
-            "depart": "2026-12-29",
-            "return": "2027-01-09",
-            "price": 13388,
-            "airline": "華航",
-            "outbound_flight": "CI 771",
-            "source_observed_at": "2026-11-02",
-            "at": "2026-11-02T20:32+08:00"
-          },
-          "delta": 17,
-          "status": "higher",
-          "label": "高於歷史最低"
-        },
         "360d6613a1073fb95b53f9b4": {
           "key": "TPE|DPS",
           "origin": "TPE",
@@ -20378,9 +20526,46 @@
           "delta": 3992,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|DPS",
+          "origin": "TPE",
+          "city_id": "DPS",
+          "city_name": "峇里島",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "DPS",
+            "city_name": "峇里島",
+            "destination": "DPS",
+            "depart": "2026-12-28",
+            "return": "2027-01-08",
+            "price": 13055,
+            "airline": "星宇",
+            "outbound_flight": "JX 765",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "DPS",
+            "city_name": "峇里島",
+            "destination": "DPS",
+            "depart": "2027-02-16",
+            "return": "2027-02-23",
+            "price": 9063,
+            "airline": "星宇",
+            "outbound_flight": "JX 765",
+            "source_observed_at": "2026-11-11",
+            "at": "2026-11-11T14:27+08:00"
+          },
+          "delta": 3992,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -20393,7 +20578,7 @@
         "airline": "星宇",
         "outbound_flight": "JX 765",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|FUK": {
@@ -20525,43 +20710,6 @@
         }
       },
       "receipts": {
-        "b464b54f3b2cdcec4314eef5": {
-          "key": "TPE|FUK",
-          "origin": "TPE",
-          "city_id": "FUK",
-          "city_name": "福岡",
-          "current": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "FUK",
-            "city_name": "福岡",
-            "destination": "FUK",
-            "depart": "2026-12-08",
-            "return": "2026-12-13",
-            "price": 10471,
-            "airline": "台灣虎航",
-            "outbound_flight": "IT 240",
-            "source_observed_at": "2026-10-30",
-            "at": "2026-11-01T01:15+08:00"
-          },
-          "previous_low": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "FUK",
-            "city_name": "福岡",
-            "destination": "FUK",
-            "depart": "2026-12-08",
-            "return": "2026-12-13",
-            "price": 10469,
-            "airline": "台灣虎航",
-            "outbound_flight": "IT 240",
-            "source_observed_at": "2026-10-30",
-            "at": "2026-10-31T01:59+08:00"
-          },
-          "delta": 2,
-          "status": "higher",
-          "label": "高於歷史最低"
-        },
         "57271b54f00c4015fe83107f": {
           "key": "TPE|FUK",
           "origin": "TPE",
@@ -22892,9 +23040,46 @@
           "delta": -114,
           "status": "new-low",
           "label": "創觀測新低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|FUK",
+          "origin": "TPE",
+          "city_id": "FUK",
+          "city_name": "福岡",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "FUK",
+            "city_name": "福岡",
+            "destination": "FUK",
+            "depart": "2026-12-27",
+            "return": "2027-01-01",
+            "price": 7681,
+            "airline": "亞航",
+            "outbound_flight": "AK 1510",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "FUK",
+            "city_name": "福岡",
+            "destination": "FUK",
+            "depart": "2026-12-27",
+            "return": "2027-01-01",
+            "price": 7616,
+            "airline": "亞航",
+            "outbound_flight": "AK 1510",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T15:19+08:00"
+          },
+          "delta": 65,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -22903,11 +23088,11 @@
         "destination": "FUK",
         "depart": "2026-12-27",
         "return": "2027-01-01",
-        "price": 7616,
+        "price": 7681,
         "airline": "亞航",
         "outbound_flight": "AK 1510",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|HAN": {
@@ -26858,9 +27043,46 @@
           "delta": -88,
           "status": "new-low",
           "label": "創觀測新低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|HGH",
+          "origin": "TPE",
+          "city_id": "HGH",
+          "city_name": "Hangzhou",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "HGH",
+            "city_name": "Hangzhou",
+            "destination": "HGH",
+            "depart": "2026-12-20",
+            "return": "2026-12-22",
+            "price": 11077,
+            "airline": "長榮",
+            "outbound_flight": "BR 758",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "HGH",
+            "city_name": "Hangzhou",
+            "destination": "HGH",
+            "depart": "2026-12-20",
+            "return": "2026-12-22",
+            "price": 11044,
+            "airline": "長榮",
+            "outbound_flight": "BR 758",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T15:19+08:00"
+          },
+          "delta": 33,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -26869,11 +27091,11 @@
         "destination": "HGH",
         "depart": "2026-12-20",
         "return": "2026-12-22",
-        "price": 11044,
+        "price": 11077,
         "airline": "長榮",
         "outbound_flight": "BR 758",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|HKD": {
@@ -28917,9 +29139,46 @@
           "delta": -14,
           "status": "new-low",
           "label": "創觀測新低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|HKD",
+          "origin": "TPE",
+          "city_id": "HKD",
+          "city_name": "北海道函館",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "HKD",
+            "city_name": "北海道函館",
+            "destination": "HKD",
+            "depart": "2027-03-24",
+            "return": "2027-03-29",
+            "price": 13022,
+            "airline": "台灣虎航",
+            "outbound_flight": "IT 236",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "HKD",
+            "city_name": "北海道函館",
+            "destination": "HKD",
+            "depart": "2027-03-24",
+            "return": "2027-03-29",
+            "price": 12989,
+            "airline": "台灣虎航",
+            "outbound_flight": "IT 236",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T15:19+08:00"
+          },
+          "delta": 33,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -28928,11 +29187,11 @@
         "destination": "HKD",
         "depart": "2027-03-24",
         "return": "2027-03-29",
-        "price": 12989,
+        "price": 13022,
         "airline": "台灣虎航",
         "outbound_flight": "IT 236",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|HKG": {
@@ -29079,43 +29338,6 @@
         }
       },
       "receipts": {
-        "360d6613a1073fb95b53f9b4": {
-          "key": "TPE|HKG",
-          "origin": "TPE",
-          "city_id": "HKG",
-          "city_name": "香港",
-          "current": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "HKG",
-            "city_name": "香港",
-            "destination": "HKG",
-            "depart": "2026-12-03",
-            "return": "2026-12-07",
-            "price": 4345,
-            "airline": "香港快運",
-            "outbound_flight": "UO 113",
-            "source_observed_at": "2026-11-03",
-            "at": "2026-11-04T17:11+08:00"
-          },
-          "previous_low": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "HKG",
-            "city_name": "香港",
-            "destination": "HKG",
-            "depart": "2026-12-03",
-            "return": "2026-12-07",
-            "price": 4345,
-            "airline": "香港快運",
-            "outbound_flight": "UO 113",
-            "source_observed_at": "2026-11-03",
-            "at": "2026-11-04T03:29+08:00"
-          },
-          "delta": 0,
-          "status": "equal",
-          "label": "持平歷史最低"
-        },
         "bf3ad5161233e33384611c44": {
           "key": "TPE|HKG",
           "origin": "TPE",
@@ -31446,22 +31668,59 @@
           "delta": 12,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|HKG",
+          "origin": "TPE",
+          "city_id": "HKG",
+          "city_name": "香港",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "HKG",
+            "city_name": "香港",
+            "destination": "HKG",
+            "depart": "2027-01-07",
+            "return": "2027-01-11",
+            "price": 4187,
+            "airline": "香港快運",
+            "outbound_flight": "UO 113",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "HKG",
+            "city_name": "香港",
+            "destination": "HKG",
+            "depart": "2026-12-01",
+            "return": "2026-12-05",
+            "price": 4175,
+            "airline": "香港快運",
+            "outbound_flight": "UO 111",
+            "source_observed_at": "2026-11-06",
+            "at": "2026-11-07T03:22+08:00"
+          },
+          "delta": 12,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
         "city_id": "HKG",
         "city_name": "香港",
         "destination": "HKG",
-        "depart": "2026-12-02",
-        "return": "2026-12-06",
+        "depart": "2027-01-07",
+        "return": "2027-01-11",
         "price": 4187,
         "airline": "香港快運",
         "outbound_flight": "UO 113",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|IST": {
@@ -33890,9 +34149,46 @@
           "delta": 933,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|IST",
+          "origin": "TPE",
+          "city_id": "IST",
+          "city_name": "伊斯坦堡",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "IST",
+            "city_name": "伊斯坦堡",
+            "destination": "IST",
+            "depart": "2026-12-14",
+            "return": "2026-12-22",
+            "price": 23736,
+            "airline": "土航",
+            "outbound_flight": "TK 125",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "IST",
+            "city_name": "伊斯坦堡",
+            "destination": "IST",
+            "depart": "2026-12-07",
+            "return": "2026-12-15",
+            "price": 22870,
+            "airline": "土航",
+            "outbound_flight": "TK 125",
+            "source_observed_at": "2026-11-09",
+            "at": "2026-11-10T06:18+08:00"
+          },
+          "delta": 866,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -33901,11 +34197,11 @@
         "destination": "IST",
         "depart": "2026-12-14",
         "return": "2026-12-22",
-        "price": 23803,
+        "price": 23736,
         "airline": "土航",
         "outbound_flight": "TK 125",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|KUL": {
@@ -34032,43 +34328,6 @@
         }
       },
       "receipts": {
-        "2907519f696bb2903517d558": {
-          "key": "TPE|KUL",
-          "origin": "TPE",
-          "city_id": "KUL",
-          "city_name": "吉隆坡",
-          "current": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "KUL",
-            "city_name": "吉隆坡",
-            "destination": "KUL",
-            "depart": "2026-12-19",
-            "return": "2026-12-22",
-            "price": 10174,
-            "airline": "亞航",
-            "outbound_flight": "AK 177",
-            "source_observed_at": "2026-11-02",
-            "at": "2026-11-03T05:42+08:00"
-          },
-          "previous_low": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "KUL",
-            "city_name": "吉隆坡",
-            "destination": "KUL",
-            "depart": "2027-01-08",
-            "return": "2027-01-11",
-            "price": 9189,
-            "airline": "亞航",
-            "outbound_flight": "AK 177",
-            "source_observed_at": "2026-10-25",
-            "at": "2026-10-27T21:02+08:00"
-          },
-          "delta": 985,
-          "status": "higher",
-          "label": "高於歷史最低"
-        },
         "5239b594750e0fb478b66ae9": {
           "key": "TPE|KUL",
           "origin": "TPE",
@@ -36399,9 +36658,46 @@
           "delta": -56,
           "status": "new-low",
           "label": "創觀測新低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|KUL",
+          "origin": "TPE",
+          "city_id": "KUL",
+          "city_name": "吉隆坡",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "KUL",
+            "city_name": "吉隆坡",
+            "destination": "KUL",
+            "depart": "2027-04-10",
+            "return": "2027-04-13",
+            "price": 8275,
+            "airline": "亞航",
+            "outbound_flight": "AK 177",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "KUL",
+            "city_name": "吉隆坡",
+            "destination": "KUL",
+            "depart": "2027-04-10",
+            "return": "2027-04-13",
+            "price": 8275,
+            "airline": "亞航",
+            "outbound_flight": "AK 177",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T15:19+08:00"
+          },
+          "delta": 0,
+          "status": "equal",
+          "label": "持平歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -36414,7 +36710,7 @@
         "airline": "亞航",
         "outbound_flight": "AK 177",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|MEL": {
@@ -36465,7 +36761,7 @@
           "return": "2027-02-26"
         },
         "2026-11-20": {
-          "price": 30952,
+          "price": 30951,
           "depart": "2027-02-17",
           "return": "2027-02-26"
         }
@@ -37271,9 +37567,46 @@
           "delta": 919,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|MEL",
+          "origin": "TPE",
+          "city_id": "MEL",
+          "city_name": "墨爾本",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "MEL",
+            "city_name": "墨爾本",
+            "destination": "MEL",
+            "depart": "2027-02-17",
+            "return": "2027-02-26",
+            "price": 30951,
+            "airline": "華航",
+            "outbound_flight": "CI 057",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "MEL",
+            "city_name": "墨爾本",
+            "destination": "MEL",
+            "depart": "2027-02-17",
+            "return": "2027-02-26",
+            "price": 30033,
+            "airline": "華航",
+            "outbound_flight": "CI 057",
+            "source_observed_at": "2026-11-11",
+            "at": "2026-11-12T15:14+08:00"
+          },
+          "delta": 918,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -37282,11 +37615,11 @@
         "destination": "MEL",
         "depart": "2027-02-17",
         "return": "2027-02-26",
-        "price": 30952,
+        "price": 30951,
         "airline": "華航",
         "outbound_flight": "CI 057",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|MFM": {
@@ -39520,9 +39853,46 @@
           "delta": 297,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|MFM",
+          "origin": "TPE",
+          "city_id": "MFM",
+          "city_name": "澳門",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "MFM",
+            "city_name": "澳門",
+            "destination": "MFM",
+            "depart": "2026-12-02",
+            "return": "2026-12-04",
+            "price": 6560,
+            "airline": "澳門航空",
+            "outbound_flight": "NX 615",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "MFM",
+            "city_name": "澳門",
+            "destination": "MFM",
+            "depart": "2026-11-14",
+            "return": "2026-11-16",
+            "price": 6231,
+            "airline": "澳門航空",
+            "outbound_flight": "NX 615",
+            "source_observed_at": "2026-10-31",
+            "at": "2026-10-31T16:25+08:00"
+          },
+          "delta": 329,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -39531,11 +39901,11 @@
         "destination": "MFM",
         "depart": "2026-12-02",
         "return": "2026-12-04",
-        "price": 6528,
+        "price": 6560,
         "airline": "澳門航空",
         "outbound_flight": "NX 615",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|MNL": {
@@ -39682,43 +40052,6 @@
         }
       },
       "receipts": {
-        "360d6613a1073fb95b53f9b4": {
-          "key": "TPE|MNL",
-          "origin": "TPE",
-          "city_id": "MNL",
-          "city_name": "馬尼拉",
-          "current": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "MNL",
-            "city_name": "馬尼拉",
-            "destination": "MNL",
-            "depart": "2026-12-11",
-            "return": "2026-12-15",
-            "price": 4418,
-            "airline": "菲律賓亞航",
-            "outbound_flight": "Z2 129",
-            "source_observed_at": "2026-11-03",
-            "at": "2026-11-04T17:11+08:00"
-          },
-          "previous_low": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "MNL",
-            "city_name": "馬尼拉",
-            "destination": "MNL",
-            "depart": "2026-12-11",
-            "return": "2026-12-15",
-            "price": 4418,
-            "airline": "菲律賓亞航",
-            "outbound_flight": "Z2 129",
-            "source_observed_at": "2026-11-03",
-            "at": "2026-11-04T03:29+08:00"
-          },
-          "delta": 0,
-          "status": "equal",
-          "label": "持平歷史最低"
-        },
         "bf3ad5161233e33384611c44": {
           "key": "TPE|MNL",
           "origin": "TPE",
@@ -42049,9 +42382,46 @@
           "delta": 347,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|MNL",
+          "origin": "TPE",
+          "city_id": "MNL",
+          "city_name": "馬尼拉",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "MNL",
+            "city_name": "馬尼拉",
+            "destination": "MNL",
+            "depart": "2027-04-30",
+            "return": "2027-05-10",
+            "price": 4583,
+            "airline": "菲律賓亞航",
+            "outbound_flight": "Z2 125",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "MNL",
+            "city_name": "馬尼拉",
+            "destination": "MNL",
+            "depart": "2027-04-30",
+            "return": "2027-05-10",
+            "price": 4236,
+            "airline": "菲律賓亞航",
+            "outbound_flight": "Z2 125",
+            "source_observed_at": "2026-11-16",
+            "at": "2026-11-17T05:59+08:00"
+          },
+          "delta": 347,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -42064,7 +42434,7 @@
         "airline": "菲律賓亞航",
         "outbound_flight": "Z2 125",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|NKG": {
@@ -42077,11 +42447,11 @@
         "destination": "NKG",
         "depart": "2027-03-15",
         "return": "2027-03-19",
-        "price": 10583,
+        "price": 10582,
         "airline": "MU",
         "outbound_flight": "MU 5002",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       },
       "daily": {
         "2026-10-27": {
@@ -42105,7 +42475,7 @@
           "return": "2027-03-19"
         },
         "2026-11-20": {
-          "price": 10583,
+          "price": 10582,
           "depart": "2027-03-15",
           "return": "2027-03-19"
         }
@@ -42578,9 +42948,46 @@
           "delta": -369,
           "status": "new-low",
           "label": "創觀測新低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|NKG",
+          "origin": "TPE",
+          "city_id": "NKG",
+          "city_name": "Nanjing",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "NKG",
+            "city_name": "Nanjing",
+            "destination": "NKG",
+            "depart": "2027-03-15",
+            "return": "2027-03-19",
+            "price": 10582,
+            "airline": "MU",
+            "outbound_flight": "MU 5002",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "NKG",
+            "city_name": "Nanjing",
+            "destination": "NKG",
+            "depart": "2027-03-15",
+            "return": "2027-03-19",
+            "price": 10583,
+            "airline": "MU",
+            "outbound_flight": "MU 5002",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T15:19+08:00"
+          },
+          "delta": -1,
+          "status": "new-low",
+          "label": "創觀測新低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -42589,11 +42996,11 @@
         "destination": "NKG",
         "depart": "2027-03-15",
         "return": "2027-03-19",
-        "price": 10583,
+        "price": 10582,
         "airline": "MU",
         "outbound_flight": "MU 5002",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|NYC": {
@@ -42606,11 +43013,11 @@
         "destination": "JFK",
         "depart": "2027-01-28",
         "return": "2027-02-06",
-        "price": 40254,
+        "price": 40252,
         "airline": "華航",
         "outbound_flight": "CI 012",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       },
       "daily": {
         "2026-10-27": {
@@ -42704,7 +43111,7 @@
           "return": "2027-02-06"
         },
         "2026-11-20": {
-          "price": 40254,
+          "price": 40252,
           "depart": "2027-01-28",
           "return": "2027-02-06"
         }
@@ -45027,9 +45434,46 @@
           "delta": -79,
           "status": "new-low",
           "label": "創觀測新低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|NYC",
+          "origin": "TPE",
+          "city_id": "NYC",
+          "city_name": "紐約",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "NYC",
+            "city_name": "紐約",
+            "destination": "JFK",
+            "depart": "2027-01-28",
+            "return": "2027-02-06",
+            "price": 40252,
+            "airline": "華航",
+            "outbound_flight": "CI 012",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "NYC",
+            "city_name": "紐約",
+            "destination": "JFK",
+            "depart": "2027-01-28",
+            "return": "2027-02-06",
+            "price": 40254,
+            "airline": "華航",
+            "outbound_flight": "CI 012",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T15:19+08:00"
+          },
+          "delta": -2,
+          "status": "new-low",
+          "label": "創觀測新低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -45038,11 +45482,11 @@
         "destination": "JFK",
         "depart": "2027-01-28",
         "return": "2027-02-06",
-        "price": 40254,
+        "price": 40252,
         "airline": "華航",
         "outbound_flight": "CI 012",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|OKA": {
@@ -45189,43 +45633,6 @@
         }
       },
       "receipts": {
-        "360d6613a1073fb95b53f9b4": {
-          "key": "TPE|OKA",
-          "origin": "TPE",
-          "city_id": "OKA",
-          "city_name": "沖繩那霸",
-          "current": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "OKA",
-            "city_name": "沖繩那霸",
-            "destination": "OKA",
-            "depart": "2026-12-01",
-            "return": "2026-12-05",
-            "price": 5021,
-            "airline": "台灣虎航",
-            "outbound_flight": "IT 232",
-            "source_observed_at": "2026-11-03",
-            "at": "2026-11-04T17:11+08:00"
-          },
-          "previous_low": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "OKA",
-            "city_name": "沖繩那霸",
-            "destination": "OKA",
-            "depart": "2026-11-18",
-            "return": "2026-11-25",
-            "price": 4492,
-            "airline": "台灣虎航",
-            "outbound_flight": "IT 232",
-            "source_observed_at": "2026-10-30",
-            "at": "2026-10-31T13:45+08:00"
-          },
-          "delta": 529,
-          "status": "higher",
-          "label": "高於歷史最低"
-        },
         "bf3ad5161233e33384611c44": {
           "key": "TPE|OKA",
           "origin": "TPE",
@@ -47556,9 +47963,46 @@
           "delta": 305,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|OKA",
+          "origin": "TPE",
+          "city_id": "OKA",
+          "city_name": "沖繩那霸",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "OKA",
+            "city_name": "沖繩那霸",
+            "destination": "OKA",
+            "depart": "2026-12-17",
+            "return": "2026-12-24",
+            "price": 4418,
+            "airline": "台灣虎航",
+            "outbound_flight": "IT 232",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "OKA",
+            "city_name": "沖繩那霸",
+            "destination": "OKA",
+            "depart": "2026-12-03",
+            "return": "2026-12-09",
+            "price": 4113,
+            "airline": "台灣虎航",
+            "outbound_flight": "IT 232",
+            "source_observed_at": "2026-11-09",
+            "at": "2026-11-10T06:18+08:00"
+          },
+          "delta": 305,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -47571,7 +48015,7 @@
         "airline": "台灣虎航",
         "outbound_flight": "IT 232",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|OSA": {
@@ -47718,43 +48162,6 @@
         }
       },
       "receipts": {
-        "b7e142fb8873ca6e272ae4ed": {
-          "key": "TPE|OSA",
-          "origin": "TPE",
-          "city_id": "OSA",
-          "city_name": "大阪／神戶",
-          "current": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "OSA",
-            "city_name": "大阪／神戶",
-            "destination": "KIX",
-            "depart": "2026-12-10",
-            "return": "2026-12-15",
-            "price": 7502,
-            "airline": "樂桃",
-            "outbound_flight": "MM 024",
-            "source_observed_at": "2026-11-02",
-            "at": "2026-11-04T03:29+08:00"
-          },
-          "previous_low": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "OSA",
-            "city_name": "大阪／神戶",
-            "destination": "KIX",
-            "depart": "2026-11-05",
-            "return": "2026-11-10",
-            "price": 6941,
-            "airline": "泰越捷",
-            "outbound_flight": "VZ 566",
-            "source_observed_at": "2026-10-26",
-            "at": "2026-10-27T21:02+08:00"
-          },
-          "delta": 561,
-          "status": "higher",
-          "label": "高於歷史最低"
-        },
         "9cca5589e3867816cf7ca6ef": {
           "key": "TPE|OSA",
           "origin": "TPE",
@@ -50085,9 +50492,46 @@
           "delta": 911,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|OSA",
+          "origin": "TPE",
+          "city_id": "OSA",
+          "city_name": "大阪／神戶",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "OSA",
+            "city_name": "大阪／神戶",
+            "destination": "KIX",
+            "depart": "2026-12-28",
+            "return": "2027-01-07",
+            "price": 6626,
+            "airline": "泰越捷",
+            "outbound_flight": "VZ 566",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "OSA",
+            "city_name": "大阪／神戶",
+            "destination": "KIX",
+            "depart": "2026-12-21",
+            "return": "2026-12-24",
+            "price": 5683,
+            "airline": "泰越捷",
+            "outbound_flight": "VZ 566",
+            "source_observed_at": "2026-11-10",
+            "at": "2026-11-11T03:42+08:00"
+          },
+          "delta": 943,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -50096,11 +50540,11 @@
         "destination": "KIX",
         "depart": "2026-12-28",
         "return": "2027-01-07",
-        "price": 6594,
+        "price": 6626,
         "airline": "泰越捷",
         "outbound_flight": "VZ 566",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|PAR": {
@@ -50111,13 +50555,13 @@
         "city_id": "PAR",
         "city_name": "巴黎",
         "destination": "CDG",
-        "depart": "2026-12-20",
-        "return": "2026-12-30",
-        "price": 37175,
+        "depart": "2027-01-13",
+        "return": "2027-01-21",
+        "price": 37087,
         "airline": "長榮",
         "outbound_flight": "BR 087",
-        "source_observed_at": "2026-11-07",
-        "at": "2026-11-07T14:01+08:00"
+        "source_observed_at": "2026-11-20",
+        "at": "2026-11-20T18:01+08:00"
       },
       "daily": {
         "2026-10-27": {
@@ -50196,7 +50640,7 @@
           "return": "2027-01-21"
         },
         "2026-11-20": {
-          "price": 37435,
+          "price": 37087,
           "depart": "2027-01-13",
           "return": "2027-01-21"
         }
@@ -52260,9 +52704,46 @@
           "delta": 260,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|PAR",
+          "origin": "TPE",
+          "city_id": "PAR",
+          "city_name": "巴黎",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "PAR",
+            "city_name": "巴黎",
+            "destination": "CDG",
+            "depart": "2027-01-13",
+            "return": "2027-01-21",
+            "price": 37087,
+            "airline": "長榮",
+            "outbound_flight": "BR 087",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "PAR",
+            "city_name": "巴黎",
+            "destination": "CDG",
+            "depart": "2026-12-20",
+            "return": "2026-12-30",
+            "price": 37175,
+            "airline": "長榮",
+            "outbound_flight": "BR 087",
+            "source_observed_at": "2026-11-07",
+            "at": "2026-11-07T14:01+08:00"
+          },
+          "delta": -88,
+          "status": "new-low",
+          "label": "創觀測新低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -52271,11 +52752,11 @@
         "destination": "CDG",
         "depart": "2027-01-13",
         "return": "2027-01-21",
-        "price": 37435,
+        "price": 37087,
         "airline": "長榮",
         "outbound_flight": "BR 087",
-        "source_observed_at": "2026-11-19",
-        "at": "2026-11-20T15:19+08:00"
+        "source_observed_at": "2026-11-20",
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|PQC": {
@@ -52417,43 +52898,6 @@
         }
       },
       "receipts": {
-        "360d6613a1073fb95b53f9b4": {
-          "key": "TPE|PQC",
-          "origin": "TPE",
-          "city_id": "PQC",
-          "city_name": "富國島",
-          "current": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "PQC",
-            "city_name": "富國島",
-            "destination": "PQC",
-            "depart": "2026-12-08",
-            "return": "2026-12-17",
-            "price": 5819,
-            "airline": "越捷",
-            "outbound_flight": "VJ 845",
-            "source_observed_at": "2026-11-03",
-            "at": "2026-11-04T17:11+08:00"
-          },
-          "previous_low": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "PQC",
-            "city_name": "富國島",
-            "destination": "PQC",
-            "depart": "2026-12-01",
-            "return": "2026-12-05",
-            "price": 5287,
-            "airline": "越捷",
-            "outbound_flight": "VJ 845",
-            "source_observed_at": "2026-11-02",
-            "at": "2026-11-03T05:42+08:00"
-          },
-          "delta": 532,
-          "status": "higher",
-          "label": "高於歷史最低"
-        },
         "bf3ad5161233e33384611c44": {
           "key": "TPE|PQC",
           "origin": "TPE",
@@ -54784,9 +55228,46 @@
           "delta": 203,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|PQC",
+          "origin": "TPE",
+          "city_id": "PQC",
+          "city_name": "富國島",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "PQC",
+            "city_name": "富國島",
+            "destination": "PQC",
+            "depart": "2026-12-08",
+            "return": "2026-12-17",
+            "price": 5077,
+            "airline": "越捷",
+            "outbound_flight": "VJ 845",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "PQC",
+            "city_name": "富國島",
+            "destination": "PQC",
+            "depart": "2026-12-08",
+            "return": "2026-12-17",
+            "price": 4874,
+            "airline": "越捷",
+            "outbound_flight": "VJ 845",
+            "source_observed_at": "2026-11-19",
+            "at": "2026-11-19T21:20+08:00"
+          },
+          "delta": 203,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -54799,7 +55280,7 @@
         "airline": "越捷",
         "outbound_flight": "VJ 845",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|PUS": {
@@ -54946,43 +55427,6 @@
         }
       },
       "receipts": {
-        "b7e142fb8873ca6e272ae4ed": {
-          "key": "TPE|PUS",
-          "origin": "TPE",
-          "city_id": "PUS",
-          "city_name": "釜山",
-          "current": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "PUS",
-            "city_name": "釜山",
-            "destination": "PUS",
-            "depart": "2026-11-24",
-            "return": "2026-11-30",
-            "price": 5725,
-            "airline": "台灣虎航",
-            "outbound_flight": "IT 606",
-            "source_observed_at": "2026-11-02",
-            "at": "2026-11-04T03:29+08:00"
-          },
-          "previous_low": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "PUS",
-            "city_name": "釜山",
-            "destination": "PUS",
-            "depart": "2026-11-12",
-            "return": "2026-11-19",
-            "price": 4801,
-            "airline": "濟州航空",
-            "outbound_flight": "7C 6164",
-            "source_observed_at": "2026-10-28",
-            "at": "2026-10-29T02:21+08:00"
-          },
-          "delta": 924,
-          "status": "higher",
-          "label": "高於歷史最低"
-        },
         "9cca5589e3867816cf7ca6ef": {
           "key": "TPE|PUS",
           "origin": "TPE",
@@ -57313,9 +57757,46 @@
           "delta": 444,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|PUS",
+          "origin": "TPE",
+          "city_id": "PUS",
+          "city_name": "釜山",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "PUS",
+            "city_name": "釜山",
+            "destination": "PUS",
+            "depart": "2026-12-19",
+            "return": "2026-12-23",
+            "price": 5245,
+            "airline": "台灣虎航",
+            "outbound_flight": "IT 606",
+            "source_observed_at": "2026-11-18",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "PUS",
+            "city_name": "釜山",
+            "destination": "PUS",
+            "depart": "2026-11-12",
+            "return": "2026-11-19",
+            "price": 4801,
+            "airline": "濟州航空",
+            "outbound_flight": "7C 6164",
+            "source_observed_at": "2026-10-28",
+            "at": "2026-10-29T02:21+08:00"
+          },
+          "delta": 444,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -57328,7 +57809,7 @@
         "airline": "台灣虎航",
         "outbound_flight": "IT 606",
         "source_observed_at": "2026-11-18",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|ROR": {
@@ -57475,43 +57956,6 @@
         }
       },
       "receipts": {
-        "360d6613a1073fb95b53f9b4": {
-          "key": "TPE|ROR",
-          "origin": "TPE",
-          "city_id": "ROR",
-          "city_name": "帛琉",
-          "current": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "ROR",
-            "city_name": "帛琉",
-            "destination": "ROR",
-            "depart": "2027-03-08",
-            "return": "2027-03-11",
-            "price": 15380,
-            "airline": "華航",
-            "outbound_flight": "CI 30",
-            "source_observed_at": "2026-11-02",
-            "at": "2026-11-04T17:11+08:00"
-          },
-          "previous_low": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "ROR",
-            "city_name": "帛琉",
-            "destination": "ROR",
-            "depart": "2026-11-25",
-            "return": "2026-11-28",
-            "price": 14151,
-            "airline": "華航",
-            "outbound_flight": "CI 28",
-            "source_observed_at": "2026-10-28",
-            "at": "2026-10-29T13:50+08:00"
-          },
-          "delta": 1229,
-          "status": "higher",
-          "label": "高於歷史最低"
-        },
         "bf3ad5161233e33384611c44": {
           "key": "TPE|ROR",
           "origin": "TPE",
@@ -59842,9 +60286,46 @@
           "delta": 91,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|ROR",
+          "origin": "TPE",
+          "city_id": "ROR",
+          "city_name": "帛琉",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "ROR",
+            "city_name": "帛琉",
+            "destination": "ROR",
+            "depart": "2027-03-08",
+            "return": "2027-03-11",
+            "price": 14274,
+            "airline": "華航",
+            "outbound_flight": "CI 030",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "ROR",
+            "city_name": "帛琉",
+            "destination": "ROR",
+            "depart": "2026-11-25",
+            "return": "2026-11-28",
+            "price": 14151,
+            "airline": "華航",
+            "outbound_flight": "CI 28",
+            "source_observed_at": "2026-10-28",
+            "at": "2026-10-29T13:50+08:00"
+          },
+          "delta": 123,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -59853,11 +60334,11 @@
         "destination": "ROR",
         "depart": "2027-03-08",
         "return": "2027-03-11",
-        "price": 14242,
+        "price": 14274,
         "airline": "華航",
         "outbound_flight": "CI 030",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|SDJ": {
@@ -59903,7 +60384,7 @@
           "return": "2027-01-25"
         },
         "2026-11-20": {
-          "price": 30957,
+          "price": 30955,
           "depart": "2027-01-20",
           "return": "2027-01-25"
         }
@@ -60487,9 +60968,46 @@
           "delta": 9545,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|SDJ",
+          "origin": "TPE",
+          "city_id": "SDJ",
+          "city_name": "仙台",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "SDJ",
+            "city_name": "仙台",
+            "destination": "SDJ",
+            "depart": "2027-01-20",
+            "return": "2027-01-25",
+            "price": 30955,
+            "airline": "星宇",
+            "outbound_flight": "JX 862",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "SDJ",
+            "city_name": "仙台",
+            "destination": "SDJ",
+            "depart": "2027-01-03",
+            "return": "2027-01-10",
+            "price": 21412,
+            "airline": "台灣虎航",
+            "outbound_flight": "IT 254",
+            "source_observed_at": "2026-10-27",
+            "at": "2026-10-28T01:07+08:00"
+          },
+          "delta": 9543,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -60498,11 +61016,11 @@
         "destination": "SDJ",
         "depart": "2027-01-20",
         "return": "2027-01-25",
-        "price": 30957,
+        "price": 30955,
         "airline": "星宇",
         "outbound_flight": "JX 862",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|SEL": {
@@ -60649,43 +61167,6 @@
         }
       },
       "receipts": {
-        "360d6613a1073fb95b53f9b4": {
-          "key": "TPE|SEL",
-          "origin": "TPE",
-          "city_id": "SEL",
-          "city_name": "首爾仁川／金浦",
-          "current": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "SEL",
-            "city_name": "首爾仁川／金浦",
-            "destination": "ICN",
-            "depart": "2027-04-04",
-            "return": "2027-04-10",
-            "price": 6762,
-            "airline": "台灣虎航",
-            "outbound_flight": "IT 602",
-            "source_observed_at": "2026-11-03",
-            "at": "2026-11-04T17:11+08:00"
-          },
-          "previous_low": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "SEL",
-            "city_name": "首爾仁川／金浦",
-            "destination": "ICN",
-            "depart": "2027-03-20",
-            "return": "2027-03-31",
-            "price": 5848,
-            "airline": "酷航",
-            "outbound_flight": "TR 872",
-            "source_observed_at": "2026-10-26",
-            "at": "2026-10-27T21:02+08:00"
-          },
-          "delta": 914,
-          "status": "higher",
-          "label": "高於歷史最低"
-        },
         "bf3ad5161233e33384611c44": {
           "key": "TPE|SEL",
           "origin": "TPE",
@@ -63016,9 +63497,46 @@
           "delta": 834,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|SEL",
+          "origin": "TPE",
+          "city_id": "SEL",
+          "city_name": "首爾仁川／金浦",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "SEL",
+            "city_name": "首爾仁川／金浦",
+            "destination": "ICN",
+            "depart": "2026-12-02",
+            "return": "2026-12-05",
+            "price": 6725,
+            "airline": "台灣虎航",
+            "outbound_flight": "IT 602",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "SEL",
+            "city_name": "首爾仁川／金浦",
+            "destination": "ICN",
+            "depart": "2027-03-21",
+            "return": "2027-03-25",
+            "price": 5826,
+            "airline": "易斯達",
+            "outbound_flight": "ZE 882",
+            "source_observed_at": "2026-11-10",
+            "at": "2026-11-10T20:43+08:00"
+          },
+          "delta": 899,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -63027,11 +63545,11 @@
         "destination": "ICN",
         "depart": "2026-12-02",
         "return": "2026-12-05",
-        "price": 6660,
+        "price": 6725,
         "airline": "台灣虎航",
         "outbound_flight": "IT 602",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|SHA": {
@@ -63178,43 +63696,6 @@
         }
       },
       "receipts": {
-        "360d6613a1073fb95b53f9b4": {
-          "key": "TPE|SHA",
-          "origin": "TPE",
-          "city_id": "SHA",
-          "city_name": "Shanghai",
-          "current": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "SHA",
-            "city_name": "Shanghai",
-            "destination": "PVG",
-            "depart": "2026-11-12",
-            "return": "2026-11-16",
-            "price": 6030,
-            "airline": "MU",
-            "outbound_flight": "MU 5006",
-            "source_observed_at": "2026-11-02",
-            "at": "2026-11-04T17:11+08:00"
-          },
-          "previous_low": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "SHA",
-            "city_name": "Shanghai",
-            "destination": "PVG",
-            "depart": "2026-11-12",
-            "return": "2026-11-16",
-            "price": 6022,
-            "airline": "MU",
-            "outbound_flight": "MU 5006",
-            "source_observed_at": "2026-11-02",
-            "at": "2026-11-02T20:32+08:00"
-          },
-          "delta": 8,
-          "status": "higher",
-          "label": "高於歷史最低"
-        },
         "bf3ad5161233e33384611c44": {
           "key": "TPE|SHA",
           "origin": "TPE",
@@ -65545,9 +66026,46 @@
           "delta": 1439,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|SHA",
+          "origin": "TPE",
+          "city_id": "SHA",
+          "city_name": "Shanghai",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "SHA",
+            "city_name": "Shanghai",
+            "destination": "PVG",
+            "depart": "2027-02-18",
+            "return": "2027-02-26",
+            "price": 6816,
+            "airline": "9C",
+            "outbound_flight": "9C 8952",
+            "source_observed_at": "2026-11-19",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "SHA",
+            "city_name": "Shanghai",
+            "destination": "PVG",
+            "depart": "2026-12-11",
+            "return": "2026-12-13",
+            "price": 5377,
+            "airline": "9C",
+            "outbound_flight": "9C 8952",
+            "source_observed_at": "2026-11-06",
+            "at": "2026-11-07T03:22+08:00"
+          },
+          "delta": 1439,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -65560,7 +66078,7 @@
         "airline": "9C",
         "outbound_flight": "9C 8952",
         "source_observed_at": "2026-11-19",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|SPK": {
@@ -65677,43 +66195,6 @@
         }
       },
       "receipts": {
-        "bcacc8d72dbd40e4199e8da3": {
-          "key": "TPE|SPK",
-          "origin": "TPE",
-          "city_id": "SPK",
-          "city_name": "北海道札幌",
-          "current": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "SPK",
-            "city_name": "北海道札幌",
-            "destination": "CTS",
-            "depart": "2026-12-27",
-            "return": "2027-01-01",
-            "price": 17476,
-            "airline": "泰亞航",
-            "outbound_flight": "FD 242",
-            "source_observed_at": "2026-10-27",
-            "at": "2026-10-28T13:45+08:00"
-          },
-          "previous_low": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "SPK",
-            "city_name": "北海道札幌",
-            "destination": "CTS",
-            "depart": "2027-01-28",
-            "return": "2027-02-04",
-            "price": 22337,
-            "airline": "泰越捷",
-            "outbound_flight": "VZ 570",
-            "source_observed_at": "2026-10-26",
-            "at": "2026-10-27T21:02+08:00"
-          },
-          "delta": -4861,
-          "status": "new-low",
-          "label": "創觀測新低"
-        },
         "90749940e35cc5a20417c20e": {
           "key": "TPE|SPK",
           "origin": "TPE",
@@ -68044,9 +68525,46 @@
           "delta": 3379,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|SPK",
+          "origin": "TPE",
+          "city_id": "SPK",
+          "city_name": "北海道札幌",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "SPK",
+            "city_name": "北海道札幌",
+            "destination": "CTS",
+            "depart": "2027-02-18",
+            "return": "2027-02-22",
+            "price": 12428,
+            "airline": "酷航",
+            "outbound_flight": "TR 892",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "SPK",
+            "city_name": "北海道札幌",
+            "destination": "CTS",
+            "depart": "2026-11-22",
+            "return": "2026-11-25",
+            "price": 9017,
+            "airline": "酷航",
+            "outbound_flight": "TR 892",
+            "source_observed_at": "2026-11-01",
+            "at": "2026-11-01T14:09+08:00"
+          },
+          "delta": 3411,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -68055,11 +68573,11 @@
         "destination": "CTS",
         "depart": "2027-02-18",
         "return": "2027-02-22",
-        "price": 12396,
+        "price": 12428,
         "airline": "酷航",
         "outbound_flight": "TR 892",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|TAK": {
@@ -68693,43 +69211,6 @@
         }
       },
       "receipts": {
-        "360d6613a1073fb95b53f9b4": {
-          "key": "TPE|TYO",
-          "origin": "TPE",
-          "city_id": "TYO",
-          "city_name": "東京",
-          "current": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "TYO",
-            "city_name": "東京",
-            "destination": "NRT",
-            "depart": "2026-11-27",
-            "return": "2026-12-01",
-            "price": 7680,
-            "airline": "酷航",
-            "outbound_flight": "TR 874",
-            "source_observed_at": "2026-11-04",
-            "at": "2026-11-04T17:11+08:00"
-          },
-          "previous_low": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "TYO",
-            "city_name": "東京",
-            "destination": "NRT",
-            "depart": "2026-11-03",
-            "return": "2026-11-07",
-            "price": 7169,
-            "airline": "酷航",
-            "outbound_flight": "TR 866",
-            "source_observed_at": "2026-10-27",
-            "at": "2026-10-27T21:02+08:00"
-          },
-          "delta": 511,
-          "status": "higher",
-          "label": "高於歷史最低"
-        },
         "bf3ad5161233e33384611c44": {
           "key": "TPE|TYO",
           "origin": "TPE",
@@ -71060,9 +71541,46 @@
           "delta": 1370,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|TYO",
+          "origin": "TPE",
+          "city_id": "TYO",
+          "city_name": "東京",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "TYO",
+            "city_name": "東京",
+            "destination": "NRT",
+            "depart": "2026-12-19",
+            "return": "2026-12-21",
+            "price": 8571,
+            "airline": "樂桃",
+            "outbound_flight": "MM 628",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "TYO",
+            "city_name": "東京",
+            "destination": "NRT",
+            "depart": "2026-11-03",
+            "return": "2026-11-07",
+            "price": 7169,
+            "airline": "酷航",
+            "outbound_flight": "TR 866",
+            "source_observed_at": "2026-10-27",
+            "at": "2026-10-27T21:02+08:00"
+          },
+          "delta": 1402,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -71071,11 +71589,11 @@
         "destination": "NRT",
         "depart": "2026-12-19",
         "return": "2026-12-21",
-        "price": 8539,
+        "price": 8571,
         "airline": "樂桃",
         "outbound_flight": "MM 628",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "RMQ|OKA": {
@@ -71217,43 +71735,6 @@
         }
       },
       "receipts": {
-        "360d6613a1073fb95b53f9b4": {
-          "key": "RMQ|OKA",
-          "origin": "RMQ",
-          "city_id": "OKA",
-          "city_name": "沖繩那霸",
-          "current": {
-            "origin": "RMQ",
-            "origin_name": "台中",
-            "city_id": "OKA",
-            "city_name": "沖繩那霸",
-            "destination": "OKA",
-            "depart": "2026-11-19",
-            "return": "2026-11-26",
-            "price": 9587,
-            "airline": "星宇",
-            "outbound_flight": "JX 312",
-            "source_observed_at": "2026-11-04",
-            "at": "2026-11-04T17:11+08:00"
-          },
-          "previous_low": {
-            "origin": "RMQ",
-            "origin_name": "台中",
-            "city_id": "OKA",
-            "city_name": "沖繩那霸",
-            "destination": "OKA",
-            "depart": "2026-11-30",
-            "return": "2026-12-03",
-            "price": 7268,
-            "airline": "台灣虎航",
-            "outbound_flight": "IT 792",
-            "source_observed_at": "2026-10-29",
-            "at": "2026-10-30T13:52+08:00"
-          },
-          "delta": 2319,
-          "status": "higher",
-          "label": "高於歷史最低"
-        },
         "bf3ad5161233e33384611c44": {
           "key": "RMQ|OKA",
           "origin": "RMQ",
@@ -73584,9 +74065,46 @@
           "delta": -92,
           "status": "new-low",
           "label": "創觀測新低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "RMQ|OKA",
+          "origin": "RMQ",
+          "city_id": "OKA",
+          "city_name": "沖繩那霸",
+          "current": {
+            "origin": "RMQ",
+            "origin_name": "台中",
+            "city_id": "OKA",
+            "city_name": "沖繩那霸",
+            "destination": "OKA",
+            "depart": "2026-12-21",
+            "return": "2026-12-31",
+            "price": 5934,
+            "airline": "台灣虎航",
+            "outbound_flight": "IT 792",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "RMQ",
+            "origin_name": "台中",
+            "city_id": "OKA",
+            "city_name": "沖繩那霸",
+            "destination": "OKA",
+            "depart": "2026-12-21",
+            "return": "2026-12-31",
+            "price": 5934,
+            "airline": "台灣虎航",
+            "outbound_flight": "IT 792",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T15:19+08:00"
+          },
+          "delta": 0,
+          "status": "equal",
+          "label": "持平歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "RMQ",
         "origin_name": "台中",
@@ -73599,7 +74117,7 @@
         "airline": "台灣虎航",
         "outbound_flight": "IT 792",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|ISG": {
@@ -73690,7 +74208,7 @@
           "return": "2026-12-04"
         },
         "2026-11-20": {
-          "price": 5572,
+          "price": 5571,
           "depart": "2026-11-27",
           "return": "2026-12-04"
         }
@@ -75606,9 +76124,46 @@
           "delta": 691,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|ISG",
+          "origin": "TPE",
+          "city_id": "ISG",
+          "city_name": "Ishigaki",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "ISG",
+            "city_name": "Ishigaki",
+            "destination": "ISG",
+            "depart": "2026-11-27",
+            "return": "2026-12-04",
+            "price": 5571,
+            "airline": "台灣虎航",
+            "outbound_flight": "IT 736",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "ISG",
+            "city_name": "Ishigaki",
+            "destination": "ISG",
+            "depart": "2026-11-20",
+            "return": "2026-11-27",
+            "price": 4881,
+            "airline": "台灣虎航",
+            "outbound_flight": "IT 736",
+            "source_observed_at": "2026-11-07",
+            "at": "2026-11-07T16:47+08:00"
+          },
+          "delta": 690,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -75617,11 +76172,11 @@
         "destination": "ISG",
         "depart": "2026-11-27",
         "return": "2026-12-04",
-        "price": 5572,
+        "price": 5571,
         "airline": "台灣虎航",
         "outbound_flight": "IT 736",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|KMJ": {
@@ -77090,9 +77645,46 @@
           "delta": 2040,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|KMJ",
+          "origin": "TPE",
+          "city_id": "KMJ",
+          "city_name": "熊本",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "KMJ",
+            "city_name": "熊本",
+            "destination": "KMJ",
+            "depart": "2027-01-02",
+            "return": "2027-01-06",
+            "price": 11498,
+            "airline": "星宇",
+            "outbound_flight": "JX 846",
+            "source_observed_at": "2026-11-18",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "KMJ",
+            "city_name": "熊本",
+            "destination": "KMJ",
+            "depart": "2026-11-04",
+            "return": "2026-11-08",
+            "price": 9458,
+            "airline": "星宇",
+            "outbound_flight": "JX 846",
+            "source_observed_at": "2026-10-27",
+            "at": "2026-10-28T01:07+08:00"
+          },
+          "delta": 2040,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -77105,7 +77697,7 @@
         "airline": "星宇",
         "outbound_flight": "JX 846",
         "source_observed_at": "2026-11-18",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|SIN": {
@@ -79450,9 +80042,46 @@
           "delta": -24,
           "status": "new-low",
           "label": "創觀測新低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|SIN",
+          "origin": "TPE",
+          "city_id": "SIN",
+          "city_name": "新加坡",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "SIN",
+            "city_name": "新加坡",
+            "destination": "SIN",
+            "depart": "2027-04-15",
+            "return": "2027-04-20",
+            "price": 7813,
+            "airline": "酷航",
+            "outbound_flight": "TR 893",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "SIN",
+            "city_name": "新加坡",
+            "destination": "SIN",
+            "depart": "2027-04-15",
+            "return": "2027-04-20",
+            "price": 7813,
+            "airline": "酷航",
+            "outbound_flight": "TR 893",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T15:19+08:00"
+          },
+          "delta": 0,
+          "status": "equal",
+          "label": "持平歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -79465,7 +80094,7 @@
         "airline": "酷航",
         "outbound_flight": "TR 893",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|VIE": {
@@ -79587,43 +80216,6 @@
         }
       },
       "receipts": {
-        "360d6613a1073fb95b53f9b4": {
-          "key": "TPE|VIE",
-          "origin": "TPE",
-          "city_id": "VIE",
-          "city_name": "維也納",
-          "current": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "VIE",
-            "city_name": "維也納",
-            "destination": "VIE",
-            "depart": "2026-12-04",
-            "return": "2026-12-10",
-            "price": 39830,
-            "airline": "長榮",
-            "outbound_flight": "BR 065",
-            "source_observed_at": "2026-11-04",
-            "at": "2026-11-04T17:11+08:00"
-          },
-          "previous_low": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "VIE",
-            "city_name": "維也納",
-            "destination": "VIE",
-            "depart": "2026-11-10",
-            "return": "2026-11-19",
-            "price": 34017,
-            "airline": "長榮",
-            "outbound_flight": "BR 061",
-            "source_observed_at": "2026-10-27",
-            "at": "2026-10-28T01:07+08:00"
-          },
-          "delta": 5813,
-          "status": "higher",
-          "label": "高於歷史最低"
-        },
         "bf3ad5161233e33384611c44": {
           "key": "TPE|VIE",
           "origin": "TPE",
@@ -81954,9 +82546,46 @@
           "delta": 318,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|VIE",
+          "origin": "TPE",
+          "city_id": "VIE",
+          "city_name": "維也納",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "VIE",
+            "city_name": "維也納",
+            "destination": "VIE",
+            "depart": "2027-02-24",
+            "return": "2027-03-04",
+            "price": 33144,
+            "airline": "華航",
+            "outbound_flight": "CI 063",
+            "source_observed_at": "2026-11-19",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "VIE",
+            "city_name": "維也納",
+            "destination": "VIE",
+            "depart": "2026-12-30",
+            "return": "2027-01-07",
+            "price": 32826,
+            "airline": "華航",
+            "outbound_flight": "CI 063",
+            "source_observed_at": "2026-11-15",
+            "at": "2026-11-16T14:33+08:00"
+          },
+          "delta": 318,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -81969,7 +82598,7 @@
         "airline": "華航",
         "outbound_flight": "CI 063",
         "source_observed_at": "2026-11-19",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|FRA": {
@@ -82080,49 +82709,12 @@
           "return": "2027-01-27"
         },
         "2026-11-20": {
-          "price": 37584,
+          "price": 37581,
           "depart": "2027-01-18",
           "return": "2027-01-27"
         }
       },
       "receipts": {
-        "a4f785d8634bf998d2b11678": {
-          "key": "TPE|FRA",
-          "origin": "TPE",
-          "city_id": "FRA",
-          "city_name": "法蘭克福",
-          "current": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "FRA",
-            "city_name": "法蘭克福",
-            "destination": "FRA",
-            "depart": "2027-04-07",
-            "return": "2027-04-15",
-            "price": 38414,
-            "airline": "華航",
-            "outbound_flight": "CI 061",
-            "source_observed_at": "2026-10-28",
-            "at": "2026-10-30T16:39+08:00"
-          },
-          "previous_low": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "FRA",
-            "city_name": "法蘭克福",
-            "destination": "FRA",
-            "depart": "2026-11-24",
-            "return": "2026-12-03",
-            "price": 37279,
-            "airline": "華航",
-            "outbound_flight": "CI 061",
-            "source_observed_at": "2026-10-27",
-            "at": "2026-10-28T13:45+08:00"
-          },
-          "delta": 1135,
-          "status": "higher",
-          "label": "高於歷史最低"
-        },
         "2bbdfea95a67b2c99c8a457b": {
           "key": "TPE|FRA",
           "origin": "TPE",
@@ -84453,9 +85045,46 @@
           "delta": 305,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|FRA",
+          "origin": "TPE",
+          "city_id": "FRA",
+          "city_name": "法蘭克福",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "FRA",
+            "city_name": "法蘭克福",
+            "destination": "FRA",
+            "depart": "2027-01-18",
+            "return": "2027-01-27",
+            "price": 37581,
+            "airline": "華航",
+            "outbound_flight": "CI 061",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "FRA",
+            "city_name": "法蘭克福",
+            "destination": "FRA",
+            "depart": "2026-11-24",
+            "return": "2026-12-03",
+            "price": 37279,
+            "airline": "華航",
+            "outbound_flight": "CI 061",
+            "source_observed_at": "2026-10-27",
+            "at": "2026-10-28T13:45+08:00"
+          },
+          "delta": 302,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -84464,11 +85093,11 @@
         "destination": "FRA",
         "depart": "2027-01-18",
         "return": "2027-01-27",
-        "price": 37584,
+        "price": 37581,
         "airline": "華航",
         "outbound_flight": "CI 061",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|PRG": {
@@ -85784,9 +86413,46 @@
           "delta": 46,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|PRG",
+          "origin": "TPE",
+          "city_id": "PRG",
+          "city_name": "布拉格",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "PRG",
+            "city_name": "布拉格",
+            "destination": "PRG",
+            "depart": "2027-04-15",
+            "return": "2027-04-25",
+            "price": 32880,
+            "airline": "華航",
+            "outbound_flight": "CI 067",
+            "source_observed_at": "2026-11-19",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "PRG",
+            "city_name": "布拉格",
+            "destination": "PRG",
+            "depart": "2027-04-15",
+            "return": "2027-04-25",
+            "price": 32834,
+            "airline": "華航",
+            "outbound_flight": "CI 067",
+            "source_observed_at": "2026-11-19",
+            "at": "2026-11-20T04:32+08:00"
+          },
+          "delta": 46,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -85799,7 +86465,7 @@
         "airline": "華航",
         "outbound_flight": "CI 067",
         "source_observed_at": "2026-11-19",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "RMQ|OSA": {
@@ -85885,7 +86551,7 @@
           "return": "2026-12-12"
         },
         "2026-11-20": {
-          "price": 27693,
+          "price": 27692,
           "depart": "2027-01-19",
           "return": "2027-01-25"
         }
@@ -87764,9 +88430,46 @@
           "delta": 6907,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "RMQ|OSA",
+          "origin": "RMQ",
+          "city_id": "OSA",
+          "city_name": "大阪／神戶",
+          "current": {
+            "origin": "RMQ",
+            "origin_name": "台中",
+            "city_id": "OSA",
+            "city_name": "大阪／神戶",
+            "destination": "UKB",
+            "depart": "2027-01-19",
+            "return": "2027-01-25",
+            "price": 27692,
+            "airline": "星宇",
+            "outbound_flight": "JX 306",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "RMQ",
+            "origin_name": "台中",
+            "city_id": "OSA",
+            "city_name": "大阪／神戶",
+            "destination": "UKB",
+            "depart": "2027-01-18",
+            "return": "2027-01-22",
+            "price": 20786,
+            "airline": "星宇",
+            "outbound_flight": "JX 306",
+            "source_observed_at": "2026-10-30",
+            "at": "2026-10-30T16:39+08:00"
+          },
+          "delta": 6906,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "RMQ",
         "origin_name": "台中",
@@ -87775,11 +88478,11 @@
         "destination": "UKB",
         "depart": "2027-01-19",
         "return": "2027-01-25",
-        "price": 27693,
+        "price": 27692,
         "airline": "星宇",
         "outbound_flight": "JX 306",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|AMS": {
@@ -87855,7 +88558,7 @@
           "return": "2026-12-30"
         },
         "2026-11-20": {
-          "price": 38012,
+          "price": 38010,
           "depart": "2027-02-02",
           "return": "2027-02-13"
         }
@@ -89401,9 +90104,46 @@
           "delta": 4966,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|AMS",
+          "origin": "TPE",
+          "city_id": "AMS",
+          "city_name": "阿姆斯特丹",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "AMS",
+            "city_name": "阿姆斯特丹",
+            "destination": "AMS",
+            "depart": "2027-02-02",
+            "return": "2027-02-13",
+            "price": 38010,
+            "airline": "華航",
+            "outbound_flight": "CI 073",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "AMS",
+            "city_name": "阿姆斯特丹",
+            "destination": "AMS",
+            "depart": "2026-11-24",
+            "return": "2026-12-01",
+            "price": 33046,
+            "airline": "荷航",
+            "outbound_flight": "KL 210",
+            "source_observed_at": "2026-11-10",
+            "at": "2026-11-11T14:27+08:00"
+          },
+          "delta": 4964,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -89412,11 +90152,11 @@
         "destination": "AMS",
         "depart": "2027-02-02",
         "return": "2027-02-13",
-        "price": 38012,
+        "price": 38010,
         "airline": "華航",
         "outbound_flight": "CI 073",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "RMQ|KMJ": {
@@ -92285,9 +93025,46 @@
           "delta": 1568,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|CNX",
+          "origin": "TPE",
+          "city_id": "CNX",
+          "city_name": "清邁",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "CNX",
+            "city_name": "清邁",
+            "destination": "CNX",
+            "depart": "2027-03-01",
+            "return": "2027-03-07",
+            "price": 9264,
+            "airline": "泰亞航",
+            "outbound_flight": "FD 243",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "CNX",
+            "city_name": "清邁",
+            "destination": "CNX",
+            "depart": "2027-03-24",
+            "return": "2027-03-28",
+            "price": 7696,
+            "airline": "泰亞航",
+            "outbound_flight": "FD 243",
+            "source_observed_at": "2026-10-28",
+            "at": "2026-10-29T13:50+08:00"
+          },
+          "delta": 1568,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -92300,7 +93077,7 @@
         "airline": "泰亞航",
         "outbound_flight": "FD 243",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|SZX": {
@@ -94497,9 +95274,46 @@
           "delta": 246,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|SZX",
+          "origin": "TPE",
+          "city_id": "SZX",
+          "city_name": "Shenzhen",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "SZX",
+            "city_name": "Shenzhen",
+            "destination": "SZX",
+            "depart": "2026-12-19",
+            "return": "2026-12-24",
+            "price": 10422,
+            "airline": "ZH",
+            "outbound_flight": "ZH 9074",
+            "source_observed_at": "2026-11-18",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "SZX",
+            "city_name": "Shenzhen",
+            "destination": "SZX",
+            "depart": "2026-11-20",
+            "return": "2026-11-29",
+            "price": 10176,
+            "airline": "ZH",
+            "outbound_flight": "ZH 9074",
+            "source_observed_at": "2026-11-03",
+            "at": "2026-11-04T03:29+08:00"
+          },
+          "delta": 246,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -94512,7 +95326,7 @@
         "airline": "ZH",
         "outbound_flight": "ZH 9074",
         "source_observed_at": "2026-11-18",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "RMQ|HKG": {
@@ -96403,9 +97217,46 @@
           "delta": 867,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "RMQ|HKG",
+          "origin": "RMQ",
+          "city_id": "HKG",
+          "city_name": "香港",
+          "current": {
+            "origin": "RMQ",
+            "origin_name": "台中",
+            "city_id": "HKG",
+            "city_name": "香港",
+            "destination": "HKG",
+            "depart": "2027-01-01",
+            "return": "2027-01-03",
+            "price": 5209,
+            "airline": "香港快運",
+            "outbound_flight": "UO 173",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "RMQ",
+            "origin_name": "台中",
+            "city_id": "HKG",
+            "city_name": "香港",
+            "destination": "HKG",
+            "depart": "2026-11-19",
+            "return": "2026-11-30",
+            "price": 4342,
+            "airline": "香港快運",
+            "outbound_flight": "UO 183",
+            "source_observed_at": "2026-11-06",
+            "at": "2026-11-07T03:22+08:00"
+          },
+          "delta": 867,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "RMQ",
         "origin_name": "台中",
@@ -96418,7 +97269,7 @@
         "airline": "香港快運",
         "outbound_flight": "UO 173",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|CEB": {
@@ -96509,7 +97360,7 @@
           "return": "2026-12-21"
         },
         "2026-11-20": {
-          "price": 7847,
+          "price": 7846,
           "depart": "2026-12-14",
           "return": "2026-12-21"
         }
@@ -98462,9 +99313,46 @@
           "delta": 347,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|CEB",
+          "origin": "TPE",
+          "city_id": "CEB",
+          "city_name": "宿霧",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "CEB",
+            "city_name": "宿霧",
+            "destination": "CEB",
+            "depart": "2026-12-14",
+            "return": "2026-12-21",
+            "price": 7846,
+            "airline": "華航",
+            "outbound_flight": "CI 705",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "CEB",
+            "city_name": "宿霧",
+            "destination": "CEB",
+            "depart": "2026-11-27",
+            "return": "2026-12-06",
+            "price": 7500,
+            "airline": "星宇",
+            "outbound_flight": "JX 783",
+            "source_observed_at": "2026-10-30",
+            "at": "2026-10-30T16:39+08:00"
+          },
+          "delta": 346,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -98473,11 +99361,11 @@
         "destination": "CEB",
         "depart": "2026-12-14",
         "return": "2026-12-21",
-        "price": 7847,
-        "airline": "星宇",
-        "outbound_flight": "JX 781",
+        "price": 7846,
+        "airline": "華航",
+        "outbound_flight": "CI 705",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|BWN": {
@@ -100981,9 +101869,46 @@
           "delta": 118,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "RMQ|SGN",
+          "origin": "RMQ",
+          "city_id": "SGN",
+          "city_name": "胡志明市",
+          "current": {
+            "origin": "RMQ",
+            "origin_name": "台中",
+            "city_id": "SGN",
+            "city_name": "胡志明市",
+            "destination": "SGN",
+            "depart": "2027-01-18",
+            "return": "2027-01-22",
+            "price": 6000,
+            "airline": "越捷",
+            "outbound_flight": "VJ 853",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "RMQ",
+            "origin_name": "台中",
+            "city_id": "SGN",
+            "city_name": "胡志明市",
+            "destination": "SGN",
+            "depart": "2027-01-18",
+            "return": "2027-01-22",
+            "price": 5849,
+            "airline": "越捷",
+            "outbound_flight": "VJ 853",
+            "source_observed_at": "2026-11-10",
+            "at": "2026-11-10T17:49+08:00"
+          },
+          "delta": 151,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "RMQ",
         "origin_name": "台中",
@@ -100992,11 +101917,11 @@
         "destination": "SGN",
         "depart": "2027-01-18",
         "return": "2027-01-22",
-        "price": 5967,
+        "price": 6000,
         "airline": "越捷",
         "outbound_flight": "VJ 853",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|SFO": {
@@ -101118,43 +102043,6 @@
         }
       },
       "receipts": {
-        "360d6613a1073fb95b53f9b4": {
-          "key": "TPE|SFO",
-          "origin": "TPE",
-          "city_id": "SFO",
-          "city_name": "舊金山",
-          "current": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "SFO",
-            "city_name": "舊金山",
-            "destination": "SFO",
-            "depart": "2026-12-22",
-            "return": "2026-12-31",
-            "price": 25805,
-            "airline": "聯合",
-            "outbound_flight": "UA 872",
-            "source_observed_at": "2026-11-03",
-            "at": "2026-11-04T17:11+08:00"
-          },
-          "previous_low": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "SFO",
-            "city_name": "舊金山",
-            "destination": "SFO",
-            "depart": "2026-12-22",
-            "return": "2026-12-31",
-            "price": 25805,
-            "airline": "聯合",
-            "outbound_flight": "UA 872",
-            "source_observed_at": "2026-11-03",
-            "at": "2026-11-04T14:26+08:00"
-          },
-          "delta": 0,
-          "status": "equal",
-          "label": "持平歷史最低"
-        },
         "bf3ad5161233e33384611c44": {
           "key": "TPE|SFO",
           "origin": "TPE",
@@ -103485,9 +104373,46 @@
           "delta": 574,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|SFO",
+          "origin": "TPE",
+          "city_id": "SFO",
+          "city_name": "舊金山",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "SFO",
+            "city_name": "舊金山",
+            "destination": "SFO",
+            "depart": "2026-12-21",
+            "return": "2026-12-30",
+            "price": 25780,
+            "airline": "聯合",
+            "outbound_flight": "UA 872",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "SFO",
+            "city_name": "舊金山",
+            "destination": "SFO",
+            "depart": "2026-12-21",
+            "return": "2026-12-30",
+            "price": 25141,
+            "airline": "聯合",
+            "outbound_flight": "UA 872",
+            "source_observed_at": "2026-11-09",
+            "at": "2026-11-10T06:18+08:00"
+          },
+          "delta": 639,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -103496,11 +104421,11 @@
         "destination": "SFO",
         "depart": "2026-12-21",
         "return": "2026-12-30",
-        "price": 25715,
+        "price": 25780,
         "airline": "聯合",
         "outbound_flight": "UA 872",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "RMQ|MFM": {
@@ -104315,9 +105240,46 @@
           "delta": 2837,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "RMQ|MFM",
+          "origin": "RMQ",
+          "city_id": "MFM",
+          "city_name": "澳門",
+          "current": {
+            "origin": "RMQ",
+            "origin_name": "台中",
+            "city_id": "MFM",
+            "city_name": "澳門",
+            "destination": "MFM",
+            "depart": "2026-12-25",
+            "return": "2026-12-27",
+            "price": 10357,
+            "airline": "澳門航空",
+            "outbound_flight": "NX 673",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "RMQ",
+            "origin_name": "台中",
+            "city_id": "MFM",
+            "city_name": "澳門",
+            "destination": "MFM",
+            "depart": "2027-02-19",
+            "return": "2027-02-21",
+            "price": 7520,
+            "airline": "澳門航空",
+            "outbound_flight": "NX 673",
+            "source_observed_at": "2026-10-31",
+            "at": "2026-11-01T01:15+08:00"
+          },
+          "delta": 2837,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "RMQ",
         "origin_name": "台中",
@@ -104330,7 +105292,7 @@
         "airline": "澳門航空",
         "outbound_flight": "NX 673",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|SGN": {
@@ -106369,9 +107331,46 @@
           "delta": 1990,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|SGN",
+          "origin": "TPE",
+          "city_id": "SGN",
+          "city_name": "胡志明市",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "SGN",
+            "city_name": "胡志明市",
+            "destination": "SGN",
+            "depart": "2026-12-11",
+            "return": "2026-12-16",
+            "price": 8011,
+            "airline": "越南航空",
+            "outbound_flight": "VN 571",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "SGN",
+            "city_name": "胡志明市",
+            "destination": "SGN",
+            "depart": "2027-01-07",
+            "return": "2027-01-11",
+            "price": 5890,
+            "airline": "越捷",
+            "outbound_flight": "VJ 843",
+            "source_observed_at": "2026-11-10",
+            "at": "2026-11-11T14:27+08:00"
+          },
+          "delta": 2121,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -106380,11 +107379,11 @@
         "destination": "SGN",
         "depart": "2026-12-11",
         "return": "2026-12-16",
-        "price": 7880,
+        "price": 8011,
         "airline": "越南航空",
         "outbound_flight": "VN 571",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|BJS": {
@@ -106480,7 +107479,7 @@
           "return": "2027-01-26"
         },
         "2026-11-20": {
-          "price": 9363,
+          "price": 9362,
           "depart": "2026-12-07",
           "return": "2026-12-09"
         }
@@ -108544,9 +109543,46 @@
           "delta": 46,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|BJS",
+          "origin": "TPE",
+          "city_id": "BJS",
+          "city_name": "Beijing",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "BJS",
+            "city_name": "Beijing",
+            "destination": "PEK",
+            "depart": "2026-12-07",
+            "return": "2026-12-09",
+            "price": 9362,
+            "airline": "HU",
+            "outbound_flight": "HU 7988",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "BJS",
+            "city_name": "Beijing",
+            "destination": "PEK",
+            "depart": "2026-12-07",
+            "return": "2026-12-14",
+            "price": 9317,
+            "airline": "HU",
+            "outbound_flight": "HU 7988",
+            "source_observed_at": "2026-11-06",
+            "at": "2026-11-07T14:01+08:00"
+          },
+          "delta": 45,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -108555,11 +109591,11 @@
         "destination": "PEK",
         "depart": "2026-12-07",
         "return": "2026-12-09",
-        "price": 9363,
+        "price": 9362,
         "airline": "HU",
         "outbound_flight": "HU 7988",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|SYD": {
@@ -108676,43 +109712,6 @@
         }
       },
       "receipts": {
-        "de515abf5a9e55d79d130277": {
-          "key": "TPE|SYD",
-          "origin": "TPE",
-          "city_id": "SYD",
-          "city_name": "雪梨",
-          "current": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "SYD",
-            "city_name": "雪梨",
-            "destination": "SYD",
-            "depart": "2027-02-25",
-            "return": "2027-03-02",
-            "price": 31020,
-            "airline": "華航",
-            "outbound_flight": "CI 51",
-            "source_observed_at": "2026-11-01",
-            "at": "2026-11-02T17:30+08:00"
-          },
-          "previous_low": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "SYD",
-            "city_name": "雪梨",
-            "destination": "SYD",
-            "depart": "2027-02-25",
-            "return": "2027-03-02",
-            "price": 31020,
-            "airline": "華航",
-            "outbound_flight": "CI 51",
-            "source_observed_at": "2026-11-01",
-            "at": "2026-11-02T01:56+08:00"
-          },
-          "delta": 0,
-          "status": "equal",
-          "label": "持平歷史最低"
-        },
         "883f5dee547b5ce2e4322518": {
           "key": "TPE|SYD",
           "origin": "TPE",
@@ -111043,9 +112042,46 @@
           "delta": 676,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|SYD",
+          "origin": "TPE",
+          "city_id": "SYD",
+          "city_name": "雪梨",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "SYD",
+            "city_name": "雪梨",
+            "destination": "SYD",
+            "depart": "2027-02-25",
+            "return": "2027-03-02",
+            "price": 31358,
+            "airline": "華航",
+            "outbound_flight": "CI 8730",
+            "source_observed_at": "2026-11-19",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "SYD",
+            "city_name": "雪梨",
+            "destination": "SYD",
+            "depart": "2027-02-25",
+            "return": "2027-03-02",
+            "price": 30682,
+            "airline": "華航",
+            "outbound_flight": "CI 51",
+            "source_observed_at": "2026-11-04",
+            "at": "2026-11-04T17:11+08:00"
+          },
+          "delta": 676,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -111058,7 +112094,7 @@
         "airline": "華航",
         "outbound_flight": "CI 8730",
         "source_observed_at": "2026-11-19",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "RMQ|TYO": {
@@ -113654,9 +114690,46 @@
           "delta": 2004,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|ONT",
+          "origin": "TPE",
+          "city_id": "ONT",
+          "city_name": "安大略",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "ONT",
+            "city_name": "安大略",
+            "destination": "ONT",
+            "depart": "2026-12-25",
+            "return": "2027-01-03",
+            "price": 28977,
+            "airline": "華航",
+            "outbound_flight": "CI 024",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "ONT",
+            "city_name": "安大略",
+            "destination": "ONT",
+            "depart": "2027-02-16",
+            "return": "2027-02-25",
+            "price": 26942,
+            "airline": "星宇",
+            "outbound_flight": "JX 010",
+            "source_observed_at": "2026-11-03",
+            "at": "2026-11-04T14:26+08:00"
+          },
+          "delta": 2035,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -113665,11 +114738,11 @@
         "destination": "ONT",
         "depart": "2026-12-25",
         "return": "2027-01-03",
-        "price": 28946,
+        "price": 28977,
         "airline": "華航",
         "outbound_flight": "CI 024",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|CKG": {
@@ -115033,43 +116106,6 @@
         }
       },
       "receipts": {
-        "9cca5589e3867816cf7ca6ef": {
-          "key": "TPE|NGO",
-          "origin": "TPE",
-          "city_id": "NGO",
-          "city_name": "名古屋",
-          "current": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "NGO",
-            "city_name": "名古屋",
-            "destination": "NGO",
-            "depart": "2027-01-06",
-            "return": "2027-01-10",
-            "price": 10114,
-            "airline": "樂桃",
-            "outbound_flight": "MM 724",
-            "source_observed_at": "2026-11-02",
-            "at": "2026-11-04T14:26+08:00"
-          },
-          "previous_low": {
-            "origin": "TPE",
-            "origin_name": "台北桃園",
-            "city_id": "NGO",
-            "city_name": "名古屋",
-            "destination": "NGO",
-            "depart": "2027-01-06",
-            "return": "2027-01-10",
-            "price": 10108,
-            "airline": "樂桃",
-            "outbound_flight": "MM 724",
-            "source_observed_at": "2026-11-02",
-            "at": "2026-11-03T05:42+08:00"
-          },
-          "delta": 6,
-          "status": "higher",
-          "label": "高於歷史最低"
-        },
         "360d6613a1073fb95b53f9b4": {
           "key": "TPE|NGO",
           "origin": "TPE",
@@ -117400,9 +118436,46 @@
           "delta": 90,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|NGO",
+          "origin": "TPE",
+          "city_id": "NGO",
+          "city_name": "名古屋",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "NGO",
+            "city_name": "名古屋",
+            "destination": "NGO",
+            "depart": "2027-05-11",
+            "return": "2027-05-18",
+            "price": 8242,
+            "airline": "樂桃",
+            "outbound_flight": "MM 724",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "NGO",
+            "city_name": "名古屋",
+            "destination": "NGO",
+            "depart": "2026-12-27",
+            "return": "2026-12-31",
+            "price": 8152,
+            "airline": "樂桃",
+            "outbound_flight": "MM 724",
+            "source_observed_at": "2026-11-06",
+            "at": "2026-11-07T03:22+08:00"
+          },
+          "delta": 90,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -117415,7 +118488,7 @@
         "airline": "樂桃",
         "outbound_flight": "MM 724",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|AOJ": {
@@ -118217,7 +119290,7 @@
           "return": "2027-02-20"
         },
         "2026-11-20": {
-          "price": 32869,
+          "price": 32867,
           "depart": "2027-02-14",
           "return": "2027-02-20"
         }
@@ -119060,9 +120133,46 @@
           "delta": 1313,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|YVR",
+          "origin": "TPE",
+          "city_id": "YVR",
+          "city_name": "溫哥華",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "YVR",
+            "city_name": "溫哥華",
+            "destination": "YVR",
+            "depart": "2027-02-14",
+            "return": "2027-02-20",
+            "price": 32867,
+            "airline": "華航",
+            "outbound_flight": "CI 032",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "YVR",
+            "city_name": "溫哥華",
+            "destination": "YVR",
+            "depart": "2026-11-24",
+            "return": "2026-12-03",
+            "price": 31556,
+            "airline": "華航",
+            "outbound_flight": "CI 032",
+            "source_observed_at": "2026-11-03",
+            "at": "2026-11-03T14:50+08:00"
+          },
+          "delta": 1311,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -119071,11 +120181,11 @@
         "destination": "YVR",
         "depart": "2027-02-14",
         "return": "2027-02-20",
-        "price": 32869,
+        "price": 32867,
         "airline": "華航",
         "outbound_flight": "CI 032",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "RMQ|CJU": {
@@ -120776,9 +121886,46 @@
           "delta": 310,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "RMQ|CJU",
+          "origin": "RMQ",
+          "city_id": "CJU",
+          "city_name": "濟州島",
+          "current": {
+            "origin": "RMQ",
+            "origin_name": "台中",
+            "city_id": "CJU",
+            "city_name": "濟州島",
+            "destination": "CJU",
+            "depart": "2026-11-28",
+            "return": "2026-12-04",
+            "price": 4220,
+            "airline": "台灣虎航",
+            "outbound_flight": "IT 632",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "RMQ",
+            "origin_name": "台中",
+            "city_id": "CJU",
+            "city_name": "濟州島",
+            "destination": "CJU",
+            "depart": "2026-11-28",
+            "return": "2026-12-04",
+            "price": 3910,
+            "airline": "台灣虎航",
+            "outbound_flight": "IT 632",
+            "source_observed_at": "2026-11-04",
+            "at": "2026-11-05T03:43+08:00"
+          },
+          "delta": 310,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "RMQ",
         "origin_name": "台中",
@@ -120791,7 +121938,7 @@
         "airline": "台灣虎航",
         "outbound_flight": "IT 632",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|BNE": {
@@ -120862,7 +122009,7 @@
           "return": "2027-01-14"
         },
         "2026-11-20": {
-          "price": 46230,
+          "price": 46227,
           "depart": "2027-01-08",
           "return": "2027-01-14"
         }
@@ -122297,9 +123444,46 @@
           "delta": 18412,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|BNE",
+          "origin": "TPE",
+          "city_id": "BNE",
+          "city_name": "布里斯本",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "BNE",
+            "city_name": "布里斯本",
+            "destination": "BNE",
+            "depart": "2027-01-08",
+            "return": "2027-01-14",
+            "price": 46227,
+            "airline": "澳航",
+            "outbound_flight": "QF 8726",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "BNE",
+            "city_name": "布里斯本",
+            "destination": "BNE",
+            "depart": "2027-02-15",
+            "return": "2027-02-23",
+            "price": 27818,
+            "airline": "華航",
+            "outbound_flight": "CI 053",
+            "source_observed_at": "2026-11-11",
+            "at": "2026-11-12T15:14+08:00"
+          },
+          "delta": 18409,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -122308,11 +123492,11 @@
         "destination": "BNE",
         "depart": "2027-01-08",
         "return": "2027-01-14",
-        "price": 46230,
+        "price": 46227,
         "airline": "澳航",
         "outbound_flight": "QF 8726",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|HSG": {
@@ -123549,9 +124733,46 @@
           "delta": 694,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|HSG",
+          "origin": "TPE",
+          "city_id": "HSG",
+          "city_name": "Saga",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "HSG",
+            "city_name": "Saga",
+            "destination": "HSG",
+            "depart": "2026-12-03",
+            "return": "2026-12-10",
+            "price": 7319,
+            "airline": "台灣虎航",
+            "outbound_flight": "IT 246",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "HSG",
+            "city_name": "Saga",
+            "destination": "HSG",
+            "depart": "2026-12-03",
+            "return": "2026-12-10",
+            "price": 6263,
+            "airline": "台灣虎航",
+            "outbound_flight": "IT 246",
+            "source_observed_at": "2026-11-11",
+            "at": "2026-11-11T14:27+08:00"
+          },
+          "delta": 1056,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -123560,11 +124781,11 @@
         "destination": "HSG",
         "depart": "2026-12-03",
         "return": "2026-12-10",
-        "price": 6957,
+        "price": 7319,
         "airline": "台灣虎航",
         "outbound_flight": "IT 246",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|KCZ": {
@@ -124421,9 +125642,46 @@
           "delta": 734,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|KCZ",
+          "origin": "TPE",
+          "city_id": "KCZ",
+          "city_name": "Kochi",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "KCZ",
+            "city_name": "Kochi",
+            "destination": "KCZ",
+            "depart": "2026-12-26",
+            "return": "2027-01-06",
+            "price": 8835,
+            "airline": "台灣虎航",
+            "outbound_flight": "IT 250",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "KCZ",
+            "city_name": "Kochi",
+            "destination": "KCZ",
+            "depart": "2027-01-09",
+            "return": "2027-01-16",
+            "price": 8101,
+            "airline": "台灣虎航",
+            "outbound_flight": "IT 250",
+            "source_observed_at": "2026-11-04",
+            "at": "2026-11-04T17:11+08:00"
+          },
+          "delta": 734,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -124436,7 +125694,7 @@
         "airline": "台灣虎航",
         "outbound_flight": "IT 250",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|KMI": {
@@ -126285,9 +127543,46 @@
           "delta": 471,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|KMI",
+          "origin": "TPE",
+          "city_id": "KMI",
+          "city_name": "Miyazaki",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "KMI",
+            "city_name": "Miyazaki",
+            "destination": "KMI",
+            "depart": "2026-12-28",
+            "return": "2027-01-01",
+            "price": 6626,
+            "airline": "台灣虎航",
+            "outbound_flight": "IT 742",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "KMI",
+            "city_name": "Miyazaki",
+            "destination": "KMI",
+            "depart": "2026-11-20",
+            "return": "2026-11-27",
+            "price": 5925,
+            "airline": "台灣虎航",
+            "outbound_flight": "IT 742",
+            "source_observed_at": "2026-11-04",
+            "at": "2026-11-04T17:11+08:00"
+          },
+          "delta": 701,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -126296,11 +127591,11 @@
         "destination": "KMI",
         "depart": "2026-12-28",
         "return": "2027-01-01",
-        "price": 6396,
+        "price": 6626,
         "airline": "台灣虎航",
         "outbound_flight": "IT 742",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|OKJ": {
@@ -128307,9 +129602,46 @@
           "delta": -261,
           "status": "new-low",
           "label": "創觀測新低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|OKJ",
+          "origin": "TPE",
+          "city_id": "OKJ",
+          "city_name": "岡山",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "OKJ",
+            "city_name": "岡山",
+            "destination": "OKJ",
+            "depart": "2027-02-18",
+            "return": "2027-02-25",
+            "price": 6725,
+            "airline": "台灣虎航",
+            "outbound_flight": "IT 714",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "OKJ",
+            "city_name": "岡山",
+            "destination": "OKJ",
+            "depart": "2027-02-18",
+            "return": "2027-02-25",
+            "price": 6693,
+            "airline": "台灣虎航",
+            "outbound_flight": "IT 714",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T15:19+08:00"
+          },
+          "delta": 32,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -128318,11 +129650,11 @@
         "destination": "OKJ",
         "depart": "2027-02-18",
         "return": "2027-02-25",
-        "price": 6693,
+        "price": 6725,
         "airline": "台灣虎航",
         "outbound_flight": "IT 714",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|TOY": {
@@ -128373,7 +129705,7 @@
           "return": "2026-12-24"
         },
         "2026-11-20": {
-          "price": 12759,
+          "price": 12692,
           "depart": "2026-12-14",
           "return": "2026-12-24"
         }
@@ -129142,9 +130474,46 @@
           "delta": 306,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|TOY",
+          "origin": "TPE",
+          "city_id": "TOY",
+          "city_name": "Toyama",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "TOY",
+            "city_name": "Toyama",
+            "destination": "TOY",
+            "depart": "2026-12-14",
+            "return": "2026-12-24",
+            "price": 12692,
+            "airline": "華航",
+            "outbound_flight": "CI 170",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "TOY",
+            "city_name": "Toyama",
+            "destination": "TOY",
+            "depart": "2026-12-03",
+            "return": "2026-12-10",
+            "price": 12453,
+            "airline": "華航",
+            "outbound_flight": "CI 370",
+            "source_observed_at": "2026-11-04",
+            "at": "2026-11-04T17:11+08:00"
+          },
+          "delta": 239,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -129153,11 +130522,11 @@
         "destination": "TOY",
         "depart": "2026-12-14",
         "return": "2026-12-24",
-        "price": 12759,
+        "price": 12692,
         "airline": "華航",
         "outbound_flight": "CI 170",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|YGJ": {
@@ -129972,9 +131341,46 @@
           "delta": 317,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|YGJ",
+          "origin": "TPE",
+          "city_id": "YGJ",
+          "city_name": "Yonago",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "YGJ",
+            "city_name": "Yonago",
+            "destination": "YGJ",
+            "depart": "2026-12-04",
+            "return": "2026-12-11",
+            "price": 7714,
+            "airline": "台灣虎航",
+            "outbound_flight": "IT 724",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "YGJ",
+            "city_name": "Yonago",
+            "destination": "YGJ",
+            "depart": "2026-12-04",
+            "return": "2026-12-11",
+            "price": 7365,
+            "airline": "台灣虎航",
+            "outbound_flight": "IT 724",
+            "source_observed_at": "2026-11-04",
+            "at": "2026-11-04T17:11+08:00"
+          },
+          "delta": 349,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -129983,11 +131389,11 @@
         "destination": "YGJ",
         "depart": "2026-12-04",
         "return": "2026-12-11",
-        "price": 7682,
+        "price": 7714,
         "airline": "台灣虎航",
         "outbound_flight": "IT 724",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|HNA": {
@@ -131303,9 +132709,46 @@
           "delta": -17,
           "status": "new-low",
           "label": "創觀測新低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|HNA",
+          "origin": "TPE",
+          "city_id": "HNA",
+          "city_name": "Hanamaki",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "HNA",
+            "city_name": "Hanamaki",
+            "destination": "HNA",
+            "depart": "2026-11-28",
+            "return": "2026-12-05",
+            "price": 8275,
+            "airline": "台灣虎航",
+            "outbound_flight": "IT 258",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "HNA",
+            "city_name": "Hanamaki",
+            "destination": "HNA",
+            "depart": "2026-11-28",
+            "return": "2026-12-05",
+            "price": 8275,
+            "airline": "台灣虎航",
+            "outbound_flight": "IT 258",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T15:19+08:00"
+          },
+          "delta": 0,
+          "status": "equal",
+          "label": "持平歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -131318,7 +132761,7 @@
         "airline": "台灣虎航",
         "outbound_flight": "IT 258",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|GUM": {
@@ -131523,7 +132966,7 @@
           "return": "2026-12-16"
         },
         "2026-11-20": {
-          "price": 33529,
+          "price": 33527,
           "depart": "2026-12-03",
           "return": "2026-12-13"
         }
@@ -132847,9 +134290,46 @@
           "delta": 365,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|MIL",
+          "origin": "TPE",
+          "city_id": "MIL",
+          "city_name": "米蘭",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "MIL",
+            "city_name": "米蘭",
+            "destination": "MXP",
+            "depart": "2026-12-03",
+            "return": "2026-12-13",
+            "price": 33527,
+            "airline": "長榮",
+            "outbound_flight": "BR 095",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "MIL",
+            "city_name": "米蘭",
+            "destination": "MXP",
+            "depart": "2026-12-03",
+            "return": "2026-12-13",
+            "price": 33164,
+            "airline": "長榮",
+            "outbound_flight": "BR 095",
+            "source_observed_at": "2026-11-06",
+            "at": "2026-11-07T03:22+08:00"
+          },
+          "delta": 363,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -132858,11 +134338,11 @@
         "destination": "MXP",
         "depart": "2026-12-03",
         "return": "2026-12-13",
-        "price": 33529,
+        "price": 33527,
         "airline": "長榮",
         "outbound_flight": "BR 095",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|LON": {
@@ -133524,9 +135004,46 @@
           "delta": 3875,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|LON",
+          "origin": "TPE",
+          "city_id": "LON",
+          "city_name": "倫敦",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "LON",
+            "city_name": "倫敦",
+            "destination": "LHR",
+            "depart": "2027-02-27",
+            "return": "2027-03-07",
+            "price": 44977,
+            "airline": "華航",
+            "outbound_flight": "CI 081",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "LON",
+            "city_name": "倫敦",
+            "destination": "LHR",
+            "depart": "2026-11-17",
+            "return": "2026-11-25",
+            "price": 41104,
+            "airline": "長榮",
+            "outbound_flight": "BR 67",
+            "source_observed_at": "2026-11-05",
+            "at": "2026-11-06T14:51+08:00"
+          },
+          "delta": 3873,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -133535,11 +135052,11 @@
         "destination": "LHR",
         "depart": "2027-02-27",
         "return": "2027-03-07",
-        "price": 44979,
+        "price": 44977,
         "airline": "華航",
         "outbound_flight": "CI 081",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "RMQ|SEL": {
@@ -135430,9 +136947,46 @@
           "delta": -44,
           "status": "new-low",
           "label": "創觀測新低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "RMQ|SEL",
+          "origin": "RMQ",
+          "city_id": "SEL",
+          "city_name": "首爾仁川／金浦",
+          "current": {
+            "origin": "RMQ",
+            "origin_name": "台中",
+            "city_id": "SEL",
+            "city_name": "首爾仁川／金浦",
+            "destination": "ICN",
+            "depart": "2026-11-27",
+            "return": "2026-12-01",
+            "price": 5407,
+            "airline": "德威",
+            "outbound_flight": "TW 670",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "RMQ",
+            "origin_name": "台中",
+            "city_id": "SEL",
+            "city_name": "首爾仁川／金浦",
+            "destination": "ICN",
+            "depart": "2026-11-27",
+            "return": "2026-12-01",
+            "price": 5308,
+            "airline": "德威",
+            "outbound_flight": "TW 670",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T15:19+08:00"
+          },
+          "delta": 99,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "RMQ",
         "origin_name": "台中",
@@ -135441,11 +136995,11 @@
         "destination": "ICN",
         "depart": "2026-11-27",
         "return": "2026-12-01",
-        "price": 5308,
+        "price": 5407,
         "airline": "德威",
         "outbound_flight": "TW 670",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|DEL": {
@@ -135959,9 +137513,46 @@
           "delta": 195,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|DEL",
+          "origin": "TPE",
+          "city_id": "DEL",
+          "city_name": "New Delhi",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "DEL",
+            "city_name": "New Delhi",
+            "destination": "DEL",
+            "depart": "2027-03-02",
+            "return": "2027-03-12",
+            "price": 24396,
+            "airline": "長榮",
+            "outbound_flight": "BR 367",
+            "source_observed_at": "2026-11-19",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "DEL",
+            "city_name": "New Delhi",
+            "destination": "DEL",
+            "depart": "2027-01-13",
+            "return": "2027-01-20",
+            "price": 24201,
+            "airline": "長榮",
+            "outbound_flight": "BR 367",
+            "source_observed_at": "2026-11-08",
+            "at": "2026-11-08T19:20+08:00"
+          },
+          "delta": 195,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -135974,7 +137565,7 @@
         "airline": "長榮",
         "outbound_flight": "BR 367",
         "source_observed_at": "2026-11-19",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|JKT": {
@@ -136025,7 +137616,7 @@
           "return": "2027-05-02"
         },
         "2026-11-20": {
-          "price": 12363,
+          "price": 12329,
           "depart": "2027-04-23",
           "return": "2027-05-02"
         }
@@ -136868,9 +138459,46 @@
           "delta": 92,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|JKT",
+          "origin": "TPE",
+          "city_id": "JKT",
+          "city_name": "雅加達",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "JKT",
+            "city_name": "雅加達",
+            "destination": "CGK",
+            "depart": "2027-04-23",
+            "return": "2027-05-02",
+            "price": 12329,
+            "airline": "華航",
+            "outbound_flight": "CI 761",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "JKT",
+            "city_name": "雅加達",
+            "destination": "CGK",
+            "depart": "2027-04-02",
+            "return": "2027-04-11",
+            "price": 12271,
+            "airline": "華航",
+            "outbound_flight": "CI 761",
+            "source_observed_at": "2026-11-11",
+            "at": "2026-11-12T15:14+08:00"
+          },
+          "delta": 58,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -136879,11 +138507,11 @@
         "destination": "CGK",
         "depart": "2027-04-23",
         "return": "2027-05-02",
-        "price": 12363,
+        "price": 12329,
         "airline": "華航",
         "outbound_flight": "CI 761",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|KMQ": {
@@ -137703,9 +139331,46 @@
           "delta": -6,
           "status": "new-low",
           "label": "創觀測新低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|KMQ",
+          "origin": "TPE",
+          "city_id": "KMQ",
+          "city_name": "Komatsu",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "KMQ",
+            "city_name": "Komatsu",
+            "destination": "KMQ",
+            "depart": "2026-12-31",
+            "return": "2027-01-07",
+            "price": 8979,
+            "airline": "台灣虎航",
+            "outbound_flight": "IT 252",
+            "source_observed_at": "2026-11-19",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "KMQ",
+            "city_name": "Komatsu",
+            "destination": "KMQ",
+            "depart": "2026-12-31",
+            "return": "2027-01-07",
+            "price": 8979,
+            "airline": "台灣虎航",
+            "outbound_flight": "IT 252",
+            "source_observed_at": "2026-11-19",
+            "at": "2026-11-20T15:19+08:00"
+          },
+          "delta": 0,
+          "status": "equal",
+          "label": "持平歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -137718,7 +139383,7 @@
         "airline": "台灣虎航",
         "outbound_flight": "IT 252",
         "source_observed_at": "2026-11-19",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|DXB": {
@@ -137731,11 +139396,11 @@
         "destination": "DXB",
         "depart": "2027-02-17",
         "return": "2027-02-27",
-        "price": 28583,
+        "price": 28581,
         "airline": "阿聯酋",
         "outbound_flight": "EK 367",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       },
       "daily": {
         "2026-11-10": {
@@ -137764,7 +139429,7 @@
           "return": "2027-02-27"
         },
         "2026-11-20": {
-          "price": 28583,
+          "price": 28581,
           "depart": "2027-02-17",
           "return": "2027-02-27"
         }
@@ -138496,9 +140161,46 @@
           "delta": -56,
           "status": "new-low",
           "label": "創觀測新低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|DXB",
+          "origin": "TPE",
+          "city_id": "DXB",
+          "city_name": "杜拜",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "DXB",
+            "city_name": "杜拜",
+            "destination": "DXB",
+            "depart": "2027-02-17",
+            "return": "2027-02-27",
+            "price": 28581,
+            "airline": "阿聯酋",
+            "outbound_flight": "EK 367",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "DXB",
+            "city_name": "杜拜",
+            "destination": "DXB",
+            "depart": "2027-02-17",
+            "return": "2027-02-27",
+            "price": 28583,
+            "airline": "阿聯酋",
+            "outbound_flight": "EK 367",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T15:19+08:00"
+          },
+          "delta": -2,
+          "status": "new-low",
+          "label": "創觀測新低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -138507,11 +140209,11 @@
         "destination": "DXB",
         "depart": "2027-02-17",
         "return": "2027-02-27",
-        "price": 28583,
+        "price": 28581,
         "airline": "阿聯酋",
         "outbound_flight": "EK 367",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|PNH": {
@@ -138524,11 +140226,11 @@
         "destination": "KTI",
         "depart": "2026-12-16",
         "return": "2026-12-21",
-        "price": 13715,
+        "price": 13714,
         "airline": "長榮",
         "outbound_flight": "BR 265",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       },
       "daily": {
         "2026-11-10": {
@@ -138557,7 +140259,7 @@
           "return": "2026-12-21"
         },
         "2026-11-20": {
-          "price": 13715,
+          "price": 13714,
           "depart": "2026-12-16",
           "return": "2026-12-21"
         }
@@ -139252,9 +140954,46 @@
           "delta": -94,
           "status": "new-low",
           "label": "創觀測新低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|PNH",
+          "origin": "TPE",
+          "city_id": "PNH",
+          "city_name": "金邊",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "PNH",
+            "city_name": "金邊",
+            "destination": "KTI",
+            "depart": "2026-12-16",
+            "return": "2026-12-21",
+            "price": 13714,
+            "airline": "長榮",
+            "outbound_flight": "BR 265",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "PNH",
+            "city_name": "金邊",
+            "destination": "KTI",
+            "depart": "2026-12-16",
+            "return": "2026-12-21",
+            "price": 13715,
+            "airline": "長榮",
+            "outbound_flight": "BR 265",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T15:19+08:00"
+          },
+          "delta": -1,
+          "status": "new-low",
+          "label": "創觀測新低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -139263,11 +141002,11 @@
         "destination": "KTI",
         "depart": "2026-12-16",
         "return": "2026-12-21",
-        "price": 13715,
+        "price": 13714,
         "airline": "長榮",
         "outbound_flight": "BR 265",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|YTO": {
@@ -139280,11 +141019,11 @@
         "destination": "YYZ",
         "depart": "2027-02-11",
         "return": "2027-02-21",
-        "price": 52723,
+        "price": 52720,
         "airline": "長榮",
         "outbound_flight": "BR 036",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       },
       "daily": {
         "2026-11-10": {
@@ -139313,7 +141052,7 @@
           "return": "2027-03-19"
         },
         "2026-11-20": {
-          "price": 52723,
+          "price": 52720,
           "depart": "2027-02-11",
           "return": "2027-02-21"
         }
@@ -140119,9 +141858,46 @@
           "delta": -420,
           "status": "new-low",
           "label": "創觀測新低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|YTO",
+          "origin": "TPE",
+          "city_id": "YTO",
+          "city_name": "多倫多",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "YTO",
+            "city_name": "多倫多",
+            "destination": "YYZ",
+            "depart": "2027-02-11",
+            "return": "2027-02-21",
+            "price": 52720,
+            "airline": "長榮",
+            "outbound_flight": "BR 036",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "YTO",
+            "city_name": "多倫多",
+            "destination": "YYZ",
+            "depart": "2027-02-11",
+            "return": "2027-02-21",
+            "price": 52723,
+            "airline": "長榮",
+            "outbound_flight": "BR 036",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T15:19+08:00"
+          },
+          "delta": -3,
+          "status": "new-low",
+          "label": "創觀測新低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -140130,11 +141906,11 @@
         "destination": "YYZ",
         "depart": "2027-02-11",
         "return": "2027-02-21",
-        "price": 52723,
+        "price": 52720,
         "airline": "長榮",
         "outbound_flight": "BR 036",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "RMQ|NGO": {
@@ -141107,9 +142883,46 @@
           "delta": 1515,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "RMQ|NGO",
+          "origin": "RMQ",
+          "city_id": "NGO",
+          "city_name": "名古屋",
+          "current": {
+            "origin": "RMQ",
+            "origin_name": "台中",
+            "city_id": "NGO",
+            "city_name": "名古屋",
+            "destination": "NGO",
+            "depart": "2026-12-16",
+            "return": "2026-12-21",
+            "price": 9296,
+            "airline": "台灣虎航",
+            "outbound_flight": "IT 778",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "RMQ",
+            "origin_name": "台中",
+            "city_id": "NGO",
+            "city_name": "名古屋",
+            "destination": "NGO",
+            "depart": "2026-11-20",
+            "return": "2026-11-27",
+            "price": 7742,
+            "airline": "台灣虎航",
+            "outbound_flight": "IT 778",
+            "source_observed_at": "2026-11-10",
+            "at": "2026-11-10T17:49+08:00"
+          },
+          "delta": 1554,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "RMQ",
         "origin_name": "台中",
@@ -141118,11 +142931,11 @@
         "destination": "NGO",
         "depart": "2026-12-16",
         "return": "2026-12-21",
-        "price": 9257,
+        "price": 9296,
         "airline": "台灣虎航",
         "outbound_flight": "IT 778",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|KKJ": {
@@ -141710,9 +143523,46 @@
           "delta": 25,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|KKJ",
+          "origin": "TPE",
+          "city_id": "KKJ",
+          "city_name": "Kitakyushu",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "KKJ",
+            "city_name": "Kitakyushu",
+            "destination": "KKJ",
+            "depart": "2026-12-28",
+            "return": "2027-01-06",
+            "price": 8469,
+            "airline": "7G",
+            "outbound_flight": "7G 800",
+            "source_observed_at": "2026-11-19",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "KKJ",
+            "city_name": "Kitakyushu",
+            "destination": "KKJ",
+            "depart": "2026-12-28",
+            "return": "2027-01-06",
+            "price": 8444,
+            "airline": "7G",
+            "outbound_flight": "7G 800",
+            "source_observed_at": "2026-11-19",
+            "at": "2026-11-19T18:19+08:00"
+          },
+          "delta": 25,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -141725,7 +143575,7 @@
         "airline": "7G",
         "outbound_flight": "7G 800",
         "source_observed_at": "2026-11-19",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|CGO": {
@@ -142109,11 +143959,11 @@
         "destination": "PHX",
         "depart": "2026-12-21",
         "return": "2026-12-29",
-        "price": 27792,
+        "price": 27791,
         "airline": "星宇",
         "outbound_flight": "JX 026",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       },
       "daily": {
         "2026-11-13": {
@@ -142137,7 +143987,7 @@
           "return": "2026-12-29"
         },
         "2026-11-20": {
-          "price": 27792,
+          "price": 27791,
           "depart": "2026-12-21",
           "return": "2026-12-29"
         }
@@ -142795,9 +144645,46 @@
           "delta": -88,
           "status": "new-low",
           "label": "創觀測新低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|PHX",
+          "origin": "TPE",
+          "city_id": "PHX",
+          "city_name": "鳳凰城",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "PHX",
+            "city_name": "鳳凰城",
+            "destination": "PHX",
+            "depart": "2026-12-21",
+            "return": "2026-12-29",
+            "price": 27791,
+            "airline": "星宇",
+            "outbound_flight": "JX 026",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "PHX",
+            "city_name": "鳳凰城",
+            "destination": "PHX",
+            "depart": "2026-12-21",
+            "return": "2026-12-29",
+            "price": 27792,
+            "airline": "星宇",
+            "outbound_flight": "JX 026",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T15:19+08:00"
+          },
+          "delta": -1,
+          "status": "new-low",
+          "label": "創觀測新低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -142806,11 +144693,11 @@
         "destination": "PHX",
         "depart": "2026-12-21",
         "return": "2026-12-29",
-        "price": 27792,
+        "price": 27791,
         "airline": "星宇",
         "outbound_flight": "JX 026",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "RMQ|HAN": {
@@ -143361,9 +145248,46 @@
           "delta": 892,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "RMQ|HAN",
+          "origin": "RMQ",
+          "city_id": "HAN",
+          "city_name": "河內",
+          "current": {
+            "origin": "RMQ",
+            "origin_name": "台中",
+            "city_id": "HAN",
+            "city_name": "河內",
+            "destination": "HAN",
+            "depart": "2026-12-31",
+            "return": "2027-01-04",
+            "price": 10549,
+            "airline": "越捷",
+            "outbound_flight": "VJ 949",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "RMQ",
+            "origin_name": "台中",
+            "city_id": "HAN",
+            "city_name": "河內",
+            "destination": "HAN",
+            "depart": "2026-12-31",
+            "return": "2027-01-04",
+            "price": 9592,
+            "airline": "越捷",
+            "outbound_flight": "VJ 949",
+            "source_observed_at": "2026-11-13",
+            "at": "2026-11-13T14:48+08:00"
+          },
+          "delta": 957,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "RMQ",
         "origin_name": "台中",
@@ -143372,11 +145296,11 @@
         "destination": "HAN",
         "depart": "2026-12-31",
         "return": "2027-01-04",
-        "price": 10484,
+        "price": 10549,
         "airline": "越捷",
         "outbound_flight": "VJ 949",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|PEN": {
@@ -143427,7 +145351,7 @@
           "return": "2027-02-23"
         },
         "2026-11-20": {
-          "price": 15726,
+          "price": 15725,
           "depart": "2027-02-15",
           "return": "2027-02-23"
         }
@@ -144270,9 +146194,46 @@
           "delta": 103,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|PEN",
+          "origin": "TPE",
+          "city_id": "PEN",
+          "city_name": "檳城",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "PEN",
+            "city_name": "檳城",
+            "destination": "PEN",
+            "depart": "2027-02-15",
+            "return": "2027-02-23",
+            "price": 15725,
+            "airline": "華航",
+            "outbound_flight": "CI 731",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "PEN",
+            "city_name": "檳城",
+            "destination": "PEN",
+            "depart": "2027-02-15",
+            "return": "2027-02-23",
+            "price": 15623,
+            "airline": "華航",
+            "outbound_flight": "CI 731",
+            "source_observed_at": "2026-11-14",
+            "at": "2026-11-15T01:58+08:00"
+          },
+          "delta": 102,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -144281,11 +146242,11 @@
         "destination": "PEN",
         "depart": "2027-02-15",
         "return": "2027-02-23",
-        "price": 15726,
+        "price": 15725,
         "airline": "華航",
         "outbound_flight": "CI 731",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|MYJ": {
@@ -144799,9 +146760,46 @@
           "delta": 200,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|MYJ",
+          "origin": "TPE",
+          "city_id": "MYJ",
+          "city_name": "Matsuyama",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "MYJ",
+            "city_name": "Matsuyama",
+            "destination": "MYJ",
+            "depart": "2026-12-17",
+            "return": "2026-12-23",
+            "price": 15066,
+            "airline": "長榮",
+            "outbound_flight": "BR 110",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "MYJ",
+            "city_name": "Matsuyama",
+            "destination": "MYJ",
+            "depart": "2026-12-17",
+            "return": "2026-12-23",
+            "price": 14834,
+            "airline": "長榮",
+            "outbound_flight": "BR 110",
+            "source_observed_at": "2026-11-14",
+            "at": "2026-11-15T01:58+08:00"
+          },
+          "delta": 232,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -144810,11 +146808,11 @@
         "destination": "MYJ",
         "depart": "2026-12-17",
         "return": "2026-12-23",
-        "price": 15034,
+        "price": 15066,
         "airline": "長榮",
         "outbound_flight": "BR 110",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "RMQ|TAK": {
@@ -144827,11 +146825,11 @@
         "destination": "TAK",
         "depart": "2027-02-21",
         "return": "2027-02-26",
-        "price": 10715,
+        "price": 10714,
         "airline": "星宇",
         "outbound_flight": "JX 300",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       },
       "daily": {
         "2026-11-15": {
@@ -144860,7 +146858,7 @@
           "return": "2027-02-26"
         },
         "2026-11-20": {
-          "price": 10715,
+          "price": 10714,
           "depart": "2027-02-21",
           "return": "2027-02-26"
         }
@@ -145518,9 +147516,46 @@
           "delta": -152,
           "status": "new-low",
           "label": "創觀測新低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "RMQ|TAK",
+          "origin": "RMQ",
+          "city_id": "TAK",
+          "city_name": "高松",
+          "current": {
+            "origin": "RMQ",
+            "origin_name": "台中",
+            "city_id": "TAK",
+            "city_name": "高松",
+            "destination": "TAK",
+            "depart": "2027-02-21",
+            "return": "2027-02-26",
+            "price": 10714,
+            "airline": "星宇",
+            "outbound_flight": "JX 300",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "RMQ",
+            "origin_name": "台中",
+            "city_id": "TAK",
+            "city_name": "高松",
+            "destination": "TAK",
+            "depart": "2027-02-21",
+            "return": "2027-02-26",
+            "price": 10715,
+            "airline": "星宇",
+            "outbound_flight": "JX 300",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T15:19+08:00"
+          },
+          "delta": -1,
+          "status": "new-low",
+          "label": "創觀測新低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "RMQ",
         "origin_name": "台中",
@@ -145529,11 +147564,11 @@
         "destination": "TAK",
         "depart": "2027-02-21",
         "return": "2027-02-26",
-        "price": 10715,
+        "price": 10714,
         "airline": "星宇",
         "outbound_flight": "JX 300",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|AUH": {
@@ -145546,11 +147581,11 @@
         "destination": "AUH",
         "depart": "2027-03-05",
         "return": "2027-03-13",
-        "price": 28814,
+        "price": 28812,
         "airline": "EY",
         "outbound_flight": "EY 899",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       },
       "daily": {
         "2026-11-16": {
@@ -145569,7 +147604,7 @@
           "return": "2027-03-13"
         },
         "2026-11-20": {
-          "price": 28814,
+          "price": 28812,
           "depart": "2027-03-05",
           "return": "2027-03-13"
         }
@@ -145968,9 +148003,46 @@
           "delta": -503,
           "status": "new-low",
           "label": "創觀測新低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|AUH",
+          "origin": "TPE",
+          "city_id": "AUH",
+          "city_name": "Abu Dhabi",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "AUH",
+            "city_name": "Abu Dhabi",
+            "destination": "AUH",
+            "depart": "2027-03-05",
+            "return": "2027-03-13",
+            "price": 28812,
+            "airline": "EY",
+            "outbound_flight": "EY 899",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "AUH",
+            "city_name": "Abu Dhabi",
+            "destination": "AUH",
+            "depart": "2027-03-05",
+            "return": "2027-03-13",
+            "price": 28814,
+            "airline": "EY",
+            "outbound_flight": "EY 899",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T15:19+08:00"
+          },
+          "delta": -2,
+          "status": "new-low",
+          "label": "創觀測新低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -145979,11 +148051,11 @@
         "destination": "AUH",
         "depart": "2027-03-05",
         "return": "2027-03-13",
-        "price": 28814,
+        "price": 28812,
         "airline": "EY",
         "outbound_flight": "EY 899",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|SEA": {
@@ -146900,9 +148972,46 @@
           "delta": -57,
           "status": "new-low",
           "label": "創觀測新低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|CTU",
+          "origin": "TPE",
+          "city_id": "CTU",
+          "city_name": "Chengdu",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "CTU",
+            "city_name": "Chengdu",
+            "destination": "CTU",
+            "depart": "2027-01-12",
+            "return": "2027-01-19",
+            "price": 12264,
+            "airline": "CA",
+            "outbound_flight": "CA 418",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "CTU",
+            "city_name": "Chengdu",
+            "destination": "CTU",
+            "depart": "2027-01-12",
+            "return": "2027-01-19",
+            "price": 12264,
+            "airline": "CA",
+            "outbound_flight": "CA 418",
+            "source_observed_at": "2026-11-20",
+            "at": "2026-11-20T15:19+08:00"
+          },
+          "delta": 0,
+          "status": "equal",
+          "label": "持平歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -146915,7 +149024,7 @@
         "airline": "CA",
         "outbound_flight": "CA 418",
         "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     },
     "TPE|HIJ": {
@@ -147146,9 +149255,46 @@
           "delta": 95,
           "status": "higher",
           "label": "高於歷史最低"
+        },
+        "739420a2fae4e4799e15a02b": {
+          "key": "TPE|TAE",
+          "origin": "TPE",
+          "city_id": "TAE",
+          "city_name": "大邱",
+          "current": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "TAE",
+            "city_name": "大邱",
+            "destination": "TAE",
+            "depart": "2026-12-17",
+            "return": "2026-12-25",
+            "price": 5017,
+            "airline": "德威",
+            "outbound_flight": "TW 664",
+            "source_observed_at": "2026-11-19",
+            "at": "2026-11-20T18:01+08:00"
+          },
+          "previous_low": {
+            "origin": "TPE",
+            "origin_name": "台北桃園",
+            "city_id": "TAE",
+            "city_name": "大邱",
+            "destination": "TAE",
+            "depart": "2026-12-17",
+            "return": "2026-12-25",
+            "price": 4922,
+            "airline": "德威",
+            "outbound_flight": "TW 664",
+            "source_observed_at": "2026-11-19",
+            "at": "2026-11-20T04:32+08:00"
+          },
+          "delta": 95,
+          "status": "higher",
+          "label": "高於歷史最低"
         }
       },
-      "last_at": "2026-11-20T15:19+08:00",
+      "last_at": "2026-11-20T18:01+08:00",
       "latest": {
         "origin": "TPE",
         "origin_name": "台北桃園",
@@ -147161,7 +149307,7 @@
         "airline": "德威",
         "outbound_flight": "TW 664",
         "source_observed_at": "2026-11-19",
-        "at": "2026-11-20T15:19+08:00"
+        "at": "2026-11-20T18:01+08:00"
       }
     }
   }
