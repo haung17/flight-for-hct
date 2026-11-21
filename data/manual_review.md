@@ -2,9 +2,9 @@
 
 
 
-擷取時間：2026-11-21T15:11+08:00
+擷取時間：2026-11-21T17:49+08:00
 
-有效快取候選 458 筆；74 個城市；164 組日期。
+有效快取候選 464 筆；74 個城市；163 組日期。
 
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
@@ -684,12 +684,12 @@
 來源標示雙向直飛；快取觀測時間：2026-11-20
 [Google Flights 查詢](https://www.google.com/travel/flights?q=RMQ+to+NGO+round+trip+2026-12-16+return+2026-12-21+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/rmq/ngo/261216/261221/?adults=1&cabinclass=economy&preferdirects=true)
 
-**3. 單人經濟艙來回參考 NT$8,680**
-台北桃園 TPE ⇄ NGO
-去程起飛：2026-12-27 02:55 UTC+0800；回程起飛：2027-01-05 22:50 UTC+0900
-來源航空：樂桃｜去程班號：MM 724｜回程班號未提供
-來源標示雙向直飛；快取觀測時間：2026-11-20
-[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+NGO+round+trip+2026-12-27+return+2027-01-05+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/ngo/261227/270105/?adults=1&cabinclass=economy&preferdirects=true)
+**3. 單人經濟艙來回參考 NT$8,643**
+台中 RMQ ⇄ NGO
+去程起飛：2026-12-28 16:45 UTC+0800；回程起飛：2027-01-06 13:15 UTC+0900
+來源航空：台灣虎航｜去程班號：IT 778｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-11-21
+[Google Flights 查詢](https://www.google.com/travel/flights?q=RMQ+to+NGO+round+trip+2026-12-28+return+2027-01-06+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/rmq/ngo/261228/270106/?adults=1&cabinclass=economy&preferdirects=true)
 
 
 
@@ -1078,12 +1078,12 @@
 來源標示雙向直飛；快取觀測時間：2026-11-20
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+ROR+round+trip+2027-02-15+return+2027-02-20+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/ror/270215/270220/?adults=1&cabinclass=economy&preferdirects=true)
 
-**3. 單人經濟艙來回參考 NT$15,545**
+**3. 單人經濟艙來回參考 NT$14,918**
 台北桃園 TPE ⇄ ROR
-去程起飛：2027-02-17 12:25 UTC+0800；回程起飛：2027-02-20 18:10 UTC+0900
+去程起飛：2027-05-01 12:30 UTC+0800；回程起飛：2027-05-10 15:35 UTC+0900
 來源航空：華航｜去程班號：CI 028｜回程班號未提供
 來源標示雙向直飛；快取觀測時間：2026-11-20
-[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+ROR+round+trip+2027-02-17+return+2027-02-20+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/ror/270217/270220/?adults=1&cabinclass=economy&preferdirects=true)
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+ROR+round+trip+2027-05-01+return+2027-05-10+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/ror/270501/270510/?adults=1&cabinclass=economy&preferdirects=true)
 
 
 
@@ -1428,19 +1428,19 @@
 來源標示雙向直飛；快取觀測時間：2026-11-19
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+VIE+round+trip+2027-02-24+return+2027-03-04+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/vie/270224/270304/?adults=1&cabinclass=economy&preferdirects=true)
 
-**2. 單人經濟艙來回參考 NT$33,899**
+**2. 單人經濟艙來回參考 NT$33,761**
+台北桃園 TPE ⇄ VIE
+去程起飛：2027-01-01 23:35 UTC+0800；回程起飛：2027-01-11 12:05 UTC+0100
+來源航空：長榮｜去程班號：BR 065｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-11-21
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+VIE+round+trip+2027-01-01+return+2027-01-11+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/vie/270101/270111/?adults=1&cabinclass=economy&preferdirects=true)
+
+**3. 單人經濟艙來回參考 NT$33,899**
 台北桃園 TPE ⇄ VIE
 去程起飛：2027-02-14 23:35 UTC+0800；回程起飛：2027-02-23 11:00 UTC+0100
 來源航空：華航｜去程班號：CI 063｜回程班號未提供
 來源標示雙向直飛；快取觀測時間：2026-11-20
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+VIE+round+trip+2027-02-14+return+2027-02-23+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/vie/270214/270223/?adults=1&cabinclass=economy&preferdirects=true)
-
-**3. 單人經濟艙來回參考 NT$37,734**
-台北桃園 TPE ⇄ VIE
-去程起飛：2026-12-04 23:35 UTC+0800；回程起飛：2026-12-10 12:05 UTC+0100
-來源航空：長榮｜去程班號：BR 065｜回程班號未提供
-來源標示雙向直飛；快取觀測時間：2026-11-20
-[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+VIE+round+trip+2026-12-04+return+2026-12-10+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/vie/261204/261210/?adults=1&cabinclass=economy&preferdirects=true)
 
 
 
@@ -1598,7 +1598,7 @@
 
 
 
-**手動比價｜多倫多 YTO｜3 組最低參考價日期**
+**手動比價｜多倫多 YTO｜僅找到 2 組不同日期，未湊滿 3 組**
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
 **1. 單人經濟艙來回參考 NT$52,780**
@@ -1608,14 +1608,7 @@
 來源標示雙向直飛；快取觀測時間：2026-11-20
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+YYZ+round+trip+2027-02-11+return+2027-02-21+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/yyz/270211/270221/?adults=1&cabinclass=economy&preferdirects=true)
 
-**2. 單人經濟艙來回參考 NT$54,535**
-台北桃園 TPE ⇄ YYZ
-去程起飛：2027-01-15 19:20 UTC+0800；回程起飛：2027-01-19 00:15 UTC-0500
-來源航空：長榮｜去程班號：BR 036｜回程班號未提供
-來源標示雙向直飛；快取觀測時間：2026-11-19
-[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+YYZ+round+trip+2027-01-15+return+2027-01-19+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/yyz/270115/270119/?adults=1&cabinclass=economy&preferdirects=true)
-
-**3. 單人經濟艙來回參考 NT$60,234**
+**2. 單人經濟艙來回參考 NT$60,234**
 台北桃園 TPE ⇄ YYZ
 去程起飛：2027-01-13 19:20 UTC+0800；回程起飛：2027-01-16 00:15 UTC-0500
 來源航空：長榮｜去程班號：BR 036｜回程班號未提供

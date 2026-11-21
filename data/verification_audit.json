@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-20T20:12:39.836518+00:00",
+  "at": "2026-11-21T09:49:13.550554+00:00",
   "visits": {
     "TPE|HKG|2026-12-03|2026-12-07": {
       "at": "2026-10-23T07:30:11.394091+00:00",
@@ -229,82 +229,21 @@
       "at": "2026-11-20T20:12:24.569596+00:00",
       "day": "2026-11-21",
       "count": 1
+    },
+    "TPE|CJJ|2027-02-16|2027-02-23": {
+      "at": "2026-11-21T09:49:06.595408+00:00",
+      "day": "2026-11-21",
+      "count": 1
     }
   },
-  "candidate_count": 494,
-  "cache_candidates": 424,
+  "candidate_count": 535,
+  "cache_candidates": 464,
   "attempted": 1,
-  "verified": 1,
-  "queries": 3,
-  "remaining_run_budget": 0,
+  "verified": 0,
+  "queries": 2,
+  "remaining_run_budget": 1,
   "failed": 0,
-  "quotes": [
-    {
-      "origin": "TPE",
-      "origin_airport": "TPE",
-      "dest": "KMJ",
-      "dest_airport": "KMJ",
-      "region": "日本",
-      "depart": "2027-01-05",
-      "return": "2027-01-10",
-      "days": 6,
-      "price": 11491,
-      "airline": "JX",
-      "flight": "JX 846 / JX 847",
-      "transfers": 0,
-      "return_transfers": 0,
-      "cabin": "economy",
-      "currency": "twd",
-      "market": "tw",
-      "airport_confirmed": true,
-      "found_at": "2026-11-20T20:12:39.835393+00:00",
-      "source_search_date": null,
-      "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAhpBEgoyMDI3LTAxLTA1Ih8KA1RQRRIKMjAyNy0wMS0wNRoDS01KKgJKWDIDODQ2KABqBwgBEgNUUEVyBwgBEgNLTUoaQRIKMjAyNy0wMS0xMCIfCgNLTUoSCjIwMjctMDEtMTAaA1RQRSoCSlgyAzg0NygAagcIARIDS01KcgcIARIDVFBFQAFIAXABmAEB&tfu=EgIIAQ",
-      "candidate_kind": "probe",
-      "destination_group": "JP",
-      "destination_city": "KMJ",
-      "destination_label": "熊本",
-      "search_airports": [
-        "KMJ"
-      ],
-      "verification": {
-        "provider": "serpapi-google-flights",
-        "checked_at": "2026-11-20T20:12:39.835393+00:00",
-        "search_id": "6b00a9b1636cb0a4b228e720",
-        "source_at": "2026-11-20T20:12:33+00:00",
-        "seller": "ezTravel",
-        "fare_name": "票種名稱未提供",
-        "currency": "TWD",
-        "adults": 1,
-        "itinerary": [
-          {
-            "departure": "TPE",
-            "arrival": "KMJ",
-            "departure_time": "2027-01-05 07:30",
-            "arrival_time": "2027-01-05 10:35",
-            "flight_number": "JX 846",
-            "airline": "STARLUX Airlines"
-          },
-          {
-            "departure": "KMJ",
-            "arrival": "TPE",
-            "departure_time": "2027-01-10 11:45",
-            "arrival_time": "2027-01-10 13:25",
-            "flight_number": "JX 847",
-            "airline": "STARLUX Airlines"
-          }
-        ],
-        "outbound_baggage": "1st checked bag free",
-        "return_baggage": "1st checked bag free",
-        "bag_scope": "together",
-        "policy": [
-          "1 free carry-on",
-          "1st checked bag free"
-        ],
-        "seller_checkout_checked": false
-      }
-    }
-  ],
+  "quotes": [],
   "watchlist": {
     "TPE|HKG|2026-12-03|2026-12-07": {
       "price": 9172,
@@ -406,7 +345,7 @@
   "rotation": {
     "groups": {
       "JP": 9,
-      "KR": 8,
+      "KR": 9,
       "MY": 8,
       "TH": 8,
       "VN": 8,
@@ -444,7 +383,8 @@
       "AUH": 1,
       "SDJ": 1,
       "CRK": 1,
-      "KMJ": 1
+      "KMJ": 1,
+      "CJJ": 1
     },
     "routes": {
       "TPE|TYO": 1,
@@ -491,17 +431,18 @@
       "TPE|TAE": 1,
       "RMQ|DAD": 1,
       "TPE|CRK": 1,
-      "TPE|KMJ": 1
+      "TPE|KMJ": 1,
+      "TPE|CJJ": 1
     },
     "origins": {
-      "TPE": 25,
+      "TPE": 26,
       "RMQ": 24
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 179,
+      "cache_candidates": 208,
       "cities": [
         "AOJ",
         "FSZ",
@@ -532,12 +473,12 @@
         "YGJ"
       ],
       "planned_routes": 44,
-      "attempted": 1,
-      "verified": 1
+      "attempted": 0,
+      "verified": 0
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 47,
+      "cache_candidates": 48,
       "cities": [
         "CJJ",
         "CJU",
@@ -546,7 +487,7 @@
         "TAE"
       ],
       "planned_routes": 9,
-      "attempted": 0,
+      "attempted": 1,
       "verified": 0
     },
     "MY": {
@@ -575,7 +516,7 @@
     },
     "VN": {
       "name": "越南",
-      "cache_candidates": 11,
+      "cache_candidates": 13,
       "cities": [
         "CXR",
         "DAD",
@@ -589,7 +530,7 @@
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 151,
+      "cache_candidates": 159,
       "cities": [
         "AKL",
         "AMS",
@@ -628,27 +569,28 @@
         "SHA",
         "SIN",
         "SYD",
+        "SZX",
         "VIE",
         "YTO",
         "YVR"
       ],
-      "planned_routes": 42,
+      "planned_routes": 43,
       "attempted": 0,
       "verified": 0
     }
   },
-  "unverified_candidates": 493,
+  "unverified_candidates": 535,
   "records": [
     {
-      "candidate": "TPE|KMJ|2027-01-05|2027-01-10",
-      "at": "2026-11-20T20:12:24.569596+00:00",
-      "status": "verified",
-      "status_text": "已核對含雙向托運",
-      "group": "JP",
-      "city": "KMJ",
-      "city_name": "熊本",
+      "candidate": "TPE|CJJ|2027-02-16|2027-02-23",
+      "at": "2026-11-21T09:49:06.595408+00:00",
+      "status": "no-return-results",
+      "status_text": "這組日期未取得直飛回程",
+      "group": "KR",
+      "city": "CJJ",
+      "city_name": "Cheongju",
       "origin": "TPE",
-      "kind": "probe"
+      "kind": "cache"
     }
   ],
   "skip_reason": "",
