@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-23T10:45:45.535279+00:00",
+  "at": "2026-11-23T23:50:44.661966+00:00",
   "visits": {
     "TPE|HKG|2026-12-03|2026-12-07": {
       "at": "2026-10-23T07:30:11.394091+00:00",
@@ -249,14 +249,19 @@
       "at": "2026-11-23T10:45:14.026365+00:00",
       "day": "2026-11-23",
       "count": 1
+    },
+    "TPE|KOJ|2027-01-08|2027-01-13": {
+      "at": "2026-11-23T23:50:39.049116+00:00",
+      "day": "2026-11-24",
+      "count": 1
     }
   },
-  "candidate_count": 247,
-  "cache_candidates": 175,
+  "candidate_count": 216,
+  "cache_candidates": 144,
   "attempted": 1,
   "verified": 0,
-  "queries": 2,
-  "remaining_run_budget": 1,
+  "queries": 1,
+  "remaining_run_budget": 2,
   "failed": 1,
   "quotes": [],
   "watchlist": {
@@ -351,7 +356,7 @@
   },
   "rotation": {
     "groups": {
-      "JP": 9,
+      "JP": 10,
       "KR": 9,
       "MY": 9,
       "TH": 9,
@@ -392,7 +397,8 @@
       "CRK": 1,
       "KMJ": 1,
       "CJJ": 1,
-      "CKG": 1
+      "CKG": 1,
+      "KOJ": 1
     },
     "routes": {
       "TPE|TYO": 1,
@@ -442,17 +448,18 @@
       "TPE|KMJ": 1,
       "TPE|CJJ": 1,
       "RMQ|CXR": 1,
-      "TPE|CKG": 1
+      "TPE|CKG": 1,
+      "TPE|KOJ": 1
     },
     "origins": {
-      "TPE": 27,
+      "TPE": 28,
       "RMQ": 27
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 90,
+      "cache_candidates": 71,
       "cities": [
         "AOJ",
         "FSZ",
@@ -474,19 +481,20 @@
         "TYO"
       ],
       "planned_routes": 35,
-      "attempted": 0,
+      "attempted": 1,
       "verified": 0
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 14,
+      "cache_candidates": 10,
       "cities": [
+        "CJJ",
         "CJU",
         "PUS",
         "SEL",
         "TAE"
       ],
-      "planned_routes": 8,
+      "planned_routes": 9,
       "attempted": 0,
       "verified": 0
     },
@@ -516,7 +524,7 @@
     },
     "VN": {
       "name": "越南",
-      "cache_candidates": 6,
+      "cache_candidates": 4,
       "cities": [
         "CXR",
         "DAD",
@@ -530,47 +538,45 @@
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 56,
+      "cache_candidates": 50,
       "cities": [
         "AKL",
         "AMS",
         "BJS",
         "CAN",
         "CKG",
-        "DPS",
         "FRA",
         "HKG",
-        "IST",
+        "LAX",
+        "MFM",
         "MNL",
         "ONT",
-        "PRG",
         "ROR",
         "SEA",
         "SFO",
         "SHA",
         "SIN",
         "SYD",
-        "SZX",
         "VIE",
         "YVR"
       ],
-      "planned_routes": 21,
-      "attempted": 1,
+      "planned_routes": 19,
+      "attempted": 0,
       "verified": 0
     }
   },
-  "unverified_candidates": 247,
+  "unverified_candidates": 216,
   "records": [
     {
-      "candidate": "TPE|CKG|2027-02-23|2027-02-26",
-      "at": "2026-11-23T10:45:14.026365+00:00",
+      "candidate": "TPE|KOJ|2027-01-08|2027-01-13",
+      "at": "2026-11-23T23:50:39.049116+00:00",
       "status": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
       "status_text": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
-      "group": "OTHER",
-      "city": "CKG",
-      "city_name": "Chongqing",
+      "group": "JP",
+      "city": "KOJ",
+      "city_name": "鹿兒島",
       "origin": "TPE",
-      "kind": "cache"
+      "kind": "probe"
     }
   ],
   "skip_reason": "",
