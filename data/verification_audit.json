@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-26T10:53:00.394876+00:00",
+  "at": "2026-11-26T21:28:56.699184+00:00",
   "visits": {
     "TPE|HKG|2026-12-03|2026-12-07": {
       "at": "2026-10-23T07:30:11.394091+00:00",
@@ -274,86 +274,21 @@
       "at": "2026-11-26T10:52:56.875088+00:00",
       "day": "2026-11-26",
       "count": 1
+    },
+    "RMQ|OKJ|2027-01-11|2027-01-16": {
+      "at": "2026-11-26T21:28:51.819502+00:00",
+      "day": "2026-11-27",
+      "count": 1
     }
   },
-  "candidate_count": 228,
-  "cache_candidates": 158,
+  "candidate_count": 188,
+  "cache_candidates": 117,
   "attempted": 1,
-  "verified": 1,
-  "queries": 3,
-  "remaining_run_budget": 0,
-  "failed": 0,
-  "quotes": [
-    {
-      "origin": "TPE",
-      "origin_airport": "TPE",
-      "dest": "DEL",
-      "dest_airport": "DEL",
-      "region": "其他國際",
-      "price": 35250,
-      "airline": "BR",
-      "flight": "BR 367 / BR 368",
-      "depart": "2027-02-07",
-      "return": "2027-02-14",
-      "departure_at": "2027-02-07T11:00:00+08:00",
-      "return_at": "2027-02-14T19:55:00+05:30",
-      "transfers": 0,
-      "return_transfers": 0,
-      "cabin": "economy",
-      "currency": "twd",
-      "market": "tw",
-      "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAhpBEgoyMDI3LTAyLTA3Ih8KA1RQRRIKMjAyNy0wMi0wNxoDREVMKgJCUjIDMzY3KABqBwgBEgNUUEVyBwgBEgNERUwaQRIKMjAyNy0wMi0xNCIfCgNERUwSCjIwMjctMDItMTQaA1RQRSoCQlIyAzM2OCgAagcIARIDREVMcgcIARIDVFBFQAFIAXABmAEB&tfu=EgIIAQ",
-      "found_at": "2026-11-26T10:53:00.393899+00:00",
-      "expires_at": null,
-      "source_search_date": "2026-11-24",
-      "airport_confirmed": true,
-      "country_code": "IN",
-      "destination_label": "New Delhi",
-      "days": 8,
-      "destination_group": "OTHER",
-      "destination_city": "DEL",
-      "search_airports": [
-        "DEL"
-      ],
-      "candidate_kind": "cache",
-      "verification": {
-        "provider": "serpapi-google-flights",
-        "checked_at": "2026-11-26T10:53:00.393899+00:00",
-        "search_id": "6b080f8b1f3d9a33dad1795c",
-        "source_at": "2026-11-26T10:52:59+00:00",
-        "seller": "EVA Air",
-        "fare_name": "票種名稱未提供",
-        "currency": "TWD",
-        "adults": 1,
-        "itinerary": [
-          {
-            "departure": "TPE",
-            "arrival": "DEL",
-            "departure_time": "2027-02-07 11:00",
-            "arrival_time": "2027-02-07 15:35",
-            "flight_number": "BR 367",
-            "airline": "EVA Air"
-          },
-          {
-            "departure": "DEL",
-            "arrival": "TPE",
-            "departure_time": "2027-02-14 19:55",
-            "arrival_time": "2027-02-15 04:20",
-            "flight_number": "BR 368",
-            "airline": "EVA Air"
-          }
-        ],
-        "outbound_baggage": "1st checked bag free",
-        "return_baggage": "1st checked bag free",
-        "bag_scope": "together",
-        "policy": [
-          "1 free carry-on",
-          "1st checked bag free"
-        ],
-        "seller_checkout_checked": false
-      }
-    }
-  ],
+  "verified": 0,
+  "queries": 1,
+  "remaining_run_budget": 2,
+  "failed": 1,
+  "quotes": [],
   "watchlist": {
     "TPE|HKG|2026-12-03|2026-12-07": {
       "price": 9172,
@@ -454,7 +389,7 @@
   },
   "rotation": {
     "groups": {
-      "JP": 10,
+      "JP": 11,
       "KR": 10,
       "MY": 10,
       "TH": 10,
@@ -497,7 +432,8 @@
       "CJJ": 2,
       "CKG": 1,
       "KOJ": 1,
-      "DEL": 1
+      "DEL": 1,
+      "OKJ": 1
     },
     "routes": {
       "TPE|TYO": 1,
@@ -550,17 +486,18 @@
       "TPE|CKG": 1,
       "TPE|KOJ": 1,
       "TPE|PQC": 1,
-      "TPE|DEL": 1
+      "TPE|DEL": 1,
+      "RMQ|OKJ": 1
     },
     "origins": {
       "TPE": 33,
-      "RMQ": 27
+      "RMQ": 28
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 88,
+      "cache_candidates": 62,
       "cities": [
         "AOJ",
         "FSZ",
@@ -568,7 +505,6 @@
         "HIJ",
         "HKD",
         "IBR",
-        "KCZ",
         "KIJ",
         "KMJ",
         "KOJ",
@@ -581,13 +517,13 @@
         "TAK",
         "TYO"
       ],
-      "planned_routes": 35,
-      "attempted": 0,
+      "planned_routes": 34,
+      "attempted": 1,
       "verified": 0
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 11,
+      "cache_candidates": 9,
       "cities": [
         "CJU",
         "PUS",
@@ -600,7 +536,7 @@
     },
     "MY": {
       "name": "馬來西亞",
-      "cache_candidates": 5,
+      "cache_candidates": 2,
       "cities": [
         "BKI",
         "KUL",
@@ -624,7 +560,7 @@
     },
     "VN": {
       "name": "越南",
-      "cache_candidates": 5,
+      "cache_candidates": 3,
       "cities": [
         "CXR",
         "DAD",
@@ -638,47 +574,45 @@
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 45,
+      "cache_candidates": 37,
       "cities": [
         "AKL",
         "AMS",
+        "AUH",
         "CAN",
-        "DEL",
         "FRA",
         "HGH",
         "HKG",
+        "IST",
         "MEL",
-        "MFM",
         "MIL",
         "MNL",
-        "NKG",
         "ONT",
         "PAR",
         "ROR",
+        "SEA",
         "SFO",
-        "SHA",
         "SIN",
         "SYD",
-        "VIE",
         "WUH"
       ],
-      "planned_routes": 21,
-      "attempted": 1,
-      "verified": 1
+      "planned_routes": 19,
+      "attempted": 0,
+      "verified": 0
     }
   },
-  "unverified_candidates": 227,
+  "unverified_candidates": 188,
   "records": [
     {
-      "candidate": "TPE|DEL|2027-02-07|2027-02-14",
-      "at": "2026-11-26T10:52:56.875088+00:00",
-      "status": "verified",
-      "status_text": "已核對含雙向托運",
-      "group": "OTHER",
-      "city": "DEL",
-      "city_name": "New Delhi",
-      "origin": "TPE",
-      "kind": "cache"
+      "candidate": "RMQ|OKJ|2027-01-11|2027-01-16",
+      "at": "2026-11-26T21:28:51.819502+00:00",
+      "status": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
+      "status_text": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
+      "group": "JP",
+      "city": "OKJ",
+      "city_name": "岡山",
+      "origin": "RMQ",
+      "kind": "probe"
     }
   ],
   "skip_reason": "",
