@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-27T10:50:52.586581+00:00",
+  "at": "2026-11-27T21:14:56.144207+00:00",
   "visits": {
     "TPE|HKG|2026-12-03|2026-12-07": {
       "at": "2026-10-23T07:30:11.394091+00:00",
@@ -36,9 +36,9 @@
       "count": 1
     },
     "TPE|PEN|2026-12-16|2026-12-21": {
-      "at": "2026-10-31T17:14:46.132076+00:00",
-      "day": "2026-11-01",
-      "count": 1
+      "at": "2026-11-27T21:14:48.388780+00:00",
+      "day": "2026-11-28",
+      "count": 2
     },
     "RMQ|CNX|2026-12-16|2026-12-21": {
       "at": "2026-11-01T09:15:29.982464+00:00",
@@ -281,8 +281,8 @@
       "count": 1
     }
   },
-  "candidate_count": 230,
-  "cache_candidates": 158,
+  "candidate_count": 199,
+  "cache_candidates": 128,
   "attempted": 1,
   "verified": 1,
   "queries": 3,
@@ -290,70 +290,66 @@
   "failed": 0,
   "quotes": [
     {
-      "origin": "RMQ",
-      "origin_airport": "RMQ",
-      "dest": "SEL",
-      "dest_airport": "ICN",
-      "region": "韓國",
-      "price": 13157,
-      "airline": "LJ",
-      "flight": "LJ 188 / LJ 185",
-      "depart": "2026-12-12",
-      "return": "2026-12-17",
-      "departure_at": "2027-03-10T18:30:00+08:00",
-      "return_at": "2027-03-15T07:50:00+09:00",
+      "origin": "TPE",
+      "origin_airport": "TPE",
+      "dest": "PEN",
+      "dest_airport": "PEN",
+      "region": "東南亞",
+      "depart": "2026-12-16",
+      "return": "2026-12-21",
+      "days": 6,
+      "price": 25420,
+      "airline": "CI",
+      "flight": "CI 731 / CI 732",
       "transfers": 0,
       "return_transfers": 0,
       "cabin": "economy",
       "currency": "twd",
       "market": "tw",
-      "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAhpBEgoyMDI2LTEyLTEyIh8KA1JNURIKMjAyNi0xMi0xMhoDSUNOKgJMSjIDMTg4KABqBwgBEgNSTVFyBwgBEgNJQ04aQRIKMjAyNi0xMi0xNyIfCgNJQ04SCjIwMjYtMTItMTcaA1JNUSoCTEoyAzE4NSgAagcIARIDSUNOcgcIARIDUk1RQAFIAXABmAEB&tfu=EgIIAQ",
-      "found_at": "2026-11-27T10:50:52.585589+00:00",
-      "expires_at": null,
-      "source_search_date": "2026-11-25",
       "airport_confirmed": true,
-      "country_code": "KR",
-      "destination_label": "首爾仁川／金浦",
-      "days": 6,
-      "destination_group": "KR",
-      "destination_city": "SEL",
-      "search_airports": [
-        "ICN"
-      ],
+      "found_at": "2026-11-27T21:14:56.143182+00:00",
+      "source_search_date": null,
+      "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAhpBEgoyMDI2LTEyLTE2Ih8KA1RQRRIKMjAyNi0xMi0xNhoDUEVOKgJDSTIDNzMxKABqBwgBEgNUUEVyBwgBEgNQRU4aQRIKMjAyNi0xMi0yMSIfCgNQRU4SCjIwMjYtMTItMjEaA1RQRSoCQ0kyAzczMigAagcIARIDUEVOcgcIARIDVFBFQAFIAXABmAEB&tfu=EgIIAQ",
       "candidate_kind": "monitor",
+      "destination_group": "MY",
+      "destination_city": "PEN",
+      "destination_label": "檳城",
+      "search_airports": [
+        "PEN"
+      ],
       "verification": {
         "provider": "serpapi-google-flights",
-        "checked_at": "2026-11-27T10:50:52.585589+00:00",
-        "search_id": "6b09608b5393811e14fd3809",
-        "source_at": "2026-11-27T10:50:51+00:00",
-        "seller": "Korean Air",
+        "checked_at": "2026-11-27T21:14:56.143182+00:00",
+        "search_id": "6b09f2cc21fa2ca68ff523b8",
+        "source_at": "2026-11-27T21:14:52+00:00",
+        "seller": "China Airlines",
         "fare_name": "票種名稱未提供",
         "currency": "TWD",
         "adults": 1,
         "itinerary": [
           {
-            "departure": "RMQ",
-            "arrival": "ICN",
-            "departure_time": "2026-12-12 18:30",
-            "arrival_time": "2026-12-12 22:15",
-            "flight_number": "LJ 188",
-            "airline": "Jin Air"
+            "departure": "TPE",
+            "arrival": "PEN",
+            "departure_time": "2026-12-16 09:30",
+            "arrival_time": "2026-12-16 14:20",
+            "flight_number": "CI 731",
+            "airline": "China Airlines"
           },
           {
-            "departure": "ICN",
-            "arrival": "RMQ",
-            "departure_time": "2026-12-17 07:50",
-            "arrival_time": "2026-12-17 10:00",
-            "flight_number": "LJ 185",
-            "airline": "Jin Air"
+            "departure": "PEN",
+            "arrival": "TPE",
+            "departure_time": "2026-12-21 15:20",
+            "arrival_time": "2026-12-21 19:55",
+            "flight_number": "CI 732",
+            "airline": "China Airlines"
           }
         ],
-        "outbound_baggage": "1st checked bag free",
-        "return_baggage": "1st checked bag free",
+        "outbound_baggage": "2 free checked bags",
+        "return_baggage": "2 free checked bags",
         "bag_scope": "together",
         "policy": [
           "1 free carry-on",
-          "1st checked bag free"
+          "2 free checked bags"
         ],
         "seller_checkout_checked": false
       }
@@ -385,8 +381,8 @@
       ]
     },
     "TPE|PEN|2026-12-16|2026-12-21": {
-      "price": 22490,
-      "at": "2026-10-31T17:14:46.132076+00:00",
+      "price": 25420,
+      "at": "2026-11-27T21:14:48.388780+00:00",
       "flights": [
         "CI 731",
         "CI 732"
@@ -461,7 +457,7 @@
     "groups": {
       "JP": 11,
       "KR": 11,
-      "MY": 10,
+      "MY": 11,
       "TH": 10,
       "VN": 10,
       "OTHER": 10
@@ -475,7 +471,7 @@
       "AKL": 1,
       "OKA": 1,
       "PUS": 2,
-      "PEN": 3,
+      "PEN": 4,
       "CNX": 3,
       "SGN": 2,
       "CAN": 1,
@@ -514,7 +510,7 @@
       "TPE|AKL": 1,
       "RMQ|OKA": 1,
       "RMQ|PUS": 1,
-      "TPE|PEN": 1,
+      "TPE|PEN": 2,
       "RMQ|CNX": 2,
       "TPE|SGN": 1,
       "TPE|CAN": 1,
@@ -560,14 +556,14 @@
       "RMQ|OKJ": 1
     },
     "origins": {
-      "TPE": 33,
+      "TPE": 34,
       "RMQ": 29
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 92,
+      "cache_candidates": 88,
       "cities": [
         "AOJ",
         "FSZ",
@@ -575,6 +571,7 @@
         "HIJ",
         "HKD",
         "IBR",
+        "ISG",
         "KIJ",
         "KMJ",
         "KOJ",
@@ -587,13 +584,13 @@
         "TAK",
         "TYO"
       ],
-      "planned_routes": 34,
+      "planned_routes": 35,
       "attempted": 0,
       "verified": 0
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 10,
+      "cache_candidates": 2,
       "cities": [
         "CJU",
         "PUS",
@@ -601,24 +598,24 @@
         "TAE"
       ],
       "planned_routes": 8,
-      "attempted": 1,
-      "verified": 1
+      "attempted": 0,
+      "verified": 0
     },
     "MY": {
       "name": "馬來西亞",
-      "cache_candidates": 3,
+      "cache_candidates": 1,
       "cities": [
         "BKI",
         "KUL",
         "PEN"
       ],
       "planned_routes": 6,
-      "attempted": 0,
-      "verified": 0
+      "attempted": 1,
+      "verified": 1
     },
     "TH": {
       "name": "泰國",
-      "cache_candidates": 5,
+      "cache_candidates": 2,
       "cities": [
         "BKK",
         "CNX",
@@ -630,7 +627,7 @@
     },
     "VN": {
       "name": "越南",
-      "cache_candidates": 3,
+      "cache_candidates": 2,
       "cities": [
         "CXR",
         "DAD",
@@ -644,21 +641,17 @@
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 45,
+      "cache_candidates": 33,
       "cities": [
         "AKL",
         "AMS",
         "AUH",
         "BJS",
-        "CAN",
-        "FRA",
         "HGH",
         "HKG",
         "IST",
         "MEL",
-        "MIL",
         "MNL",
-        "ONT",
         "PAR",
         "ROR",
         "SEA",
@@ -667,24 +660,25 @@
         "SIN",
         "SYD",
         "SZX",
-        "WUH"
+        "WUH",
+        "YTO"
       ],
-      "planned_routes": 22,
+      "planned_routes": 19,
       "attempted": 0,
       "verified": 0
     }
   },
-  "unverified_candidates": 229,
+  "unverified_candidates": 198,
   "records": [
     {
-      "candidate": "RMQ|ICN|2026-12-12|2026-12-17",
-      "at": "2026-11-27T10:50:47.669568+00:00",
+      "candidate": "TPE|PEN|2026-12-16|2026-12-21",
+      "at": "2026-11-27T21:14:48.388780+00:00",
       "status": "verified",
       "status_text": "已核對含雙向托運",
-      "group": "KR",
-      "city": "SEL",
-      "city_name": "首爾仁川／金浦",
-      "origin": "RMQ",
+      "group": "MY",
+      "city": "PEN",
+      "city_name": "檳城",
+      "origin": "TPE",
       "kind": "monitor"
     }
   ],
