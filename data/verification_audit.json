@@ -1,14 +1,14 @@
 {
-  "at": "2026-11-26T21:28:56.699184+00:00",
+  "at": "2026-11-27T10:50:52.586581+00:00",
   "visits": {
     "TPE|HKG|2026-12-03|2026-12-07": {
       "at": "2026-10-23T07:30:11.394091+00:00",
       "count": 1
     },
     "RMQ|ICN|2026-12-12|2026-12-17": {
-      "at": "2026-10-28T08:30:46.110449+00:00",
-      "day": "2026-10-28",
-      "count": 1
+      "at": "2026-11-27T10:50:47.669568+00:00",
+      "day": "2026-11-27",
+      "count": 2
     },
     "TPE|KUL|2026-12-13|2026-12-18": {
       "at": "2026-10-28T18:20:44.400139+00:00",
@@ -281,14 +281,84 @@
       "count": 1
     }
   },
-  "candidate_count": 188,
-  "cache_candidates": 117,
+  "candidate_count": 230,
+  "cache_candidates": 158,
   "attempted": 1,
-  "verified": 0,
-  "queries": 1,
-  "remaining_run_budget": 2,
-  "failed": 1,
-  "quotes": [],
+  "verified": 1,
+  "queries": 3,
+  "remaining_run_budget": 0,
+  "failed": 0,
+  "quotes": [
+    {
+      "origin": "RMQ",
+      "origin_airport": "RMQ",
+      "dest": "SEL",
+      "dest_airport": "ICN",
+      "region": "韓國",
+      "price": 13157,
+      "airline": "LJ",
+      "flight": "LJ 188 / LJ 185",
+      "depart": "2026-12-12",
+      "return": "2026-12-17",
+      "departure_at": "2027-03-10T18:30:00+08:00",
+      "return_at": "2027-03-15T07:50:00+09:00",
+      "transfers": 0,
+      "return_transfers": 0,
+      "cabin": "economy",
+      "currency": "twd",
+      "market": "tw",
+      "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAhpBEgoyMDI2LTEyLTEyIh8KA1JNURIKMjAyNi0xMi0xMhoDSUNOKgJMSjIDMTg4KABqBwgBEgNSTVFyBwgBEgNJQ04aQRIKMjAyNi0xMi0xNyIfCgNJQ04SCjIwMjYtMTItMTcaA1JNUSoCTEoyAzE4NSgAagcIARIDSUNOcgcIARIDUk1RQAFIAXABmAEB&tfu=EgIIAQ",
+      "found_at": "2026-11-27T10:50:52.585589+00:00",
+      "expires_at": null,
+      "source_search_date": "2026-11-25",
+      "airport_confirmed": true,
+      "country_code": "KR",
+      "destination_label": "首爾仁川／金浦",
+      "days": 6,
+      "destination_group": "KR",
+      "destination_city": "SEL",
+      "search_airports": [
+        "ICN"
+      ],
+      "candidate_kind": "monitor",
+      "verification": {
+        "provider": "serpapi-google-flights",
+        "checked_at": "2026-11-27T10:50:52.585589+00:00",
+        "search_id": "6b09608b5393811e14fd3809",
+        "source_at": "2026-11-27T10:50:51+00:00",
+        "seller": "Korean Air",
+        "fare_name": "票種名稱未提供",
+        "currency": "TWD",
+        "adults": 1,
+        "itinerary": [
+          {
+            "departure": "RMQ",
+            "arrival": "ICN",
+            "departure_time": "2026-12-12 18:30",
+            "arrival_time": "2026-12-12 22:15",
+            "flight_number": "LJ 188",
+            "airline": "Jin Air"
+          },
+          {
+            "departure": "ICN",
+            "arrival": "RMQ",
+            "departure_time": "2026-12-17 07:50",
+            "arrival_time": "2026-12-17 10:00",
+            "flight_number": "LJ 185",
+            "airline": "Jin Air"
+          }
+        ],
+        "outbound_baggage": "1st checked bag free",
+        "return_baggage": "1st checked bag free",
+        "bag_scope": "together",
+        "policy": [
+          "1 free carry-on",
+          "1st checked bag free"
+        ],
+        "seller_checkout_checked": false
+      }
+    }
+  ],
   "watchlist": {
     "TPE|HKG|2026-12-03|2026-12-07": {
       "price": 9172,
@@ -299,8 +369,8 @@
       ]
     },
     "RMQ|ICN|2026-12-12|2026-12-17": {
-      "price": 7678,
-      "at": "2026-10-28T08:30:46.110449+00:00",
+      "price": 13157,
+      "at": "2026-11-27T10:50:47.669568+00:00",
       "flights": [
         "LJ 188",
         "LJ 185"
@@ -390,7 +460,7 @@
   "rotation": {
     "groups": {
       "JP": 11,
-      "KR": 10,
+      "KR": 11,
       "MY": 10,
       "TH": 10,
       "VN": 10,
@@ -398,7 +468,7 @@
     },
     "cities": {
       "TYO": 1,
-      "SEL": 2,
+      "SEL": 3,
       "KUL": 4,
       "BKK": 4,
       "HAN": 2,
@@ -437,7 +507,7 @@
     },
     "routes": {
       "TPE|TYO": 1,
-      "RMQ|SEL": 1,
+      "RMQ|SEL": 2,
       "TPE|KUL": 2,
       "RMQ|BKK": 2,
       "TPE|HAN": 1,
@@ -491,13 +561,13 @@
     },
     "origins": {
       "TPE": 33,
-      "RMQ": 28
+      "RMQ": 29
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 62,
+      "cache_candidates": 92,
       "cities": [
         "AOJ",
         "FSZ",
@@ -518,12 +588,12 @@
         "TYO"
       ],
       "planned_routes": 34,
-      "attempted": 1,
+      "attempted": 0,
       "verified": 0
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 9,
+      "cache_candidates": 10,
       "cities": [
         "CJU",
         "PUS",
@@ -531,12 +601,12 @@
         "TAE"
       ],
       "planned_routes": 8,
-      "attempted": 0,
-      "verified": 0
+      "attempted": 1,
+      "verified": 1
     },
     "MY": {
       "name": "馬來西亞",
-      "cache_candidates": 2,
+      "cache_candidates": 3,
       "cities": [
         "BKI",
         "KUL",
@@ -548,7 +618,7 @@
     },
     "TH": {
       "name": "泰國",
-      "cache_candidates": 4,
+      "cache_candidates": 5,
       "cities": [
         "BKK",
         "CNX",
@@ -574,11 +644,12 @@
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 37,
+      "cache_candidates": 45,
       "cities": [
         "AKL",
         "AMS",
         "AUH",
+        "BJS",
         "CAN",
         "FRA",
         "HGH",
@@ -592,27 +663,29 @@
         "ROR",
         "SEA",
         "SFO",
+        "SHA",
         "SIN",
         "SYD",
+        "SZX",
         "WUH"
       ],
-      "planned_routes": 19,
+      "planned_routes": 22,
       "attempted": 0,
       "verified": 0
     }
   },
-  "unverified_candidates": 188,
+  "unverified_candidates": 229,
   "records": [
     {
-      "candidate": "RMQ|OKJ|2027-01-11|2027-01-16",
-      "at": "2026-11-26T21:28:51.819502+00:00",
-      "status": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
-      "status_text": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
-      "group": "JP",
-      "city": "OKJ",
-      "city_name": "岡山",
+      "candidate": "RMQ|ICN|2026-12-12|2026-12-17",
+      "at": "2026-11-27T10:50:47.669568+00:00",
+      "status": "verified",
+      "status_text": "已核對含雙向托運",
+      "group": "KR",
+      "city": "SEL",
+      "city_name": "首爾仁川／金浦",
       "origin": "RMQ",
-      "kind": "probe"
+      "kind": "monitor"
     }
   ],
   "skip_reason": "",
