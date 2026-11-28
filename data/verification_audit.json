@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-27T21:14:56.144207+00:00",
+  "at": "2026-11-28T10:26:29.113021+00:00",
   "visits": {
     "TPE|HKG|2026-12-03|2026-12-07": {
       "at": "2026-10-23T07:30:11.394091+00:00",
@@ -279,82 +279,21 @@
       "at": "2026-11-26T21:28:51.819502+00:00",
       "day": "2026-11-27",
       "count": 1
+    },
+    "TPE|CNX|2026-12-21|2026-12-25": {
+      "at": "2026-11-28T10:26:15.924259+00:00",
+      "day": "2026-11-28",
+      "count": 1
     }
   },
-  "candidate_count": 199,
-  "cache_candidates": 128,
+  "candidate_count": 246,
+  "cache_candidates": 175,
   "attempted": 1,
-  "verified": 1,
+  "verified": 0,
   "queries": 3,
   "remaining_run_budget": 0,
   "failed": 0,
-  "quotes": [
-    {
-      "origin": "TPE",
-      "origin_airport": "TPE",
-      "dest": "PEN",
-      "dest_airport": "PEN",
-      "region": "東南亞",
-      "depart": "2026-12-16",
-      "return": "2026-12-21",
-      "days": 6,
-      "price": 25420,
-      "airline": "CI",
-      "flight": "CI 731 / CI 732",
-      "transfers": 0,
-      "return_transfers": 0,
-      "cabin": "economy",
-      "currency": "twd",
-      "market": "tw",
-      "airport_confirmed": true,
-      "found_at": "2026-11-27T21:14:56.143182+00:00",
-      "source_search_date": null,
-      "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAhpBEgoyMDI2LTEyLTE2Ih8KA1RQRRIKMjAyNi0xMi0xNhoDUEVOKgJDSTIDNzMxKABqBwgBEgNUUEVyBwgBEgNQRU4aQRIKMjAyNi0xMi0yMSIfCgNQRU4SCjIwMjYtMTItMjEaA1RQRSoCQ0kyAzczMigAagcIARIDUEVOcgcIARIDVFBFQAFIAXABmAEB&tfu=EgIIAQ",
-      "candidate_kind": "monitor",
-      "destination_group": "MY",
-      "destination_city": "PEN",
-      "destination_label": "檳城",
-      "search_airports": [
-        "PEN"
-      ],
-      "verification": {
-        "provider": "serpapi-google-flights",
-        "checked_at": "2026-11-27T21:14:56.143182+00:00",
-        "search_id": "6b09f2cc21fa2ca68ff523b8",
-        "source_at": "2026-11-27T21:14:52+00:00",
-        "seller": "China Airlines",
-        "fare_name": "票種名稱未提供",
-        "currency": "TWD",
-        "adults": 1,
-        "itinerary": [
-          {
-            "departure": "TPE",
-            "arrival": "PEN",
-            "departure_time": "2026-12-16 09:30",
-            "arrival_time": "2026-12-16 14:20",
-            "flight_number": "CI 731",
-            "airline": "China Airlines"
-          },
-          {
-            "departure": "PEN",
-            "arrival": "TPE",
-            "departure_time": "2026-12-21 15:20",
-            "arrival_time": "2026-12-21 19:55",
-            "flight_number": "CI 732",
-            "airline": "China Airlines"
-          }
-        ],
-        "outbound_baggage": "2 free checked bags",
-        "return_baggage": "2 free checked bags",
-        "bag_scope": "together",
-        "policy": [
-          "1 free carry-on",
-          "2 free checked bags"
-        ],
-        "seller_checkout_checked": false
-      }
-    }
-  ],
+  "quotes": [],
   "watchlist": {
     "TPE|HKG|2026-12-03|2026-12-07": {
       "price": 9172,
@@ -458,7 +397,7 @@
       "JP": 11,
       "KR": 11,
       "MY": 11,
-      "TH": 10,
+      "TH": 11,
       "VN": 10,
       "OTHER": 10
     },
@@ -472,7 +411,7 @@
       "OKA": 1,
       "PUS": 2,
       "PEN": 4,
-      "CNX": 3,
+      "CNX": 4,
       "SGN": 2,
       "CAN": 1,
       "SPK": 1,
@@ -529,7 +468,7 @@
       "RMQ|FUK": 1,
       "TPE|SEL": 1,
       "RMQ|PEN": 2,
-      "TPE|CNX": 1,
+      "TPE|CNX": 2,
       "RMQ|PQC": 1,
       "TPE|BNE": 1,
       "RMQ|NGO": 1,
@@ -556,14 +495,14 @@
       "RMQ|OKJ": 1
     },
     "origins": {
-      "TPE": 34,
+      "TPE": 35,
       "RMQ": 29
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 88,
+      "cache_candidates": 122,
       "cities": [
         "AOJ",
         "FSZ",
@@ -573,7 +512,9 @@
         "IBR",
         "ISG",
         "KIJ",
+        "KMI",
         "KMJ",
+        "KMQ",
         "KOJ",
         "NGO",
         "OKA",
@@ -584,13 +525,13 @@
         "TAK",
         "TYO"
       ],
-      "planned_routes": 35,
+      "planned_routes": 37,
       "attempted": 0,
       "verified": 0
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 2,
+      "cache_candidates": 7,
       "cities": [
         "CJU",
         "PUS",
@@ -603,26 +544,26 @@
     },
     "MY": {
       "name": "馬來西亞",
-      "cache_candidates": 1,
+      "cache_candidates": 2,
       "cities": [
         "BKI",
         "KUL",
         "PEN"
       ],
       "planned_routes": 6,
-      "attempted": 1,
-      "verified": 1
+      "attempted": 0,
+      "verified": 0
     },
     "TH": {
       "name": "泰國",
-      "cache_candidates": 2,
+      "cache_candidates": 4,
       "cities": [
         "BKK",
         "CNX",
         "HKT"
       ],
       "planned_routes": 6,
-      "attempted": 0,
+      "attempted": 1,
       "verified": 0
     },
     "VN": {
@@ -641,7 +582,7 @@
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 33,
+      "cache_candidates": 38,
       "cities": [
         "AKL",
         "AMS",
@@ -651,6 +592,7 @@
         "HKG",
         "IST",
         "MEL",
+        "MIL",
         "MNL",
         "PAR",
         "ROR",
@@ -663,23 +605,23 @@
         "WUH",
         "YTO"
       ],
-      "planned_routes": 19,
+      "planned_routes": 20,
       "attempted": 0,
       "verified": 0
     }
   },
-  "unverified_candidates": 198,
+  "unverified_candidates": 246,
   "records": [
     {
-      "candidate": "TPE|PEN|2026-12-16|2026-12-21",
-      "at": "2026-11-27T21:14:48.388780+00:00",
-      "status": "verified",
-      "status_text": "已核對含雙向托運",
-      "group": "MY",
-      "city": "PEN",
-      "city_name": "檳城",
+      "candidate": "TPE|CNX|2026-12-21|2026-12-25",
+      "at": "2026-11-28T10:26:15.924259+00:00",
+      "status": "no-option-with-included-checked-bag",
+      "status_text": "未找到明確含雙向托運的訂票選項",
+      "group": "TH",
+      "city": "CNX",
+      "city_name": "清邁",
       "origin": "TPE",
-      "kind": "monitor"
+      "kind": "cache"
     }
   ],
   "skip_reason": "",
