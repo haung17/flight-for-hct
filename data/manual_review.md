@@ -2,9 +2,9 @@
 
 
 
-擷取時間：2026-11-28T18:26+08:00
+擷取時間：2026-11-28T21:07+08:00
 
-有效快取候選 175 筆；41 個城市；71 組日期。
+有效快取候選 179 筆；41 個城市；72 組日期。
 
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
@@ -321,12 +321,12 @@
 來源標示雙向直飛；快取觀測時間：2026-11-28
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+NRT+round+trip+2026-12-05+return+2026-12-13+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/nrt/261205/261213/?adults=1&cabinclass=economy&preferdirects=true)
 
-**3. 單人經濟艙來回參考 NT$12,887**
+**3. 單人經濟艙來回參考 NT$10,889**
 台北桃園 TPE ⇄ NRT
-去程起飛：2026-12-24 14:25 UTC+0800；回程起飛：2026-12-29 22:25 UTC+0900
-來源航空：酷航｜去程班號：TR 874｜回程班號未提供
-來源標示雙向直飛；快取觀測時間：2026-11-26
-[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+NRT+round+trip+2026-12-24+return+2026-12-29+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/nrt/261224/261229/?adults=1&cabinclass=economy&preferdirects=true)
+去程起飛：2027-03-31 06:45 UTC+0800；回程起飛：2027-04-09 17:20 UTC+0900
+來源航空：酷航｜去程班號：TR 866｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-11-28
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+NRT+round+trip+2027-03-31+return+2027-04-09+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/nrt/270331/270409/?adults=1&cabinclass=economy&preferdirects=true)
 
 
 
@@ -645,7 +645,7 @@
 
 
 
-**手動比價｜雪梨 SYD｜僅找到 2 組不同日期，未湊滿 3 組**
+**手動比價｜雪梨 SYD｜3 組最低參考價日期**
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
 **1. 單人經濟艙來回參考 NT$30,423**
@@ -655,7 +655,14 @@
 來源標示雙向直飛；快取觀測時間：2026-11-26
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+SYD+round+trip+2027-02-22+return+2027-03-04+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/syd/270222/270304/?adults=1&cabinclass=economy&preferdirects=true)
 
-**2. 單人經濟艙來回參考 NT$35,265**
+**2. 單人經濟艙來回參考 NT$31,617**
+台北桃園 TPE ⇄ SYD
+去程起飛：2027-02-25 23:50 UTC+0800；回程起飛：2027-03-02 22:10 UTC+1100
+來源航空：華航｜去程班號：CI 51｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-11-28
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+SYD+round+trip+2027-02-25+return+2027-03-02+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/syd/270225/270302/?adults=1&cabinclass=economy&preferdirects=true)
+
+**3. 單人經濟艙來回參考 NT$35,265**
 台北桃園 TPE ⇄ SYD
 去程起飛：2027-03-09 23:50 UTC+0800；回程起飛：2027-03-14 22:10 UTC+1100
 來源航空：華航｜去程班號：CI 051｜回程班號未提供
