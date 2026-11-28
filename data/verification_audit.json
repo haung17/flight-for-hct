@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-28T10:26:29.113021+00:00",
+  "at": "2026-11-28T19:58:33.627903+00:00",
   "visits": {
     "TPE|HKG|2026-12-03|2026-12-07": {
       "at": "2026-10-23T07:30:11.394091+00:00",
@@ -284,10 +284,15 @@
       "at": "2026-11-28T10:26:15.924259+00:00",
       "day": "2026-11-28",
       "count": 1
+    },
+    "RMQ|HAN|2027-02-12|2027-02-19": {
+      "at": "2026-11-28T19:58:30.130126+00:00",
+      "day": "2026-11-29",
+      "count": 1
     }
   },
-  "candidate_count": 246,
-  "cache_candidates": 175,
+  "candidate_count": 208,
+  "cache_candidates": 137,
   "attempted": 1,
   "verified": 0,
   "queries": 3,
@@ -398,7 +403,7 @@
       "KR": 11,
       "MY": 11,
       "TH": 11,
-      "VN": 10,
+      "VN": 11,
       "OTHER": 10
     },
     "cities": {
@@ -406,7 +411,7 @@
       "SEL": 3,
       "KUL": 4,
       "BKK": 4,
-      "HAN": 2,
+      "HAN": 3,
       "AKL": 1,
       "OKA": 1,
       "PUS": 2,
@@ -475,7 +480,7 @@
       "TPE|PUS": 1,
       "RMQ|BKI": 2,
       "TPE|HKT": 1,
-      "RMQ|HAN": 1,
+      "RMQ|HAN": 2,
       "TPE|CEB": 1,
       "RMQ|HKD": 1,
       "TPE|CJU": 1,
@@ -496,13 +501,13 @@
     },
     "origins": {
       "TPE": 35,
-      "RMQ": 29
+      "RMQ": 30
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 122,
+      "cache_candidates": 92,
       "cities": [
         "AOJ",
         "FSZ",
@@ -544,7 +549,7 @@
     },
     "MY": {
       "name": "馬來西亞",
-      "cache_candidates": 2,
+      "cache_candidates": 3,
       "cities": [
         "BKI",
         "KUL",
@@ -556,19 +561,19 @@
     },
     "TH": {
       "name": "泰國",
-      "cache_candidates": 4,
+      "cache_candidates": 6,
       "cities": [
         "BKK",
         "CNX",
         "HKT"
       ],
       "planned_routes": 6,
-      "attempted": 1,
+      "attempted": 0,
       "verified": 0
     },
     "VN": {
       "name": "越南",
-      "cache_candidates": 2,
+      "cache_candidates": 1,
       "cities": [
         "CXR",
         "DAD",
@@ -577,51 +582,46 @@
         "SGN"
       ],
       "planned_routes": 10,
-      "attempted": 0,
+      "attempted": 1,
       "verified": 0
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 38,
+      "cache_candidates": 28,
       "cities": [
         "AKL",
-        "AMS",
-        "AUH",
         "BJS",
+        "CEB",
         "HGH",
         "HKG",
-        "IST",
         "MEL",
         "MIL",
         "MNL",
         "PAR",
         "ROR",
-        "SEA",
         "SFO",
-        "SHA",
-        "SIN",
         "SYD",
         "SZX",
-        "WUH",
+        "VIE",
         "YTO"
       ],
-      "planned_routes": 20,
+      "planned_routes": 15,
       "attempted": 0,
       "verified": 0
     }
   },
-  "unverified_candidates": 246,
+  "unverified_candidates": 208,
   "records": [
     {
-      "candidate": "TPE|CNX|2026-12-21|2026-12-25",
-      "at": "2026-11-28T10:26:15.924259+00:00",
+      "candidate": "RMQ|HAN|2027-02-12|2027-02-19",
+      "at": "2026-11-28T19:58:30.130126+00:00",
       "status": "no-option-with-included-checked-bag",
       "status_text": "未找到明確含雙向托運的訂票選項",
-      "group": "TH",
-      "city": "CNX",
-      "city_name": "清邁",
-      "origin": "TPE",
-      "kind": "cache"
+      "group": "VN",
+      "city": "HAN",
+      "city_name": "河內",
+      "origin": "RMQ",
+      "kind": "probe"
     }
   ],
   "skip_reason": "",
