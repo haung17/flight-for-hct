@@ -2,15 +2,13 @@
 
 
 
-擷取時間：2026-11-30T04:28+08:00
+擷取時間：2026-11-30T16:27+08:00
 
-有效快取候選 153 筆；41 個城市；75 組日期。
+有效快取候選 199 筆；43 個城市；85 組日期。
 
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
 每城市按本輪找到的參考價排序，最多三組不同去回日期；不是全市場最低價。連結是查詢入口，不保證重現快取票價或班次。
-
-本輪 1 項來源問題，結果不完整。
 
 
 
@@ -20,12 +18,13 @@
 
 | 出發 → 目的地 | 本輪最低 | 先前歷史最低 | 差額 | 比較 | 本輪去回日期 |
 |---|---:|---:|---:|---|---|
-| TPE → 濟州島 | NT$4,376 | NT$3,225 | +1,151 | 高於歷史最低 | 2027-01-02 ～ 2027-01-06 |
+| TPE → 濟州島 | NT$4,208 | NT$3,225 | +983 | 高於歷史最低 | 2027-01-02 ～ 2027-01-06 |
 | TPE → 香港 | NT$4,443 | NT$4,175 | +268 | 高於歷史最低 | 2027-01-13 ～ 2027-01-17 |
-| TPE → 馬尼拉 | NT$4,669 | NT$4,236 | +433 | 高於歷史最低 | 2027-03-11 ～ 2027-03-18 |
-| TPE → 沖繩那霸 | NT$4,881 | NT$4,113 | +768 | 高於歷史最低 | 2027-01-04 ～ 2027-01-11 |
-| TPE → 曼谷 | NT$5,413 | NT$5,207 | +206 | 高於歷史最低 | 2027-05-29 ～ 2027-06-01 |
+| TPE → 馬尼拉 | NT$4,824 | NT$4,236 | +588 | 高於歷史最低 | 2027-03-11 ～ 2027-03-18 |
+| TPE → 沖繩那霸 | NT$4,848 | NT$4,113 | +735 | 高於歷史最低 | 2027-01-05 ～ 2027-01-15 |
+| TPE → 富國島 | NT$5,453 | NT$4,874 | +579 | 高於歷史最低 | 2026-12-22 ～ 2026-12-26 |
 | RMQ → 香港 | NT$5,512 | NT$4,342 | +1,170 | 高於歷史最低 | 2026-12-24 ～ 2026-12-27 |
+| TPE → 曼谷 | NT$5,521 | NT$5,207 | +314 | 高於歷史最低 | 2027-05-29 ～ 2027-06-01 |
 | RMQ → 沖繩那霸 | NT$5,588 | NT$5,588 | +0 | 持平歷史最低 | 2027-01-08 ～ 2027-01-21 |
 | TPE → Ishigaki | NT$5,723 | NT$4,881 | +842 | 高於歷史最低 | 2027-01-01 ～ 2027-01-08 |
 | TPE → Shanghai | NT$6,363 | NT$5,377 | +986 | 高於歷史最低 | 2027-02-28 ～ 2027-03-05 |
@@ -34,6 +33,7 @@
 | RMQ → 釜山 | NT$6,901 | NT$5,885 | +1,016 | 高於歷史最低 | 2027-01-08 ～ 2027-01-13 |
 | TPE → Miyazaki | NT$6,997 | NT$5,696 | +1,301 | 高於歷史最低 | 2026-12-14 ～ 2026-12-21 |
 | TPE → 大邱 | NT$7,305 | NT$4,922 | +2,383 | 高於歷史最低 | 2027-01-02 ～ 2027-01-07 |
+| TPE → 釜山 | NT$7,473 | NT$4,801 | +2,672 | 高於歷史最低 | 2027-01-02 ～ 2027-01-04 |
 | RMQ → 胡志明市 | NT$7,492 | NT$5,849 | +1,643 | 高於歷史最低 | 2027-01-18 ～ 2027-01-22 |
 | TPE → 亞庇 | NT$7,789 | NT$5,919 | +1,870 | 高於歷史最低 | 2027-01-18 ～ 2027-01-25 |
 | TPE → 福岡 | NT$7,877 | NT$6,235 | +1,642 | 高於歷史最低 | 2026-12-28 ～ 2027-01-01 |
@@ -46,7 +46,7 @@
 | TPE → 新加坡 | NT$9,291 | NT$6,604 | +2,687 | 高於歷史最低 | 2027-01-12 ～ 2027-01-17 |
 | TPE → 北海道札幌 | NT$9,868 | NT$9,017 | +851 | 高於歷史最低 | 2027-01-02 ～ 2027-01-12 |
 | TPE → Kochi | NT$9,897 | NT$8,101 | +1,796 | 高於歷史最低 | 2027-01-13 ～ 2027-01-20 |
-| TPE → 東京 | NT$10,889 | NT$6,583 | +4,306 | 高於歷史最低 | 2027-03-31 ～ 2027-04-09 |
+| TPE → 東京 | NT$10,698 | NT$6,583 | +4,115 | 高於歷史最低 | 2027-01-06 ～ 2027-01-11 |
 | TPE → 峴港 | NT$10,948 | NT$5,310 | +5,638 | 高於歷史最低 | 2027-01-09 ～ 2027-01-14 |
 | TPE → 熊本 | NT$10,974 | NT$9,458 | +1,516 | 高於歷史最低 | 2027-04-08 ～ 2027-04-12 |
 | TPE → 吉隆坡 | NT$12,557 | NT$8,275 | +4,282 | 高於歷史最低 | 2027-03-02 ～ 2027-03-06 |
@@ -54,16 +54,18 @@
 | TPE → 峇里島 | NT$14,125 | NT$9,063 | +5,062 | 高於歷史最低 | 2027-03-21 ～ 2027-03-28 |
 | TPE → 名古屋 | NT$14,356 | NT$8,152 | +6,204 | 高於歷史最低 | 2027-02-24 ～ 2027-03-01 |
 | RMQ → 名古屋 | NT$15,619 | NT$7,357 | +8,262 | 高於歷史最低 | 2026-12-28 ～ 2027-01-05 |
-| RMQ → 東京 | NT$21,409 | NT$19,154 | +2,255 | 高於歷史最低 | 2027-01-08 ～ 2027-01-14 |
+| RMQ → 大阪／神戶 | NT$16,734 | NT$20,786 | -4,052 | 創觀測新低 | 2027-01-08 ～ 2027-01-14 |
+| TPE → 帛琉 | NT$17,332 | NT$14,151 | +3,181 | 高於歷史最低 | 2027-04-28 ～ 2027-05-10 |
+| TPE → 仙台 | NT$25,936 | NT$21,412 | +4,524 | 高於歷史最低 | 2027-04-14 ～ 2027-04-18 |
 | TPE → 西雅圖 | NT$26,425 | NT$25,740 | +685 | 高於歷史最低 | 2026-12-21 ～ 2026-12-30 |
 | TPE → 舊金山 | NT$26,728 | NT$25,141 | +1,587 | 高於歷史最低 | 2026-12-22 ～ 2026-12-31 |
 | TPE → 河內 | NT$26,869 | NT$5,631 | +21,238 | 高於歷史最低 | 2027-02-01 ～ 2027-02-14 |
 | TPE → 雪梨 | NT$30,532 | NT$30,423 | +109 | 高於歷史最低 | 2027-02-25 ～ 2027-03-07 |
 | TPE → 維也納 | NT$33,797 | NT$32,826 | +971 | 高於歷史最低 | 2027-01-17 ～ 2027-01-26 |
+| RMQ → 東京 | NT$33,899 | NT$19,154 | +14,745 | 高於歷史最低 | 2027-02-01 ～ 2027-02-03 |
 | TPE → 奧克蘭 | NT$34,253 | NT$28,348 | +5,905 | 高於歷史最低 | 2027-04-15 ～ 2027-04-20 |
 | TPE → 巴黎 | NT$38,173 | NT$37,087 | +1,086 | 高於歷史最低 | 2026-12-07 ～ 2026-12-13 |
-| TPE → 仙台 | NT$39,509 | NT$21,412 | +18,097 | 高於歷史最低 | 2027-01-22 ～ 2027-01-31 |
-| TPE → 紐約 | NT$50,996 | NT$40,102 | +10,894 | 高於歷史最低 | 2027-04-02 ～ 2027-04-11 |
+| TPE → 紐約 | NT$41,094 | NT$40,102 | +992 | 高於歷史最低 | 2027-01-25 ～ 2027-02-04 |
 | TPE → 倫敦 | NT$60,988 | NT$39,360 | +21,628 | 高於歷史最低 | 2026-12-27 ～ 2027-01-08 |
 
 
@@ -72,7 +74,7 @@
 **手動比價｜濟州島 CJU｜3 組最低參考價日期**
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
-**1. 單人經濟艙來回參考 NT$4,376**
+**1. 單人經濟艙來回參考 NT$4,208**
 台北桃園 TPE ⇄ CJU
 去程起飛：2027-01-02 02:45 UTC+0800；回程起飛：2027-01-06 22:15 UTC+0900
 來源航空：真航空｜去程班號：LJ 942｜回程班號未提供
@@ -124,11 +126,11 @@
 **手動比價｜馬尼拉 MNL｜3 組最低參考價日期**
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
-**1. 單人經濟艙來回參考 NT$4,669**
+**1. 單人經濟艙來回參考 NT$4,824**
 台北桃園 TPE ⇄ MNL
 去程起飛：2027-03-11 01:25 UTC+0800；回程起飛：2027-03-18 21:50 UTC+0800
 來源航空：菲律賓亞航｜去程班號：Z2 129｜回程班號未提供
-來源標示雙向直飛；快取觀測時間：2026-11-28
+來源標示雙向直飛；快取觀測時間：2026-11-29
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+MNL+round+trip+2027-03-11+return+2027-03-18+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/mnl/270311/270318/?adults=1&cabinclass=economy&preferdirects=true)
 
 **2. 單人經濟艙來回參考 NT$5,049**
@@ -138,47 +140,59 @@
 來源標示雙向直飛；快取觀測時間：2026-11-28
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+MNL+round+trip+2027-04-30+return+2027-05-10+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/mnl/270430/270510/?adults=1&cabinclass=economy&preferdirects=true)
 
-**3. 單人經濟艙來回參考 NT$9,587**
+**3. 單人經濟艙來回參考 NT$5,486**
 台北桃園 TPE ⇄ MNL
-去程起飛：2027-01-06 03:15 UTC+0800；回程起飛：2027-01-08 23:35 UTC+0800
-來源航空：宿霧太平洋｜去程班號：5J 311｜回程班號未提供
+去程起飛：2027-01-15 01:25 UTC+0800；回程起飛：2027-01-19 21:50 UTC+0800
+來源航空：菲律賓亞航｜去程班號：Z2 129｜回程班號未提供
 來源標示雙向直飛；快取觀測時間：2026-11-29
-[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+MNL+round+trip+2027-01-06+return+2027-01-08+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/mnl/270106/270108/?adults=1&cabinclass=economy&preferdirects=true)
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+MNL+round+trip+2027-01-15+return+2027-01-19+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/mnl/270115/270119/?adults=1&cabinclass=economy&preferdirects=true)
 
 
 
 **手動比價｜沖繩那霸 OKA｜3 組最低參考價日期**
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
-**1. 單人經濟艙來回參考 NT$4,881**
+**1. 單人經濟艙來回參考 NT$4,848**
+台北桃園 TPE ⇄ OKA
+去程起飛：2027-01-05 18:20 UTC+0800；回程起飛：2027-01-15 09:45 UTC+0900
+來源航空：台灣虎航｜去程班號：IT 232｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-11-29
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+OKA+round+trip+2027-01-05+return+2027-01-15+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/oka/270105/270115/?adults=1&cabinclass=economy&preferdirects=true)
+
+**2. 單人經濟艙來回參考 NT$4,881**
 台北桃園 TPE ⇄ OKA
 去程起飛：2027-01-04 14:45 UTC+0800；回程起飛：2027-01-08 09:45 UTC+0900
 來源航空：泰越捷｜去程班號：VZ 568｜回程班號未提供
 來源標示雙向直飛；快取觀測時間：2026-11-28
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+OKA+round+trip+2027-01-04+return+2027-01-08+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/oka/270104/270108/?adults=1&cabinclass=economy&preferdirects=true)
 
-**2. 單人經濟艙來回參考 NT$4,881**
+**3. 單人經濟艙來回參考 NT$4,881**
 台北桃園 TPE ⇄ OKA
 去程起飛：2027-01-04 14:45 UTC+0800；回程起飛：2027-01-11 09:45 UTC+0900
 來源航空：泰越捷｜去程班號：VZ 568｜回程班號未提供
 來源標示雙向直飛；快取觀測時間：2026-11-29
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+OKA+round+trip+2027-01-04+return+2027-01-11+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/oka/270104/270111/?adults=1&cabinclass=economy&preferdirects=true)
 
-**3. 單人經濟艙來回參考 NT$4,881**
-台北桃園 TPE ⇄ OKA
-去程起飛：2027-01-04 14:45 UTC+0800；回程起飛：2027-01-13 09:45 UTC+0900
-來源航空：泰越捷｜去程班號：VZ 568｜回程班號未提供
+
+
+**手動比價｜富國島 PQC｜僅找到 1 組不同日期，未湊滿 3 組**
+快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
+
+**1. 單人經濟艙來回參考 NT$5,453**
+台北桃園 TPE ⇄ PQC
+去程起飛：2026-12-22 17:25 UTC+0800；回程起飛：2026-12-26 08:25 UTC+0700
+來源航空：9G｜去程班號：9G 511｜回程班號未提供
 來源標示雙向直飛；快取觀測時間：2026-11-29
-[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+OKA+round+trip+2027-01-04+return+2027-01-13+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/oka/270104/270113/?adults=1&cabinclass=economy&preferdirects=true)
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+PQC+round+trip+2026-12-22+return+2026-12-26+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/pqc/261222/261226/?adults=1&cabinclass=economy&preferdirects=true)
 
 
 
 **手動比價｜曼谷 BKK｜3 組最低參考價日期**
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
-**1. 單人經濟艙來回參考 NT$5,413**
+**1. 單人經濟艙來回參考 NT$5,521**
 台北桃園 TPE ⇄ DMK
-去程起飛：2027-05-29 16:40 UTC+0800；回程起飛：2027-06-01 06:15 UTC+0700
+去程起飛：2027-05-29 16:40 UTC+0800；回程起飛：2027-06-01 03:00 UTC+0700
 來源航空：泰獅航｜去程班號：SL 397｜回程班號未提供
 來源標示雙向直飛；快取觀測時間：2026-11-29
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+DMK+round+trip+2027-05-29+return+2027-06-01+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/dmk/270529/270601/?adults=1&cabinclass=economy&preferdirects=true)
@@ -211,7 +225,7 @@
 
 
 
-**手動比價｜Shanghai SHA｜僅找到 2 組不同日期，未湊滿 3 組**
+**手動比價｜Shanghai SHA｜3 組最低參考價日期**
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
 **1. 單人經濟艙來回參考 NT$6,363**
@@ -221,7 +235,14 @@
 來源標示雙向直飛；快取觀測時間：2026-11-29
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+PVG+round+trip+2027-02-28+return+2027-03-05+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/pvg/270228/270305/?adults=1&cabinclass=economy&preferdirects=true)
 
-**2. 單人經濟艙來回參考 NT$7,574**
+**2. 單人經濟艙來回參考 NT$6,396**
+台北桃園 TPE ⇄ PVG
+去程起飛：2027-03-01 11:30 UTC+0800；回程起飛：2027-03-08 08:25 UTC+0800
+來源航空：9C｜去程班號：9C 8952｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-11-29
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+PVG+round+trip+2027-03-01+return+2027-03-08+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/pvg/270301/270308/?adults=1&cabinclass=economy&preferdirects=true)
+
+**3. 單人經濟艙來回參考 NT$7,574**
 台北桃園 TPE ⇄ PVG
 去程起飛：2027-05-20 11:15 UTC+0800；回程起飛：2027-05-24 08:00 UTC+0800
 來源航空：9C｜去程班號：9C 8952｜回程班號未提供
@@ -266,23 +287,23 @@
 來源標示雙向直飛；快取觀測時間：2026-11-29
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+KIX+round+trip+2026-12-26+return+2027-01-07+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/kix/261226/270107/?adults=1&cabinclass=economy&preferdirects=true)
 
-**2. 單人經濟艙來回參考 NT$8,218**
+**2. 單人經濟艙來回參考 NT$7,379**
+台北桃園 TPE ⇄ KIX
+去程起飛：2026-12-16 18:50 UTC+0800；回程起飛：2026-12-22 07:15 UTC+0900
+來源航空：樂桃｜去程班號：MM 028｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-11-30
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+KIX+round+trip+2026-12-16+return+2026-12-22+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/kix/261216/261222/?adults=1&cabinclass=economy&preferdirects=true)
+
+**3. 單人經濟艙來回參考 NT$8,218**
 台北桃園 TPE ⇄ KIX
 去程起飛：2027-01-08 09:40 UTC+0800；回程起飛：2027-01-11 07:15 UTC+0900
 來源航空：樂桃｜去程班號：MM 024｜回程班號未提供
 來源標示雙向直飛；快取觀測時間：2026-11-28
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+KIX+round+trip+2027-01-08+return+2027-01-11+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/kix/270108/270111/?adults=1&cabinclass=economy&preferdirects=true)
 
-**3. 單人經濟艙來回參考 NT$9,010**
-台北桃園 TPE ⇄ KIX
-去程起飛：2027-02-11 09:40 UTC+0800；回程起飛：2027-02-15 07:15 UTC+0900
-來源航空：樂桃｜去程班號：MM 024｜回程班號未提供
-來源標示雙向直飛；快取觀測時間：2026-11-28
-[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+KIX+round+trip+2027-02-11+return+2027-02-15+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/kix/270211/270215/?adults=1&cabinclass=economy&preferdirects=true)
 
 
-
-**手動比價｜釜山 PUS｜僅找到 1 組不同日期，未湊滿 3 組**
+**手動比價｜釜山 PUS｜僅找到 2 組不同日期，未湊滿 3 組**
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
 **1. 單人經濟艙來回參考 NT$6,901**
@@ -291,6 +312,13 @@
 來源航空：真航空｜去程班號：LJ 586｜回程班號未提供
 來源標示雙向直飛；快取觀測時間：2026-11-29
 [Google Flights 查詢](https://www.google.com/travel/flights?q=RMQ+to+PUS+round+trip+2027-01-08+return+2027-01-13+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/rmq/pus/270108/270113/?adults=1&cabinclass=economy&preferdirects=true)
+
+**2. 單人經濟艙來回參考 NT$7,473**
+台北桃園 TPE ⇄ PUS
+去程起飛：2027-01-02 16:50 UTC+0800；回程起飛：2027-01-04 20:50 UTC+0900
+來源航空：台灣虎航｜去程班號：IT 606｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-11-29
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+PUS+round+trip+2027-01-02+return+2027-01-04+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/pus/270102/270104/?adults=1&cabinclass=economy&preferdirects=true)
 
 
 
@@ -461,7 +489,7 @@
 
 
 
-**手動比價｜新加坡 SIN｜僅找到 1 組不同日期，未湊滿 3 組**
+**手動比價｜新加坡 SIN｜僅找到 2 組不同日期，未湊滿 3 組**
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
 **1. 單人經濟艙來回參考 NT$9,291**
@@ -470,6 +498,13 @@
 來源航空：酷航｜去程班號：TR 893｜回程班號未提供
 來源標示雙向直飛；快取觀測時間：2026-11-29
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+SIN+round+trip+2027-01-12+return+2027-01-17+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/sin/270112/270117/?adults=1&cabinclass=economy&preferdirects=true)
+
+**2. 單人經濟艙來回參考 NT$9,794**
+台北桃園 TPE ⇄ SIN
+去程起飛：2027-01-11 00:10 UTC+0800；回程起飛：2027-01-13 12:20 UTC+0800
+來源航空：酷航｜去程班號：TR 875｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-11-30
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+SIN+round+trip+2027-01-11+return+2027-01-13+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/sin/270111/270113/?adults=1&cabinclass=economy&preferdirects=true)
 
 
 
@@ -514,26 +549,26 @@
 **手動比價｜東京 TYO｜3 組最低參考價日期**
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
-**1. 單人經濟艙來回參考 NT$10,889**
+**1. 單人經濟艙來回參考 NT$10,698**
+台北桃園 TPE ⇄ NRT
+去程起飛：2027-01-06 17:15 UTC+0800；回程起飛：2027-01-11 05:45 UTC+0900
+來源航空：樂桃｜去程班號：MM 628｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-11-30
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+NRT+round+trip+2027-01-06+return+2027-01-11+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/nrt/270106/270111/?adults=1&cabinclass=economy&preferdirects=true)
+
+**2. 單人經濟艙來回參考 NT$10,889**
 台北桃園 TPE ⇄ NRT
 去程起飛：2027-03-31 06:45 UTC+0800；回程起飛：2027-04-09 17:20 UTC+0900
 來源航空：酷航｜去程班號：TR 866｜回程班號未提供
 來源標示雙向直飛；快取觀測時間：2026-11-28
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+NRT+round+trip+2027-03-31+return+2027-04-09+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/nrt/270331/270409/?adults=1&cabinclass=economy&preferdirects=true)
 
-**2. 單人經濟艙來回參考 NT$11,636**
+**3. 單人經濟艙來回參考 NT$11,636**
 台北桃園 TPE ⇄ NRT
 去程起飛：2027-04-01 12:10 UTC+0800；回程起飛：2027-04-10 05:25 UTC+0900
 來源航空：泰獅航｜去程班號：SL 394｜回程班號未提供
 來源標示雙向直飛；快取觀測時間：2026-11-28
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+NRT+round+trip+2027-04-01+return+2027-04-10+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/nrt/270401/270410/?adults=1&cabinclass=economy&preferdirects=true)
-
-**3. 單人經濟艙來回參考 NT$15,280**
-台北桃園 TPE ⇄ NRT
-去程起飛：2027-02-05 14:25 UTC+0800；回程起飛：2027-02-12 05:00 UTC+0900
-來源航空：酷航｜去程班號：TR 874｜回程班號未提供
-來源標示雙向直飛；快取觀測時間：2026-11-29
-[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+NRT+round+trip+2027-02-05+return+2027-02-12+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/nrt/270205/270212/?adults=1&cabinclass=economy&preferdirects=true)
 
 
 
@@ -573,7 +608,7 @@
 
 
 
-**手動比價｜Chengdu CTU｜僅找到 2 組不同日期，未湊滿 3 組**
+**手動比價｜Chengdu CTU｜僅找到 1 組不同日期，未湊滿 3 組**
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
 **1. 單人經濟艙來回參考 NT$13,000**
@@ -582,13 +617,6 @@
 來源航空：CA｜去程班號：CA 418｜回程班號未提供
 來源標示雙向直飛；快取觀測時間：2026-11-29
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+CTU+round+trip+2027-01-03+return+2027-01-12+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/ctu/270103/270112/?adults=1&cabinclass=economy&preferdirects=true)
-
-**2. 單人經濟艙來回參考 NT$17,303**
-台北桃園 TPE ⇄ CTU
-去程起飛：2027-03-01 14:20 UTC+0800；回程起飛：2027-03-08 19:20 UTC+0800
-來源航空：長榮｜去程班號：BR 765｜回程班號未提供
-來源標示雙向直飛；快取觀測時間：2026-11-29
-[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+CTU+round+trip+2027-03-01+return+2027-03-08+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/ctu/270301/270308/?adults=1&cabinclass=economy&preferdirects=true)
 
 
 
@@ -630,7 +658,52 @@
 
 
 
-**手動比價｜西雅圖 SEA｜僅找到 2 組不同日期，未湊滿 3 組**
+**手動比價｜帛琉 ROR｜3 組最低參考價日期**
+快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
+
+**1. 單人經濟艙來回參考 NT$17,332**
+台北桃園 TPE ⇄ ROR
+去程起飛：2027-04-28 12:30 UTC+0800；回程起飛：2027-05-10 15:35 UTC+0900
+來源航空：華航｜去程班號：CI 28｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-11-30
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+ROR+round+trip+2027-04-28+return+2027-05-10+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/ror/270428/270510/?adults=1&cabinclass=economy&preferdirects=true)
+
+**2. 單人經濟艙來回參考 NT$21,349**
+台北桃園 TPE ⇄ ROR
+去程起飛：2026-12-30 12:25 UTC+0800；回程起飛：2027-01-09 18:10 UTC+0900
+來源航空：華航｜去程班號：CI 28｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-11-30
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+ROR+round+trip+2026-12-30+return+2027-01-09+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/ror/261230/270109/?adults=1&cabinclass=economy&preferdirects=true)
+
+**3. 單人經濟艙來回參考 NT$34,232**
+台北桃園 TPE ⇄ ROR
+去程起飛：2027-01-20 12:25 UTC+0800；回程起飛：2027-01-27 18:10 UTC+0900
+來源航空：華航｜去程班號：CI 28｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-11-30
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+ROR+round+trip+2027-01-20+return+2027-01-27+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/ror/270120/270127/?adults=1&cabinclass=economy&preferdirects=true)
+
+
+
+**手動比價｜仙台 SDJ｜僅找到 2 組不同日期，未湊滿 3 組**
+快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
+
+**1. 單人經濟艙來回參考 NT$25,936**
+台北桃園 TPE ⇄ SDJ
+去程起飛：2027-04-14 11:35 UTC+0800；回程起飛：2027-04-18 19:00 UTC+0900
+來源航空：星宇｜去程班號：JX 862｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-11-30
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+SDJ+round+trip+2027-04-14+return+2027-04-18+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/sdj/270414/270418/?adults=1&cabinclass=economy&preferdirects=true)
+
+**2. 單人經濟艙來回參考 NT$39,509**
+台北桃園 TPE ⇄ SDJ
+去程起飛：2027-01-22 10:15 UTC+0800；回程起飛：2027-01-31 17:25 UTC+0900
+來源航空：長榮｜去程班號：BR 118｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-11-28
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+SDJ+round+trip+2027-01-22+return+2027-01-31+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/sdj/270122/270131/?adults=1&cabinclass=economy&preferdirects=true)
+
+
+
+**手動比價｜西雅圖 SEA｜3 組最低參考價日期**
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
 **1. 單人經濟艙來回參考 NT$26,425**
@@ -646,6 +719,13 @@
 來源航空：星宇｜去程班號：JX 032｜回程班號未提供
 來源標示雙向直飛；快取觀測時間：2026-11-29
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+SEA+round+trip+2027-01-26+return+2027-02-04+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/sea/270126/270204/?adults=1&cabinclass=economy&preferdirects=true)
+
+**3. 單人經濟艙來回參考 NT$28,158**
+台北桃園 TPE ⇄ SEA
+去程起飛：2027-02-09 23:40 UTC+0800；回程起飛：2027-02-18 00:10 UTC-0800
+來源航空：長榮｜去程班號：BR 026｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-11-30
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+SEA+round+trip+2027-02-09+return+2027-02-18+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/sea/270209/270218/?adults=1&cabinclass=economy&preferdirects=true)
 
 
 
@@ -680,7 +760,7 @@
 
 
 
-**手動比價｜雪梨 SYD｜僅找到 2 組不同日期，未湊滿 3 組**
+**手動比價｜雪梨 SYD｜3 組最低參考價日期**
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
 **1. 單人經濟艙來回參考 NT$30,532**
@@ -690,7 +770,14 @@
 來源標示雙向直飛；快取觀測時間：2026-11-29
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+SYD+round+trip+2027-02-25+return+2027-03-07+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/syd/270225/270307/?adults=1&cabinclass=economy&preferdirects=true)
 
-**2. 單人經濟艙來回參考 NT$31,617**
+**2. 單人經濟艙來回參考 NT$30,969**
+台北桃園 TPE ⇄ SYD
+去程起飛：2027-02-23 23:50 UTC+0800；回程起飛：2027-03-05 22:10 UTC+1100
+來源航空：華航｜去程班號：CI 051｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-11-29
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+SYD+round+trip+2027-02-23+return+2027-03-05+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/syd/270223/270305/?adults=1&cabinclass=economy&preferdirects=true)
+
+**3. 單人經濟艙來回參考 NT$31,617**
 台北桃園 TPE ⇄ SYD
 去程起飛：2027-02-25 23:50 UTC+0800；回程起飛：2027-03-02 22:10 UTC+1100
 來源航空：華航｜去程班號：CI 51｜回程班號未提供
@@ -754,31 +841,26 @@
 來源標示雙向直飛；快取觀測時間：2026-11-28
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+CDG+round+trip+2026-12-25+return+2027-01-06+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/cdg/261225/270106/?adults=1&cabinclass=economy&preferdirects=true)
 
-**3. 單人經濟艙來回參考 NT$51,739**
+**3. 單人經濟艙來回參考 NT$45,933**
 台北桃園 TPE ⇄ CDG
-去程起飛：2026-12-07 23:30 UTC+0800；回程起飛：2026-12-20 11:20 UTC+0100
+去程起飛：2027-01-03 23:05 UTC+0800；回程起飛：2027-01-09 11:20 UTC+0100
 來源航空：長榮｜去程班號：BR 087｜回程班號未提供
-來源標示雙向直飛；快取觀測時間：2026-11-28
-[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+CDG+round+trip+2026-12-07+return+2026-12-20+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/cdg/261207/261220/?adults=1&cabinclass=economy&preferdirects=true)
+來源標示雙向直飛；快取觀測時間：2026-11-30
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+CDG+round+trip+2027-01-03+return+2027-01-09+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/cdg/270103/270109/?adults=1&cabinclass=economy&preferdirects=true)
 
 
 
-**手動比價｜仙台 SDJ｜僅找到 1 組不同日期，未湊滿 3 組**
+**手動比價｜紐約 NYC｜僅找到 2 組不同日期，未湊滿 3 組**
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
-**1. 單人經濟艙來回參考 NT$39,509**
-台北桃園 TPE ⇄ SDJ
-去程起飛：2027-01-22 10:15 UTC+0800；回程起飛：2027-01-31 17:25 UTC+0900
-來源航空：長榮｜去程班號：BR 118｜回程班號未提供
-來源標示雙向直飛；快取觀測時間：2026-11-28
-[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+SDJ+round+trip+2027-01-22+return+2027-01-31+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/sdj/270122/270131/?adults=1&cabinclass=economy&preferdirects=true)
+**1. 單人經濟艙來回參考 NT$41,094**
+台北桃園 TPE ⇄ JFK
+去程起飛：2027-01-25 19:20 UTC+0800；回程起飛：2027-02-04 00:05 UTC-0500
+來源航空：長榮｜去程班號：BR 032｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-11-30
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+JFK+round+trip+2027-01-25+return+2027-02-04+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/jfk/270125/270204/?adults=1&cabinclass=economy&preferdirects=true)
 
-
-
-**手動比價｜紐約 NYC｜僅找到 1 組不同日期，未湊滿 3 組**
-快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
-
-**1. 單人經濟艙來回參考 NT$50,996**
+**2. 單人經濟艙來回參考 NT$50,996**
 台北桃園 TPE ⇄ JFK
 去程起飛：2027-04-02 19:10 UTC+0800；回程起飛：2027-04-11 01:25 UTC-0400
 來源航空：長榮｜去程班號：BR 32｜回程班號未提供
