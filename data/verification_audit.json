@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-02T10:48:13.033061+00:00",
+  "at": "2026-12-03T00:28:28.257882+00:00",
   "visits": {
     "TPE|HKG|2026-12-03|2026-12-07": {
       "at": "2026-10-23T07:30:11.394091+00:00",
@@ -102,11 +102,6 @@
     },
     "RMQ|FUK|2026-12-24|2026-12-29": {
       "at": "2026-11-08T17:54:57.358302+00:00",
-      "day": "2026-11-09",
-      "count": 1
-    },
-    "TPE|ICN|2026-12-02|2026-12-05": {
-      "at": "2026-11-09T09:47:55.569362+00:00",
       "day": "2026-11-09",
       "count": 1
     },
@@ -309,16 +304,91 @@
       "at": "2026-12-02T10:48:09.788356+00:00",
       "day": "2026-12-02",
       "count": 1
+    },
+    "TPE|DPS|2027-03-21|2027-03-28": {
+      "at": "2026-12-03T00:28:17.745281+00:00",
+      "day": "2026-12-03",
+      "count": 1
     }
   },
-  "candidate_count": 274,
-  "cache_candidates": 204,
+  "candidate_count": 251,
+  "cache_candidates": 181,
   "attempted": 1,
-  "verified": 0,
+  "verified": 1,
   "queries": 3,
   "remaining_run_budget": 0,
   "failed": 0,
-  "quotes": [],
+  "quotes": [
+    {
+      "origin": "TPE",
+      "origin_airport": "TPE",
+      "dest": "DPS",
+      "dest_airport": "DPS",
+      "region": "東南亞",
+      "price": 14453,
+      "airline": "CI",
+      "flight": "CI 771 / CI 772",
+      "depart": "2027-03-21",
+      "return": "2027-03-28",
+      "departure_at": "2027-03-21T10:00:00+08:00",
+      "return_at": "2027-03-28T17:20:00+08:00",
+      "transfers": 0,
+      "return_transfers": 0,
+      "cabin": "economy",
+      "currency": "twd",
+      "market": "tw",
+      "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAhpBEgoyMDI3LTAzLTIxIh8KA1RQRRIKMjAyNy0wMy0yMRoDRFBTKgJDSTIDNzcxKABqBwgBEgNUUEVyBwgBEgNEUFMaQRIKMjAyNy0wMy0yOCIfCgNEUFMSCjIwMjctMDMtMjgaA1RQRSoCQ0kyAzc3MigAagcIARIDRFBTcgcIARIDVFBFQAFIAXABmAEB&tfu=EgIIAQ",
+      "found_at": "2026-12-03T00:28:28.256576+00:00",
+      "expires_at": null,
+      "source_search_date": "2026-12-02",
+      "airport_confirmed": true,
+      "country_code": "ID",
+      "destination_label": "峇里島",
+      "days": 8,
+      "destination_group": "OTHER",
+      "destination_city": "DPS",
+      "search_airports": [
+        "DPS"
+      ],
+      "candidate_kind": "cache",
+      "verification": {
+        "provider": "serpapi-google-flights",
+        "checked_at": "2026-12-03T00:28:28.256576+00:00",
+        "search_id": "6b10b7a84a616bf41689acda",
+        "source_at": "2026-12-03T00:28:24+00:00",
+        "seller": "China Airlines",
+        "fare_name": "票種名稱未提供",
+        "currency": "TWD",
+        "adults": 1,
+        "itinerary": [
+          {
+            "departure": "TPE",
+            "arrival": "DPS",
+            "departure_time": "2027-03-21 09:05",
+            "arrival_time": "2027-03-21 14:35",
+            "flight_number": "CI 771",
+            "airline": "China Airlines"
+          },
+          {
+            "departure": "DPS",
+            "arrival": "TPE",
+            "departure_time": "2027-03-28 15:55",
+            "arrival_time": "2027-03-28 21:20",
+            "flight_number": "CI 772",
+            "airline": "China Airlines"
+          }
+        ],
+        "outbound_baggage": "1st checked bag free",
+        "return_baggage": "1st checked bag free",
+        "bag_scope": "together",
+        "policy": [
+          "1 free carry-on",
+          "1st checked bag free"
+        ],
+        "seller_checkout_checked": false
+      }
+    }
+  ],
   "watchlist": {
     "TPE|HKG|2026-12-03|2026-12-07": {
       "price": 9172,
@@ -423,6 +493,14 @@
         "CA 150",
         "CA 149"
       ]
+    },
+    "TPE|DPS|2027-03-21|2027-03-28": {
+      "price": 14453,
+      "at": "2026-12-03T00:28:17.745281+00:00",
+      "flights": [
+        "CI 771",
+        "CI 772"
+      ]
     }
   },
   "rotation": {
@@ -432,7 +510,7 @@
       "MY": 12,
       "TH": 12,
       "VN": 12,
-      "OTHER": 11
+      "OTHER": 12
     },
     "cities": {
       "TYO": 1,
@@ -473,7 +551,8 @@
       "DEL": 1,
       "OKJ": 1,
       "HGH": 1,
-      "TAK": 1
+      "TAK": 1,
+      "DPS": 1
     },
     "routes": {
       "TPE|TYO": 1,
@@ -529,17 +608,18 @@
       "TPE|DEL": 1,
       "RMQ|OKJ": 1,
       "TPE|HGH": 1,
-      "RMQ|TAK": 1
+      "RMQ|TAK": 1,
+      "TPE|DPS": 1
     },
     "origins": {
-      "TPE": 38,
+      "TPE": 39,
       "RMQ": 33
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 122,
+      "cache_candidates": 94,
       "cities": [
         "AOJ",
         "FSZ",
@@ -569,7 +649,7 @@
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 14,
+      "cache_candidates": 17,
       "cities": [
         "CJU",
         "PUS",
@@ -582,7 +662,7 @@
     },
     "MY": {
       "name": "馬來西亞",
-      "cache_candidates": 5,
+      "cache_candidates": 7,
       "cities": [
         "BKI",
         "KUL",
@@ -594,7 +674,7 @@
     },
     "TH": {
       "name": "泰國",
-      "cache_candidates": 10,
+      "cache_candidates": 11,
       "cities": [
         "BKK",
         "CNX",
@@ -606,7 +686,7 @@
     },
     "VN": {
       "name": "越南",
-      "cache_candidates": 4,
+      "cache_candidates": 2,
       "cities": [
         "CXR",
         "DAD",
@@ -615,18 +695,17 @@
         "SGN"
       ],
       "planned_routes": 10,
-      "attempted": 1,
+      "attempted": 0,
       "verified": 0
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 49,
+      "cache_candidates": 50,
       "cities": [
         "AMS",
         "BJS",
         "CEB",
         "DPS",
-        "FRA",
         "HKG",
         "IST",
         "JKT",
@@ -636,34 +715,32 @@
         "MNL",
         "NYC",
         "ONT",
-        "PAR",
         "ROR",
         "SEA",
         "SFO",
         "SHA",
         "SIN",
         "SYD",
-        "SZX",
         "VIE",
         "YVR"
       ],
-      "planned_routes": 24,
-      "attempted": 0,
-      "verified": 0
+      "planned_routes": 21,
+      "attempted": 1,
+      "verified": 1
     }
   },
-  "unverified_candidates": 274,
+  "unverified_candidates": 250,
   "records": [
     {
-      "candidate": "RMQ|SGN|2027-02-15|2027-02-22",
-      "at": "2026-12-02T10:48:09.788356+00:00",
-      "status": "no-option-with-included-checked-bag",
-      "status_text": "未找到明確含雙向托運的訂票選項",
-      "group": "VN",
-      "city": "SGN",
-      "city_name": "胡志明市",
-      "origin": "RMQ",
-      "kind": "probe"
+      "candidate": "TPE|DPS|2027-03-21|2027-03-28",
+      "at": "2026-12-03T00:28:17.745281+00:00",
+      "status": "verified",
+      "status_text": "已核對含雙向托運",
+      "group": "OTHER",
+      "city": "DPS",
+      "city_name": "峇里島",
+      "origin": "TPE",
+      "kind": "cache"
     }
   ],
   "skip_reason": "",
