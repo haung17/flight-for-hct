@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-04T20:46:59.245301+00:00",
+  "at": "2026-12-05T10:41:42.849174+00:00",
   "visits": {
     "RMQ|ICN|2026-12-12|2026-12-17": {
       "at": "2026-11-27T10:50:47.669568+00:00",
@@ -320,10 +320,15 @@
       "at": "2026-12-04T20:46:58.037626+00:00",
       "day": "2026-12-05",
       "count": 1
+    },
+    "RMQ|BKK|2027-03-20|2027-03-23": {
+      "at": "2026-12-05T10:41:33.977470+00:00",
+      "day": "2026-12-05",
+      "count": 1
     }
   },
-  "candidate_count": 235,
-  "cache_candidates": 165,
+  "candidate_count": 270,
+  "cache_candidates": 200,
   "attempted": 1,
   "verified": 0,
   "queries": 1,
@@ -441,7 +446,7 @@
       "JP": 13,
       "KR": 13,
       "MY": 13,
-      "TH": 12,
+      "TH": 13,
       "VN": 12,
       "OTHER": 12
     },
@@ -449,7 +454,7 @@
       "TYO": 1,
       "SEL": 3,
       "KUL": 5,
-      "BKK": 4,
+      "BKK": 5,
       "HAN": 3,
       "AKL": 1,
       "OKA": 1,
@@ -492,7 +497,7 @@
       "TPE|TYO": 1,
       "RMQ|SEL": 2,
       "TPE|KUL": 2,
-      "RMQ|BKK": 2,
+      "RMQ|BKK": 3,
       "TPE|HAN": 1,
       "TPE|AKL": 1,
       "RMQ|OKA": 1,
@@ -548,13 +553,13 @@
     },
     "origins": {
       "TPE": 39,
-      "RMQ": 36
+      "RMQ": 37
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 83,
+      "cache_candidates": 111,
       "cities": [
         "AOJ",
         "FSZ",
@@ -584,7 +589,7 @@
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 11,
+      "cache_candidates": 10,
       "cities": [
         "CJU",
         "PUS",
@@ -604,19 +609,19 @@
         "PEN"
       ],
       "planned_routes": 6,
-      "attempted": 1,
+      "attempted": 0,
       "verified": 0
     },
     "TH": {
       "name": "泰國",
-      "cache_candidates": 7,
+      "cache_candidates": 9,
       "cities": [
         "BKK",
         "CNX",
         "HKT"
       ],
       "planned_routes": 6,
-      "attempted": 0,
+      "attempted": 1,
       "verified": 0
     },
     "VN": {
@@ -635,7 +640,7 @@
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 51,
+      "cache_candidates": 57,
       "cities": [
         "AMS",
         "BJS",
@@ -664,16 +669,16 @@
       "verified": 0
     }
   },
-  "unverified_candidates": 235,
+  "unverified_candidates": 270,
   "records": [
     {
-      "candidate": "RMQ|KUL|2027-03-20|2027-03-23",
-      "at": "2026-12-04T20:46:58.037626+00:00",
+      "candidate": "RMQ|BKK|2027-03-20|2027-03-23",
+      "at": "2026-12-05T10:41:33.977470+00:00",
       "status": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
       "status_text": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
-      "group": "MY",
-      "city": "KUL",
-      "city_name": "吉隆坡",
+      "group": "TH",
+      "city": "BKK",
+      "city_name": "曼谷",
       "origin": "RMQ",
       "kind": "probe"
     }
