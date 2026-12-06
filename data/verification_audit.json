@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-06T10:21:47.327753+00:00",
+  "at": "2026-12-06T20:27:57.318134+00:00",
   "visits": {
     "RMQ|ICN|2026-12-12|2026-12-17": {
       "at": "2026-11-27T10:50:47.669568+00:00",
@@ -330,10 +330,15 @@
       "at": "2026-12-06T10:21:39.314095+00:00",
       "day": "2026-12-06",
       "count": 1
+    },
+    "RMQ|HIJ|2027-01-21|2027-01-26": {
+      "at": "2026-12-06T20:27:54.215101+00:00",
+      "day": "2026-12-07",
+      "count": 1
     }
   },
-  "candidate_count": 211,
-  "cache_candidates": 141,
+  "candidate_count": 180,
+  "cache_candidates": 110,
   "attempted": 1,
   "verified": 0,
   "queries": 1,
@@ -448,7 +453,7 @@
   },
   "rotation": {
     "groups": {
-      "JP": 13,
+      "JP": 14,
       "KR": 13,
       "MY": 13,
       "TH": 13,
@@ -497,7 +502,8 @@
       "TAK": 1,
       "DPS": 1,
       "KIJ": 1,
-      "CTU": 1
+      "CTU": 1,
+      "HIJ": 1
     },
     "routes": {
       "TPE|TYO": 1,
@@ -556,17 +562,18 @@
       "RMQ|TAK": 1,
       "TPE|DPS": 1,
       "RMQ|KIJ": 1,
-      "TPE|CTU": 1
+      "TPE|CTU": 1,
+      "RMQ|HIJ": 1
     },
     "origins": {
       "TPE": 40,
-      "RMQ": 38
+      "RMQ": 39
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 85,
+      "cache_candidates": 61,
       "cities": [
         "AOJ",
         "FSZ",
@@ -574,6 +581,7 @@
         "HIJ",
         "HKD",
         "IBR",
+        "ISG",
         "KIJ",
         "KMJ",
         "KOJ",
@@ -586,13 +594,13 @@
         "TAK",
         "TYO"
       ],
-      "planned_routes": 34,
-      "attempted": 0,
+      "planned_routes": 35,
+      "attempted": 1,
       "verified": 0
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 6,
+      "cache_candidates": 4,
       "cities": [
         "CJU",
         "PUS",
@@ -617,7 +625,7 @@
     },
     "TH": {
       "name": "泰國",
-      "cache_candidates": 14,
+      "cache_candidates": 12,
       "cities": [
         "BKK",
         "CNX",
@@ -643,7 +651,7 @@
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 32,
+      "cache_candidates": 29,
       "cities": [
         "AKL",
         "CTU",
@@ -657,26 +665,25 @@
         "ROR",
         "SHA",
         "SIN",
-        "SYD",
         "VIE"
       ],
-      "planned_routes": 14,
-      "attempted": 1,
+      "planned_routes": 13,
+      "attempted": 0,
       "verified": 0
     }
   },
-  "unverified_candidates": 211,
+  "unverified_candidates": 180,
   "records": [
     {
-      "candidate": "TPE|CTU|2027-01-28|2027-02-01",
-      "at": "2026-12-06T10:21:39.314095+00:00",
+      "candidate": "RMQ|HIJ|2027-01-21|2027-01-26",
+      "at": "2026-12-06T20:27:54.215101+00:00",
       "status": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
       "status_text": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
-      "group": "OTHER",
-      "city": "CTU",
-      "city_name": "Chengdu",
-      "origin": "TPE",
-      "kind": "cache"
+      "group": "JP",
+      "city": "HIJ",
+      "city_name": "廣島",
+      "origin": "RMQ",
+      "kind": "probe"
     }
   ],
   "skip_reason": "",
