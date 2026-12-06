@@ -2,13 +2,15 @@
 
 
 
-擷取時間：2026-12-06T15:37+08:00
+擷取時間：2026-12-06T18:21+08:00
 
-有效快取候選 139 筆；28 個城市；54 組日期。
+有效快取候選 141 筆；28 個城市；53 組日期。
 
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
 每城市按本輪找到的參考價排序，最多三組不同去回日期；不是全市場最低價。連結是查詢入口，不保證重現快取票價或班次。
+
+本輪 1 項來源問題，結果不完整。
 
 
 
@@ -34,7 +36,7 @@
 | TPE → 首爾仁川／金浦 | NT$9,389 | NT$5,826 | +3,563 | 高於歷史最低 | 2027-01-06 ～ 2027-01-11 |
 | TPE → 峴港 | NT$10,360 | NT$5,310 | +5,050 | 高於歷史最低 | 2027-04-15 ～ 2027-04-17 |
 | TPE → 胡志明市 | NT$10,610 | NT$5,890 | +4,720 | 高於歷史最低 | 2026-12-29 ～ 2027-01-03 |
-| TPE → 新加坡 | NT$10,723 | NT$6,604 | +4,119 | 高於歷史最低 | 2027-05-13 ～ 2027-05-16 |
+| TPE → 新加坡 | NT$11,666 | NT$6,604 | +5,062 | 高於歷史最低 | 2027-02-07 ～ 2027-02-10 |
 | TPE → 熊本 | NT$12,037 | NT$9,458 | +2,579 | 高於歷史最低 | 2027-03-23 ～ 2027-03-30 |
 | TPE → 峇里島 | NT$14,098 | NT$9,063 | +5,035 | 高於歷史最低 | 2027-01-13 ～ 2027-01-21 |
 | TPE → 北海道札幌 | NT$15,072 | NT$9,017 | +6,055 | 高於歷史最低 | 2027-02-18 ～ 2027-02-22 |
@@ -375,17 +377,10 @@
 
 
 
-**手動比價｜新加坡 SIN｜僅找到 2 組不同日期，未湊滿 3 組**
+**手動比價｜新加坡 SIN｜僅找到 1 組不同日期，未湊滿 3 組**
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
-**1. 單人經濟艙來回參考 NT$10,723**
-台北桃園 TPE ⇄ SIN
-去程起飛：2027-05-13 01:35 UTC+0800；回程起飛：2027-05-16 07:00 UTC+0800
-來源航空：酷航｜去程班號：TR 873｜回程班號未提供
-來源標示雙向直飛；快取觀測時間：2026-12-04
-[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+SIN+round+trip+2027-05-13+return+2027-05-16+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/sin/270513/270516/?adults=1&cabinclass=economy&preferdirects=true)
-
-**2. 單人經濟艙來回參考 NT$11,666**
+**1. 單人經濟艙來回參考 NT$11,666**
 台北桃園 TPE ⇄ SIN
 去程起飛：2027-02-07 23:20 UTC+0800；回程起飛：2027-02-10 08:30 UTC+0800
 來源航空：酷航｜去程班號：TR 893｜回程班號未提供
@@ -423,12 +418,12 @@
 來源標示雙向直飛；快取觀測時間：2026-12-05
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+DPS+round+trip+2027-01-29+return+2027-02-11+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/dps/270129/270211/?adults=1&cabinclass=economy&preferdirects=true)
 
-**3. 單人經濟艙來回參考 NT$21,916**
+**3. 單人經濟艙來回參考 NT$17,613**
 台北桃園 TPE ⇄ DPS
-去程起飛：2026-12-30 10:00 UTC+0800；回程起飛：2027-01-07 16:40 UTC+0800
+去程起飛：2027-01-29 10:00 UTC+0800；回程起飛：2027-02-07 16:40 UTC+0800
 來源航空：長榮｜去程班號：BR 255｜回程班號未提供
-來源標示雙向直飛；快取觀測時間：2026-12-05
-[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+DPS+round+trip+2026-12-30+return+2027-01-07+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/dps/261230/270107/?adults=1&cabinclass=economy&preferdirects=true)
+來源標示雙向直飛；快取觀測時間：2026-12-06
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+DPS+round+trip+2027-01-29+return+2027-02-07+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/dps/270129/270207/?adults=1&cabinclass=economy&preferdirects=true)
 
 
 
