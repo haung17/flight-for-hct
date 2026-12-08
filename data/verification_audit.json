@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-07T11:32:01.414727+00:00",
+  "at": "2026-12-08T01:57:01.944704+00:00",
   "visits": {
     "RMQ|ICN|2026-12-12|2026-12-17": {
       "at": "2026-11-27T10:50:47.669568+00:00",
@@ -27,9 +27,9 @@
       "count": 2
     },
     "TPE|PEN|2026-12-16|2026-12-21": {
-      "at": "2026-11-27T21:14:48.388780+00:00",
-      "day": "2026-11-28",
-      "count": 2
+      "at": "2026-12-08T01:56:54.863471+00:00",
+      "day": "2026-12-08",
+      "count": 3
     },
     "RMQ|CNX|2026-12-16|2026-12-21": {
       "at": "2026-11-01T09:15:29.982464+00:00",
@@ -133,11 +133,6 @@
     },
     "RMQ|HAN|2026-12-31|2027-01-04": {
       "at": "2026-11-13T19:39:26.845432+00:00",
-      "day": "2026-11-14",
-      "count": 1
-    },
-    "TPE|CEB|2026-12-07|2026-12-11": {
-      "at": "2026-11-14T08:57:52.453743+00:00",
       "day": "2026-11-14",
       "count": 1
     },
@@ -342,14 +337,80 @@
       "count": 1
     }
   },
-  "candidate_count": 230,
-  "cache_candidates": 160,
+  "candidate_count": 205,
+  "cache_candidates": 135,
   "attempted": 1,
-  "verified": 0,
-  "queries": 1,
-  "remaining_run_budget": 2,
-  "failed": 1,
-  "quotes": [],
+  "verified": 1,
+  "queries": 3,
+  "remaining_run_budget": 0,
+  "failed": 0,
+  "quotes": [
+    {
+      "origin": "TPE",
+      "origin_airport": "TPE",
+      "dest": "PEN",
+      "dest_airport": "PEN",
+      "region": "東南亞",
+      "depart": "2026-12-16",
+      "return": "2026-12-21",
+      "days": 6,
+      "price": 26621,
+      "airline": "CI",
+      "flight": "CI 731 / CI 732",
+      "transfers": 0,
+      "return_transfers": 0,
+      "cabin": "economy",
+      "currency": "twd",
+      "market": "tw",
+      "airport_confirmed": true,
+      "found_at": "2026-12-08T01:57:01.943520+00:00",
+      "source_search_date": null,
+      "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAhpBEgoyMDI2LTEyLTE2Ih8KA1RQRRIKMjAyNi0xMi0xNhoDUEVOKgJDSTIDNzMxKABqBwgBEgNUUEVyBwgBEgNQRU4aQRIKMjAyNi0xMi0yMSIfCgNQRU4SCjIwMjYtMTItMjEaA1RQRSoCQ0kyAzczMigAagcIARIDUEVOcgcIARIDVFBFQAFIAXABmAEB&tfu=EgIIAQ",
+      "candidate_kind": "monitor",
+      "destination_group": "MY",
+      "destination_city": "PEN",
+      "destination_label": "檳城",
+      "search_airports": [
+        "PEN"
+      ],
+      "verification": {
+        "provider": "serpapi-google-flights",
+        "checked_at": "2026-12-08T01:57:01.943520+00:00",
+        "search_id": "6b1763ebcf83f9ca88794aed",
+        "source_at": "2026-12-08T01:56:59+00:00",
+        "seller": "China Airlines",
+        "fare_name": "票種名稱未提供",
+        "currency": "TWD",
+        "adults": 1,
+        "itinerary": [
+          {
+            "departure": "TPE",
+            "arrival": "PEN",
+            "departure_time": "2026-12-16 09:30",
+            "arrival_time": "2026-12-16 14:20",
+            "flight_number": "CI 731",
+            "airline": "China Airlines"
+          },
+          {
+            "departure": "PEN",
+            "arrival": "TPE",
+            "departure_time": "2026-12-21 15:20",
+            "arrival_time": "2026-12-21 19:55",
+            "flight_number": "CI 732",
+            "airline": "China Airlines"
+          }
+        ],
+        "outbound_baggage": "2 free checked bags",
+        "return_baggage": "2 free checked bags",
+        "bag_scope": "together",
+        "policy": [
+          "1 free carry-on",
+          "2 free checked bags"
+        ],
+        "seller_checkout_checked": false
+      }
+    }
+  ],
   "watchlist": {
     "RMQ|ICN|2026-12-12|2026-12-17": {
       "price": 13157,
@@ -368,8 +429,8 @@
       ]
     },
     "TPE|PEN|2026-12-16|2026-12-21": {
-      "price": 25420,
-      "at": "2026-11-27T21:14:48.388780+00:00",
+      "price": 26621,
+      "at": "2026-12-08T01:56:54.863471+00:00",
       "flights": [
         "CI 731",
         "CI 732"
@@ -460,7 +521,7 @@
     "groups": {
       "JP": 14,
       "KR": 14,
-      "MY": 13,
+      "MY": 14,
       "TH": 13,
       "VN": 13,
       "OTHER": 13
@@ -474,7 +535,7 @@
       "AKL": 1,
       "OKA": 1,
       "PUS": 3,
-      "PEN": 4,
+      "PEN": 5,
       "CNX": 4,
       "SGN": 3,
       "CAN": 1,
@@ -519,7 +580,7 @@
       "TPE|AKL": 1,
       "RMQ|OKA": 1,
       "RMQ|PUS": 2,
-      "TPE|PEN": 2,
+      "TPE|PEN": 3,
       "RMQ|CNX": 2,
       "TPE|SGN": 1,
       "TPE|CAN": 1,
@@ -571,14 +632,14 @@
       "RMQ|HIJ": 1
     },
     "origins": {
-      "TPE": 40,
+      "TPE": 41,
       "RMQ": 40
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 99,
+      "cache_candidates": 84,
       "cities": [
         "AOJ",
         "FSZ",
@@ -605,7 +666,7 @@
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 4,
+      "cache_candidates": 5,
       "cities": [
         "CJU",
         "PUS",
@@ -613,24 +674,24 @@
         "TAE"
       ],
       "planned_routes": 8,
-      "attempted": 1,
+      "attempted": 0,
       "verified": 0
     },
     "MY": {
       "name": "馬來西亞",
-      "cache_candidates": 4,
+      "cache_candidates": 3,
       "cities": [
         "BKI",
         "KUL",
         "PEN"
       ],
       "planned_routes": 6,
-      "attempted": 0,
-      "verified": 0
+      "attempted": 1,
+      "verified": 1
     },
     "TH": {
       "name": "泰國",
-      "cache_candidates": 11,
+      "cache_candidates": 9,
       "cities": [
         "BKK",
         "CNX",
@@ -642,7 +703,7 @@
     },
     "VN": {
       "name": "越南",
-      "cache_candidates": 4,
+      "cache_candidates": 5,
       "cities": [
         "CXR",
         "DAD",
@@ -656,17 +717,13 @@
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 38,
+      "cache_candidates": 29,
       "cities": [
-        "AKL",
         "AUH",
         "CAN",
-        "CTU",
+        "CKG",
         "DPS",
         "HKG",
-        "IST",
-        "LON",
-        "MEL",
         "MFM",
         "MNL",
         "ROR",
@@ -676,23 +733,23 @@
         "SYD",
         "VIE"
       ],
-      "planned_routes": 17,
+      "planned_routes": 13,
       "attempted": 0,
       "verified": 0
     }
   },
-  "unverified_candidates": 230,
+  "unverified_candidates": 204,
   "records": [
     {
-      "candidate": "RMQ|TAE|2027-02-20|2027-02-27",
-      "at": "2026-12-07T11:32:00.051918+00:00",
-      "status": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
-      "status_text": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
-      "group": "KR",
-      "city": "TAE",
-      "city_name": "大邱",
-      "origin": "RMQ",
-      "kind": "probe"
+      "candidate": "TPE|PEN|2026-12-16|2026-12-21",
+      "at": "2026-12-08T01:56:54.863471+00:00",
+      "status": "verified",
+      "status_text": "已核對含雙向托運",
+      "group": "MY",
+      "city": "PEN",
+      "city_name": "檳城",
+      "origin": "TPE",
+      "kind": "monitor"
     }
   ],
   "skip_reason": "",
