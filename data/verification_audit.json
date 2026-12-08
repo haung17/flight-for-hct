@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-08T13:12:16.732777+00:00",
+  "at": "2026-12-08T23:31:28.275623+00:00",
   "visits": {
     "RMQ|ICN|2026-12-12|2026-12-17": {
       "at": "2026-11-27T10:50:47.669568+00:00",
@@ -138,11 +138,6 @@
     },
     "RMQ|HKD|2026-12-30|2027-01-04": {
       "at": "2026-11-14T17:58:37.860232+00:00",
-      "day": "2026-11-15",
-      "count": 1
-    },
-    "TPE|CJU|2026-12-08|2026-12-12": {
-      "at": "2026-11-15T09:25:12.947982+00:00",
       "day": "2026-11-15",
       "count": 1
     },
@@ -340,10 +335,15 @@
       "at": "2026-12-08T13:12:15.955984+00:00",
       "day": "2026-12-08",
       "count": 1
+    },
+    "TPE|CXR|2027-02-22|2027-03-01": {
+      "at": "2026-12-08T23:31:25.266584+00:00",
+      "day": "2026-12-09",
+      "count": 1
     }
   },
-  "candidate_count": 235,
-  "cache_candidates": 165,
+  "candidate_count": 203,
+  "cache_candidates": 134,
   "attempted": 1,
   "verified": 0,
   "queries": 1,
@@ -462,7 +462,7 @@
       "KR": 14,
       "MY": 14,
       "TH": 14,
-      "VN": 13,
+      "VN": 14,
       "OTHER": 13
     },
     "cities": {
@@ -486,7 +486,7 @@
       "AMS": 1,
       "OSA": 1,
       "TAE": 3,
-      "CXR": 2,
+      "CXR": 3,
       "BJS": 1,
       "FUK": 1,
       "PQC": 2,
@@ -533,7 +533,7 @@
       "RMQ|TAE": 2,
       "RMQ|KUL": 3,
       "TPE|BKK": 2,
-      "TPE|CXR": 1,
+      "TPE|CXR": 2,
       "TPE|BJS": 1,
       "RMQ|FUK": 1,
       "TPE|SEL": 1,
@@ -571,14 +571,14 @@
       "RMQ|HIJ": 1
     },
     "origins": {
-      "TPE": 41,
+      "TPE": 42,
       "RMQ": 41
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 102,
+      "cache_candidates": 78,
       "cities": [
         "AOJ",
         "FSZ",
@@ -605,7 +605,7 @@
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 9,
+      "cache_candidates": 8,
       "cities": [
         "CJU",
         "PUS",
@@ -618,7 +618,7 @@
     },
     "MY": {
       "name": "馬來西亞",
-      "cache_candidates": 3,
+      "cache_candidates": 2,
       "cities": [
         "BKI",
         "KUL",
@@ -637,12 +637,12 @@
         "HKT"
       ],
       "planned_routes": 6,
-      "attempted": 1,
+      "attempted": 0,
       "verified": 0
     },
     "VN": {
       "name": "越南",
-      "cache_candidates": 8,
+      "cache_candidates": 9,
       "cities": [
         "CXR",
         "DAD",
@@ -651,22 +651,22 @@
         "SGN"
       ],
       "planned_routes": 10,
-      "attempted": 0,
+      "attempted": 1,
       "verified": 0
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 32,
+      "cache_candidates": 26,
       "cities": [
         "AUH",
         "CAN",
         "CKG",
         "DPS",
         "HKG",
-        "MFM",
+        "IST",
         "MNL",
+        "NGB",
         "ROR",
-        "SFO",
         "SHA",
         "SIN",
         "SYD",
@@ -677,17 +677,17 @@
       "verified": 0
     }
   },
-  "unverified_candidates": 235,
+  "unverified_candidates": 203,
   "records": [
     {
-      "candidate": "RMQ|CNX|2027-03-23|2027-03-26",
-      "at": "2026-12-08T13:12:15.955984+00:00",
+      "candidate": "TPE|CXR|2027-02-22|2027-03-01",
+      "at": "2026-12-08T23:31:25.266584+00:00",
       "status": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
       "status_text": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
-      "group": "TH",
-      "city": "CNX",
-      "city_name": "清邁",
-      "origin": "RMQ",
+      "group": "VN",
+      "city": "CXR",
+      "city_name": "芽莊",
+      "origin": "TPE",
       "kind": "probe"
     }
   ],
