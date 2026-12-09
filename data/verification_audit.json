@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-08T23:31:28.275623+00:00",
+  "at": "2026-12-09T14:51:29.256612+00:00",
   "visits": {
     "RMQ|ICN|2026-12-12|2026-12-17": {
       "at": "2026-11-27T10:50:47.669568+00:00",
@@ -340,15 +340,20 @@
       "at": "2026-12-08T23:31:25.266584+00:00",
       "day": "2026-12-09",
       "count": 1
+    },
+    "TPE|HKG|2027-01-14|2027-01-17": {
+      "at": "2026-12-09T14:51:25.153259+00:00",
+      "day": "2026-12-09",
+      "count": 1
     }
   },
-  "candidate_count": 203,
-  "cache_candidates": 134,
+  "candidate_count": 248,
+  "cache_candidates": 179,
   "attempted": 1,
   "verified": 0,
-  "queries": 1,
-  "remaining_run_budget": 2,
-  "failed": 1,
+  "queries": 3,
+  "remaining_run_budget": 0,
+  "failed": 0,
   "quotes": [],
   "watchlist": {
     "RMQ|ICN|2026-12-12|2026-12-17": {
@@ -463,7 +468,7 @@
       "MY": 14,
       "TH": 14,
       "VN": 14,
-      "OTHER": 13
+      "OTHER": 14
     },
     "cities": {
       "TYO": 1,
@@ -508,7 +513,8 @@
       "DPS": 1,
       "KIJ": 1,
       "CTU": 1,
-      "HIJ": 1
+      "HIJ": 1,
+      "HKG": 1
     },
     "routes": {
       "TPE|TYO": 1,
@@ -568,17 +574,18 @@
       "TPE|DPS": 1,
       "RMQ|KIJ": 1,
       "TPE|CTU": 1,
-      "RMQ|HIJ": 1
+      "RMQ|HIJ": 1,
+      "TPE|HKG": 1
     },
     "origins": {
-      "TPE": 42,
+      "TPE": 43,
       "RMQ": 41
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 78,
+      "cache_candidates": 107,
       "cities": [
         "AOJ",
         "FSZ",
@@ -605,7 +612,7 @@
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 8,
+      "cache_candidates": 11,
       "cities": [
         "CJU",
         "PUS",
@@ -618,7 +625,7 @@
     },
     "MY": {
       "name": "馬來西亞",
-      "cache_candidates": 2,
+      "cache_candidates": 1,
       "cities": [
         "BKI",
         "KUL",
@@ -642,7 +649,7 @@
     },
     "VN": {
       "name": "越南",
-      "cache_candidates": 9,
+      "cache_candidates": 12,
       "cities": [
         "CXR",
         "DAD",
@@ -651,13 +658,14 @@
         "SGN"
       ],
       "planned_routes": 10,
-      "attempted": 1,
+      "attempted": 0,
       "verified": 0
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 26,
+      "cache_candidates": 37,
       "cities": [
+        "AKL",
         "AUH",
         "CAN",
         "CKG",
@@ -672,23 +680,23 @@
         "SYD",
         "VIE"
       ],
-      "planned_routes": 13,
-      "attempted": 0,
+      "planned_routes": 14,
+      "attempted": 1,
       "verified": 0
     }
   },
-  "unverified_candidates": 203,
+  "unverified_candidates": 248,
   "records": [
     {
-      "candidate": "TPE|CXR|2027-02-22|2027-03-01",
-      "at": "2026-12-08T23:31:25.266584+00:00",
-      "status": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
-      "status_text": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
-      "group": "VN",
-      "city": "CXR",
-      "city_name": "芽莊",
+      "candidate": "TPE|HKG|2027-01-14|2027-01-17",
+      "at": "2026-12-09T14:51:25.153259+00:00",
+      "status": "no-option-with-included-checked-bag",
+      "status_text": "未找到明確含雙向托運的訂票選項",
+      "group": "OTHER",
+      "city": "HKG",
+      "city_name": "香港",
       "origin": "TPE",
-      "kind": "probe"
+      "kind": "cache"
     }
   ],
   "skip_reason": "",
