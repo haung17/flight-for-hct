@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-11T18:09:29.243530+00:00",
+  "at": "2026-12-12T05:52:03.951538+00:00",
   "visits": {
     "RMQ|ICN|2026-12-12|2026-12-17": {
       "at": "2026-11-27T10:50:47.669568+00:00",
@@ -365,15 +365,20 @@
       "at": "2026-12-11T18:09:26.860308+00:00",
       "day": "2026-12-12",
       "count": 1
+    },
+    "TPE|PQC|2027-02-25|2027-03-04": {
+      "at": "2026-12-12T05:51:56.672766+00:00",
+      "day": "2026-12-12",
+      "count": 1
     }
   },
-  "candidate_count": 179,
-  "cache_candidates": 111,
+  "candidate_count": 222,
+  "cache_candidates": 154,
   "attempted": 1,
   "verified": 0,
   "queries": 1,
   "remaining_run_budget": 2,
-  "failed": 1,
+  "failed": 0,
   "quotes": [],
   "watchlist": {
     "RMQ|ICN|2026-12-12|2026-12-17": {
@@ -487,7 +492,7 @@
       "KR": 15,
       "MY": 15,
       "TH": 15,
-      "VN": 14,
+      "VN": 15,
       "OTHER": 14
     },
     "cities": {
@@ -514,7 +519,7 @@
       "CXR": 3,
       "BJS": 1,
       "FUK": 1,
-      "PQC": 2,
+      "PQC": 3,
       "BNE": 1,
       "NGO": 1,
       "CEB": 1,
@@ -587,7 +592,7 @@
       "RMQ|CXR": 1,
       "TPE|CKG": 1,
       "TPE|KOJ": 1,
-      "TPE|PQC": 1,
+      "TPE|PQC": 2,
       "TPE|DEL": 1,
       "RMQ|OKJ": 1,
       "TPE|HGH": 1,
@@ -600,14 +605,14 @@
       "RMQ|AOJ": 1
     },
     "origins": {
-      "TPE": 44,
+      "TPE": 45,
       "RMQ": 44
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 49,
+      "cache_candidates": 81,
       "cities": [
         "AOJ",
         "FSZ",
@@ -634,7 +639,7 @@
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 13,
+      "cache_candidates": 15,
       "cities": [
         "CJU",
         "PUS",
@@ -666,7 +671,7 @@
         "HKT"
       ],
       "planned_routes": 6,
-      "attempted": 1,
+      "attempted": 0,
       "verified": 0
     },
     "VN": {
@@ -680,12 +685,12 @@
         "SGN"
       ],
       "planned_routes": 10,
-      "attempted": 0,
+      "attempted": 1,
       "verified": 0
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 31,
+      "cache_candidates": 40,
       "cities": [
         "CEB",
         "DPS",
@@ -704,17 +709,17 @@
       "verified": 0
     }
   },
-  "unverified_candidates": 179,
+  "unverified_candidates": 222,
   "records": [
     {
-      "candidate": "RMQ|HKT|2027-03-27|2027-03-30",
-      "at": "2026-12-11T18:09:26.860308+00:00",
-      "status": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
-      "status_text": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
-      "group": "TH",
-      "city": "HKT",
-      "city_name": "普吉島",
-      "origin": "RMQ",
+      "candidate": "TPE|PQC|2027-02-25|2027-03-04",
+      "at": "2026-12-12T05:51:56.672766+00:00",
+      "status": "no-outbound-results",
+      "status_text": "這組日期未取得直飛去程",
+      "group": "VN",
+      "city": "PQC",
+      "city_name": "富國島",
+      "origin": "TPE",
       "kind": "probe"
     }
   ],
