@@ -1,11 +1,6 @@
 {
-  "at": "2026-12-12T05:52:03.951538+00:00",
+  "at": "2026-12-12T16:53:55.694251+00:00",
   "visits": {
-    "RMQ|ICN|2026-12-12|2026-12-17": {
-      "at": "2026-11-27T10:50:47.669568+00:00",
-      "day": "2026-11-27",
-      "count": 2
-    },
     "TPE|KUL|2026-12-13|2026-12-18": {
       "at": "2026-10-28T18:20:44.400139+00:00",
       "day": "2026-10-29",
@@ -370,25 +365,92 @@
       "at": "2026-12-12T05:51:56.672766+00:00",
       "day": "2026-12-12",
       "count": 1
+    },
+    "TPE|IAH|2026-12-25|2027-01-05": {
+      "at": "2026-12-12T16:53:48.533684+00:00",
+      "day": "2026-12-13",
+      "count": 1
     }
   },
-  "candidate_count": 222,
-  "cache_candidates": 154,
+  "candidate_count": 171,
+  "cache_candidates": 103,
   "attempted": 1,
-  "verified": 0,
-  "queries": 1,
-  "remaining_run_budget": 2,
+  "verified": 1,
+  "queries": 3,
+  "remaining_run_budget": 0,
   "failed": 0,
-  "quotes": [],
+  "quotes": [
+    {
+      "origin": "TPE",
+      "origin_airport": "TPE",
+      "dest": "HOU",
+      "dest_airport": "IAH",
+      "region": "其他國際",
+      "price": 57070,
+      "airline": "BR",
+      "flight": "BR 52 / BR 51",
+      "depart": "2026-12-25",
+      "return": "2027-01-05",
+      "departure_at": "2026-12-25T21:20:00+08:00",
+      "return_at": "2027-01-05T23:30:00-06:00",
+      "transfers": 0,
+      "return_transfers": 0,
+      "cabin": "economy",
+      "currency": "twd",
+      "market": "tw",
+      "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAhpAEgoyMDI2LTEyLTI1Ih4KA1RQRRIKMjAyNi0xMi0yNRoDSUFIKgJCUjICNTIoAGoHCAESA1RQRXIHCAESA0lBSBpAEgoyMDI3LTAxLTA1Ih4KA0lBSBIKMjAyNy0wMS0wNRoDVFBFKgJCUjICNTEoAGoHCAESA0lBSHIHCAESA1RQRUABSAFwAZgBAQ&tfu=EgIIAQ",
+      "found_at": "2026-12-12T16:53:55.693451+00:00",
+      "expires_at": null,
+      "source_search_date": "2026-12-12",
+      "airport_confirmed": true,
+      "country_code": "US",
+      "destination_label": "Houston",
+      "days": 12,
+      "destination_group": "OTHER",
+      "destination_city": "HOU",
+      "search_airports": [
+        "IAH"
+      ],
+      "candidate_kind": "cache",
+      "verification": {
+        "provider": "serpapi-google-flights",
+        "checked_at": "2026-12-12T16:53:55.693451+00:00",
+        "search_id": "6b1d7c1f14718b833f100982",
+        "source_at": "2026-12-12T16:53:51+00:00",
+        "seller": "EVA Air",
+        "fare_name": "票種名稱未提供",
+        "currency": "TWD",
+        "adults": 1,
+        "itinerary": [
+          {
+            "departure": "TPE",
+            "arrival": "IAH",
+            "departure_time": "2026-12-25 21:20",
+            "arrival_time": "2026-12-25 20:50",
+            "flight_number": "BR 52",
+            "airline": "EVA Air"
+          },
+          {
+            "departure": "IAH",
+            "arrival": "TPE",
+            "departure_time": "2027-01-05 23:30",
+            "arrival_time": "2027-01-07 06:20",
+            "flight_number": "BR 51",
+            "airline": "EVA Air"
+          }
+        ],
+        "outbound_baggage": "2 free checked bags",
+        "return_baggage": "2 free checked bags",
+        "bag_scope": "together",
+        "policy": [
+          "1 free carry-on",
+          "2 free checked bags"
+        ],
+        "seller_checkout_checked": false
+      }
+    }
+  ],
   "watchlist": {
-    "RMQ|ICN|2026-12-12|2026-12-17": {
-      "price": 13157,
-      "at": "2026-11-27T10:50:47.669568+00:00",
-      "flights": [
-        "LJ 188",
-        "LJ 185"
-      ]
-    },
     "RMQ|PUS|2026-12-15|2026-12-20": {
       "price": 12405,
       "at": "2026-10-31T08:25:04.142151+00:00",
@@ -484,6 +546,14 @@
         "CI 771",
         "CI 772"
       ]
+    },
+    "TPE|IAH|2026-12-25|2027-01-05": {
+      "price": 57070,
+      "at": "2026-12-12T16:53:48.533684+00:00",
+      "flights": [
+        "BR 52",
+        "BR 51"
+      ]
     }
   },
   "rotation": {
@@ -493,7 +563,7 @@
       "MY": 15,
       "TH": 15,
       "VN": 15,
-      "OTHER": 14
+      "OTHER": 15
     },
     "cities": {
       "TYO": 1,
@@ -540,7 +610,8 @@
       "CTU": 1,
       "HIJ": 1,
       "HKG": 1,
-      "AOJ": 1
+      "AOJ": 1,
+      "HOU": 1
     },
     "routes": {
       "TPE|TYO": 1,
@@ -602,17 +673,18 @@
       "TPE|CTU": 1,
       "RMQ|HIJ": 1,
       "TPE|HKG": 1,
-      "RMQ|AOJ": 1
+      "RMQ|AOJ": 1,
+      "TPE|HOU": 1
     },
     "origins": {
-      "TPE": 45,
+      "TPE": 46,
       "RMQ": 44
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 81,
+      "cache_candidates": 51,
       "cities": [
         "AOJ",
         "FSZ",
@@ -639,7 +711,7 @@
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 15,
+      "cache_candidates": 7,
       "cities": [
         "CJU",
         "PUS",
@@ -652,7 +724,7 @@
     },
     "MY": {
       "name": "馬來西亞",
-      "cache_candidates": 1,
+      "cache_candidates": 2,
       "cities": [
         "BKI",
         "KUL",
@@ -664,7 +736,7 @@
     },
     "TH": {
       "name": "泰國",
-      "cache_candidates": 14,
+      "cache_candidates": 5,
       "cities": [
         "BKK",
         "CNX",
@@ -676,7 +748,7 @@
     },
     "VN": {
       "name": "越南",
-      "cache_candidates": 3,
+      "cache_candidates": 2,
       "cities": [
         "CXR",
         "DAD",
@@ -685,42 +757,41 @@
         "SGN"
       ],
       "planned_routes": 10,
-      "attempted": 1,
+      "attempted": 0,
       "verified": 0
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 40,
+      "cache_candidates": 36,
       "cities": [
         "CEB",
         "DPS",
         "HKG",
         "HOU",
         "MNL",
-        "PAR",
         "ROR",
         "SHA",
         "SIN",
-        "SYD",
+        "SZX",
         "VIE"
       ],
-      "planned_routes": 11,
-      "attempted": 0,
-      "verified": 0
+      "planned_routes": 10,
+      "attempted": 1,
+      "verified": 1
     }
   },
-  "unverified_candidates": 222,
+  "unverified_candidates": 170,
   "records": [
     {
-      "candidate": "TPE|PQC|2027-02-25|2027-03-04",
-      "at": "2026-12-12T05:51:56.672766+00:00",
-      "status": "no-outbound-results",
-      "status_text": "這組日期未取得直飛去程",
-      "group": "VN",
-      "city": "PQC",
-      "city_name": "富國島",
+      "candidate": "TPE|IAH|2026-12-25|2027-01-05",
+      "at": "2026-12-12T16:53:48.533684+00:00",
+      "status": "verified",
+      "status_text": "已核對含雙向托運",
+      "group": "OTHER",
+      "city": "HOU",
+      "city_name": "Houston",
       "origin": "TPE",
-      "kind": "probe"
+      "kind": "cache"
     }
   ],
   "skip_reason": "",
