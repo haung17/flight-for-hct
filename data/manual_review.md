@@ -2,9 +2,9 @@
 
 
 
-擷取時間：2026-12-13T21:29+08:00
+擷取時間：2026-12-13T23:58+08:00
 
-有效快取候選 164 筆；30 個城市；62 組日期。
+有效快取候選 169 筆；31 個城市；63 組日期。
 
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
@@ -46,7 +46,8 @@
 | TPE → 峇里島 | NT$14,106 | NT$9,063 | +5,043 | 高於歷史最低 | 2027-02-19 ～ 2027-02-28 |
 | TPE → 帛琉 | NT$15,307 | NT$14,151 | +1,156 | 高於歷史最低 | 2027-02-22 ～ 2027-02-25 |
 | TPE → 雪梨 | NT$30,464 | NT$26,932 | +3,532 | 高於歷史最低 | 2027-02-25 ～ 2027-03-02 |
-| TPE → 巴黎 | NT$35,539 | NT$37,087 | -1,548 | 創觀測新低 | 2026-12-25 ～ 2027-01-06 |
+| TPE → 巴黎 | NT$35,539 | NT$35,539 | +0 | 持平歷史最低 | 2026-12-25 ～ 2027-01-06 |
+| TPE → 米蘭 | NT$38,017 | NT$33,164 | +4,853 | 高於歷史最低 | 2027-01-22 ～ 2027-01-26 |
 | TPE → Houston | NT$56,201 | NT$53,227 | +2,974 | 高於歷史最低 | 2026-12-25 ～ 2027-01-05 |
 | TPE → 維也納 | NT$58,622 | NT$32,826 | +25,796 | 高於歷史最低 | 2026-12-25 ～ 2027-01-04 |
 
@@ -89,19 +90,19 @@
 來源標示雙向直飛；快取觀測時間：2026-12-13
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+OKA+round+trip+2027-01-05+return+2027-01-09+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/oka/270105/270109/?adults=1&cabinclass=economy&preferdirects=true)
 
-**2. 單人經濟艙來回參考 NT$5,953**
+**2. 單人經濟艙來回參考 NT$4,496**
+台北桃園 TPE ⇄ OKA
+去程起飛：2027-01-02 18:20 UTC+0800；回程起飛：2027-01-14 09:45 UTC+0900
+來源航空：台灣虎航｜去程班號：IT 232｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-12-13
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+OKA+round+trip+2027-01-02+return+2027-01-14+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/oka/270102/270114/?adults=1&cabinclass=economy&preferdirects=true)
+
+**3. 單人經濟艙來回參考 NT$5,953**
 台北桃園 TPE ⇄ OKA
 去程起飛：2027-01-08 18:20 UTC+0800；回程起飛：2027-01-10 08:15 UTC+0900
 來源航空：樂桃｜去程班號：MM 930｜回程班號未提供
 來源標示雙向直飛；快取觀測時間：2026-12-13
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+OKA+round+trip+2027-01-08+return+2027-01-10+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/oka/270108/270110/?adults=1&cabinclass=economy&preferdirects=true)
-
-**3. 單人經濟艙來回參考 NT$6,183**
-台中 RMQ ⇄ OKA
-去程起飛：2027-01-04 07:10 UTC+0800；回程起飛：2027-01-07 21:05 UTC+0900
-來源航空：台灣虎航｜去程班號：IT 792｜回程班號未提供
-來源標示雙向直飛；快取觀測時間：2026-12-12
-[Google Flights 查詢](https://www.google.com/travel/flights?q=RMQ+to+OKA+round+trip+2027-01-04+return+2027-01-07+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/rmq/oka/270104/270107/?adults=1&cabinclass=economy&preferdirects=true)
 
 
 
@@ -141,19 +142,19 @@
 來源標示雙向直飛；快取觀測時間：2026-12-13
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+MNL+round+trip+2027-05-10+return+2027-05-17+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/mnl/270510/270517/?adults=1&cabinclass=economy&preferdirects=true)
 
-**2. 單人經濟艙來回參考 NT$5,340**
+**2. 單人經濟艙來回參考 NT$4,794**
+台北桃園 TPE ⇄ MNL
+去程起飛：2027-02-19 01:25 UTC+0800；回程起飛：2027-02-23 21:50 UTC+0800
+來源航空：菲律賓亞航｜去程班號：Z2 129｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-12-13
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+MNL+round+trip+2027-02-19+return+2027-02-23+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/mnl/270219/270223/?adults=1&cabinclass=economy&preferdirects=true)
+
+**3. 單人經濟艙來回參考 NT$5,340**
 台北桃園 TPE ⇄ MNL
 去程起飛：2027-03-19 01:25 UTC+0800；回程起飛：2027-03-21 21:50 UTC+0800
 來源航空：菲律賓亞航｜去程班號：Z2 129｜回程班號未提供
 來源標示雙向直飛；快取觀測時間：2026-12-11
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+MNL+round+trip+2027-03-19+return+2027-03-21+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/mnl/270319/270321/?adults=1&cabinclass=economy&preferdirects=true)
-
-**3. 單人經濟艙來回參考 NT$5,726**
-台北桃園 TPE ⇄ MNL
-去程起飛：2027-01-12 01:25 UTC+0800；回程起飛：2027-01-19 21:50 UTC+0800
-來源航空：菲律賓亞航｜去程班號：Z2 129｜回程班號未提供
-來源標示雙向直飛；快取觀測時間：2026-12-11
-[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+MNL+round+trip+2027-01-12+return+2027-01-19+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/mnl/270112/270119/?adults=1&cabinclass=economy&preferdirects=true)
 
 
 
@@ -352,12 +353,12 @@
 來源標示雙向直飛；快取觀測時間：2026-12-11
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+SIN+round+trip+2027-03-12+return+2027-03-14+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/sin/270312/270314/?adults=1&cabinclass=economy&preferdirects=true)
 
-**3. 單人經濟艙來回參考 NT$9,227**
+**3. 單人經濟艙來回參考 NT$7,925**
 台北桃園 TPE ⇄ SIN
-去程起飛：2027-06-01 00:55 UTC+0800；回程起飛：2027-06-04 12:25 UTC+0800
+去程起飛：2027-02-24 00:15 UTC+0800；回程起飛：2027-03-01 06:10 UTC+0800
 來源航空：酷航｜去程班號：TR 875｜回程班號未提供
 來源標示雙向直飛；快取觀測時間：2026-12-13
-[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+SIN+round+trip+2027-06-01+return+2027-06-04+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/sin/270601/270604/?adults=1&cabinclass=economy&preferdirects=true)
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+SIN+round+trip+2027-02-24+return+2027-03-01+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/sin/270224/270301/?adults=1&cabinclass=economy&preferdirects=true)
 
 
 
@@ -603,6 +604,18 @@
 來源航空：長榮｜去程班號：BR 087｜回程班號未提供
 來源標示雙向直飛；快取觀測時間：2026-12-13
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+CDG+round+trip+2026-12-25+return+2027-01-06+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/cdg/261225/270106/?adults=1&cabinclass=economy&preferdirects=true)
+
+
+
+**手動比價｜米蘭 MIL｜僅找到 1 組不同日期，未湊滿 3 組**
+快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
+
+**1. 單人經濟艙來回參考 NT$38,017**
+台北桃園 TPE ⇄ MXP
+去程起飛：2027-01-22 23:10 UTC+0800；回程起飛：2027-01-26 11:00 UTC+0100
+來源航空：長榮｜去程班號：BR 95｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-12-13
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+MXP+round+trip+2027-01-22+return+2027-01-26+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/mxp/270122/270126/?adults=1&cabinclass=economy&preferdirects=true)
 
 
 
