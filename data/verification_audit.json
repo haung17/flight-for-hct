@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-12T16:53:55.694251+00:00",
+  "at": "2026-12-13T04:21:40.522694+00:00",
   "visits": {
     "TPE|KUL|2026-12-13|2026-12-18": {
       "at": "2026-10-28T18:20:44.400139+00:00",
@@ -370,86 +370,21 @@
       "at": "2026-12-12T16:53:48.533684+00:00",
       "day": "2026-12-13",
       "count": 1
+    },
+    "RMQ|IBR|2027-01-27|2027-02-01": {
+      "at": "2026-12-13T04:21:38.871621+00:00",
+      "day": "2026-12-13",
+      "count": 1
     }
   },
-  "candidate_count": 171,
-  "cache_candidates": 103,
+  "candidate_count": 208,
+  "cache_candidates": 140,
   "attempted": 1,
-  "verified": 1,
-  "queries": 3,
-  "remaining_run_budget": 0,
-  "failed": 0,
-  "quotes": [
-    {
-      "origin": "TPE",
-      "origin_airport": "TPE",
-      "dest": "HOU",
-      "dest_airport": "IAH",
-      "region": "其他國際",
-      "price": 57070,
-      "airline": "BR",
-      "flight": "BR 52 / BR 51",
-      "depart": "2026-12-25",
-      "return": "2027-01-05",
-      "departure_at": "2026-12-25T21:20:00+08:00",
-      "return_at": "2027-01-05T23:30:00-06:00",
-      "transfers": 0,
-      "return_transfers": 0,
-      "cabin": "economy",
-      "currency": "twd",
-      "market": "tw",
-      "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAhpAEgoyMDI2LTEyLTI1Ih4KA1RQRRIKMjAyNi0xMi0yNRoDSUFIKgJCUjICNTIoAGoHCAESA1RQRXIHCAESA0lBSBpAEgoyMDI3LTAxLTA1Ih4KA0lBSBIKMjAyNy0wMS0wNRoDVFBFKgJCUjICNTEoAGoHCAESA0lBSHIHCAESA1RQRUABSAFwAZgBAQ&tfu=EgIIAQ",
-      "found_at": "2026-12-12T16:53:55.693451+00:00",
-      "expires_at": null,
-      "source_search_date": "2026-12-12",
-      "airport_confirmed": true,
-      "country_code": "US",
-      "destination_label": "Houston",
-      "days": 12,
-      "destination_group": "OTHER",
-      "destination_city": "HOU",
-      "search_airports": [
-        "IAH"
-      ],
-      "candidate_kind": "cache",
-      "verification": {
-        "provider": "serpapi-google-flights",
-        "checked_at": "2026-12-12T16:53:55.693451+00:00",
-        "search_id": "6b1d7c1f14718b833f100982",
-        "source_at": "2026-12-12T16:53:51+00:00",
-        "seller": "EVA Air",
-        "fare_name": "票種名稱未提供",
-        "currency": "TWD",
-        "adults": 1,
-        "itinerary": [
-          {
-            "departure": "TPE",
-            "arrival": "IAH",
-            "departure_time": "2026-12-25 21:20",
-            "arrival_time": "2026-12-25 20:50",
-            "flight_number": "BR 52",
-            "airline": "EVA Air"
-          },
-          {
-            "departure": "IAH",
-            "arrival": "TPE",
-            "departure_time": "2027-01-05 23:30",
-            "arrival_time": "2027-01-07 06:20",
-            "flight_number": "BR 51",
-            "airline": "EVA Air"
-          }
-        ],
-        "outbound_baggage": "2 free checked bags",
-        "return_baggage": "2 free checked bags",
-        "bag_scope": "together",
-        "policy": [
-          "1 free carry-on",
-          "2 free checked bags"
-        ],
-        "seller_checkout_checked": false
-      }
-    }
-  ],
+  "verified": 0,
+  "queries": 1,
+  "remaining_run_budget": 2,
+  "failed": 1,
+  "quotes": [],
   "watchlist": {
     "RMQ|PUS|2026-12-15|2026-12-20": {
       "price": 12405,
@@ -558,7 +493,7 @@
   },
   "rotation": {
     "groups": {
-      "JP": 15,
+      "JP": 16,
       "KR": 15,
       "MY": 15,
       "TH": 15,
@@ -611,7 +546,8 @@
       "HIJ": 1,
       "HKG": 1,
       "AOJ": 1,
-      "HOU": 1
+      "HOU": 1,
+      "IBR": 1
     },
     "routes": {
       "TPE|TYO": 1,
@@ -674,17 +610,18 @@
       "RMQ|HIJ": 1,
       "TPE|HKG": 1,
       "RMQ|AOJ": 1,
-      "TPE|HOU": 1
+      "TPE|HOU": 1,
+      "RMQ|IBR": 1
     },
     "origins": {
       "TPE": 46,
-      "RMQ": 44
+      "RMQ": 45
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 51,
+      "cache_candidates": 74,
       "cities": [
         "AOJ",
         "FSZ",
@@ -706,12 +643,12 @@
         "TYO"
       ],
       "planned_routes": 35,
-      "attempted": 0,
+      "attempted": 1,
       "verified": 0
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 7,
+      "cache_candidates": 9,
       "cities": [
         "CJU",
         "PUS",
@@ -736,7 +673,7 @@
     },
     "TH": {
       "name": "泰國",
-      "cache_candidates": 5,
+      "cache_candidates": 9,
       "cities": [
         "BKK",
         "CNX",
@@ -748,7 +685,7 @@
     },
     "VN": {
       "name": "越南",
-      "cache_candidates": 2,
+      "cache_candidates": 4,
       "cities": [
         "CXR",
         "DAD",
@@ -762,7 +699,7 @@
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 36,
+      "cache_candidates": 42,
       "cities": [
         "CEB",
         "DPS",
@@ -776,22 +713,22 @@
         "VIE"
       ],
       "planned_routes": 10,
-      "attempted": 1,
-      "verified": 1
+      "attempted": 0,
+      "verified": 0
     }
   },
-  "unverified_candidates": 170,
+  "unverified_candidates": 208,
   "records": [
     {
-      "candidate": "TPE|IAH|2026-12-25|2027-01-05",
-      "at": "2026-12-12T16:53:48.533684+00:00",
-      "status": "verified",
-      "status_text": "已核對含雙向托運",
-      "group": "OTHER",
-      "city": "HOU",
-      "city_name": "Houston",
-      "origin": "TPE",
-      "kind": "cache"
+      "candidate": "RMQ|IBR|2027-01-27|2027-02-01",
+      "at": "2026-12-13T04:21:38.871621+00:00",
+      "status": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
+      "status_text": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
+      "group": "JP",
+      "city": "IBR",
+      "city_name": "茨城",
+      "origin": "RMQ",
+      "kind": "probe"
     }
   ],
   "skip_reason": "",
