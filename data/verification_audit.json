@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-14T03:45:41.929899+00:00",
+  "at": "2026-12-14T17:24:35.074481+00:00",
   "visits": {
     "TPE|AKL|2027-03-29|2027-04-10": {
       "at": "2026-10-30T08:39:06.545840+00:00",
@@ -370,10 +370,15 @@
       "at": "2026-12-14T03:45:36.411652+00:00",
       "day": "2026-12-14",
       "count": 1
+    },
+    "TPE|DMK|2027-01-16|2027-01-21": {
+      "at": "2026-12-14T17:24:27.579905+00:00",
+      "day": "2026-12-15",
+      "count": 1
     }
   },
-  "candidate_count": 207,
-  "cache_candidates": 141,
+  "candidate_count": 180,
+  "cache_candidates": 114,
   "attempted": 1,
   "verified": 0,
   "queries": 3,
@@ -491,7 +496,7 @@
       "JP": 16,
       "KR": 16,
       "MY": 16,
-      "TH": 15,
+      "TH": 16,
       "VN": 15,
       "OTHER": 15
     },
@@ -499,7 +504,7 @@
       "TYO": 1,
       "SEL": 4,
       "KUL": 6,
-      "BKK": 5,
+      "BKK": 6,
       "HAN": 3,
       "AKL": 1,
       "OKA": 1,
@@ -566,7 +571,7 @@
       "RMQ|OSA": 1,
       "RMQ|TAE": 2,
       "RMQ|KUL": 3,
-      "TPE|BKK": 2,
+      "TPE|BKK": 3,
       "TPE|CXR": 2,
       "TPE|BJS": 1,
       "RMQ|FUK": 1,
@@ -609,14 +614,14 @@
       "RMQ|IBR": 1
     },
     "origins": {
-      "TPE": 48,
+      "TPE": 49,
       "RMQ": 45
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 78,
+      "cache_candidates": 53,
       "cities": [
         "AOJ",
         "FSZ",
@@ -643,7 +648,7 @@
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 13,
+      "cache_candidates": 12,
       "cities": [
         "CJU",
         "PUS",
@@ -656,26 +661,26 @@
     },
     "MY": {
       "name": "馬來西亞",
-      "cache_candidates": 8,
+      "cache_candidates": 10,
       "cities": [
         "BKI",
         "KUL",
         "PEN"
       ],
       "planned_routes": 6,
-      "attempted": 1,
+      "attempted": 0,
       "verified": 0
     },
     "TH": {
       "name": "泰國",
-      "cache_candidates": 5,
+      "cache_candidates": 8,
       "cities": [
         "BKK",
         "CNX",
         "HKT"
       ],
       "planned_routes": 6,
-      "attempted": 0,
+      "attempted": 1,
       "verified": 0
     },
     "VN": {
@@ -694,11 +699,10 @@
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 33,
+      "cache_candidates": 27,
       "cities": [
         "FOC",
         "HKG",
-        "HOU",
         "MFM",
         "MIL",
         "MNL",
@@ -714,18 +718,18 @@
       "verified": 0
     }
   },
-  "unverified_candidates": 207,
+  "unverified_candidates": 180,
   "records": [
     {
-      "candidate": "TPE|KUL|2027-03-29|2027-04-01",
-      "at": "2026-12-14T03:45:36.411652+00:00",
+      "candidate": "TPE|DMK|2027-01-16|2027-01-21",
+      "at": "2026-12-14T17:24:27.579905+00:00",
       "status": "no-option-with-included-checked-bag",
       "status_text": "未找到明確含雙向托運的訂票選項",
-      "group": "MY",
-      "city": "KUL",
-      "city_name": "吉隆坡",
+      "group": "TH",
+      "city": "BKK",
+      "city_name": "曼谷",
       "origin": "TPE",
-      "kind": "probe"
+      "kind": "cache"
     }
   ],
   "skip_reason": "",
