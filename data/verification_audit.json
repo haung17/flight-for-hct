@@ -1,19 +1,9 @@
 {
-  "at": "2026-12-16T13:27:58.794894+00:00",
+  "at": "2026-12-16T21:01:35.658490+00:00",
   "visits": {
     "TPE|AKL|2027-03-29|2027-04-10": {
       "at": "2026-10-30T08:39:06.545840+00:00",
       "day": "2026-10-30",
-      "count": 1
-    },
-    "TPE|PEN|2026-12-16|2026-12-21": {
-      "at": "2026-12-08T01:56:54.863471+00:00",
-      "day": "2026-12-08",
-      "count": 3
-    },
-    "RMQ|CNX|2026-12-16|2026-12-21": {
-      "at": "2026-11-01T09:15:29.982464+00:00",
-      "day": "2026-11-01",
       "count": 1
     },
     "RMQ|CTS|2026-12-18|2026-12-23": {
@@ -390,25 +380,22 @@
       "at": "2026-12-16T13:27:45.172508+00:00",
       "day": "2026-12-16",
       "count": 1
+    },
+    "RMQ|PEN|2027-04-01|2027-04-04": {
+      "at": "2026-12-16T21:01:27.907249+00:00",
+      "day": "2026-12-17",
+      "count": 1
     }
   },
-  "candidate_count": 232,
-  "cache_candidates": 165,
+  "candidate_count": 185,
+  "cache_candidates": 118,
   "attempted": 1,
   "verified": 0,
-  "queries": 3,
-  "remaining_run_budget": 0,
-  "failed": 0,
+  "queries": 1,
+  "remaining_run_budget": 2,
+  "failed": 1,
   "quotes": [],
   "watchlist": {
-    "TPE|PEN|2026-12-16|2026-12-21": {
-      "price": 26621,
-      "at": "2026-12-08T01:56:54.863471+00:00",
-      "flights": [
-        "CI 731",
-        "CI 732"
-      ]
-    },
     "TPE|DAD|2026-12-20|2026-12-25": {
       "price": 12752,
       "at": "2026-11-04T19:43:25.043245+00:00",
@@ -502,7 +489,7 @@
     "groups": {
       "JP": 17,
       "KR": 17,
-      "MY": 16,
+      "MY": 17,
       "TH": 16,
       "VN": 16,
       "OTHER": 16
@@ -516,7 +503,7 @@
       "AKL": 1,
       "OKA": 1,
       "PUS": 4,
-      "PEN": 5,
+      "PEN": 6,
       "CNX": 5,
       "SGN": 3,
       "CAN": 1,
@@ -585,7 +572,7 @@
       "TPE|BJS": 1,
       "RMQ|FUK": 1,
       "TPE|SEL": 2,
-      "RMQ|PEN": 2,
+      "RMQ|PEN": 3,
       "TPE|CNX": 2,
       "RMQ|PQC": 1,
       "TPE|BNE": 1,
@@ -626,13 +613,13 @@
     },
     "origins": {
       "TPE": 52,
-      "RMQ": 46
+      "RMQ": 47
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 84,
+      "cache_candidates": 56,
       "cities": [
         "AOJ",
         "FSZ",
@@ -659,7 +646,7 @@
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 15,
+      "cache_candidates": 7,
       "cities": [
         "CJU",
         "PUS",
@@ -667,24 +654,24 @@
         "TAE"
       ],
       "planned_routes": 8,
-      "attempted": 1,
+      "attempted": 0,
       "verified": 0
     },
     "MY": {
       "name": "馬來西亞",
-      "cache_candidates": 4,
+      "cache_candidates": 5,
       "cities": [
         "BKI",
         "KUL",
         "PEN"
       ],
       "planned_routes": 6,
-      "attempted": 0,
+      "attempted": 1,
       "verified": 0
     },
     "TH": {
       "name": "泰國",
-      "cache_candidates": 8,
+      "cache_candidates": 4,
       "cities": [
         "BKK",
         "CNX",
@@ -696,7 +683,7 @@
     },
     "VN": {
       "name": "越南",
-      "cache_candidates": 9,
+      "cache_candidates": 10,
       "cities": [
         "CXR",
         "DAD",
@@ -710,17 +697,14 @@
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 45,
+      "cache_candidates": 36,
       "cities": [
-        "AKL",
         "BJS",
         "CEB",
         "CTU",
         "DPS",
-        "FOC",
         "HKG",
-        "MFM",
-        "MIL",
+        "JKT",
         "MNL",
         "NYC",
         "ROR",
@@ -728,23 +712,23 @@
         "SIN",
         "SYD"
       ],
-      "planned_routes": 17,
+      "planned_routes": 13,
       "attempted": 0,
       "verified": 0
     }
   },
-  "unverified_candidates": 232,
+  "unverified_candidates": 185,
   "records": [
     {
-      "candidate": "TPE|CJU|2027-01-11|2027-01-15",
-      "at": "2026-12-16T13:27:45.172508+00:00",
-      "status": "no-option-with-included-checked-bag",
-      "status_text": "未找到明確含雙向托運的訂票選項",
-      "group": "KR",
-      "city": "CJU",
-      "city_name": "濟州島",
-      "origin": "TPE",
-      "kind": "cache"
+      "candidate": "RMQ|PEN|2027-04-01|2027-04-04",
+      "at": "2026-12-16T21:01:27.907249+00:00",
+      "status": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
+      "status_text": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
+      "group": "MY",
+      "city": "PEN",
+      "city_name": "檳城",
+      "origin": "RMQ",
+      "kind": "probe"
     }
   ],
   "skip_reason": "",
