@@ -2,13 +2,15 @@
 
 
 
-擷取時間：2026-12-16T08:27+08:00
+擷取時間：2026-12-16T13:55+08:00
 
-有效快取候選 138 筆；30 個城市；60 組日期。
+有效快取候選 158 筆；32 個城市；63 組日期。
 
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
 每城市按本輪找到的參考價排序，最多三組不同去回日期；不是全市場最低價。連結是查詢入口，不保證重現快取票價或班次。
+
+本輪 1 項來源問題，結果不完整。
 
 
 
@@ -26,7 +28,7 @@
 | TPE → 首爾仁川／金浦 | NT$5,870 | NT$5,673 | +197 | 高於歷史最低 | 2027-04-13 ～ 2027-04-17 |
 | TPE → 曼谷 | NT$6,653 | NT$5,207 | +1,446 | 高於歷史最低 | 2027-03-26 ～ 2027-03-31 |
 | TPE → 大阪／神戶 | NT$6,987 | NT$5,683 | +1,304 | 高於歷史最低 | 2026-12-27 ～ 2027-01-06 |
-| RMQ → 沖繩那霸 | NT$7,199 | NT$5,551 | +1,648 | 高於歷史最低 | 2026-12-28 ～ 2026-12-31 |
+| RMQ → 沖繩那霸 | NT$7,209 | NT$5,551 | +1,658 | 高於歷史最低 | 2026-12-28 ～ 2026-12-31 |
 | TPE → 釜山 | NT$7,253 | NT$4,801 | +2,452 | 高於歷史最低 | 2027-03-21 ～ 2027-03-25 |
 | RMQ → 澳門 | NT$7,388 | NT$7,379 | +9 | 高於歷史最低 | 2026-12-23 ～ 2026-12-28 |
 | TPE → 澳門 | NT$7,860 | NT$6,231 | +1,629 | 高於歷史最低 | 2026-12-23 ～ 2026-12-28 |
@@ -46,7 +48,9 @@
 | TPE → Fuzhou | NT$15,653 | NT$15,632 | +21 | 高於歷史最低 | 2027-02-10 ～ 2027-02-18 |
 | TPE → 帛琉 | NT$17,214 | NT$14,151 | +3,063 | 高於歷史最低 | 2027-03-15 ～ 2027-03-24 |
 | TPE → 河內 | NT$18,438 | NT$5,631 | +12,807 | 高於歷史最低 | 2027-02-06 ～ 2027-02-17 |
+| TPE → Komatsu | NT$19,922 | NT$7,170 | +12,752 | 高於歷史最低 | 2027-05-12 ～ 2027-05-17 |
 | RMQ → 名古屋 | NT$27,102 | NT$7,357 | +19,745 | 高於歷史最低 | 2027-02-25 ～ 2027-03-05 |
+| TPE → 雪梨 | NT$30,401 | NT$26,932 | +3,469 | 高於歷史最低 | 2027-02-25 ～ 2027-03-02 |
 | TPE → 奧克蘭 | NT$31,869 | NT$28,348 | +3,521 | 高於歷史最低 | 2027-05-31 ～ 2027-06-04 |
 | TPE → 米蘭 | NT$38,148 | NT$33,164 | +4,984 | 高於歷史最低 | 2027-01-22 ～ 2027-01-26 |
 | TPE → 紐約 | NT$50,967 | NT$40,102 | +10,865 | 高於歷史最低 | 2026-12-26 ～ 2027-01-01 |
@@ -369,7 +373,7 @@
 
 
 
-**手動比價｜熊本 KMJ｜僅找到 1 組不同日期，未湊滿 3 組**
+**手動比價｜熊本 KMJ｜僅找到 2 組不同日期，未湊滿 3 組**
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
 **1. 單人經濟艙來回參考 NT$9,660**
@@ -378,6 +382,13 @@
 來源航空：星宇｜去程班號：JX 846｜回程班號未提供
 來源標示雙向直飛；快取觀測時間：2026-12-15
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+KMJ+round+trip+2027-02-22+return+2027-02-27+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/kmj/270222/270227/?adults=1&cabinclass=economy&preferdirects=true)
+
+**2. 單人經濟艙來回參考 NT$9,978**
+台北桃園 TPE ⇄ KMJ
+去程起飛：2027-02-21 07:30 UTC+0800；回程起飛：2027-02-26 11:45 UTC+0900
+來源航空：星宇｜去程班號：JX 846｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-12-16
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+KMJ+round+trip+2027-02-21+return+2027-02-26+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/kmj/270221/270226/?adults=1&cabinclass=economy&preferdirects=true)
 
 
 
@@ -576,6 +587,18 @@
 
 
 
+**手動比價｜Komatsu KMQ｜僅找到 1 組不同日期，未湊滿 3 組**
+快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
+
+**1. 單人經濟艙來回參考 NT$19,922**
+台北桃園 TPE ⇄ KMQ
+去程起飛：2027-05-12 06:35 UTC+0800；回程起飛：2027-05-17 11:45 UTC+0900
+來源航空：長榮｜去程班號：BR 158｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-12-16
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+KMQ+round+trip+2027-05-12+return+2027-05-17+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/kmq/270512/270517/?adults=1&cabinclass=economy&preferdirects=true)
+
+
+
 **手動比價｜名古屋 NGO｜僅找到 1 組不同日期，未湊滿 3 組**
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
@@ -585,6 +608,18 @@
 來源航空：星宇｜去程班號：JX 320｜回程班號未提供
 來源標示雙向直飛；快取觀測時間：2026-12-14
 [Google Flights 查詢](https://www.google.com/travel/flights?q=RMQ+to+NGO+round+trip+2027-02-25+return+2027-03-05+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/rmq/ngo/270225/270305/?adults=1&cabinclass=economy&preferdirects=true)
+
+
+
+**手動比價｜雪梨 SYD｜僅找到 1 組不同日期，未湊滿 3 組**
+快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
+
+**1. 單人經濟艙來回參考 NT$30,401**
+台北桃園 TPE ⇄ SYD
+去程起飛：2027-02-25 23:50 UTC+0800；回程起飛：2027-03-02 22:10 UTC+1100
+來源航空：華航｜去程班號：CI 51｜回程班號未提供
+來源標示雙向直飛；快取觀測時間：2026-12-16
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+SYD+round+trip+2027-02-25+return+2027-03-02+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/syd/270225/270302/?adults=1&cabinclass=economy&preferdirects=true)
 
 
 
