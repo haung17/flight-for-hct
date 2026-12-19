@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-18T17:42:19.015604+00:00",
+  "at": "2026-12-19T07:53:43.097676+00:00",
   "visits": {
     "TPE|AKL|2027-03-29|2027-04-10": {
       "at": "2026-10-30T08:39:06.545840+00:00",
@@ -395,10 +395,15 @@
       "at": "2026-12-18T17:42:08.086484+00:00",
       "day": "2026-12-19",
       "count": 1
+    },
+    "TPE|TAE|2027-03-04|2027-03-11": {
+      "at": "2026-12-19T07:53:39.366368+00:00",
+      "day": "2026-12-19",
+      "count": 1
     }
   },
-  "candidate_count": 154,
-  "cache_candidates": 88,
+  "candidate_count": 179,
+  "cache_candidates": 113,
   "attempted": 1,
   "verified": 1,
   "queries": 3,
@@ -408,68 +413,64 @@
     {
       "origin": "TPE",
       "origin_airport": "TPE",
-      "dest": "KMQ",
-      "dest_airport": "KMQ",
-      "region": "其他國際",
-      "price": 20184,
-      "airline": "BR",
-      "flight": "BR 158 / BR 157",
-      "depart": "2027-05-13",
-      "return": "2027-05-17",
-      "departure_at": "2027-05-13T12:10:00+08:00",
-      "return_at": "2027-05-17T11:45:00+09:00",
+      "dest": "TAE",
+      "dest_airport": "TAE",
+      "region": "韓國",
+      "depart": "2027-03-04",
+      "return": "2027-03-11",
+      "days": 8,
+      "price": 9118,
+      "airline": "TW",
+      "flight": "TW 664 / TW 663",
       "transfers": 0,
       "return_transfers": 0,
       "cabin": "economy",
       "currency": "twd",
       "market": "tw",
-      "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAhpBEgoyMDI3LTA1LTEzIh8KA1RQRRIKMjAyNy0wNS0xMxoDS01RKgJCUjIDMTU4KABqBwgBEgNUUEVyBwgBEgNLTVEaQRIKMjAyNy0wNS0xNyIfCgNLTVESCjIwMjctMDUtMTcaA1RQRSoCQlIyAzE1NygAagcIARIDS01RcgcIARIDVFBFQAFIAXABmAEB&tfu=EgIIAQ",
-      "found_at": "2026-12-18T17:42:19.014554+00:00",
-      "expires_at": null,
-      "source_search_date": "2026-12-17",
       "airport_confirmed": true,
-      "country_code": "JP",
-      "destination_label": "Komatsu",
-      "days": 5,
-      "destination_group": "JP",
-      "destination_city": "KMQ",
+      "found_at": "2026-12-19T07:53:43.096644+00:00",
+      "source_search_date": null,
+      "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAhpBEgoyMDI3LTAzLTA0Ih8KA1RQRRIKMjAyNy0wMy0wNBoDVEFFKgJUVzIDNjY0KABqBwgBEgNUUEVyBwgBEgNUQUUaQRIKMjAyNy0wMy0xMSIfCgNUQUUSCjIwMjctMDMtMTEaA1RQRSoCVFcyAzY2MygAagcIARIDVEFFcgcIARIDVFBFQAFIAXABmAEB&tfu=EgIIAQ",
+      "candidate_kind": "probe",
+      "destination_group": "KR",
+      "destination_city": "TAE",
+      "destination_label": "大邱",
       "search_airports": [
-        "KMQ"
+        "TAE"
       ],
-      "candidate_kind": "cache",
       "verification": {
         "provider": "serpapi-google-flights",
-        "checked_at": "2026-12-18T17:42:19.014554+00:00",
-        "search_id": "6b25707400e12f7c917bf5d5",
-        "source_at": "2026-12-18T17:42:12+00:00",
-        "seller": "ezTravel",
+        "checked_at": "2026-12-19T07:53:43.096644+00:00",
+        "search_id": "6b26380614718b41273d9950",
+        "source_at": "2026-12-19T07:53:42+00:00",
+        "seller": "Trinity Airways",
         "fare_name": "票種名稱未提供",
         "currency": "TWD",
         "adults": 1,
         "itinerary": [
           {
             "departure": "TPE",
-            "arrival": "KMQ",
-            "departure_time": "2027-05-13 06:35",
-            "arrival_time": "2027-05-13 10:25",
-            "flight_number": "BR 158",
-            "airline": "EVA Air"
+            "arrival": "TAE",
+            "departure_time": "2027-03-04 01:55",
+            "arrival_time": "2027-03-04 05:20",
+            "flight_number": "TW 664",
+            "airline": "Trinity Airways"
           },
           {
-            "departure": "KMQ",
+            "departure": "TAE",
             "arrival": "TPE",
-            "departure_time": "2027-05-17 11:45",
-            "arrival_time": "2027-05-17 13:55",
-            "flight_number": "BR 157",
-            "airline": "EVA Air"
+            "departure_time": "2027-03-11 22:40",
+            "arrival_time": "2027-03-12 00:30",
+            "flight_number": "TW 663",
+            "airline": "Trinity Airways"
           }
         ],
-        "outbound_baggage": "1st checked bag free",
-        "return_baggage": "1st checked bag free",
+        "outbound_baggage": "2 free checked bags",
+        "return_baggage": "2 free checked bags",
         "bag_scope": "together",
         "policy": [
           "1 free carry-on",
-          "1st checked bag free"
+          "2 free checked bags"
         ],
         "seller_checkout_checked": false
       }
@@ -579,12 +580,20 @@
         "BR 158",
         "BR 157"
       ]
+    },
+    "TPE|TAE|2027-03-04|2027-03-11": {
+      "price": 9118,
+      "at": "2026-12-19T07:53:39.366368+00:00",
+      "flights": [
+        "TW 664",
+        "TW 663"
+      ]
     }
   },
   "rotation": {
     "groups": {
       "JP": 18,
-      "KR": 17,
+      "KR": 18,
       "MY": 17,
       "TH": 17,
       "VN": 17,
@@ -610,7 +619,7 @@
       "DAD": 3,
       "AMS": 1,
       "OSA": 1,
-      "TAE": 3,
+      "TAE": 4,
       "CXR": 3,
       "BJS": 1,
       "FUK": 1,
@@ -685,7 +694,7 @@
       "RMQ|SGN": 2,
       "TPE|AUH": 1,
       "TPE|SDJ": 1,
-      "TPE|TAE": 1,
+      "TPE|TAE": 2,
       "RMQ|DAD": 2,
       "TPE|CRK": 1,
       "TPE|KMJ": 1,
@@ -712,14 +721,14 @@
       "TPE|KMQ": 1
     },
     "origins": {
-      "TPE": 56,
+      "TPE": 57,
       "RMQ": 47
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 51,
+      "cache_candidates": 67,
       "cities": [
         "AOJ",
         "FSZ",
@@ -741,12 +750,12 @@
         "TYO"
       ],
       "planned_routes": 35,
-      "attempted": 1,
-      "verified": 1
+      "attempted": 0,
+      "verified": 0
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 10,
+      "cache_candidates": 14,
       "cities": [
         "CJU",
         "PUS",
@@ -754,8 +763,8 @@
         "TAE"
       ],
       "planned_routes": 8,
-      "attempted": 0,
-      "verified": 0
+      "attempted": 1,
+      "verified": 1
     },
     "MY": {
       "name": "馬來西亞",
@@ -797,9 +806,10 @@
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 16,
+      "cache_candidates": 21,
       "cities": [
         "HKG",
+        "HRB",
         "MNL",
         "NYC",
         "ROR",
@@ -807,23 +817,23 @@
         "SHA",
         "SIN"
       ],
-      "planned_routes": 7,
+      "planned_routes": 8,
       "attempted": 0,
       "verified": 0
     }
   },
-  "unverified_candidates": 153,
+  "unverified_candidates": 178,
   "records": [
     {
-      "candidate": "TPE|KMQ|2027-05-13|2027-05-17",
-      "at": "2026-12-18T17:42:08.086484+00:00",
+      "candidate": "TPE|TAE|2027-03-04|2027-03-11",
+      "at": "2026-12-19T07:53:39.366368+00:00",
       "status": "verified",
       "status_text": "已核對含雙向托運",
-      "group": "JP",
-      "city": "KMQ",
-      "city_name": "Komatsu",
+      "group": "KR",
+      "city": "TAE",
+      "city_name": "大邱",
       "origin": "TPE",
-      "kind": "cache"
+      "kind": "probe"
     }
   ],
   "skip_reason": "",
