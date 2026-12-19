@@ -1,19 +1,9 @@
 {
-  "at": "2026-12-19T07:53:43.097676+00:00",
+  "at": "2026-12-19T17:00:39.008013+00:00",
   "visits": {
     "TPE|AKL|2027-03-29|2027-04-10": {
       "at": "2026-10-30T08:39:06.545840+00:00",
       "day": "2026-10-30",
-      "count": 1
-    },
-    "TPE|BKI|2026-12-19|2026-12-24": {
-      "at": "2026-11-03T19:28:49.981883+00:00",
-      "day": "2026-11-04",
-      "count": 1
-    },
-    "RMQ|HKT|2026-12-19|2026-12-24": {
-      "at": "2026-11-04T09:10:56.427758+00:00",
-      "day": "2026-11-04",
       "count": 1
     },
     "TPE|DAD|2026-12-20|2026-12-25": {
@@ -400,82 +390,21 @@
       "at": "2026-12-19T07:53:39.366368+00:00",
       "day": "2026-12-19",
       "count": 1
+    },
+    "TPE|BKI|2027-04-04|2027-04-07": {
+      "at": "2026-12-19T17:00:28.263948+00:00",
+      "day": "2026-12-20",
+      "count": 1
     }
   },
-  "candidate_count": 179,
-  "cache_candidates": 113,
+  "candidate_count": 158,
+  "cache_candidates": 91,
   "attempted": 1,
-  "verified": 1,
+  "verified": 0,
   "queries": 3,
   "remaining_run_budget": 0,
   "failed": 0,
-  "quotes": [
-    {
-      "origin": "TPE",
-      "origin_airport": "TPE",
-      "dest": "TAE",
-      "dest_airport": "TAE",
-      "region": "韓國",
-      "depart": "2027-03-04",
-      "return": "2027-03-11",
-      "days": 8,
-      "price": 9118,
-      "airline": "TW",
-      "flight": "TW 664 / TW 663",
-      "transfers": 0,
-      "return_transfers": 0,
-      "cabin": "economy",
-      "currency": "twd",
-      "market": "tw",
-      "airport_confirmed": true,
-      "found_at": "2026-12-19T07:53:43.096644+00:00",
-      "source_search_date": null,
-      "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAhpBEgoyMDI3LTAzLTA0Ih8KA1RQRRIKMjAyNy0wMy0wNBoDVEFFKgJUVzIDNjY0KABqBwgBEgNUUEVyBwgBEgNUQUUaQRIKMjAyNy0wMy0xMSIfCgNUQUUSCjIwMjctMDMtMTEaA1RQRSoCVFcyAzY2MygAagcIARIDVEFFcgcIARIDVFBFQAFIAXABmAEB&tfu=EgIIAQ",
-      "candidate_kind": "probe",
-      "destination_group": "KR",
-      "destination_city": "TAE",
-      "destination_label": "大邱",
-      "search_airports": [
-        "TAE"
-      ],
-      "verification": {
-        "provider": "serpapi-google-flights",
-        "checked_at": "2026-12-19T07:53:43.096644+00:00",
-        "search_id": "6b26380614718b41273d9950",
-        "source_at": "2026-12-19T07:53:42+00:00",
-        "seller": "Trinity Airways",
-        "fare_name": "票種名稱未提供",
-        "currency": "TWD",
-        "adults": 1,
-        "itinerary": [
-          {
-            "departure": "TPE",
-            "arrival": "TAE",
-            "departure_time": "2027-03-04 01:55",
-            "arrival_time": "2027-03-04 05:20",
-            "flight_number": "TW 664",
-            "airline": "Trinity Airways"
-          },
-          {
-            "departure": "TAE",
-            "arrival": "TPE",
-            "departure_time": "2027-03-11 22:40",
-            "arrival_time": "2027-03-12 00:30",
-            "flight_number": "TW 663",
-            "airline": "Trinity Airways"
-          }
-        ],
-        "outbound_baggage": "2 free checked bags",
-        "return_baggage": "2 free checked bags",
-        "bag_scope": "together",
-        "policy": [
-          "1 free carry-on",
-          "2 free checked bags"
-        ],
-        "seller_checkout_checked": false
-      }
-    }
-  ],
+  "quotes": [],
   "watchlist": {
     "TPE|DAD|2026-12-20|2026-12-25": {
       "price": 12752,
@@ -594,7 +523,7 @@
     "groups": {
       "JP": 18,
       "KR": 18,
-      "MY": 17,
+      "MY": 18,
       "TH": 17,
       "VN": 17,
       "OTHER": 17
@@ -614,7 +543,7 @@
       "CAN": 1,
       "SPK": 1,
       "CJU": 4,
-      "BKI": 5,
+      "BKI": 6,
       "HKT": 5,
       "DAD": 3,
       "AMS": 1,
@@ -667,7 +596,7 @@
       "TPE|CAN": 1,
       "RMQ|SPK": 1,
       "RMQ|CJU": 2,
-      "TPE|BKI": 2,
+      "TPE|BKI": 3,
       "RMQ|HKT": 3,
       "TPE|DAD": 1,
       "TPE|AMS": 1,
@@ -721,14 +650,14 @@
       "TPE|KMQ": 1
     },
     "origins": {
-      "TPE": 57,
+      "TPE": 58,
       "RMQ": 47
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 67,
+      "cache_candidates": 54,
       "cities": [
         "AOJ",
         "FSZ",
@@ -738,7 +667,6 @@
         "IBR",
         "KIJ",
         "KMJ",
-        "KMQ",
         "KOJ",
         "NGO",
         "OKA",
@@ -749,13 +677,13 @@
         "TAK",
         "TYO"
       ],
-      "planned_routes": 35,
+      "planned_routes": 34,
       "attempted": 0,
       "verified": 0
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 14,
+      "cache_candidates": 13,
       "cities": [
         "CJU",
         "PUS",
@@ -763,8 +691,8 @@
         "TAE"
       ],
       "planned_routes": 8,
-      "attempted": 1,
-      "verified": 1
+      "attempted": 0,
+      "verified": 0
     },
     "MY": {
       "name": "馬來西亞",
@@ -775,12 +703,12 @@
         "PEN"
       ],
       "planned_routes": 6,
-      "attempted": 0,
+      "attempted": 1,
       "verified": 0
     },
     "TH": {
       "name": "泰國",
-      "cache_candidates": 2,
+      "cache_candidates": 3,
       "cities": [
         "BKK",
         "CNX",
@@ -792,7 +720,7 @@
     },
     "VN": {
       "name": "越南",
-      "cache_candidates": 9,
+      "cache_candidates": 3,
       "cities": [
         "CXR",
         "DAD",
@@ -806,12 +734,12 @@
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 21,
+      "cache_candidates": 18,
       "cities": [
+        "FOC",
         "HKG",
         "HRB",
         "MNL",
-        "NYC",
         "ROR",
         "SFO",
         "SHA",
@@ -822,16 +750,16 @@
       "verified": 0
     }
   },
-  "unverified_candidates": 178,
+  "unverified_candidates": 158,
   "records": [
     {
-      "candidate": "TPE|TAE|2027-03-04|2027-03-11",
-      "at": "2026-12-19T07:53:39.366368+00:00",
-      "status": "verified",
-      "status_text": "已核對含雙向托運",
-      "group": "KR",
-      "city": "TAE",
-      "city_name": "大邱",
+      "candidate": "TPE|BKI|2027-04-04|2027-04-07",
+      "at": "2026-12-19T17:00:28.263948+00:00",
+      "status": "no-option-with-included-checked-bag",
+      "status_text": "未找到明確含雙向托運的訂票選項",
+      "group": "MY",
+      "city": "BKI",
+      "city_name": "亞庇",
       "origin": "TPE",
       "kind": "probe"
     }
