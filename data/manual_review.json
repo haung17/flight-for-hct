@@ -1,15 +1,15 @@
 {
-  "at": "2026-12-21T01:18+08:00",
-  "run_id": "50655687318",
+  "at": "2026-12-21T13:44+08:00",
+  "run_id": "50737431323",
   "run_attempt": "1",
   "notice": "快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。",
-  "source_candidates": 100,
+  "source_candidates": 123,
   "source_errors": [],
   "cities": [
     {
       "id": "HKG",
       "name": "香港",
-      "date_pairs_found": 6,
+      "date_pairs_found": 7,
       "options": [
         {
           "origin": "TPE",
@@ -76,7 +76,7 @@
     {
       "id": "OKA",
       "name": "沖繩那霸",
-      "date_pairs_found": 39,
+      "date_pairs_found": 51,
       "options": [
         {
           "origin": "TPE",
@@ -168,6 +168,33 @@
       ]
     },
     {
+      "id": "PQC",
+      "name": "富國島",
+      "date_pairs_found": 1,
+      "options": [
+        {
+          "origin": "TPE",
+          "destination": "PQC",
+          "origin_name": "台北桃園",
+          "depart": "2027-01-09",
+          "return": "2027-01-14",
+          "price": 5399,
+          "departure_time": "2027-01-09 14:00 UTC+0800",
+          "return_time": "2027-01-14 08:25 UTC+0700",
+          "airline": "越捷",
+          "outbound_flight": "VJ 845",
+          "airport_confirmed": true,
+          "source_observed_at": "2026-12-20",
+          "links": {
+            "google": "https://www.google.com/travel/flights?q=TPE+to+PQC+round+trip+2027-01-09+return+2027-01-14+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
+            "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/pqc/270109/270114/?adults=1&cabinclass=economy&preferdirects=true"
+          },
+          "baggage_status": "unconfirmed",
+          "source": "Travelpayouts / Aviasales cache"
+        }
+      ]
+    },
+    {
       "id": "HAN",
       "name": "河內",
       "date_pairs_found": 2,
@@ -217,7 +244,7 @@
     {
       "id": "SEL",
       "name": "首爾仁川／金浦",
-      "date_pairs_found": 5,
+      "date_pairs_found": 4,
       "options": [
         {
           "origin": "TPE",
@@ -275,6 +302,33 @@
           "links": {
             "google": "https://www.google.com/travel/flights?q=TPE+to+ICN+round+trip+2027-02-26+return+2027-02-28+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
             "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/icn/270226/270228/?adults=1&cabinclass=economy&preferdirects=true"
+          },
+          "baggage_status": "unconfirmed",
+          "source": "Travelpayouts / Aviasales cache"
+        }
+      ]
+    },
+    {
+      "id": "CRK",
+      "name": "克拉克",
+      "date_pairs_found": 1,
+      "options": [
+        {
+          "origin": "TPE",
+          "destination": "CRK",
+          "origin_name": "台北桃園",
+          "depart": "2027-03-01",
+          "return": "2027-03-08",
+          "price": 6813,
+          "departure_time": "2027-03-01 17:10 UTC+0800",
+          "return_time": "2027-03-08 20:15 UTC+0800",
+          "airline": "星宇",
+          "outbound_flight": "JX 791",
+          "airport_confirmed": true,
+          "source_observed_at": "2026-12-21",
+          "links": {
+            "google": "https://www.google.com/travel/flights?q=TPE+to+CRK+round+trip+2027-03-01+return+2027-03-08+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
+            "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/crk/270301/270308/?adults=1&cabinclass=economy&preferdirects=true"
           },
           "baggage_status": "unconfirmed",
           "source": "Travelpayouts / Aviasales cache"
@@ -351,7 +405,7 @@
     {
       "id": "TYO",
       "name": "東京",
-      "date_pairs_found": 7,
+      "date_pairs_found": 9,
       "options": [
         {
           "origin": "TPE",
@@ -377,6 +431,26 @@
           "origin": "TPE",
           "destination": "NRT",
           "origin_name": "台北桃園",
+          "depart": "2027-04-13",
+          "return": "2027-04-17",
+          "price": 8378,
+          "departure_time": "2027-04-13 06:35 UTC+0800",
+          "return_time": "2027-04-17 05:25 UTC+0900",
+          "airline": "台灣虎航",
+          "outbound_flight": "IT 200",
+          "airport_confirmed": true,
+          "source_observed_at": "2026-12-20",
+          "links": {
+            "google": "https://www.google.com/travel/flights?q=TPE+to+NRT+round+trip+2027-04-13+return+2027-04-17+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
+            "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/nrt/270413/270417/?adults=1&cabinclass=economy&preferdirects=true"
+          },
+          "baggage_status": "unconfirmed",
+          "source": "Travelpayouts / Aviasales cache"
+        },
+        {
+          "origin": "TPE",
+          "destination": "NRT",
+          "origin_name": "台北桃園",
           "depart": "2027-04-12",
           "return": "2027-04-16",
           "price": 8413,
@@ -389,26 +463,6 @@
           "links": {
             "google": "https://www.google.com/travel/flights?q=TPE+to+NRT+round+trip+2027-04-12+return+2027-04-16+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
             "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/nrt/270412/270416/?adults=1&cabinclass=economy&preferdirects=true"
-          },
-          "baggage_status": "unconfirmed",
-          "source": "Travelpayouts / Aviasales cache"
-        },
-        {
-          "origin": "TPE",
-          "destination": "HND",
-          "origin_name": "台北桃園",
-          "depart": "2027-05-25",
-          "return": "2027-05-31",
-          "price": 9254,
-          "departure_time": "2027-05-25 00:10 UTC+0800",
-          "return_time": "2027-05-31 22:40 UTC+0900",
-          "airline": "台灣虎航",
-          "outbound_flight": "IT 216",
-          "airport_confirmed": true,
-          "source_observed_at": "2026-12-20",
-          "links": {
-            "google": "https://www.google.com/travel/flights?q=TPE+to+HND+round+trip+2027-05-25+return+2027-05-31+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
-            "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/hnd/270525/270531/?adults=1&cabinclass=economy&preferdirects=true"
           },
           "baggage_status": "unconfirmed",
           "source": "Travelpayouts / Aviasales cache"
@@ -510,10 +564,124 @@
       ]
     },
     {
-      "id": "BKK",
-      "name": "曼谷",
+      "id": "OSA",
+      "name": "大阪／神戶",
+      "date_pairs_found": 5,
+      "options": [
+        {
+          "origin": "TPE",
+          "destination": "KIX",
+          "origin_name": "台北桃園",
+          "depart": "2027-03-04",
+          "return": "2027-03-08",
+          "price": 8641,
+          "departure_time": "2027-03-04 18:50 UTC+0800",
+          "return_time": "2027-03-08 11:30 UTC+0900",
+          "airline": "樂桃",
+          "outbound_flight": "MM 028",
+          "airport_confirmed": true,
+          "source_observed_at": "2026-12-20",
+          "links": {
+            "google": "https://www.google.com/travel/flights?q=TPE+to+KIX+round+trip+2027-03-04+return+2027-03-08+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
+            "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/kix/270304/270308/?adults=1&cabinclass=economy&preferdirects=true"
+          },
+          "baggage_status": "unconfirmed",
+          "source": "Travelpayouts / Aviasales cache"
+        },
+        {
+          "origin": "TPE",
+          "destination": "KIX",
+          "origin_name": "台北桃園",
+          "depart": "2027-03-29",
+          "return": "2027-04-07",
+          "price": 11655,
+          "departure_time": "2027-03-29 18:15 UTC+0800",
+          "return_time": "2027-04-07 07:50 UTC+0900",
+          "airline": "樂桃",
+          "outbound_flight": "MM 028",
+          "airport_confirmed": true,
+          "source_observed_at": "2026-12-20",
+          "links": {
+            "google": "https://www.google.com/travel/flights?q=TPE+to+KIX+round+trip+2027-03-29+return+2027-04-07+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
+            "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/kix/270329/270407/?adults=1&cabinclass=economy&preferdirects=true"
+          },
+          "baggage_status": "unconfirmed",
+          "source": "Travelpayouts / Aviasales cache"
+        },
+        {
+          "origin": "RMQ",
+          "destination": "UKB",
+          "origin_name": "台中",
+          "depart": "2027-03-15",
+          "return": "2027-03-23",
+          "price": 13648,
+          "departure_time": "2027-03-15 09:00 UTC+0800",
+          "return_time": "2027-03-23 13:30 UTC+0900",
+          "airline": "星宇",
+          "outbound_flight": "JX 306",
+          "airport_confirmed": true,
+          "source_observed_at": "2026-12-20",
+          "links": {
+            "google": "https://www.google.com/travel/flights?q=RMQ+to+UKB+round+trip+2027-03-15+return+2027-03-23+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
+            "skyscanner": "https://www.skyscanner.com.tw/transport/flights/rmq/ukb/270315/270323/?adults=1&cabinclass=economy&preferdirects=true"
+          },
+          "baggage_status": "unconfirmed",
+          "source": "Travelpayouts / Aviasales cache"
+        }
+      ]
+    },
+    {
+      "id": "SIN",
+      "name": "新加坡",
       "date_pairs_found": 1,
       "options": [
+        {
+          "origin": "TPE",
+          "destination": "SIN",
+          "origin_name": "台北桃園",
+          "depart": "2027-05-31",
+          "return": "2027-06-03",
+          "price": 9027,
+          "departure_time": "2027-05-31 01:35 UTC+0800",
+          "return_time": "2027-06-03 12:25 UTC+0800",
+          "airline": "酷航",
+          "outbound_flight": "TR 873",
+          "airport_confirmed": true,
+          "source_observed_at": "2026-12-21",
+          "links": {
+            "google": "https://www.google.com/travel/flights?q=TPE+to+SIN+round+trip+2027-05-31+return+2027-06-03+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
+            "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/sin/270531/270603/?adults=1&cabinclass=economy&preferdirects=true"
+          },
+          "baggage_status": "unconfirmed",
+          "source": "Travelpayouts / Aviasales cache"
+        }
+      ]
+    },
+    {
+      "id": "BKK",
+      "name": "曼谷",
+      "date_pairs_found": 2,
+      "options": [
+        {
+          "origin": "TPE",
+          "destination": "BKK",
+          "origin_name": "台北桃園",
+          "depart": "2027-02-25",
+          "return": "2027-03-01",
+          "price": 9193,
+          "departure_time": "2027-02-25 19:50 UTC+0800",
+          "return_time": "2027-03-01 06:55 UTC+0700",
+          "airline": "泰越捷",
+          "outbound_flight": "VZ 569",
+          "airport_confirmed": true,
+          "source_observed_at": "2026-12-21",
+          "links": {
+            "google": "https://www.google.com/travel/flights?q=TPE+to+BKK+round+trip+2027-02-25+return+2027-03-01+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
+            "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/bkk/270225/270301/?adults=1&cabinclass=economy&preferdirects=true"
+          },
+          "baggage_status": "unconfirmed",
+          "source": "Travelpayouts / Aviasales cache"
+        },
         {
           "origin": "TPE",
           "destination": "DMK",
@@ -591,66 +759,26 @@
       ]
     },
     {
-      "id": "OSA",
-      "name": "大阪／神戶",
-      "date_pairs_found": 4,
+      "id": "KKJ",
+      "name": "Kitakyushu",
+      "date_pairs_found": 1,
       "options": [
         {
           "origin": "TPE",
-          "destination": "KIX",
+          "destination": "KKJ",
           "origin_name": "台北桃園",
-          "depart": "2027-03-29",
-          "return": "2027-04-07",
-          "price": 11655,
-          "departure_time": "2027-03-29 18:15 UTC+0800",
-          "return_time": "2027-04-07 07:50 UTC+0900",
-          "airline": "樂桃",
-          "outbound_flight": "MM 028",
+          "depart": "2027-04-23",
+          "return": "2027-04-29",
+          "price": 10504,
+          "departure_time": "2027-04-23 03:00 UTC+0800",
+          "return_time": "2027-04-29 07:25 UTC+0900",
+          "airline": "7G",
+          "outbound_flight": "7G 800",
           "airport_confirmed": true,
-          "source_observed_at": "2026-12-20",
+          "source_observed_at": "2026-12-21",
           "links": {
-            "google": "https://www.google.com/travel/flights?q=TPE+to+KIX+round+trip+2027-03-29+return+2027-04-07+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
-            "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/kix/270329/270407/?adults=1&cabinclass=economy&preferdirects=true"
-          },
-          "baggage_status": "unconfirmed",
-          "source": "Travelpayouts / Aviasales cache"
-        },
-        {
-          "origin": "RMQ",
-          "destination": "UKB",
-          "origin_name": "台中",
-          "depart": "2027-03-15",
-          "return": "2027-03-23",
-          "price": 13648,
-          "departure_time": "2027-03-15 09:00 UTC+0800",
-          "return_time": "2027-03-23 13:30 UTC+0900",
-          "airline": "星宇",
-          "outbound_flight": "JX 306",
-          "airport_confirmed": true,
-          "source_observed_at": "2026-12-20",
-          "links": {
-            "google": "https://www.google.com/travel/flights?q=RMQ+to+UKB+round+trip+2027-03-15+return+2027-03-23+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
-            "skyscanner": "https://www.skyscanner.com.tw/transport/flights/rmq/ukb/270315/270323/?adults=1&cabinclass=economy&preferdirects=true"
-          },
-          "baggage_status": "unconfirmed",
-          "source": "Travelpayouts / Aviasales cache"
-        },
-        {
-          "origin": "RMQ",
-          "destination": "UKB",
-          "origin_name": "台中",
-          "depart": "2027-03-15",
-          "return": "2027-03-24",
-          "price": 13648,
-          "departure_time": "2027-03-15 09:00 UTC+0800",
-          "return_time": "2027-03-24 13:30 UTC+0900",
-          "airline": "星宇",
-          "outbound_flight": "JX 306",
-          "airport_confirmed": true,
-          "source_observed_at": "2026-12-20",
-          "links": {
-            "google": "https://www.google.com/travel/flights?q=RMQ+to+UKB+round+trip+2027-03-15+return+2027-03-24+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
-            "skyscanner": "https://www.skyscanner.com.tw/transport/flights/rmq/ukb/270315/270324/?adults=1&cabinclass=economy&preferdirects=true"
+            "google": "https://www.google.com/travel/flights?q=TPE+to+KKJ+round+trip+2027-04-23+return+2027-04-29+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
+            "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/kkj/270423/270429/?adults=1&cabinclass=economy&preferdirects=true"
           },
           "baggage_status": "unconfirmed",
           "source": "Travelpayouts / Aviasales cache"
@@ -733,26 +861,6 @@
           "origin": "TPE",
           "destination": "FOC",
           "origin_name": "台北桃園",
-          "depart": "2027-02-11",
-          "return": "2027-02-18",
-          "price": 13141,
-          "departure_time": "2027-02-11 11:25 UTC+0800",
-          "return_time": "2027-02-18 08:30 UTC+0800",
-          "airline": "MF",
-          "outbound_flight": "MF 880",
-          "airport_confirmed": true,
-          "source_observed_at": "2026-12-20",
-          "links": {
-            "google": "https://www.google.com/travel/flights?q=TPE+to+FOC+round+trip+2027-02-11+return+2027-02-18+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
-            "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/foc/270211/270218/?adults=1&cabinclass=economy&preferdirects=true"
-          },
-          "baggage_status": "unconfirmed",
-          "source": "Travelpayouts / Aviasales cache"
-        },
-        {
-          "origin": "TPE",
-          "destination": "FOC",
-          "origin_name": "台北桃園",
           "depart": "2027-02-10",
           "return": "2027-02-18",
           "price": 13513,
@@ -775,16 +883,36 @@
           "origin_name": "台北桃園",
           "depart": "2027-02-09",
           "return": "2027-02-16",
-          "price": 14575,
+          "price": 14503,
           "departure_time": "2027-02-09 11:25 UTC+0800",
-          "return_time": "2027-02-16 18:15 UTC+0800",
+          "return_time": "2027-02-16 08:30 UTC+0800",
           "airline": "MF",
           "outbound_flight": "MF 880",
           "airport_confirmed": true,
-          "source_observed_at": "2026-12-20",
+          "source_observed_at": "2026-12-21",
           "links": {
             "google": "https://www.google.com/travel/flights?q=TPE+to+FOC+round+trip+2027-02-09+return+2027-02-16+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
             "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/foc/270209/270216/?adults=1&cabinclass=economy&preferdirects=true"
+          },
+          "baggage_status": "unconfirmed",
+          "source": "Travelpayouts / Aviasales cache"
+        },
+        {
+          "origin": "TPE",
+          "destination": "FOC",
+          "origin_name": "台北桃園",
+          "depart": "2027-02-10",
+          "return": "2027-02-17",
+          "price": 14611,
+          "departure_time": "2027-02-10 11:25 UTC+0800",
+          "return_time": "2027-02-17 18:15 UTC+0800",
+          "airline": "MF",
+          "outbound_flight": "MF 880",
+          "airport_confirmed": true,
+          "source_observed_at": "2026-12-21",
+          "links": {
+            "google": "https://www.google.com/travel/flights?q=TPE+to+FOC+round+trip+2027-02-10+return+2027-02-17+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
+            "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/foc/270210/270217/?adults=1&cabinclass=economy&preferdirects=true"
           },
           "baggage_status": "unconfirmed",
           "source": "Travelpayouts / Aviasales cache"
@@ -794,7 +922,7 @@
     {
       "id": "ROR",
       "name": "帛琉",
-      "date_pairs_found": 5,
+      "date_pairs_found": 6,
       "options": [
         {
           "origin": "TPE",
@@ -987,6 +1115,33 @@
       ]
     },
     {
+      "id": "LAX",
+      "name": "洛杉磯",
+      "date_pairs_found": 1,
+      "options": [
+        {
+          "origin": "TPE",
+          "destination": "LAX",
+          "origin_name": "台北桃園",
+          "depart": "2027-01-19",
+          "return": "2027-01-26",
+          "price": 30023,
+          "departure_time": "2027-01-19 23:50 UTC+0800",
+          "return_time": "2027-01-26 22:50 UTC-0800",
+          "airline": "華航",
+          "outbound_flight": "CI 8",
+          "airport_confirmed": true,
+          "source_observed_at": "2026-12-20",
+          "links": {
+            "google": "https://www.google.com/travel/flights?q=TPE+to+LAX+round+trip+2027-01-19+return+2027-01-26+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
+            "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/lax/270119/270126/?adults=1&cabinclass=economy&preferdirects=true"
+          },
+          "baggage_status": "unconfirmed",
+          "source": "Travelpayouts / Aviasales cache"
+        }
+      ]
+    },
+    {
       "id": "SYD",
       "name": "雪梨",
       "date_pairs_found": 1,
@@ -1034,6 +1189,33 @@
           "links": {
             "google": "https://www.google.com/travel/flights?q=TPE+to+VIE+round+trip+2027-05-06+return+2027-05-15+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
             "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/vie/270506/270515/?adults=1&cabinclass=economy&preferdirects=true"
+          },
+          "baggage_status": "unconfirmed",
+          "source": "Travelpayouts / Aviasales cache"
+        }
+      ]
+    },
+    {
+      "id": "ONT",
+      "name": "安大略",
+      "date_pairs_found": 1,
+      "options": [
+        {
+          "origin": "TPE",
+          "destination": "ONT",
+          "origin_name": "台北桃園",
+          "depart": "2027-01-09",
+          "return": "2027-01-16",
+          "price": 48277,
+          "departure_time": "2027-01-09 20:30 UTC+0800",
+          "return_time": "2027-01-16 21:45 UTC-0800",
+          "airline": "星宇",
+          "outbound_flight": "JX 10",
+          "airport_confirmed": true,
+          "source_observed_at": "2026-12-20",
+          "links": {
+            "google": "https://www.google.com/travel/flights?q=TPE+to+ONT+round+trip+2027-01-09+return+2027-01-16+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
+            "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/ont/270109/270116/?adults=1&cabinclass=economy&preferdirects=true"
           },
           "baggage_status": "unconfirmed",
           "source": "Travelpayouts / Aviasales cache"
@@ -1087,6 +1269,28 @@
       "source": "Travelpayouts / Aviasales cache"
     },
     {
+      "city_id": "ROR",
+      "city_name": "帛琉",
+      "origin": "TPE",
+      "destination": "ROR",
+      "origin_name": "台北桃園",
+      "depart": "2027-03-24",
+      "return": "2027-03-31",
+      "price": 17248,
+      "departure_time": "2027-03-24 12:25 UTC+0800",
+      "return_time": "2027-03-31 18:20 UTC+0900",
+      "airline": "華航",
+      "outbound_flight": "CI 28",
+      "airport_confirmed": true,
+      "source_observed_at": "2026-12-19",
+      "links": {
+        "google": "https://www.google.com/travel/flights?q=TPE+to+ROR+round+trip+2027-03-24+return+2027-03-31+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
+        "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/ror/270324/270331/?adults=1&cabinclass=economy&preferdirects=true"
+      },
+      "baggage_status": "unconfirmed",
+      "source": "Travelpayouts / Aviasales cache"
+    },
+    {
       "city_id": "OKA",
       "city_name": "沖繩那霸",
       "origin": "TPE",
@@ -1126,6 +1330,28 @@
       "links": {
         "google": "https://www.google.com/travel/flights?q=TPE+to+MNL+round+trip+2027-01-21+return+2027-01-31+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
         "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/mnl/270121/270131/?adults=1&cabinclass=economy&preferdirects=true"
+      },
+      "baggage_status": "unconfirmed",
+      "source": "Travelpayouts / Aviasales cache"
+    },
+    {
+      "city_id": "PQC",
+      "city_name": "富國島",
+      "origin": "TPE",
+      "destination": "PQC",
+      "origin_name": "台北桃園",
+      "depart": "2027-01-09",
+      "return": "2027-01-14",
+      "price": 5399,
+      "departure_time": "2027-01-09 14:00 UTC+0800",
+      "return_time": "2027-01-14 08:25 UTC+0700",
+      "airline": "越捷",
+      "outbound_flight": "VJ 845",
+      "airport_confirmed": true,
+      "source_observed_at": "2026-12-20",
+      "links": {
+        "google": "https://www.google.com/travel/flights?q=TPE+to+PQC+round+trip+2027-01-09+return+2027-01-14+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
+        "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/pqc/270109/270114/?adults=1&cabinclass=economy&preferdirects=true"
       },
       "baggage_status": "unconfirmed",
       "source": "Travelpayouts / Aviasales cache"
@@ -1178,20 +1404,20 @@
       "city_id": "BKK",
       "city_name": "曼谷",
       "origin": "TPE",
-      "destination": "DMK",
+      "destination": "BKK",
       "origin_name": "台北桃園",
-      "depart": "2027-01-26",
-      "return": "2027-02-06",
-      "price": 9471,
-      "departure_time": "2027-01-26 18:40 UTC+0800",
-      "return_time": "2027-02-06 03:00 UTC+0700",
-      "airline": "泰亞航",
-      "outbound_flight": "FD 231",
+      "depart": "2027-02-25",
+      "return": "2027-03-01",
+      "price": 9193,
+      "departure_time": "2027-02-25 19:50 UTC+0800",
+      "return_time": "2027-03-01 06:55 UTC+0700",
+      "airline": "泰越捷",
+      "outbound_flight": "VZ 569",
       "airport_confirmed": true,
-      "source_observed_at": "2026-12-19",
+      "source_observed_at": "2026-12-21",
       "links": {
-        "google": "https://www.google.com/travel/flights?q=TPE+to+DMK+round+trip+2027-01-26+return+2027-02-06+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
-        "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/dmk/270126/270206/?adults=1&cabinclass=economy&preferdirects=true"
+        "google": "https://www.google.com/travel/flights?q=TPE+to+BKK+round+trip+2027-02-25+return+2027-03-01+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
+        "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/bkk/270225/270301/?adults=1&cabinclass=economy&preferdirects=true"
       },
       "baggage_status": "unconfirmed",
       "source": "Travelpayouts / Aviasales cache"
@@ -1241,23 +1467,45 @@
       "source": "Travelpayouts / Aviasales cache"
     },
     {
-      "city_id": "ROR",
-      "city_name": "帛琉",
+      "city_id": "LAX",
+      "city_name": "洛杉磯",
       "origin": "TPE",
-      "destination": "ROR",
+      "destination": "LAX",
       "origin_name": "台北桃園",
-      "depart": "2027-03-24",
-      "return": "2027-03-31",
-      "price": 17248,
-      "departure_time": "2027-03-24 12:25 UTC+0800",
-      "return_time": "2027-03-31 18:20 UTC+0900",
+      "depart": "2027-01-19",
+      "return": "2027-01-26",
+      "price": 30023,
+      "departure_time": "2027-01-19 23:50 UTC+0800",
+      "return_time": "2027-01-26 22:50 UTC-0800",
       "airline": "華航",
-      "outbound_flight": "CI 28",
+      "outbound_flight": "CI 8",
       "airport_confirmed": true,
-      "source_observed_at": "2026-12-19",
+      "source_observed_at": "2026-12-20",
       "links": {
-        "google": "https://www.google.com/travel/flights?q=TPE+to+ROR+round+trip+2027-03-24+return+2027-03-31+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
-        "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/ror/270324/270331/?adults=1&cabinclass=economy&preferdirects=true"
+        "google": "https://www.google.com/travel/flights?q=TPE+to+LAX+round+trip+2027-01-19+return+2027-01-26+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
+        "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/lax/270119/270126/?adults=1&cabinclass=economy&preferdirects=true"
+      },
+      "baggage_status": "unconfirmed",
+      "source": "Travelpayouts / Aviasales cache"
+    },
+    {
+      "city_id": "ONT",
+      "city_name": "安大略",
+      "origin": "TPE",
+      "destination": "ONT",
+      "origin_name": "台北桃園",
+      "depart": "2027-01-09",
+      "return": "2027-01-16",
+      "price": 48277,
+      "departure_time": "2027-01-09 20:30 UTC+0800",
+      "return_time": "2027-01-16 21:45 UTC-0800",
+      "airline": "星宇",
+      "outbound_flight": "JX 10",
+      "airport_confirmed": true,
+      "source_observed_at": "2026-12-20",
+      "links": {
+        "google": "https://www.google.com/travel/flights?q=TPE+to+ONT+round+trip+2027-01-09+return+2027-01-16+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
+        "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/ont/270109/270116/?adults=1&cabinclass=economy&preferdirects=true"
       },
       "baggage_status": "unconfirmed",
       "source": "Travelpayouts / Aviasales cache"
@@ -1356,18 +1604,18 @@
       "origin": "TPE",
       "destination": "FOC",
       "origin_name": "台北桃園",
-      "depart": "2027-02-11",
+      "depart": "2027-02-10",
       "return": "2027-02-18",
-      "price": 13141,
-      "departure_time": "2027-02-11 11:25 UTC+0800",
+      "price": 13513,
+      "departure_time": "2027-02-10 11:25 UTC+0800",
       "return_time": "2027-02-18 08:30 UTC+0800",
       "airline": "MF",
       "outbound_flight": "MF 880",
       "airport_confirmed": true,
-      "source_observed_at": "2026-12-20",
+      "source_observed_at": "2026-12-19",
       "links": {
-        "google": "https://www.google.com/travel/flights?q=TPE+to+FOC+round+trip+2027-02-11+return+2027-02-18+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
-        "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/foc/270211/270218/?adults=1&cabinclass=economy&preferdirects=true"
+        "google": "https://www.google.com/travel/flights?q=TPE+to+FOC+round+trip+2027-02-10+return+2027-02-18+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
+        "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/foc/270210/270218/?adults=1&cabinclass=economy&preferdirects=true"
       },
       "baggage_status": "unconfirmed",
       "source": "Travelpayouts / Aviasales cache"
@@ -1378,18 +1626,18 @@
       "origin": "TPE",
       "destination": "KIX",
       "origin_name": "台北桃園",
-      "depart": "2027-03-29",
-      "return": "2027-04-07",
-      "price": 11655,
-      "departure_time": "2027-03-29 18:15 UTC+0800",
-      "return_time": "2027-04-07 07:50 UTC+0900",
+      "depart": "2027-03-04",
+      "return": "2027-03-08",
+      "price": 8641,
+      "departure_time": "2027-03-04 18:50 UTC+0800",
+      "return_time": "2027-03-08 11:30 UTC+0900",
       "airline": "樂桃",
       "outbound_flight": "MM 028",
       "airport_confirmed": true,
       "source_observed_at": "2026-12-20",
       "links": {
-        "google": "https://www.google.com/travel/flights?q=TPE+to+KIX+round+trip+2027-03-29+return+2027-04-07+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
-        "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/kix/270329/270407/?adults=1&cabinclass=economy&preferdirects=true"
+        "google": "https://www.google.com/travel/flights?q=TPE+to+KIX+round+trip+2027-03-04+return+2027-03-08+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
+        "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/kix/270304/270308/?adults=1&cabinclass=economy&preferdirects=true"
       },
       "baggage_status": "unconfirmed",
       "source": "Travelpayouts / Aviasales cache"
@@ -1456,6 +1704,72 @@
       "links": {
         "google": "https://www.google.com/travel/flights?q=TPE+to+HAN+round+trip+2027-03-18+return+2027-03-25+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
         "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/han/270318/270325/?adults=1&cabinclass=economy&preferdirects=true"
+      },
+      "baggage_status": "unconfirmed",
+      "source": "Travelpayouts / Aviasales cache"
+    },
+    {
+      "city_id": "CRK",
+      "city_name": "克拉克",
+      "origin": "TPE",
+      "destination": "CRK",
+      "origin_name": "台北桃園",
+      "depart": "2027-03-01",
+      "return": "2027-03-08",
+      "price": 6813,
+      "departure_time": "2027-03-01 17:10 UTC+0800",
+      "return_time": "2027-03-08 20:15 UTC+0800",
+      "airline": "星宇",
+      "outbound_flight": "JX 791",
+      "airport_confirmed": true,
+      "source_observed_at": "2026-12-21",
+      "links": {
+        "google": "https://www.google.com/travel/flights?q=TPE+to+CRK+round+trip+2027-03-01+return+2027-03-08+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
+        "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/crk/270301/270308/?adults=1&cabinclass=economy&preferdirects=true"
+      },
+      "baggage_status": "unconfirmed",
+      "source": "Travelpayouts / Aviasales cache"
+    },
+    {
+      "city_id": "KKJ",
+      "city_name": "Kitakyushu",
+      "origin": "TPE",
+      "destination": "KKJ",
+      "origin_name": "台北桃園",
+      "depart": "2027-04-23",
+      "return": "2027-04-29",
+      "price": 10504,
+      "departure_time": "2027-04-23 03:00 UTC+0800",
+      "return_time": "2027-04-29 07:25 UTC+0900",
+      "airline": "7G",
+      "outbound_flight": "7G 800",
+      "airport_confirmed": true,
+      "source_observed_at": "2026-12-21",
+      "links": {
+        "google": "https://www.google.com/travel/flights?q=TPE+to+KKJ+round+trip+2027-04-23+return+2027-04-29+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
+        "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/kkj/270423/270429/?adults=1&cabinclass=economy&preferdirects=true"
+      },
+      "baggage_status": "unconfirmed",
+      "source": "Travelpayouts / Aviasales cache"
+    },
+    {
+      "city_id": "SIN",
+      "city_name": "新加坡",
+      "origin": "TPE",
+      "destination": "SIN",
+      "origin_name": "台北桃園",
+      "depart": "2027-05-31",
+      "return": "2027-06-03",
+      "price": 9027,
+      "departure_time": "2027-05-31 01:35 UTC+0800",
+      "return_time": "2027-06-03 12:25 UTC+0800",
+      "airline": "酷航",
+      "outbound_flight": "TR 873",
+      "airport_confirmed": true,
+      "source_observed_at": "2026-12-21",
+      "links": {
+        "google": "https://www.google.com/travel/flights?q=TPE+to+SIN+round+trip+2027-05-31+return+2027-06-03+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
+        "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/sin/270531/270603/?adults=1&cabinclass=economy&preferdirects=true"
       },
       "baggage_status": "unconfirmed",
       "source": "Travelpayouts / Aviasales cache"
@@ -1593,7 +1907,7 @@
       "source": "Travelpayouts / Aviasales cache"
     }
   ],
-  "options_count": 44,
+  "options_count": 51,
   "route_comparisons": [
     {
       "key": "TPE|HKG",
@@ -1612,7 +1926,7 @@
         "airline": "香港快運",
         "outbound_flight": "UO 115",
         "source_observed_at": "2026-12-19",
-        "at": "2026-12-21T01:18+08:00"
+        "at": "2026-12-21T13:44+08:00"
       },
       "previous_low": {
         "origin": "TPE",
@@ -1649,7 +1963,7 @@
         "airline": "泰越捷",
         "outbound_flight": "VZ 568",
         "source_observed_at": "2026-12-20",
-        "at": "2026-12-21T01:18+08:00"
+        "at": "2026-12-21T13:44+08:00"
       },
       "previous_low": {
         "origin": "TPE",
@@ -1686,7 +2000,7 @@
         "airline": "菲律賓亞航",
         "outbound_flight": "Z2 129",
         "source_observed_at": "2026-12-20",
-        "at": "2026-12-21T01:18+08:00"
+        "at": "2026-12-21T13:44+08:00"
       },
       "previous_low": {
         "origin": "TPE",
@@ -1707,6 +2021,43 @@
       "label": "高於歷史最低"
     },
     {
+      "key": "TPE|PQC",
+      "origin": "TPE",
+      "city_id": "PQC",
+      "city_name": "富國島",
+      "current": {
+        "origin": "TPE",
+        "origin_name": "台北桃園",
+        "city_id": "PQC",
+        "city_name": "富國島",
+        "destination": "PQC",
+        "depart": "2027-01-09",
+        "return": "2027-01-14",
+        "price": 5399,
+        "airline": "越捷",
+        "outbound_flight": "VJ 845",
+        "source_observed_at": "2026-12-20",
+        "at": "2026-12-21T13:44+08:00"
+      },
+      "previous_low": {
+        "origin": "TPE",
+        "origin_name": "台北桃園",
+        "city_id": "PQC",
+        "city_name": "富國島",
+        "destination": "PQC",
+        "depart": "2026-12-08",
+        "return": "2026-12-17",
+        "price": 4874,
+        "airline": "越捷",
+        "outbound_flight": "VJ 845",
+        "source_observed_at": "2026-11-19",
+        "at": "2026-11-19T21:20+08:00"
+      },
+      "delta": 525,
+      "status": "higher",
+      "label": "高於歷史最低"
+    },
+    {
       "key": "TPE|HAN",
       "origin": "TPE",
       "city_id": "HAN",
@@ -1723,7 +2074,7 @@
         "airline": "VU",
         "outbound_flight": "VU 621",
         "source_observed_at": "2026-12-20",
-        "at": "2026-12-21T01:18+08:00"
+        "at": "2026-12-21T13:44+08:00"
       },
       "previous_low": {
         "origin": "TPE",
@@ -1760,7 +2111,7 @@
         "airline": "台灣虎航",
         "outbound_flight": "IT 602",
         "source_observed_at": "2026-12-19",
-        "at": "2026-12-21T01:18+08:00"
+        "at": "2026-12-21T13:44+08:00"
       },
       "previous_low": {
         "origin": "TPE",
@@ -1781,6 +2132,43 @@
       "label": "高於歷史最低"
     },
     {
+      "key": "TPE|CRK",
+      "origin": "TPE",
+      "city_id": "CRK",
+      "city_name": "克拉克",
+      "current": {
+        "origin": "TPE",
+        "origin_name": "台北桃園",
+        "city_id": "CRK",
+        "city_name": "克拉克",
+        "destination": "CRK",
+        "depart": "2027-03-01",
+        "return": "2027-03-08",
+        "price": 6813,
+        "airline": "星宇",
+        "outbound_flight": "JX 791",
+        "source_observed_at": "2026-12-21",
+        "at": "2026-12-21T13:44+08:00"
+      },
+      "previous_low": {
+        "origin": "TPE",
+        "origin_name": "台北桃園",
+        "city_id": "CRK",
+        "city_name": "克拉克",
+        "destination": "CRK",
+        "depart": "2027-01-14",
+        "return": "2027-01-27",
+        "price": 7441,
+        "airline": "星宇",
+        "outbound_flight": "JX 791",
+        "source_observed_at": "2026-11-20",
+        "at": "2026-11-20T21:01+08:00"
+      },
+      "delta": -628,
+      "status": "new-low",
+      "label": "創觀測新低"
+    },
+    {
       "key": "TPE|PUS",
       "origin": "TPE",
       "city_id": "PUS",
@@ -1797,7 +2185,7 @@
         "airline": "真航空",
         "outbound_flight": "LJ 578",
         "source_observed_at": "2026-12-20",
-        "at": "2026-12-21T01:18+08:00"
+        "at": "2026-12-21T13:44+08:00"
       },
       "previous_low": {
         "origin": "TPE",
@@ -1834,7 +2222,7 @@
         "airline": "樂桃",
         "outbound_flight": "MM 628",
         "source_observed_at": "2026-12-19",
-        "at": "2026-12-21T01:18+08:00"
+        "at": "2026-12-21T13:44+08:00"
       },
       "previous_low": {
         "origin": "TPE",
@@ -1871,7 +2259,7 @@
         "airline": "台灣虎航",
         "outbound_flight": "IT 792",
         "source_observed_at": "2026-12-20",
-        "at": "2026-12-21T01:18+08:00"
+        "at": "2026-12-21T13:44+08:00"
       },
       "previous_low": {
         "origin": "RMQ",
@@ -1908,7 +2296,7 @@
         "airline": "亞航",
         "outbound_flight": "AK 1510",
         "source_observed_at": "2026-12-19",
-        "at": "2026-12-21T01:18+08:00"
+        "at": "2026-12-21T13:44+08:00"
       },
       "previous_low": {
         "origin": "TPE",
@@ -1945,7 +2333,7 @@
         "airline": "越捷",
         "outbound_flight": "VJ 843",
         "source_observed_at": "2026-12-20",
-        "at": "2026-12-21T01:18+08:00"
+        "at": "2026-12-21T13:44+08:00"
       },
       "previous_low": {
         "origin": "TPE",
@@ -1966,6 +2354,80 @@
       "label": "高於歷史最低"
     },
     {
+      "key": "TPE|OSA",
+      "origin": "TPE",
+      "city_id": "OSA",
+      "city_name": "大阪／神戶",
+      "current": {
+        "origin": "TPE",
+        "origin_name": "台北桃園",
+        "city_id": "OSA",
+        "city_name": "大阪／神戶",
+        "destination": "KIX",
+        "depart": "2027-03-04",
+        "return": "2027-03-08",
+        "price": 8641,
+        "airline": "樂桃",
+        "outbound_flight": "MM 028",
+        "source_observed_at": "2026-12-20",
+        "at": "2026-12-21T13:44+08:00"
+      },
+      "previous_low": {
+        "origin": "TPE",
+        "origin_name": "台北桃園",
+        "city_id": "OSA",
+        "city_name": "大阪／神戶",
+        "destination": "KIX",
+        "depart": "2026-12-21",
+        "return": "2026-12-24",
+        "price": 5683,
+        "airline": "泰越捷",
+        "outbound_flight": "VZ 566",
+        "source_observed_at": "2026-11-10",
+        "at": "2026-11-11T03:42+08:00"
+      },
+      "delta": 2958,
+      "status": "higher",
+      "label": "高於歷史最低"
+    },
+    {
+      "key": "TPE|SIN",
+      "origin": "TPE",
+      "city_id": "SIN",
+      "city_name": "新加坡",
+      "current": {
+        "origin": "TPE",
+        "origin_name": "台北桃園",
+        "city_id": "SIN",
+        "city_name": "新加坡",
+        "destination": "SIN",
+        "depart": "2027-05-31",
+        "return": "2027-06-03",
+        "price": 9027,
+        "airline": "酷航",
+        "outbound_flight": "TR 873",
+        "source_observed_at": "2026-12-21",
+        "at": "2026-12-21T13:44+08:00"
+      },
+      "previous_low": {
+        "origin": "TPE",
+        "origin_name": "台北桃園",
+        "city_id": "SIN",
+        "city_name": "新加坡",
+        "destination": "SIN",
+        "depart": "2027-01-13",
+        "return": "2027-01-17",
+        "price": 6604,
+        "airline": "酷航",
+        "outbound_flight": "TR 875",
+        "source_observed_at": "2026-11-24",
+        "at": "2026-11-25T16:38+08:00"
+      },
+      "delta": 2423,
+      "status": "higher",
+      "label": "高於歷史最低"
+    },
+    {
       "key": "TPE|BKK",
       "origin": "TPE",
       "city_id": "BKK",
@@ -1975,14 +2437,14 @@
         "origin_name": "台北桃園",
         "city_id": "BKK",
         "city_name": "曼谷",
-        "destination": "DMK",
-        "depart": "2027-01-26",
-        "return": "2027-02-06",
-        "price": 9471,
-        "airline": "泰亞航",
-        "outbound_flight": "FD 231",
-        "source_observed_at": "2026-12-19",
-        "at": "2026-12-21T01:18+08:00"
+        "destination": "BKK",
+        "depart": "2027-02-25",
+        "return": "2027-03-01",
+        "price": 9193,
+        "airline": "泰越捷",
+        "outbound_flight": "VZ 569",
+        "source_observed_at": "2026-12-21",
+        "at": "2026-12-21T13:44+08:00"
       },
       "previous_low": {
         "origin": "TPE",
@@ -1998,7 +2460,7 @@
         "source_observed_at": "2026-10-28",
         "at": "2026-10-29T13:50+08:00"
       },
-      "delta": 4264,
+      "delta": 3986,
       "status": "higher",
       "label": "高於歷史最低"
     },
@@ -2019,7 +2481,7 @@
         "airline": "星宇",
         "outbound_flight": "JX 846",
         "source_observed_at": "2026-12-20",
-        "at": "2026-12-21T01:18+08:00"
+        "at": "2026-12-21T13:44+08:00"
       },
       "previous_low": {
         "origin": "TPE",
@@ -2056,7 +2518,7 @@
         "airline": "泰亞航",
         "outbound_flight": "FD 243",
         "source_observed_at": "2026-12-20",
-        "at": "2026-12-21T01:18+08:00"
+        "at": "2026-12-21T13:44+08:00"
       },
       "previous_low": {
         "origin": "TPE",
@@ -2077,39 +2539,39 @@
       "label": "高於歷史最低"
     },
     {
-      "key": "TPE|OSA",
+      "key": "TPE|KKJ",
       "origin": "TPE",
-      "city_id": "OSA",
-      "city_name": "大阪／神戶",
+      "city_id": "KKJ",
+      "city_name": "Kitakyushu",
       "current": {
         "origin": "TPE",
         "origin_name": "台北桃園",
-        "city_id": "OSA",
-        "city_name": "大阪／神戶",
-        "destination": "KIX",
-        "depart": "2027-03-29",
-        "return": "2027-04-07",
-        "price": 11655,
-        "airline": "樂桃",
-        "outbound_flight": "MM 028",
-        "source_observed_at": "2026-12-20",
-        "at": "2026-12-21T01:18+08:00"
+        "city_id": "KKJ",
+        "city_name": "Kitakyushu",
+        "destination": "KKJ",
+        "depart": "2027-04-23",
+        "return": "2027-04-29",
+        "price": 10504,
+        "airline": "7G",
+        "outbound_flight": "7G 800",
+        "source_observed_at": "2026-12-21",
+        "at": "2026-12-21T13:44+08:00"
       },
       "previous_low": {
         "origin": "TPE",
         "origin_name": "台北桃園",
-        "city_id": "OSA",
-        "city_name": "大阪／神戶",
-        "destination": "KIX",
-        "depart": "2026-12-21",
-        "return": "2026-12-24",
-        "price": 5683,
-        "airline": "泰越捷",
-        "outbound_flight": "VZ 566",
-        "source_observed_at": "2026-11-10",
-        "at": "2026-11-11T03:42+08:00"
+        "city_id": "KKJ",
+        "city_name": "Kitakyushu",
+        "destination": "KKJ",
+        "depart": "2026-12-28",
+        "return": "2027-01-06",
+        "price": 8290,
+        "airline": "7G",
+        "outbound_flight": "7G 800",
+        "source_observed_at": "2026-11-20",
+        "at": "2026-11-21T04:12+08:00"
       },
-      "delta": 5972,
+      "delta": 2214,
       "status": "higher",
       "label": "高於歷史最低"
     },
@@ -2130,7 +2592,7 @@
         "airline": "泰越捷",
         "outbound_flight": "VZ 570",
         "source_observed_at": "2026-12-19",
-        "at": "2026-12-21T01:18+08:00"
+        "at": "2026-12-21T13:44+08:00"
       },
       "previous_low": {
         "origin": "TPE",
@@ -2161,6 +2623,20 @@
         "city_id": "FOC",
         "city_name": "Fuzhou",
         "destination": "FOC",
+        "depart": "2027-02-10",
+        "return": "2027-02-18",
+        "price": 13513,
+        "airline": "MF",
+        "outbound_flight": "MF 880",
+        "source_observed_at": "2026-12-19",
+        "at": "2026-12-21T13:44+08:00"
+      },
+      "previous_low": {
+        "origin": "TPE",
+        "origin_name": "台北桃園",
+        "city_id": "FOC",
+        "city_name": "Fuzhou",
+        "destination": "FOC",
         "depart": "2027-02-11",
         "return": "2027-02-18",
         "price": 13141,
@@ -2169,23 +2645,9 @@
         "source_observed_at": "2026-12-20",
         "at": "2026-12-21T01:18+08:00"
       },
-      "previous_low": {
-        "origin": "TPE",
-        "origin_name": "台北桃園",
-        "city_id": "FOC",
-        "city_name": "Fuzhou",
-        "destination": "FOC",
-        "depart": "2027-02-10",
-        "return": "2027-02-18",
-        "price": 13513,
-        "airline": "MF",
-        "outbound_flight": "MF 880",
-        "source_observed_at": "2026-12-19",
-        "at": "2026-12-20T01:00+08:00"
-      },
-      "delta": -372,
-      "status": "new-low",
-      "label": "創觀測新低"
+      "delta": 372,
+      "status": "higher",
+      "label": "高於歷史最低"
     },
     {
       "key": "RMQ|OSA",
@@ -2204,7 +2666,7 @@
         "airline": "星宇",
         "outbound_flight": "JX 306",
         "source_observed_at": "2026-12-20",
-        "at": "2026-12-21T01:18+08:00"
+        "at": "2026-12-21T13:44+08:00"
       },
       "previous_low": {
         "origin": "RMQ",
@@ -2241,7 +2703,7 @@
         "airline": "星宇",
         "outbound_flight": "JX 310",
         "source_observed_at": "2026-12-19",
-        "at": "2026-12-21T01:18+08:00"
+        "at": "2026-12-21T13:44+08:00"
       },
       "previous_low": {
         "origin": "RMQ",
@@ -2278,7 +2740,7 @@
         "airline": "華航",
         "outbound_flight": "CI 28",
         "source_observed_at": "2026-12-19",
-        "at": "2026-12-21T01:18+08:00"
+        "at": "2026-12-21T13:44+08:00"
       },
       "previous_low": {
         "origin": "TPE",
@@ -2315,7 +2777,7 @@
         "airline": "長榮",
         "outbound_flight": "BR 255",
         "source_observed_at": "2026-12-20",
-        "at": "2026-12-21T01:18+08:00"
+        "at": "2026-12-21T13:44+08:00"
       },
       "previous_low": {
         "origin": "TPE",
@@ -2352,7 +2814,7 @@
         "airline": "GJ",
         "outbound_flight": "GJ 8302",
         "source_observed_at": "2026-12-20",
-        "at": "2026-12-21T01:18+08:00"
+        "at": "2026-12-21T13:44+08:00"
       },
       "previous_low": {
         "origin": "RMQ",
@@ -2389,7 +2851,7 @@
         "airline": "長榮",
         "outbound_flight": "BR 122",
         "source_observed_at": "2026-12-20",
-        "at": "2026-12-21T01:18+08:00"
+        "at": "2026-12-21T13:44+08:00"
       },
       "previous_low": {
         "origin": "TPE",
@@ -2426,7 +2888,7 @@
         "airline": "長榮",
         "outbound_flight": "BR 28",
         "source_observed_at": "2026-12-19",
-        "at": "2026-12-21T01:18+08:00"
+        "at": "2026-12-21T13:44+08:00"
       },
       "previous_low": {
         "origin": "TPE",
@@ -2447,6 +2909,43 @@
       "label": "高於歷史最低"
     },
     {
+      "key": "TPE|LAX",
+      "origin": "TPE",
+      "city_id": "LAX",
+      "city_name": "洛杉磯",
+      "current": {
+        "origin": "TPE",
+        "origin_name": "台北桃園",
+        "city_id": "LAX",
+        "city_name": "洛杉磯",
+        "destination": "LAX",
+        "depart": "2027-01-19",
+        "return": "2027-01-26",
+        "price": 30023,
+        "airline": "華航",
+        "outbound_flight": "CI 8",
+        "source_observed_at": "2026-12-20",
+        "at": "2026-12-21T13:44+08:00"
+      },
+      "previous_low": {
+        "origin": "TPE",
+        "origin_name": "台北桃園",
+        "city_id": "LAX",
+        "city_name": "洛杉磯",
+        "destination": "LAX",
+        "depart": "2026-12-21",
+        "return": "2026-12-30",
+        "price": 26875,
+        "airline": "星宇",
+        "outbound_flight": "JX 002",
+        "source_observed_at": "2026-11-03",
+        "at": "2026-11-03T14:50+08:00"
+      },
+      "delta": 3148,
+      "status": "higher",
+      "label": "高於歷史最低"
+    },
+    {
       "key": "TPE|SYD",
       "origin": "TPE",
       "city_id": "SYD",
@@ -2463,7 +2962,7 @@
         "airline": "華航",
         "outbound_flight": "CI 51",
         "source_observed_at": "2026-12-20",
-        "at": "2026-12-21T01:18+08:00"
+        "at": "2026-12-21T13:44+08:00"
       },
       "previous_low": {
         "origin": "TPE",
@@ -2500,7 +2999,7 @@
         "airline": "長榮",
         "outbound_flight": "BR 061",
         "source_observed_at": "2026-12-19",
-        "at": "2026-12-21T01:18+08:00"
+        "at": "2026-12-21T13:44+08:00"
       },
       "previous_low": {
         "origin": "TPE",
@@ -2517,6 +3016,43 @@
         "at": "2026-11-16T14:33+08:00"
       },
       "delta": 7223,
+      "status": "higher",
+      "label": "高於歷史最低"
+    },
+    {
+      "key": "TPE|ONT",
+      "origin": "TPE",
+      "city_id": "ONT",
+      "city_name": "安大略",
+      "current": {
+        "origin": "TPE",
+        "origin_name": "台北桃園",
+        "city_id": "ONT",
+        "city_name": "安大略",
+        "destination": "ONT",
+        "depart": "2027-01-09",
+        "return": "2027-01-16",
+        "price": 48277,
+        "airline": "星宇",
+        "outbound_flight": "JX 10",
+        "source_observed_at": "2026-12-20",
+        "at": "2026-12-21T13:44+08:00"
+      },
+      "previous_low": {
+        "origin": "TPE",
+        "origin_name": "台北桃園",
+        "city_id": "ONT",
+        "city_name": "安大略",
+        "destination": "ONT",
+        "depart": "2027-01-27",
+        "return": "2027-02-05",
+        "price": 26699,
+        "airline": "星宇",
+        "outbound_flight": "JX 010",
+        "source_observed_at": "2026-11-25",
+        "at": "2026-11-26T16:22+08:00"
+      },
+      "delta": 21578,
       "status": "higher",
       "label": "高於歷史最低"
     }
@@ -2831,7 +3367,7 @@
         "at": "2026-12-03T11:54+08:00"
       },
       "first_at": "2026-10-27T21:02+08:00",
-      "last_at": "2026-12-21T01:18+08:00",
+      "last_at": "2026-12-21T13:44+08:00",
       "daily": {
         "2026-10-27": {
           "price": 4886,
@@ -3225,7 +3761,7 @@
         "at": "2026-12-01T09:57+08:00"
       },
       "first_at": "2026-10-27T21:02+08:00",
-      "last_at": "2026-12-21T01:18+08:00",
+      "last_at": "2026-12-21T13:44+08:00",
       "daily": {
         "2026-10-27": {
           "price": 5418,
@@ -3527,7 +4063,7 @@
         "at": "2026-11-07T03:22+08:00"
       },
       "first_at": "2026-10-27T21:02+08:00",
-      "last_at": "2026-12-21T01:18+08:00",
+      "last_at": "2026-12-21T13:44+08:00",
       "daily": {
         "2026-10-27": {
           "price": 4652,
@@ -3976,7 +4512,7 @@
         "at": "2026-10-29T02:21+08:00"
       },
       "first_at": "2026-10-27T21:02+08:00",
-      "last_at": "2026-12-21T01:18+08:00",
+      "last_at": "2026-12-21T13:44+08:00",
       "daily": {
         "2026-10-27": {
           "price": 6416,
@@ -4263,7 +4799,7 @@
         "at": "2026-11-19T21:20+08:00"
       },
       "first_at": "2026-10-27T21:02+08:00",
-      "last_at": "2026-12-19T18:06+08:00",
+      "last_at": "2026-12-21T13:44+08:00",
       "daily": {
         "2026-10-27": {
           "price": 7014,
@@ -4499,9 +5035,14 @@
           "price": 6110,
           "depart": "2027-01-06",
           "return": "2027-01-09"
+        },
+        "2026-12-21": {
+          "price": 5399,
+          "depart": "2027-01-09",
+          "return": "2027-01-14"
         }
       },
-      "present": false
+      "present": true
     },
     {
       "key": "TPE|ISG",
@@ -4804,7 +5345,7 @@
         "at": "2026-10-29T13:50+08:00"
       },
       "first_at": "2026-10-27T21:02+08:00",
-      "last_at": "2026-12-21T01:18+08:00",
+      "last_at": "2026-12-21T13:44+08:00",
       "daily": {
         "2026-10-27": {
           "price": 5728,
@@ -5082,9 +5623,9 @@
           "return": "2027-03-10"
         },
         "2026-12-21": {
-          "price": 9471,
-          "depart": "2027-01-26",
-          "return": "2027-02-06"
+          "price": 9193,
+          "depart": "2027-02-25",
+          "return": "2027-03-01"
         }
       },
       "present": true
@@ -5737,7 +6278,7 @@
         "at": "2026-12-02T18:48+08:00"
       },
       "first_at": "2026-10-28T01:07+08:00",
-      "last_at": "2026-12-21T01:18+08:00",
+      "last_at": "2026-12-21T13:44+08:00",
       "daily": {
         "2026-10-28": {
           "price": 8021,
@@ -6034,7 +6575,7 @@
         "at": "2026-12-04T09:07+08:00"
       },
       "first_at": "2026-10-27T21:02+08:00",
-      "last_at": "2026-12-21T01:18+08:00",
+      "last_at": "2026-12-21T13:44+08:00",
       "daily": {
         "2026-10-27": {
           "price": 6714,
@@ -6226,7 +6767,7 @@
         "at": "2026-11-19T21:20+08:00"
       },
       "first_at": "2026-10-27T21:02+08:00",
-      "last_at": "2026-12-21T01:18+08:00",
+      "last_at": "2026-12-21T13:44+08:00",
       "daily": {
         "2026-10-27": {
           "price": 5908,
@@ -6503,7 +7044,7 @@
         "at": "2026-12-07T23:32+08:00"
       },
       "first_at": "2026-10-27T21:02+08:00",
-      "last_at": "2026-12-21T01:18+08:00",
+      "last_at": "2026-12-21T13:44+08:00",
       "daily": {
         "2026-10-27": {
           "price": 5848,
@@ -6805,7 +7346,7 @@
         "at": "2026-11-11T03:42+08:00"
       },
       "first_at": "2026-10-27T21:02+08:00",
-      "last_at": "2026-12-21T01:18+08:00",
+      "last_at": "2026-12-21T13:44+08:00",
       "daily": {
         "2026-10-27": {
           "price": 6941,
@@ -7083,9 +7624,9 @@
           "return": "2027-01-06"
         },
         "2026-12-21": {
-          "price": 11655,
-          "depart": "2027-03-29",
-          "return": "2027-04-07"
+          "price": 8641,
+          "depart": "2027-03-04",
+          "return": "2027-03-08"
         }
       },
       "present": true
@@ -7381,7 +7922,7 @@
         "at": "2026-11-11T14:27+08:00"
       },
       "first_at": "2026-11-01T14:09+08:00",
-      "last_at": "2026-12-21T01:18+08:00",
+      "last_at": "2026-12-21T13:44+08:00",
       "daily": {
         "2026-11-01": {
           "price": 8844,
@@ -7745,7 +8286,7 @@
         "at": "2026-12-17T13:55+08:00"
       },
       "first_at": "2026-10-27T21:02+08:00",
-      "last_at": "2026-12-21T01:18+08:00",
+      "last_at": "2026-12-21T13:44+08:00",
       "daily": {
         "2026-10-27": {
           "price": 10624,
@@ -8463,7 +9004,7 @@
         "at": "2026-12-08T09:57+08:00"
       },
       "first_at": "2026-10-27T21:02+08:00",
-      "last_at": "2026-12-21T01:18+08:00",
+      "last_at": "2026-12-21T13:44+08:00",
       "daily": {
         "2026-10-27": {
           "price": 7169,
@@ -8765,7 +9306,7 @@
         "at": "2026-11-25T16:38+08:00"
       },
       "first_at": "2026-10-28T01:07+08:00",
-      "last_at": "2026-12-20T18:12+08:00",
+      "last_at": "2026-12-21T13:44+08:00",
       "daily": {
         "2026-10-28": {
           "price": 8162,
@@ -8991,9 +9532,14 @@
           "price": 8673,
           "depart": "2027-05-31",
           "return": "2027-06-03"
+        },
+        "2026-12-21": {
+          "price": 9027,
+          "depart": "2027-05-31",
+          "return": "2027-06-03"
         }
       },
-      "present": false
+      "present": true
     },
     {
       "key": "TPE|KUL",
@@ -9308,6 +9854,128 @@
         }
       },
       "present": false
+    },
+    {
+      "key": "TPE|CRK",
+      "best": {
+        "origin": "TPE",
+        "origin_name": "台北桃園",
+        "city_id": "CRK",
+        "city_name": "克拉克",
+        "destination": "CRK",
+        "depart": "2027-03-01",
+        "return": "2027-03-08",
+        "price": 6813,
+        "airline": "星宇",
+        "outbound_flight": "JX 791",
+        "source_observed_at": "2026-12-21",
+        "at": "2026-12-21T13:44+08:00"
+      },
+      "first_at": "2026-10-27T21:02+08:00",
+      "last_at": "2026-12-21T13:44+08:00",
+      "daily": {
+        "2026-10-27": {
+          "price": 11543,
+          "depart": "2027-01-14",
+          "return": "2027-01-27"
+        },
+        "2026-10-29": {
+          "price": 11431,
+          "depart": "2027-01-14",
+          "return": "2027-01-27"
+        },
+        "2026-10-30": {
+          "price": 11442,
+          "depart": "2027-01-14",
+          "return": "2027-01-27"
+        },
+        "2026-10-31": {
+          "price": 11474,
+          "depart": "2027-01-14",
+          "return": "2027-01-27"
+        },
+        "2026-11-01": {
+          "price": 11595,
+          "depart": "2027-01-14",
+          "return": "2027-01-27"
+        },
+        "2026-11-02": {
+          "price": 11595,
+          "depart": "2027-01-14",
+          "return": "2027-01-27"
+        },
+        "2026-11-03": {
+          "price": 11595,
+          "depart": "2027-01-14",
+          "return": "2027-01-27"
+        },
+        "2026-11-04": {
+          "price": 11597,
+          "depart": "2027-01-14",
+          "return": "2027-01-27"
+        },
+        "2026-11-05": {
+          "price": 11609,
+          "depart": "2027-01-14",
+          "return": "2027-01-27"
+        },
+        "2026-11-06": {
+          "price": 11614,
+          "depart": "2027-01-14",
+          "return": "2027-01-27"
+        },
+        "2026-11-07": {
+          "price": 11611,
+          "depart": "2027-01-14",
+          "return": "2027-01-27"
+        },
+        "2026-11-08": {
+          "price": 11611,
+          "depart": "2027-01-14",
+          "return": "2027-01-27"
+        },
+        "2026-11-09": {
+          "price": 11611,
+          "depart": "2027-01-14",
+          "return": "2027-01-27"
+        },
+        "2026-11-10": {
+          "price": 11699,
+          "depart": "2027-01-14",
+          "return": "2027-01-27"
+        },
+        "2026-11-11": {
+          "price": 11748,
+          "depart": "2027-01-14",
+          "return": "2027-01-27"
+        },
+        "2026-11-12": {
+          "price": 11748,
+          "depart": "2027-01-14",
+          "return": "2027-01-27"
+        },
+        "2026-11-20": {
+          "price": 7441,
+          "depart": "2027-01-14",
+          "return": "2027-01-27"
+        },
+        "2026-11-21": {
+          "price": 7483,
+          "depart": "2027-01-14",
+          "return": "2027-01-27"
+        },
+        "2026-11-22": {
+          "price": 7492,
+          "depart": "2027-01-14",
+          "return": "2027-01-27"
+        },
+        "2026-12-21": {
+          "price": 6813,
+          "depart": "2027-03-01",
+          "return": "2027-03-08"
+        }
+      },
+      "present": true
     },
     {
       "key": "TPE|BWN",
@@ -9842,123 +10510,6 @@
       "present": false
     },
     {
-      "key": "TPE|CRK",
-      "best": {
-        "origin": "TPE",
-        "origin_name": "台北桃園",
-        "city_id": "CRK",
-        "city_name": "克拉克",
-        "destination": "CRK",
-        "depart": "2027-01-14",
-        "return": "2027-01-27",
-        "price": 7441,
-        "airline": "星宇",
-        "outbound_flight": "JX 791",
-        "source_observed_at": "2026-11-20",
-        "at": "2026-11-20T21:01+08:00"
-      },
-      "first_at": "2026-10-27T21:02+08:00",
-      "last_at": "2026-11-22T20:38+08:00",
-      "daily": {
-        "2026-10-27": {
-          "price": 11543,
-          "depart": "2027-01-14",
-          "return": "2027-01-27"
-        },
-        "2026-10-29": {
-          "price": 11431,
-          "depart": "2027-01-14",
-          "return": "2027-01-27"
-        },
-        "2026-10-30": {
-          "price": 11442,
-          "depart": "2027-01-14",
-          "return": "2027-01-27"
-        },
-        "2026-10-31": {
-          "price": 11474,
-          "depart": "2027-01-14",
-          "return": "2027-01-27"
-        },
-        "2026-11-01": {
-          "price": 11595,
-          "depart": "2027-01-14",
-          "return": "2027-01-27"
-        },
-        "2026-11-02": {
-          "price": 11595,
-          "depart": "2027-01-14",
-          "return": "2027-01-27"
-        },
-        "2026-11-03": {
-          "price": 11595,
-          "depart": "2027-01-14",
-          "return": "2027-01-27"
-        },
-        "2026-11-04": {
-          "price": 11597,
-          "depart": "2027-01-14",
-          "return": "2027-01-27"
-        },
-        "2026-11-05": {
-          "price": 11609,
-          "depart": "2027-01-14",
-          "return": "2027-01-27"
-        },
-        "2026-11-06": {
-          "price": 11614,
-          "depart": "2027-01-14",
-          "return": "2027-01-27"
-        },
-        "2026-11-07": {
-          "price": 11611,
-          "depart": "2027-01-14",
-          "return": "2027-01-27"
-        },
-        "2026-11-08": {
-          "price": 11611,
-          "depart": "2027-01-14",
-          "return": "2027-01-27"
-        },
-        "2026-11-09": {
-          "price": 11611,
-          "depart": "2027-01-14",
-          "return": "2027-01-27"
-        },
-        "2026-11-10": {
-          "price": 11699,
-          "depart": "2027-01-14",
-          "return": "2027-01-27"
-        },
-        "2026-11-11": {
-          "price": 11748,
-          "depart": "2027-01-14",
-          "return": "2027-01-27"
-        },
-        "2026-11-12": {
-          "price": 11748,
-          "depart": "2027-01-14",
-          "return": "2027-01-27"
-        },
-        "2026-11-20": {
-          "price": 7441,
-          "depart": "2027-01-14",
-          "return": "2027-01-27"
-        },
-        "2026-11-21": {
-          "price": 7483,
-          "depart": "2027-01-14",
-          "return": "2027-01-27"
-        },
-        "2026-11-22": {
-          "price": 7492,
-          "depart": "2027-01-14",
-          "return": "2027-01-27"
-        }
-      },
-      "present": false
-    },
-    {
       "key": "TPE|CEB",
       "best": {
         "origin": "TPE",
@@ -10147,7 +10698,7 @@
         "at": "2026-10-29T13:50+08:00"
       },
       "first_at": "2026-10-29T13:50+08:00",
-      "last_at": "2026-12-21T01:18+08:00",
+      "last_at": "2026-12-21T13:44+08:00",
       "daily": {
         "2026-10-29": {
           "price": 7696,
@@ -10932,7 +11483,7 @@
         "at": "2026-11-21T04:12+08:00"
       },
       "first_at": "2026-11-12T15:14+08:00",
-      "last_at": "2026-11-22T20:38+08:00",
+      "last_at": "2026-12-21T13:44+08:00",
       "daily": {
         "2026-11-12": {
           "price": 9483,
@@ -10968,9 +11519,14 @@
           "price": 8300,
           "depart": "2026-12-28",
           "return": "2027-01-06"
+        },
+        "2026-12-21": {
+          "price": 10504,
+          "depart": "2027-04-23",
+          "return": "2027-04-29"
         }
       },
-      "present": false
+      "present": true
     },
     {
       "key": "TPE|SPK",
@@ -10989,7 +11545,7 @@
         "at": "2026-11-01T14:09+08:00"
       },
       "first_at": "2026-10-27T21:02+08:00",
-      "last_at": "2026-12-21T01:18+08:00",
+      "last_at": "2026-12-21T13:44+08:00",
       "daily": {
         "2026-10-27": {
           "price": 22337,
@@ -11256,7 +11812,7 @@
         "at": "2026-11-11T14:27+08:00"
       },
       "first_at": "2026-10-27T21:02+08:00",
-      "last_at": "2026-12-21T01:18+08:00",
+      "last_at": "2026-12-21T13:44+08:00",
       "daily": {
         "2026-10-27": {
           "price": 13994,
@@ -11685,7 +12241,7 @@
         "at": "2026-10-28T01:07+08:00"
       },
       "first_at": "2026-10-28T01:07+08:00",
-      "last_at": "2026-12-21T01:18+08:00",
+      "last_at": "2026-12-21T13:44+08:00",
       "daily": {
         "2026-10-28": {
           "price": 9458,
@@ -12926,7 +13482,7 @@
         "at": "2026-12-21T01:18+08:00"
       },
       "first_at": "2026-12-14T11:45+08:00",
-      "last_at": "2026-12-21T01:18+08:00",
+      "last_at": "2026-12-21T13:44+08:00",
       "daily": {
         "2026-12-14": {
           "price": 15637,
@@ -13010,7 +13566,7 @@
         "at": "2026-12-20T13:05+08:00"
       },
       "first_at": "2026-10-28T16:31+08:00",
-      "last_at": "2026-12-21T01:18+08:00",
+      "last_at": "2026-12-21T13:44+08:00",
       "daily": {
         "2026-10-28": {
           "price": 33834,
@@ -13246,7 +13802,7 @@
         "at": "2026-10-29T13:50+08:00"
       },
       "first_at": "2026-10-27T21:02+08:00",
-      "last_at": "2026-12-21T01:18+08:00",
+      "last_at": "2026-12-21T13:44+08:00",
       "daily": {
         "2026-10-27": {
           "price": 14544,
@@ -13766,7 +14322,7 @@
         "at": "2026-11-16T02:49+08:00"
       },
       "first_at": "2026-11-03T14:50+08:00",
-      "last_at": "2026-12-21T01:18+08:00",
+      "last_at": "2026-12-21T13:44+08:00",
       "daily": {
         "2026-11-03": {
           "price": 24518,
@@ -14116,7 +14672,7 @@
         "at": "2026-12-20T18:12+08:00"
       },
       "first_at": "2026-12-20T18:12+08:00",
-      "last_at": "2026-12-21T01:18+08:00",
+      "last_at": "2026-12-21T13:44+08:00",
       "daily": {
         "2026-12-20": {
           "price": 21693,
@@ -14387,7 +14943,7 @@
         "at": "2026-11-10T06:18+08:00"
       },
       "first_at": "2026-10-31T01:59+08:00",
-      "last_at": "2026-12-21T01:18+08:00",
+      "last_at": "2026-12-21T13:44+08:00",
       "daily": {
         "2026-10-31": {
           "price": 27326,
@@ -14726,7 +15282,7 @@
         "at": "2026-11-26T16:22+08:00"
       },
       "first_at": "2026-11-02T14:09+08:00",
-      "last_at": "2026-12-05T21:26+08:00",
+      "last_at": "2026-12-21T13:44+08:00",
       "daily": {
         "2026-11-02": {
           "price": 27551,
@@ -14837,9 +15393,14 @@
           "price": 30928,
           "depart": "2026-12-15",
           "return": "2026-12-23"
+        },
+        "2026-12-21": {
+          "price": 48277,
+          "depart": "2027-01-09",
+          "return": "2027-01-16"
         }
       },
-      "present": false
+      "present": true
     },
     {
       "key": "TPE|LAX",
@@ -14858,7 +15419,7 @@
         "at": "2026-11-03T14:50+08:00"
       },
       "first_at": "2026-11-02T14:09+08:00",
-      "last_at": "2026-12-05T21:26+08:00",
+      "last_at": "2026-12-21T13:44+08:00",
       "daily": {
         "2026-11-02": {
           "price": 27485,
@@ -14934,9 +15495,14 @@
           "price": 27667,
           "depart": "2027-01-27",
           "return": "2027-02-05"
+        },
+        "2026-12-21": {
+          "price": 30023,
+          "depart": "2027-01-19",
+          "return": "2027-01-26"
         }
       },
-      "present": false
+      "present": true
     },
     {
       "key": "TPE|SYD",
@@ -14955,7 +15521,7 @@
         "at": "2026-12-09T07:31+08:00"
       },
       "first_at": "2026-11-02T01:56+08:00",
-      "last_at": "2026-12-21T01:18+08:00",
+      "last_at": "2026-12-21T13:44+08:00",
       "daily": {
         "2026-11-02": {
           "price": 31020,
@@ -15976,7 +16542,7 @@
         "at": "2026-11-16T14:33+08:00"
       },
       "first_at": "2026-10-28T01:07+08:00",
-      "last_at": "2026-12-21T01:18+08:00",
+      "last_at": "2026-12-21T13:44+08:00",
       "daily": {
         "2026-10-28": {
           "price": 34017,
