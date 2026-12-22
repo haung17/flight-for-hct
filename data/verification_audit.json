@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-22T08:52:41.025303+00:00",
+  "at": "2026-12-22T19:17:00.025247+00:00",
   "visits": {
     "TPE|AKL|2027-03-29|2027-04-10": {
       "at": "2026-10-30T08:39:06.545840+00:00",
@@ -9,11 +9,6 @@
     "RMQ|UKB|2027-01-19|2027-01-25": {
       "at": "2026-11-05T19:55:12.472758+00:00",
       "day": "2026-11-06",
-      "count": 1
-    },
-    "RMQ|KUL|2026-12-22|2026-12-27": {
-      "at": "2026-11-06T19:22:48.330433+00:00",
-      "day": "2026-11-07",
       "count": 1
     },
     "TPE|DMK|2027-02-18|2027-02-23": {
@@ -174,11 +169,6 @@
     "TPE|BKK|2027-01-16|2027-01-20": {
       "at": "2026-11-25T11:17:15.989143+00:00",
       "day": "2026-11-25",
-      "count": 1
-    },
-    "TPE|PQC|2026-12-22|2026-12-26": {
-      "at": "2026-11-25T21:39:25.919839+00:00",
-      "day": "2026-11-26",
       "count": 1
     },
     "TPE|DEL|2027-02-07|2027-02-14": {
@@ -405,15 +395,20 @@
       "at": "2026-12-22T08:52:32.515068+00:00",
       "day": "2026-12-22",
       "count": 1
+    },
+    "RMQ|KUL|2027-05-07|2027-05-17": {
+      "at": "2026-12-22T19:16:58.187738+00:00",
+      "day": "2026-12-23",
+      "count": 1
     }
   },
-  "candidate_count": 176,
-  "cache_candidates": 107,
+  "candidate_count": 154,
+  "cache_candidates": 86,
   "attempted": 1,
   "verified": 0,
-  "queries": 3,
-  "remaining_run_budget": 0,
-  "failed": 0,
+  "queries": 1,
+  "remaining_run_budget": 2,
+  "failed": 1,
   "quotes": [],
   "watchlist": {
     "TPE|PEK|2026-12-28|2027-01-06": {
@@ -541,7 +536,7 @@
     "groups": {
       "JP": 19,
       "KR": 19,
-      "MY": 18,
+      "MY": 19,
       "TH": 18,
       "VN": 18,
       "OTHER": 18
@@ -549,7 +544,7 @@
     "cities": {
       "TYO": 1,
       "SEL": 5,
-      "KUL": 6,
+      "KUL": 7,
       "BKK": 6,
       "HAN": 4,
       "AKL": 1,
@@ -622,7 +617,7 @@
       "TPE|AMS": 1,
       "RMQ|OSA": 1,
       "RMQ|TAE": 2,
-      "RMQ|KUL": 3,
+      "RMQ|KUL": 4,
       "TPE|BKK": 3,
       "TPE|CXR": 2,
       "TPE|BJS": 1,
@@ -673,13 +668,13 @@
     },
     "origins": {
       "TPE": 62,
-      "RMQ": 48
+      "RMQ": 49
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 64,
+      "cache_candidates": 51,
       "cities": [
         "AOJ",
         "FSZ",
@@ -706,7 +701,7 @@
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 10,
+      "cache_candidates": 8,
       "cities": [
         "CJU",
         "PUS",
@@ -714,7 +709,7 @@
         "TAE"
       ],
       "planned_routes": 8,
-      "attempted": 1,
+      "attempted": 0,
       "verified": 0
     },
     "MY": {
@@ -726,7 +721,7 @@
         "PEN"
       ],
       "planned_routes": 6,
-      "attempted": 0,
+      "attempted": 1,
       "verified": 0
     },
     "TH": {
@@ -743,7 +738,7 @@
     },
     "VN": {
       "name": "越南",
-      "cache_candidates": 4,
+      "cache_candidates": 0,
       "cities": [
         "CXR",
         "DAD",
@@ -757,39 +752,34 @@
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 26,
+      "cache_candidates": 24,
       "cities": [
         "CRK",
-        "CTU",
-        "DPS",
         "DXB",
         "FOC",
         "HKG",
-        "LAX",
         "MIL",
         "MNL",
-        "ONT",
         "ROR",
         "SHA",
         "SIN",
-        "SYD",
         "SZX"
       ],
-      "planned_routes": 15,
+      "planned_routes": 10,
       "attempted": 0,
       "verified": 0
     }
   },
-  "unverified_candidates": 176,
+  "unverified_candidates": 154,
   "records": [
     {
-      "candidate": "RMQ|ICN|2027-04-06|2027-04-09",
-      "at": "2026-12-22T08:52:32.515068+00:00",
-      "status": "no-option-with-included-checked-bag",
-      "status_text": "未找到明確含雙向托運的訂票選項",
-      "group": "KR",
-      "city": "SEL",
-      "city_name": "首爾仁川／金浦",
+      "candidate": "RMQ|KUL|2027-05-07|2027-05-17",
+      "at": "2026-12-22T19:16:58.187738+00:00",
+      "status": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
+      "status_text": "SerpAPI 查價失敗或結果未完成（已隱藏回應內容）",
+      "group": "MY",
+      "city": "KUL",
+      "city_name": "吉隆坡",
       "origin": "RMQ",
       "kind": "probe"
     }
