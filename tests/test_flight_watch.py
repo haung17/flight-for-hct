@@ -39,7 +39,7 @@ class WatchTests(unittest.TestCase):
                                          "GITHUB_EVENT_NAME":"", "GITHUB_RUN_ID":"", "GITHUB_RUN_ATTEMPT":""})
         self.env.start()
         self.addCleanup(self.env.stop)
-        def verified(fares, directory, config):
+        def verified(fares, directory, config, lows=None):
             quotes = [booking_quote(response(fare), fare, {fare['dest_airport']})[0] for fare in fares]
             return quotes, {'candidate_count': len(fares), 'attempted': len(fares), 'verified': len(quotes), 'queries': 0}
         verifier = patch.object(f, 'verify_candidates', side_effect=verified)
@@ -484,7 +484,8 @@ class WatchTests(unittest.TestCase):
         self.assertIn('先前歷史最低',(f.DATA_DIR/'manual_review.md').read_text(encoding='utf-8'))
 
     def test_partial_delivery_saves_only_acknowledged_batch(self):
-        fares = [self.fare(destination=dest, destination_airport=airport, flight_number=i)
+        fares = [self.fare(destination=dest, destination_airport=airport, flight_number=i,
+                           return_at="2026-11-28T11:00:00+09:00")
                  for i, (dest, airport) in enumerate([("TYO", "NRT"), ("SEL", "ICN"), ("BKK", "BKK"),
                                                      ("SIN", "SIN"), ("KUL", "KUL"), ("MNL", "MNL"), ("LAX", "LAX")])]
         received = []

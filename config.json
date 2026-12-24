@@ -3,6 +3,7 @@
     "TPE",
     "RMQ"
   ],
+  "cache_only_origins": [],
   "one_way": false,
   "currency": "twd",
   "market": "",
@@ -13,7 +14,8 @@
     "min_drop": 0.1,
     "min_saving": 500,
     "big_drop": 0.3,
-    "min_history_days": 3
+    "min_history_days": 3,
+    "min_record_drop_twd": 100
   },
   "diversity": {
     "max_per_country": 2
@@ -112,8 +114,8 @@
     "北美": {
       "long_haul": true,
       "trip_days": [
-        3,
-        14
+        7,
+        21
       ],
       "cities": [
         "LAX",
@@ -132,8 +134,8 @@
     "歐洲": {
       "long_haul": true,
       "trip_days": [
-        3,
-        14
+        7,
+        21
       ],
       "cities": [
         "LON",
@@ -151,8 +153,8 @@
     "中東": {
       "long_haul": true,
       "trip_days": [
-        3,
-        14
+        7,
+        21
       ],
       "cities": [
         "DXB"
@@ -161,8 +163,8 @@
     "澳紐": {
       "long_haul": true,
       "trip_days": [
-        3,
-        14
+        7,
+        21
       ],
       "cities": [
         "SYD",
@@ -190,7 +192,15 @@
   "verification": {
     "month_limit": 240,
     "day_limit": 8,
-    "run_limit": 3
+    "run_limit": 3,
+    "core_destinations": [
+      "TYO",
+      "OSA",
+      "SEL"
+    ],
+    "core_recheck_days": 7,
+    "record_jump_threshold_ratio": 1.05,
+    "jump_daily_limit": 1
   },
   "schedule": {
     "candidate_hours": [

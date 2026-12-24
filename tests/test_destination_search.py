@@ -135,6 +135,7 @@ class DestinationTests(unittest.TestCase):
                 assert saved['rotation']['groups'][candidate['destination_group']]>=1
                 self.used+=3
                 return None,'no-option-with-included-checked-bag'
+        self.config['verification']['core_destinations']=[]
         groups=[]
         for _ in range(6):
             previous=load_json(directory/'verification_audit.json',{})

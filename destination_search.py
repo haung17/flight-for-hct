@@ -8,6 +8,7 @@ from runtime import ServiceError, load_json
 
 DESTINATIONS = load_json(Path(__file__).with_name('destinations.json'), {})
 GROUPS = DESTINATIONS['groups']
+FALLBACK_GROUP = DESTINATIONS.get('fallback_group', 'OTHER')
 CITIES = DESTINATIONS['cities']
 AIRPORT_NAMES = DESTINATIONS.get('airport_names',{})
 BY_CODE = {code: city for city in CITIES for code in [city['id'], *city['airports']]}
@@ -20,11 +21,19 @@ STATUS_TEXT = {'verified':'已核對含雙向托運', 'no-outbound-results':'這
                'invalid-source-schema':'來源資料格式不完整'}
 
 
+def group_of(country, city=None):
+    group = (city or {}).get('group', country)
+    return group if group in GROUPS else FALLBACK_GROUP
+
+
 def validate_catalog(config):
     seen = set()
-    if list(GROUPS) != ['JP', 'KR', 'MY', 'TH', 'VN', 'OTHER']:
-        raise ServiceError('目的地群組設定不符')
+    if (not isinstance(GROUPS, dict) or not GROUPS or FALLBACK_GROUP not in GROUPS
+            or any(not re.fullmatch(r'[A-Z]{2,10}', k) or not isinstance(v, str) or not v for k, v in GROUPS.items())):
+        raise ServiceError('目的地群組設定不可為空，且須包含 fallback_group')
     for city in CITIES:
+        if 'group' in city and city['group'] not in GROUPS:
+            raise ServiceError('目的地城市指定了不存在的群組')
         if (not re.fullmatch(r'[A-Z]{3}', city.get('id', '')) or not city.get('name')
                 or not re.fullmatch(r'[A-Z]{2}',city.get('country','')) or city.get('country')=='TW'
                 or city.get('region') not in config['regions']
@@ -39,7 +48,7 @@ def validate_catalog(config):
 def label_fare(fare):
     city = BY_CODE.get(fare['dest_airport']) or BY_CODE.get(fare['dest'])
     nation = city['country'] if city else fare.get('country_code', '')
-    return {**fare, 'destination_group': nation if nation in GROUPS else 'OTHER',
+    return {**fare, 'destination_group': group_of(nation, city),
             'destination_city': city['id'] if city else fare['dest'],
             'destination_label': city['name'] if city else fare.get('destination_label',fare['dest']),
             # Search all configured airports in the same city; the quote must
@@ -56,6 +65,16 @@ def fare_identity(fare):
     return '|'.join(fare[k] for k in ('origin_airport','dest_airport','depart','return'))
 
 
+def slot_of(identity):
+    """Route slot of a saved identity: airports of one city share a slot."""
+    origin, airport = identity.split('|')[:2]
+    return origin+'|'+BY_CODE.get(airport, {}).get('id', airport)
+
+
+def visited_routes(visits, day):
+    return {slot_of(key) for key, visit in visits.items() if visit.get('day') == day}
+
+
 def read_rotation(previous):
     rotation = previous.get('rotation', {'groups': {}, 'cities': {}, 'routes': {}, 'origins': {}})
     if not isinstance(rotation, dict) or set(rotation) != {'groups','cities','routes','origins'}:
@@ -70,7 +89,8 @@ def build_search_plans(fares, config, today, trip_check, previous=None):
     """A probe has price=None. It is a search request, never an available ticket."""
     previous = previous or {}
     rotation = read_rotation(previous)
-    plans = [label_fare(f) for f in fares]
+    # Cache-only origins feed the price board; they never become SerpAPI plans.
+    plans = [label_fare(f) for f in fares if f['origin_airport'] in config['origins']]
     requested = set(config.get('destinations', []))
     for plan in plans:
         if requested and plan['destination_city'] not in requested:
@@ -99,7 +119,7 @@ def build_search_plans(fares, config, today, trip_check, previous=None):
                      'price': None, 'airline': '', 'flight': '', 'transfers':0, 'return_transfers':0,
                      'cabin':'economy', 'currency':'twd', 'market':'tw', 'airport_confirmed':False,
                      'found_at':None, 'source_search_date':None, 'link':'', 'candidate_kind':'probe',
-                     'destination_group':city['country'] if city['country'] in GROUPS else 'OTHER', 'destination_city':city['id'],
+                     'destination_group':group_of(city['country'], city), 'destination_city':city['id'],
                      'destination_label':city['name'], 'search_airports':airports}
                 if trip_check(f)[0]:
                     plans.append(f)
@@ -129,14 +149,47 @@ class DestinationQueue:
         self.remaining = list(plans)
         self.rotation = read_rotation(previous)
         self.watchlist = previous.get('watchlist', {})
+        self.lows, self.jumps_left, self.checked, self.core_due, self.threshold = {}, 0, set(), [], 1
+
+    def prioritize(self, lows, settings, day, visits):
+        """Enable the jump and core tiers. Their caps keep rotation from starving."""
+        self.lows = lows
+        self.threshold = settings.get('record_jump_threshold_ratio', 1.05)
+        used = sum(v.get('day') == day and v.get('tier') == 'jump' for v in visits.values())
+        self.jumps_left = max(0, settings.get('jump_daily_limit', 1)-used)
+        self.checked = visited_routes(visits, day)
+        since = (dt.date.fromisoformat(day)-dt.timedelta(days=settings.get('core_recheck_days', 7)-1)).isoformat()
+        recent = {slot_of(k).split('|')[1] for k, v in visits.items() if v.get('day', '') >= since}
+        self.core_due = [c for c in settings.get('core_destinations', []) if c not in recent]
+
+    def jump_ratio(self, fare):
+        low = self.lows.get(route_slot(fare))
+        if not low or fare['candidate_kind'] != 'cache' or route_slot(fare) in self.checked:
+            return math.inf
+        return fare['price']/low
 
     def choose(self):
         if not self.remaining:
             return None
+        if self.jumps_left:
+            jump = min(self.remaining, key=lambda f:(self.jump_ratio(f), f['price'] or 0, fare_identity(f)))
+            if self.jump_ratio(jump) <= self.threshold:
+                self.jumps_left -= 1
+                return self.take(jump, 'jump')
+        for city in self.core_due:
+            pool = [f for f in self.remaining if f['destination_city']==city]
+            if pool:
+                self.core_due.remove(city)
+                # The same itinerary must be seen again for its history to accumulate.
+                monitored = [f for f in pool if fare_identity(f) in self.watchlist]
+                return self.take(self.select(monitored or pool), 'core')
+        return self.take(self.select(self.remaining), 'rotation')
+
+    def select(self, candidates):
         r = self.rotation
-        group = min({f['destination_group'] for f in self.remaining},
+        group = min({f['destination_group'] for f in candidates},
                     key=lambda g:(r['groups'].get(g,0),list(GROUPS).index(g)))
-        pool = [f for f in self.remaining if f['destination_group']==group]
+        pool = [f for f in candidates if f['destination_group']==group]
         order = {c['id']:i for i,c in enumerate(CITIES)}
         city = min({f['destination_city'] for f in pool},
                    key=lambda c:(r['cities'].get(c,0),order.get(c,len(order)),c))
@@ -150,12 +203,15 @@ class DestinationQueue:
             return (not monitored, f['candidate_kind']!='cache',
                     f['price'] if type(f.get('price')) in (int,float) and math.isfinite(f['price']) else math.inf,
                     f['depart'],f['dest_airport'])
-        chosen = min(pool, key=priority)
+        return min(pool, key=priority)
+
+    def take(self, chosen, tier):
+        r, origin, city = self.rotation, chosen['origin_airport'], chosen['destination_city']
         # One route slot per run; dates/airport aliases must not buy extra turns.
         self.remaining = [f for f in self.remaining if route_slot(f)!=route_slot(chosen)]
-        for bucket,key in [('groups',group),('cities',city),('routes',origin+'|'+city),('origins',origin)]:
+        for bucket,key in [('groups',chosen['destination_group']),('cities',city),('routes',origin+'|'+city),('origins',origin)]:
             r[bucket][key] = r[bucket].get(key,0)+1
-        return chosen
+        return {**chosen, '_tier':tier}
 
 
 def coverage(plans, records=None):

@@ -9,6 +9,7 @@ import re
 from runtime import ServiceError
 
 SCOPE = 'Travelpayouts cache / TWD / 1 adult / economy / nonstop / baggage unconfirmed'
+ROUTE = re.compile(r'(TPE|RMQ|KHH|TSA)\|[A-Z]{3}')
 STATUS = {'first':'首次紀錄', 'new-low':'創觀測新低', 'equal':'持平歷史最低', 'higher':'高於歷史最低'}
 
 
@@ -30,7 +31,7 @@ def validate(history):
         if history['version'] != 1 or history['scope'] != SCOPE or not isinstance(history['routes'],dict):
             raise ValueError()
         for key, route in history['routes'].items():
-            if not re.fullmatch(r'(TPE|RMQ)\|[A-Z]{3}',key) or not valid_price(route['best']['price']):
+            if not ROUTE.fullmatch(key) or not valid_price(route['best']['price']):
                 raise ValueError()
             timestamp(route['first_at'])
             timestamp(route['last_at'])
@@ -50,6 +51,30 @@ def validate(history):
         raise ServiceError('目的地歷史紀錄格式錯誤，已保留原檔；不重設最低價') from None
 
 
+def cache_all_time_low(history, key):
+    """The lifetime cached minimum. `best` stays the only stored copy."""
+    best = history.get('routes', {}).get(key, {}).get('best')
+    return best and {'price_twd':best['price'], 'observed_at':best['at'],
+                     'depart_date':best['depart'], 'return_date':best['return']}
+
+
+def mark_suspected(report, day, min_drop, checked=()):
+    """Flag cached prices below every earlier day's low, until the route is checked today."""
+    lows = {}
+    for route in report['history_routes']:
+        earlier = [p['price'] for d,p in route['daily'].items() if d < day]
+        if timestamp(route['best']['at']).astimezone(dt.timezone(dt.timedelta(hours=8))).date().isoformat() < day:
+            earlier.append(route['best']['price'])
+        if earlier and route['key'] not in checked:
+            lows[route['key']] = min(earlier)
+    quotes = [(c['id'],o) for c in report['cities'] for o in c['options']]
+    quotes += [(q['city_id'],q) for q in report['route_quotes']]
+    quotes += [(c['city_id'],c['current']) for c in report['route_comparisons']]
+    for city,item in quotes:
+        low = lows.get(item['origin']+'|'+city)
+        item['suspected_record_low'] = low is not None and item['price'] <= low-min_drop
+
+
 def quotes_from(report):
     # New reports include every origin's minimum before the three-date display cut.
     # Older reports can only seed the actual selected options that were saved.
@@ -67,7 +92,7 @@ def observe(history, report):
         minima = {}
         for item in quotes_from(report):
             key = item['origin']+'|'+item['city_id']
-            if not re.fullmatch(r'(TPE|RMQ)\|[A-Z]{3}',key) or not valid_price(item['price']):
+            if not ROUTE.fullmatch(key) or not valid_price(item['price']):
                 raise ValueError()
             if item.get('baggage_status') != 'unconfirmed':
                 raise ValueError()
