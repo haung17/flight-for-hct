@@ -7,7 +7,7 @@ on:
     branches: [main]
   push:
     branches: [main]
-    paths: ['public_site.py', 'price_dashboard.py', 'dashboard_template.html', 'trip_tags.py', 'verification.py', 'destination_search.py', 'destinations.json', 'holidays.json', '.github/workflows/pages.yml', 'e2e/**', 'playwright.config.js', 'package*.json', 'tests/test_public_site.py', 'tests/test_price_board.py']
+    paths: ['public_site.py', 'price_dashboard.py', 'dashboard_template.html', 'bag_prices.py', 'baggage_rules.json', 'trip_tags.py', 'verification.py', 'destination_search.py', 'destinations.json', 'holidays.json', '.github/workflows/pages.yml', 'e2e/**', 'playwright.config.js', 'package*.json', 'tests/test_public_site.py', 'tests/test_price_board.py']
 permissions:
   contents: read
 concurrency:
@@ -29,6 +29,7 @@ jobs:
         run: |
           python -m unittest discover -s tests -p test_public_site.py -v
           python -m unittest discover -s tests -p test_price_board.py -v
+          python -m unittest discover -s tests -p test_bag_prices.py -v
       - name: Read a single saved observation snapshot
         shell: bash
         run: |

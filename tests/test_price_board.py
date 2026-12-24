@@ -13,6 +13,8 @@ import verified_records as records
 from price_history import observe
 from runtime import ServiceError
 
+ROOT = Path(__file__).resolve().parents[1]
+
 ITEM = dict(origin='TPE', origin_name='台北桃園', city_id='TYO', city_name='東京', destination='NRT', depart='2027-02-04',
             price=5000, airline='測試', source_observed_at='2026-12-24', baggage_status='unconfirmed',
             departure_time='2027-02-04 10:00 UTC+0800', return_time='2027-02-08 18:00 UTC+0900',
@@ -82,6 +84,44 @@ class DealBookTests(unittest.TestCase):
         kept = records.keep_deals([old, gone, previous, other], [deal()], '2026-12-24')
         self.assertEqual([(d['city_id'], d['price']) for d in kept], [('TYO', 7400), ('SEL', 7400)])
 
+    def test_every_checked_fare_stays_until_departure(self):
+        old = deal(checked_at='2026-11-01T00:00:00+00:00', depart='2027-02-05')
+        gone = deal(depart='2026-12-23')
+        kept = records.keep_fares([old, gone], [deal()], '2026-12-24')
+        self.assertEqual([d['depart'] for d in kept], ['2027-02-04', '2027-02-05'])
+
+    def test_fare_that_lost_its_baggage_option_is_removed(self):
+        def record(status):
+            return [{'candidate': 'TPE|NRT|2027-02-04|2027-02-08', 'status': status}]
+        self.assertEqual(records.keep_fares([deal()], [], '2026-12-24', record('no-option-with-included-checked-bag')), [])
+        # An outage or an unmatched flight says nothing about baggage.
+        self.assertEqual(len(records.keep_fares([deal()], [], '2026-12-24', record('itinerary-unconfirmed'))), 1)
+
+    def test_every_check_is_kept_even_after_departure(self):
+        old = deal(price=8000, checked_at='2026-11-01T00:00:00+00:00', depart='2026-12-01')
+        kept = records.add_checks([old], [deal(token='private'), deal(price=9000, checked_at='2026-12-25T00:00:00+00:00')])
+        self.assertEqual([c['price'] for c in kept], [8000, 7400, 9000])
+        self.assertNotIn('token', kept[1])
+        # Saving the same check twice must not count it twice.
+        self.assertEqual(records.add_checks(kept, [deal()]), kept)
+        with self.assertRaises(ServiceError):
+            records.validate({records.CHECKS: [{**kept[0], 'price': 0}]})
+
+    def test_recovered_history_is_valid_and_complete(self):
+        entries = json.loads((ROOT/'verified_checks_seed.json').read_text(encoding='utf-8'))
+        fares = records.recover_fares(entries, {}, name=str, airline_name=str)
+        kept = records.add_checks([], fares)
+        records.validate({records.CHECKS: kept})
+        self.assertEqual((len(kept), len({(c['origin'], c['city_id']) for c in kept})), (26, 23))
+
+    def test_older_checks_are_recovered_from_the_monitor_list(self):
+        watchlist = {'RMQ|TFU|2027-06-01|2027-06-08': {'price': 21338, 'at': '2026-12-24T04:41:54+00:00', 'flights': ['GJ 8302', 'GJ 8301']}}
+        fare = records.recover_fares(watchlist.items(), {'TFU': 'CTU'}, name=lambda c: 'n-'+c, airline_name=lambda c: 'a-'+c)[0]
+        self.assertEqual((fare['origin'], fare['city_id'], fare['destination'], fare['price'], fare['flight'], fare['airline']),
+                         ('RMQ', 'CTU', 'TFU', 21338, 'GJ 8302 / GJ 8301', 'a-GJ'))
+        self.assertIn('/rmq/tfu/270601/270608/', fare['links']['skyscanner'])
+        records.validate({records.FARES: [fare]})
+
     def test_corrupt_deals_stop_the_run(self):
         records.validate({records.DEALS: [deal()]})
         for bad in ('x', ['x'], [deal(price=0)], [deal(checked_at='2026-12-24')], [deal(depart='soon')]):
@@ -111,6 +151,33 @@ class PublicTests(unittest.TestCase):
         self.assertEqual(item['leave_days'], 0)
         self.assertNotIn('private-', json.dumps(clean))
         self.assertTrue(clean['verified_deals'][0]['is_new_record'])
+
+    def test_baggage_fares_are_public_with_known_fields_and_safe_links(self):
+        source = self.source()
+        links = {'google': 'https://www.google.com/travel/flights?q=x', 'evil': 'https://evil.test/'}
+        source['verified_fares'] = [deal(token='private-fare', links=links)]
+        clean = public_site.public_report(source)
+        fare = clean['verified_fares'][0]
+        self.assertEqual((fare['price'], fare['group_id'], fare['baggage'], list(fare['links'])), (7400, 'JP', '1 free checked bag', ['google']))
+        self.assertNotIn('private-', json.dumps(clean))
+        for change in ({'price': 0}, {'depart': 'x'}, {'checked_at': '2026-12-24'}, {'airline': ['x']}):
+            source['verified_fares'] = [deal(**change)]
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                public_site.public_report(source)
+        self.assertEqual(public_site.public_report(self.source())['verified_fares'], [])
+
+    def test_check_history_is_public_with_known_fields_only(self):
+        source = self.source()
+        source['verified_checks'] = [deal(token='private-check', links={'evil': 'https://evil.test/'})]
+        clean = public_site.public_report(source)
+        self.assertEqual((clean['verified_checks'][0]['price'], clean['verified_checks'][0]['group_id']), (7400, 'JP'))
+        self.assertNotIn('private-', json.dumps(clean))
+        self.assertNotIn('evil', json.dumps(clean))
+        for change in ({'price': 0}, {'depart': 'x'}, {'checked_at': '2026-12-24'}, {'airline': ['x']}):
+            source['verified_checks'] = [deal(**change)]
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                public_site.public_report(source)
+        self.assertEqual(public_site.public_report(self.source())['verified_checks'], [])
 
     def test_nested_or_nonfinite_values_are_refused(self):
         for bad in (deal(seller={'a': 1}), deal(price=float('nan')), deal(price=-1), deal(base=float('inf'))):

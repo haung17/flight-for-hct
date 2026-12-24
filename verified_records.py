@@ -5,11 +5,17 @@ import math
 import re
 
 from destination_search import label_fare, route_slot, slot_of
+from manual_review import search_links
 from runtime import ServiceError
 
 LOWS = 'verified_all_time_low'
 DEALS = 'verified_deals'
-SECTIONS = {LOWS, DEALS}
+# Every fare checked to include baggage both ways, kept until it departs.
+FARES = 'verified_fares'
+# Every successful check, departed trips included, to compare prices within a route.
+CHECKS = 'verified_checks'
+CHECK_FIELDS = ('origin', 'origin_name', 'city_id', 'city_name', 'destination', 'depart', 'return', 'price', 'airline', 'checked_at')
+SECTIONS = {LOWS, DEALS, FARES, CHECKS}
 
 
 def split(data):
@@ -35,7 +41,7 @@ def validate(sections):
             aware(low['observed_at'])
             dt.date.fromisoformat(low['depart_date'])
             dt.date.fromisoformat(low['return_date'])
-        for deal in sections.get(DEALS, []):
+        for deal in [deal for name in (DEALS, FARES, CHECKS) for deal in sections.get(name, [])]:
             if type(deal['price']) not in (int, float) or not math.isfinite(deal['price']) or deal['price'] <= 0:
                 raise ValueError()
             aware(deal['checked_at'])
@@ -76,12 +82,45 @@ def public_deal(quote, *, origin_name, city_name, airline):
             'departure_time': legs[0]['departure_time'], 'return_time': legs[1]['departure_time'],
             'seller': proof['seller'], 'baggage': proof['outbound_baggage'], 'checked_at': proof['checked_at'],
             'is_new_record': quote['is_new_record'], 'previous_record': quote['previous_record'],
-            'record_saving': quote['record_saving'], 'base': quote['base'], 'link': quote['link']}
+            'record_saving': quote['record_saving'], 'base': quote.get('base'), 'link': quote['link'],
+            'links': search_links(quote)}
+
+
+def recover_fares(entries, aliases, *, name, airline_name):
+    """Fares verified before this list existed; seller and times were not saved then."""
+    result = []
+    for key, value in entries:
+        origin, airport, depart, back = key.split('|')
+        code = slot_of(key, value).split('|')[1]
+        city_id = aliases.get(code, code)
+        result.append({'origin': origin, 'origin_name': name(origin), 'city_id': city_id, 'city_name': name(city_id),
+                       'destination': airport, 'depart': depart, 'return': back, 'price': value['price'],
+                       'airline': airline_name(value['flights'][0][:2]), 'flight': ' / '.join(value['flights']),
+                       'departure_time': None, 'return_time': None, 'seller': '', 'baggage': '', 'checked_at': value['at'],
+                       'is_new_record': False, 'previous_record': None, 'record_saving': 0, 'base': None, 'link': None,
+                       'links': search_links({'origin_airport': origin, 'dest_airport': airport, 'depart': depart, 'return': back})})
+    return result
+
+
+def add_checks(saved, found, limit=2000):
+    """Append successful checks; the same check seen twice counts once."""
+    checks = {}
+    for item in [*saved, *found]:
+        item = {field: item[field] for field in CHECK_FIELDS}
+        checks[tuple(item[k] for k in ('origin', 'city_id', 'destination', 'depart', 'return', 'checked_at'))] = item
+    return sorted(checks.values(), key=lambda c: aware(c['checked_at']))[-limit:]
+
+
+def keep_fares(saved, found, day, checks=()):
+    """Every checked fare until departure, unless a new check finds no included baggage."""
+    lost = {r['candidate'] for r in checks if r['status'] == 'no-option-with-included-checked-bag'}
+    saved = [d for d in saved if '|'.join((d['origin'], d['destination'], d['depart'], d['return'])) not in lost]
+    return keep_deals(saved, found, day, days=None, limit=200)
 
 
 def keep_deals(saved, found, day, days=14, limit=30):
     """Latest check of each itinerary, while it is recent and has not departed."""
-    since = dt.date.fromisoformat(day)-dt.timedelta(days=days)
+    since = dt.date.fromisoformat(day)-dt.timedelta(days=days) if days else dt.date.min
     latest = {}
     for deal in sorted([*saved, *found], key=lambda d: aware(d['checked_at'])):
         if deal['depart'] >= day and aware(deal['checked_at']).date() >= since:

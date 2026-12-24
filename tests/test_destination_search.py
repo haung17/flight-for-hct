@@ -20,6 +20,7 @@ from verification import ready_to_send
 class DestinationTests(unittest.TestCase):
     def setUp(self):
         self.config=copy.deepcopy(f.CONFIG)
+        self.config.update(origins=['TPE', 'RMQ'], destinations=[])  # mechanism tests do not depend on personal choices
         self.today=dt.date(2026,10,23)
         patcher=patch.multiple(f,CONFIG=self.config,TODAY=self.today,TODAY_S=self.today.isoformat())
         patcher.start()
@@ -200,7 +201,7 @@ class DestinationTests(unittest.TestCase):
         utc={int(x) for x in cron}
         self.assertEqual({(h+8)%24 for h in utc},set(self.config['schedule']['candidate_hours']))
         self.assertLessEqual(len(self.config['schedule']['verification_hours']),2)
-        self.assertEqual(source.count('verification_audit.json candidate_coverage.json manual_review.json manual_review.md destination_history.json flight-prices.html;'),2)
+        self.assertEqual(source.count('verification_audit.json candidate_coverage.json manual_review.json manual_review.md destination_history.json bag_history.json flight-prices.html;'),2)
 
 
 if __name__=='__main__':

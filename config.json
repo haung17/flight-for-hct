@@ -1,12 +1,30 @@
 {
   "origins": [
-    "TPE",
-    "RMQ"
+    "TPE"
   ],
   "cache_only_origins": [],
   "one_way": false,
   "currency": "twd",
   "market": "",
+  "extra_markets": [
+    "jp",
+    "kr",
+    "hk",
+    "us"
+  ],
+  "excluded_countries": [
+    "AU",
+    "BG",
+    "BY",
+    "CZ",
+    "HU",
+    "MD",
+    "PL",
+    "RO",
+    "RU",
+    "SK",
+    "UA"
+  ],
   "dedupe_days": 5,
   "min_days_ahead": 7,
   "ranking": {
@@ -186,7 +204,30 @@
   "page_limit": 1000,
   "max_pages": 5,
   "max_transfers": 0,
-  "destinations": [],
+  "destinations": [
+    "TYO",
+    "OSA",
+    "FUK",
+    "SPK",
+    "OKA",
+    "NGO",
+    "SEL",
+    "PUS",
+    "CJU",
+    "BKK",
+    "CNX",
+    "HKT",
+    "SIN",
+    "KUL",
+    "HKG",
+    "MFM",
+    "SGN",
+    "HAN",
+    "DAD",
+    "MNL",
+    "CEB",
+    "DPS"
+  ],
   "max_price": null,
   "budgets": {},
   "verification": {

@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('decision tags select the right trips', async ({ page }, info) => {
-  await page.goto('/');
+  await page.goto('/?view=overview');
   for (const [tag, routes] of [
     ['連假可飛', ['TPE → HKG']], ['週末快閃', ['TPE → HKG']], ['請假≤2天', ['TPE → SEL']], ['破紀錄', ['TPE → TYO']],
     ['早去晚回', ['TPE → HKG', 'TPE → TYO', 'RMQ → TYO']], ['排除紅眼', ['TPE → HKG', 'TPE → TYO', 'RMQ → TYO']],
@@ -23,7 +23,7 @@ test('decision tags select the right trips', async ({ page }, info) => {
 });
 
 test('region, leave-day and price-position sorting work', async ({ page }, info) => {
-  await page.goto('/');
+  await page.goto('/?view=overview');
   await select(page, '排序').selectOption('leave');
   await expect(results(page, info).first()).toContainText('請假 0 天');
   await select(page, '排序').selectOption('tier');
@@ -35,7 +35,7 @@ test('region, leave-day and price-position sorting work', async ({ page }, info)
 });
 
 test('the address restores filters, follows changes and resets', async ({ page }, info) => {
-  await page.goto('/?origin=RMQ&region=JP&tag=' + encodeURIComponent('早去晚回') + '&q=' + encodeURIComponent('東京') + '&sort=leave&utm=keep');
+  await page.goto('/?view=overview&origin=RMQ&region=JP&tag=' + encodeURIComponent('早去晚回') + '&q=' + encodeURIComponent('東京') + '&sort=leave&utm=keep');
   await expect(select(page, '出發機場')).toHaveValue('RMQ');
   await expect(select(page, '地區')).toHaveValue('JP');
   await expect(select(page, '決策標籤')).toHaveValue('早去晚回');
@@ -57,16 +57,17 @@ test('unknown address values are ignored and never executed', async ({ page }, i
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/?origin=XXX&region=ZZ&tag=nope&sort=bad&view=bad&status=%3Cimg%3E');
-  await expect(results(page, info)).toHaveCount(4);
+  // The home view lists bag-inclusive fares.
+  await expect(results(page, info)).toHaveCount(3);
   expect(query(page)).toEqual({});
-  await page.goto('/?q=%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E');
+  await page.goto('/?view=overview&q=%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E');
   await expect(page.locator(info.project.name.includes('mobile') ? '#cards' : '#rows')).toContainText('沒有符合條件');
   await expect(page.locator('img')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 
 test('verified offers stay separate from cached prices and follow the filters', async ({ page }, info) => {
-  await page.goto('/');
+  await page.goto('/?view=overview');
   const deals = page.locator('#verified');
   await expect(deals).toBeVisible();
   for (const text of ['🏆 破紀錄新低', 'NT$7,678', '原最低紀錄 NT$8,200，再省 NT$522', '1 free checked bag']) await expect(deals).toContainText(text);
@@ -74,7 +75,7 @@ test('verified offers stay separate from cached prices and follow the filters', 
   await expect(page.locator('body')).not.toContainText('PRIVATE_DEAL_DETAIL');
   await select(page, '出發機場').selectOption('RMQ');
   await expect(deals).toBeHidden();
-  await page.goto('/incomplete.html');
+  await page.goto('/incomplete.html?view=overview');
   await expect(deals).toContainText('<img src=x onerror=alert(2)>');
   await expect(page.locator('img')).toHaveCount(0);
 });
@@ -82,7 +83,7 @@ test('verified offers stay separate from cached prices and follow the filters', 
 for (const width of [1365, 900, 360]) {
   test(`charts and labels fit at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    for (const path of ['/', '/?view=dates', '/?view=history']) {
+    for (const path of ['/?view=overview', '/?view=dates', '/?view=history']) {
       await page.goto(path);
       const list = page.locator(width > 900 ? '#rows' : '#cards');
       if (path !== '/?view=history') {
@@ -106,13 +107,13 @@ for (const width of [1365, 900, 360]) {
       });
       expect(clipped).toEqual([]);
     }
-    await page.goto('/');
+    await page.goto('/?view=overview');
     await page.screenshot({ path: test.info().outputPath(`board-${width}.png`), fullPage: true });
   });
 }
 
 test('the RSS feed is linked, well formed and public', async ({ page, request }) => {
-  await page.goto('/');
+  await page.goto('/?view=overview');
   await expect(page.locator('link[rel="alternate"][type="application/rss+xml"]')).toHaveAttribute('href', 'deals.xml');
   const xml = await (await request.get('/deals.xml')).text();
   const feed = await page.evaluate(text => {

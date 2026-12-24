@@ -11,6 +11,9 @@ from contextlib import contextmanager
 from pathlib import Path
 
 
+SITE = 'https://flight-for-hct.pages.dev/'
+
+
 class ServiceError(RuntimeError):
     pass
 

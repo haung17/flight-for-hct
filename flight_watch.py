@@ -9,11 +9,12 @@ import os
 import re
 import statistics
 import sys
+import time
 import urllib.parse
 from pathlib import Path
 
 from runtime import ServiceError, load_env, load_json, save_json, request_json, run_lock
-from discord_notify import deliver, webhook_url, deliver_dashboard, record_line
+from discord_notify import deliver, webhook_url, deliver_dashboard, deliver_site, record_line
 from serpapi_provider import verify_candidates
 from verification import ready_to_send
 from schedule_context import scheduled_time
@@ -21,6 +22,7 @@ import manual_review
 import price_history
 import trip_tags
 import verified_records
+import bag_prices
 from price_history import with_history
 from price_dashboard import prepare, render as render_dashboard
 from destination_search import (CITIES, BY_CODE, GROUPS, AIRPORT_NAMES, build_search_plans, coverage, validate_catalog, visited_routes)
@@ -33,6 +35,8 @@ TZ = dt.timezone(dt.timedelta(hours=8))
 TODAY = dt.datetime.now(TZ).date()
 TODAY_S = TODAY.isoformat()
 BASELINE_FILE = DATA_DIR / "verified_baseline.json"
+BAG_SEED_FILE = ROOT / "bag_history_seed.json"
+CHECKS_SEED_FILE = ROOT / "verified_checks_seed.json"
 SEEN_FILE = DATA_DIR / "verified_seen.json"
 STATE_FILE = DATA_DIR / "verified_state.json"
 LAST_RUN_FILE = DATA_DIR / "last_run.json"
@@ -128,6 +132,10 @@ def validate_config():
         raise ServiceError("destinations 應為大寫三碼城市清單，或 [] 表示不限")
     if not re.fullmatch(r"[a-z]{2}|", CONFIG.get("market", "")):
         raise ServiceError("market 應為空字串或 API 支援的小寫兩碼市場")
+    for key, pattern in (("extra_markets", r"[a-z]{2}"), ("excluded_countries", r"[A-Z]{2}")):
+        values = CONFIG.get(key, [])
+        if not isinstance(values, list) or any(not isinstance(v, str) or not re.fullmatch(pattern, v) for v in values):
+            raise ServiceError(f"{key} 應為兩碼代碼清單")
     try:
         for key in ("departure_from", "departure_to"):
             if CONFIG.get(key):
@@ -185,6 +193,16 @@ def nation_of(code):
 
 def airline_name(code):
     return AIRLINES.get(code, code or "航空公司待確認")
+
+
+def excluded(code):
+    return nation_of(code) in CONFIG.get("excluded_countries", [])
+
+
+def hidden(origin, city_id):
+    """Outside the current scope. Saved history is kept, so widening the scope later loses nothing."""
+    wanted = CONFIG.get("destinations", [])
+    return origin not in all_origins() or excluded(city_id) or bool(wanted and city_id not in wanted)
 
 
 def city_to_region():
@@ -282,7 +300,7 @@ def normalize_fare(t, origin, payload_currency=None):
     source_country = CATALOG.get(dest, {}).get("country_code")
     if dest in {"TPE", "TSA", "KHH", "RMQ"} or source_country == "TW" or country(dest) == "台灣":
         return None
-    if not country(dest) and not source_country:
+    if not country(dest) and not source_country or excluded(dest):
         return None
     destinations = CONFIG.get("destinations", [])
     if destinations and dest not in destinations and not (dest_city and set(destinations)&{dest_city['id'],*dest_city['airports']}):
@@ -361,50 +379,62 @@ def normalize_fare(t, origin, payload_currency=None):
     return f
 
 
+# Optional markets stop here so a slow source cannot stretch the run past three minutes.
+EXTRA_MARKET_SECONDS = 75
+
+
 def fetch_direct_fares(token):
     global FETCH_STATS
     fares, errors, seen = [], [], set()
     stats = {"requests": 0, "successful_queries": 0, "failed_queries": 0, "rejected": 0, "truncated": 0}
-    for origin in all_origins():
-        for month in months_ahead():
-            for page in range(1, CONFIG["max_pages"] + 1):
-                params = {"origin": origin, "departure_at": month, "direct": str(CONFIG["max_transfers"] == 0).lower(),
-                          "sorting": "price", "currency": "twd", "one_way": "false", "unique": "false",
-                          "limit": CONFIG["page_limit"], "page": page}
-                if CONFIG.get("market"):
-                    params["market"] = CONFIG["market"]
-                stats["requests"] += 1
-                try:
-                    payload = request_json("https://api.travelpayouts.com/aviasales/v3/prices_for_dates?" +
-                                           urllib.parse.urlencode(params), headers={"X-Access-Token": token})
-                    if not isinstance(payload, dict) or payload.get("success") is not True:
-                        raise ServiceError("API 回報查詢失敗")
-                    rows = payload.get("data")
-                    if rows == {}:
-                        rows = []
-                    if not isinstance(rows, list):
-                        raise ServiceError("API 票價清單格式錯誤")
-                    if payload.get("currency") and str(payload["currency"]).lower() != "twd":
-                        raise ServiceError("API 回傳幣別不符 TWD")
-                    stats["successful_queries"] += 1
-                except ServiceError as exc:
-                    stats["failed_queries"] += 1
-                    errors.append(f"{origin} {month} 第 {page} 頁：{exc}")
-                    break
-                for row in rows:
-                    f = normalize_fare(row, origin, payload.get("currency"))
-                    if f is None:
-                        stats["rejected"] += 1
-                        continue
-                    identity = (comparison_key(f), f["price"])
-                    if identity not in seen:
-                        seen.add(identity)
-                        fares.append(f)
-                if len(rows) < CONFIG["page_limit"]:
-                    break
-                if page == CONFIG["max_pages"]:
-                    stats["truncated"] += 1
-                    errors.append(f"{origin} {month} 達分頁上限，結果可能截斷")
+    started, stopped = time.monotonic(), set()
+    # Each market caches what its own users searched, so extra ones add fares for free.
+    searches = [(market, origin, month) for market in [CONFIG.get("market", ""), *CONFIG.get("extra_markets", [])]
+                for origin in all_origins() for month in months_ahead()]
+    for market, origin, month in searches:
+        extra = market != CONFIG.get("market", "")
+        if market in stopped or (extra and time.monotonic()-started > EXTRA_MARKET_SECONDS):
+            continue
+        for page in range(1, CONFIG["max_pages"] + 1):
+            params = {"origin": origin, "departure_at": month, "direct": str(CONFIG["max_transfers"] == 0).lower(),
+                      "sorting": "price", "currency": "twd", "one_way": "false", "unique": "false",
+                      "limit": CONFIG["page_limit"], "page": page}
+            if market:
+                params["market"] = market
+            stats["requests"] += 1
+            try:
+                payload = request_json("https://api.travelpayouts.com/aviasales/v3/prices_for_dates?" +
+                                       urllib.parse.urlencode(params), headers={"X-Access-Token": token})
+                if not isinstance(payload, dict) or payload.get("success") is not True:
+                    raise ServiceError("API 回報查詢失敗")
+                rows = payload.get("data")
+                if rows == {}:
+                    rows = []
+                if not isinstance(rows, list):
+                    raise ServiceError("API 票價清單格式錯誤")
+                if payload.get("currency") and str(payload["currency"]).lower() != "twd":
+                    raise ServiceError("API 回傳幣別不符 TWD")
+                stats["successful_queries"] += 1
+            except ServiceError as exc:
+                stats["failed_queries"] += 1
+                errors.append(f"{market or '預設'} 市場 {origin} {month} 第 {page} 頁：{exc}")
+                if extra:
+                    stopped.add(market)
+                break
+            for row in rows:
+                f = normalize_fare(row, origin, payload.get("currency"))
+                if f is None:
+                    stats["rejected"] += 1
+                    continue
+                identity = (comparison_key(f), f["price"])
+                if identity not in seen:
+                    seen.add(identity)
+                    fares.append(f)
+            if len(rows) < CONFIG["page_limit"]:
+                break
+            if page == CONFIG["max_pages"]:
+                stats["truncated"] += 1
+                errors.append(f"{origin} {month} 達分頁上限，結果可能截斷")
     FETCH_STATS = stats
     return fares, errors
 
@@ -578,7 +608,7 @@ def demo_fares():
 
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(description="台灣出發來回低價機票 → Discord（flight-watch 改造版）")
-    parser.add_argument("--mode", choices=["auto", "daily", "alert", "preview", "manual-review"], default=os.environ.get("MODE", "auto"))
+    parser.add_argument("--mode", choices=["auto", "daily", "alert", "preview", "manual-review", "share-site"], default=os.environ.get("MODE", "auto"))
     parser.add_argument("--alert-only", action="store_true")
     parser.add_argument("--dry-run", action="store_true", help="不發送、不保存狀態")
     special = parser.add_mutually_exclusive_group()
@@ -620,6 +650,12 @@ def run(args):
     if args.test_discord:
         deliver("✅ 台灣來回機票監控已連上 Discord", [], "這是連線測試，尚未驗證票價來源。")
         print("Discord 已確認收到測試通知")
+        return 0
+    if args.mode == "share-site":
+        if args.dry_run or args.demo:
+            raise ServiceError("share-site 會實際發送，不可與 --dry-run 或 --demo 合併")
+        deliver_site(load_json(DATA_DIR / "manual_review.json", {}))
+        print("Discord 已確認收到網站連結")
         return 0
     dry = args.dry_run or args.demo or args.mode == "preview"
     mode = "alert" if args.alert_only else args.mode
@@ -715,11 +751,30 @@ def run(args):
     history, review = with_history(history,review,previous_review)
     checked = visited_routes(load_json(DATA_DIR/'verification_audit.json',{}).get('visits',{}), TODAY_S) if not args.demo else set()
     price_history.mark_suspected(review, TODAY_S, CONFIG['ranking'].get('min_record_drop_twd',100), checked)
-    deals = [verified_records.public_deal(d, origin_name=name(d['origin_airport']), city_name=d.get('destination_label') or name(d['dest']),
-                                          airline=airline_name(d['airline']))
-             for d in ranked if d.get('verification') and (d['is_drop'] or d.get('is_new_record'))]
+    def public_deal(d):
+        return verified_records.public_deal(d, origin_name=name(d['origin_airport']), airline=airline_name(d['airline']),
+                                            city_name=d.get('destination_label') or name(d['dest']))
+    deals = [public_deal(d) for d in ranked if d.get('verification') and (d['is_drop'] or d.get('is_new_record'))]
     deals = verified_records.keep_deals(sections.get(verified_records.DEALS, []), deals, TODAY_S)
     review['verified_deals'] = deals
+    def recover(entries):
+        return verified_records.recover_fares(entries, price_history.airport_cities(history), name=name, airline_name=airline_name)
+    passed = [public_deal(d) for d in fares if d.get('verification')]
+    watched = recover(audit_state.get('watchlist', {}).items())
+    bag_fares = verified_records.keep_fares(sections.get(verified_records.FARES, watched), passed, TODAY_S, audit.get('records', []))
+    checks = sections.get(verified_records.CHECKS)
+    if checks is None and not args.demo:
+        # First run with this section: start from the checks recovered from older saved states.
+        checks = verified_records.add_checks(recover(load_json(CHECKS_SEED_FILE, [])), watched)
+    checks = verified_records.add_checks(checks or [], passed)
+    review['verified_fares'], review['verified_checks'] = bag_fares, checks
+    bag_file = DATA_DIR/'bag_history.json'
+    bag_state = {} if args.demo else load_json(bag_file, None) or load_json(BAG_SEED_FILE, {})
+    bag_state = bag_prices.observe(bag_state, bag_prices.rows([d for d in review_fares if trip_ok(d)[0]], at, name=name, airline_name=airline_name), at)
+    review['bag_dates'] = bag_prices.published(bag_state, at)
+    for section in ('verified_deals', 'verified_fares', 'verified_checks', 'bag_dates'):
+        review[section] = [d for d in review[section] if not hidden(d['origin'], d['city_id'])]
+    review['history_routes'] = [r for r in review['history_routes'] if not hidden(*r['key'].split('|'))]
     review = prepare(review)
     dashboard = render_dashboard(review)
     review_entries = manual_review.entries(review) if mode in {'daily','manual-review'} else []
@@ -776,7 +831,9 @@ def run(args):
         # A record waiting for delivery keeps its old low, so a failed alert is retried.
         waiting = {d['record_route'] for d in top if d['is_new_record']}
         lows = {key: lows[key] if key in waiting else low for key, low in new_lows.items()}
-        save_json(BASELINE_FILE, {**baseline, verified_records.LOWS: lows, verified_records.DEALS: deals})
+        book = {verified_records.DEALS: deals, verified_records.FARES: bag_fares,
+                verified_records.CHECKS: checks}
+        save_json(BASELINE_FILE, {**baseline, **book, verified_records.LOWS: lows})
     record_run(info)
     problem = "partial-data" if errors else None
     notify_problem = problem and (state.get("problem") != problem or state.get("problem_date") != TODAY_S)
@@ -800,7 +857,7 @@ def run(args):
             if selected[key]['is_new_record']:
                 lows[selected[key]['record_route']] = new_lows[selected[key]['record_route']]
         if any(selected[key]['is_new_record'] for key in verified_keys):
-            save_json(BASELINE_FILE, {**baseline, verified_records.LOWS: lows, verified_records.DEALS: deals})
+            save_json(BASELINE_FILE, {**baseline, **book, verified_records.LOWS: lows})
         if verified_keys:
             save_json(SEEN_FILE, seen)
         info["sent"] += len(verified_keys)

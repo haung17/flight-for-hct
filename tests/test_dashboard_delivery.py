@@ -47,4 +47,42 @@ class AttachmentTests(unittest.TestCase):
         with self.assertRaises(runtime.ServiceError):runtime.request_json(WEBHOOK,body={},raw_body=b'data')
 
 
+class SiteLinkTests(unittest.TestCase):
+    REPORT={'at':'2026-12-24T12:49+08:00','cities':[{}]*31,'history_routes':[{}]*101,'history_new_lows':1,
+            'verified_fares':[{'origin':'TPE','city_name':'釜山','price':5532,'depart':'2027-01-02','return':'2027-01-06','checked_at':'2026-12-20T17:00:00+00:00'},
+                              {'origin':'TPE','city_name':'大邱','price':4000,'depart':'2027-01-02','return':'2027-01-06','checked_at':'2026-11-12T17:00:00+00:00'}],
+            'bag_dates':[{'origin':'TPE','city_id':'CRK','city_name':'克拉克','price':6805,'airline':'星宇','depart':'2027-03-01','return':'2027-03-08','observed_at':'2026-12-24T12:49+08:00'}],
+            'route_comparisons':[{'city_name':'馬尼拉','current':{'origin':'TPE','price':3644}},{'city_name':'香港','current':{'origin':'TPE','price':4220}}]}
+
+    def test_one_message_with_summary_and_working_links(self):
+        calls=[]
+        def request(url,**kwargs):
+            calls.append(kwargs['body'])
+            return {'id':'1'}
+        discord.deliver_site(self.REPORT,url=WEBHOOK,request=request)
+        self.assertEqual(len(calls),1)
+        text=json.dumps(calls[0],ensure_ascii=False)
+        for expected in ('https://flight-for-hct.pages.dev/?view=bags','view=compare','view=charts','TPE → 釜山 NT$5,532','2027-01-02 ～ 2027-01-06','查核 2026-12-21','31 個城市','101 條航線','TPE → 克拉克 NT$6,805｜星宇','2026-12-24 12:49','價格來自快取'):
+            self.assertIn(expected,text)
+        self.assertNotIn('tag=連假',text)
+        # Fares without a confirmed bag are useless to this reader.
+        self.assertNotIn('馬尼拉',text)
+        self.assertNotIn('RMQ',text)
+        # A six-week-old check is no longer a price to act on.
+        self.assertNotIn('大邱',text)
+        self.assertEqual(calls[0]['allowed_mentions'],{'parse':[]})
+
+    def test_unconfirmed_or_missing_data_is_an_error(self):
+        with self.assertRaises(runtime.ServiceError):discord.deliver_site(self.REPORT,url=WEBHOOK,request=lambda *a,**k:{})
+        with self.assertRaises(runtime.ServiceError):discord.deliver_site({},url=WEBHOOK,request=lambda *a,**k:{'id':'1'})
+
+    def test_every_dashboard_message_carries_the_site_link(self):
+        sent=[]
+        def request(url,**kwargs):
+            sent.append(kwargs['raw_body'].decode())
+            return {'id':'m','attachments':[{'id':'f','filename':'flight-prices.html'}]}
+        discord.deliver_dashboard('x',url=WEBHOOK,request=request)
+        self.assertIn('https://flight-for-hct.pages.dev/',sent[0])
+
+
 if __name__=='__main__':unittest.main()
