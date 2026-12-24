@@ -77,6 +77,10 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(published(8000, d2026_11_01=8000), (8000, '2026-11-01', 'equal'))
         self.assertEqual(published(7000, d2026_11_01=8000), (7000, '2026-12-24', 'new-low'))
 
+    def test_lowest_price_of_each_route_covers_every_day(self):
+        self.assertEqual(bags.lows({}), {})
+        self.assertEqual(bags.lows({'version': 1, 'seen': [], 'daily': {'TPE|TYO': {'2026-12-01': 7000, '2026-12-24': 9000}}}), {'TPE|TYO': 7000})
+
     def test_departed_and_old_observations_are_dropped(self):
         early = rows(fare(depart='2026-12-23'), fare(depart='2027-03-01', **{'return': '2027-03-05'}), at='2026-11-01T12:00+08:00')
         state = bags.observe({}, early, '2026-11-01T12:00+08:00')

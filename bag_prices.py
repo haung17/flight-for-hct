@@ -88,6 +88,12 @@ def observe(state, found, at):
             'seen': sorted(recent, key=lambda r: (r['price'], identity(r)))}
 
 
+def lows(state):
+    """The lowest price seen on each route, among airlines with a rule."""
+    validate(state)
+    return {route: min(days.values()) for route, days in state.get('daily', {}).items()}
+
+
 def published(state, at):
     from price_dashboard import price_stats
     result = []

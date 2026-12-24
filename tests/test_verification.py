@@ -149,7 +149,7 @@ class BudgetTests(unittest.TestCase):
 
     def test_rotation_alternates_origins_and_keeps_rejection_reasons(self):
         class Stub:
-            used = 0
+            used, flights = 0, []
             day = dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).date().isoformat()
             def available(self):
                 return 6 - self.used
@@ -171,7 +171,7 @@ class BudgetTests(unittest.TestCase):
         key = 'TPE|NRT|2026-12-03|2026-12-09'
         save_json(self.directory/'verification_audit.json', {'quotes': [quote], 'visits': {key: {'at':'2026-10-22T07:00:00+00:00','count':1}}, 'last_origin':'TPE'})
         class Stub:
-            used = 0
+            used, flights = 0, []
             day = '2026-10-23'
             limit = 0
             def available(self): return self.limit-self.used

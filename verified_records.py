@@ -112,9 +112,9 @@ def add_checks(saved, found, limit=2000):
 
 
 def keep_fares(saved, found, day, checks=()):
-    """Every checked fare until departure, unless a new check finds no included baggage."""
-    lost = {r['candidate'] for r in checks if r['status'] == 'no-option-with-included-checked-bag'}
-    saved = [d for d in saved if '|'.join((d['origin'], d['destination'], d['depart'], d['return'])) not in lost]
+    """Every checked fare until departure, unless a new check of the same flights finds no included baggage."""
+    lost = {(r['candidate'], ' / '.join(r['flights'])) for r in checks if r['status'] == 'no-option-with-included-checked-bag'}
+    saved = [d for d in saved if ('|'.join((d['origin'], d['destination'], d['depart'], d['return'])), d['flight']) not in lost]
     return keep_deals(saved, found, day, days=None, limit=200)
 
 

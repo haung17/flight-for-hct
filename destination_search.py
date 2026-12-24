@@ -154,11 +154,11 @@ class DestinationQueue:
         self.remaining = list(plans)
         self.rotation = read_rotation(previous)
         self.watchlist = previous.get('watchlist', {})
-        self.lows, self.jumps_left, self.checked, self.core_due, self.threshold = {}, 0, set(), [], 1
+        self.lows, self.bag_lows, self.jumps_left, self.checked, self.core_due, self.threshold = {}, {}, 0, set(), [], 1
 
-    def prioritize(self, lows, settings, day, visits):
+    def prioritize(self, lows, settings, day, visits, bag_lows=None):
         """Enable the jump and core tiers. Their caps keep rotation from starving."""
-        self.lows = lows
+        self.lows, self.bag_lows = lows, bag_lows or {}
         self.threshold = settings.get('record_jump_threshold_ratio', 1.05)
         used = sum(v.get('day') == day and v.get('tier') == 'jump' for v in visits.values())
         self.jumps_left = max(0, settings.get('jump_daily_limit', 1)-used)
@@ -168,7 +168,8 @@ class DestinationQueue:
         self.core_due = [c for c in settings.get('core_destinations', []) if c not in recent]
 
     def jump_ratio(self, fare):
-        low = self.lows.get(route_slot(fare))
+        # An airline that includes a bag costs more, so it is compared with its own kind.
+        low = (self.bag_lows if fare.get('airline') in BAG_AIRLINES else self.lows).get(route_slot(fare))
         if not low or fare['candidate_kind'] != 'cache' or route_slot(fare) in self.checked:
             return math.inf
         return fare['price']/low
@@ -177,8 +178,9 @@ class DestinationQueue:
         if not self.remaining:
             return None
         if self.jumps_left:
-            jump = min(self.remaining, key=lambda f:(self.jump_ratio(f), f['price'] or 0, fare_identity(f)))
-            if self.jump_ratio(jump) <= self.threshold:
+            near = [f for f in self.remaining if self.jump_ratio(f) <= self.threshold]
+            if near:
+                jump = min(near, key=lambda f:(f.get('airline') not in BAG_AIRLINES, self.jump_ratio(f), f['price'] or 0, fare_identity(f)))
                 self.jumps_left -= 1
                 return self.take(jump, 'jump')
         for city in self.core_due:

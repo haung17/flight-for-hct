@@ -65,9 +65,9 @@ class StateRoundTripTests(unittest.TestCase):
         cls.git(cls.base, 'clone', '-q', '--bare', str(source), str(cls.remote))
         # The second run only collects prices, and one of its requests times out; the others also
         # spend three searches on one check. Peach is always the cheapest to Tokyo on the same dates.
-        cls.run_schedule(DAY1, 2, [fare(TOKYO, 7000, 'MM'), fare(TOKYO, 8800, 'JX'), fare(OSAKA, 11000, 'CI')], 8500)
+        cls.run_schedule(DAY1, 2, [fare(TOKYO, 7000, 'MM'), fare(TOKYO, 8800, 'JX'), fare(OSAKA, 11000, 'CI')], 12000)
         cls.run_schedule(DAY1, 4, [fare(TOKYO, 7100, 'MM'), fare(TOKYO, 9100, 'JX')], timeout='2027-03-02')
-        cls.run_schedule(DAY1, 12, [fare(TOKYO, 7200, 'MM'), fare(TOKYO, 9200, 'JX')], 12000)
+        cls.run_schedule(DAY1, 12, [fare(TOKYO, 7200, 'MM'), fare(TOKYO, 9200, 'JX')], 8500)
         cls.run_schedule(DAY2, 2, [fare(TOKYO, 6900, 'MM'), fare(TOKYO, 8700, 'JX')], 8300)
 
     @classmethod
@@ -144,10 +144,12 @@ class StateRoundTripTests(unittest.TestCase):
 
     def test_audit_remembers_what_was_checked(self):
         audit = self.saved('verification_audit.json')
-        # The evening run moved on to Osaka because it knew Tokyo was already checked that morning.
+        # Osaka went first, close to its lowest price in the seed; that evening the saved visit left Tokyo.
         self.assertEqual({k.split('|')[1]: (v['day'], v['count']) for k, v in audit['visits'].items()}, {'NRT': (DAY2, 2), 'KIX': (DAY1, 1)})
         self.assertEqual({k.split('|')[1]: v['price'] for k, v in audit['watchlist'].items()}, {'NRT': 8300, 'KIX': 12000})
         self.assertEqual(audit['rotation']['cities'], {'TYO': 2, 'OSA': 1})
+        # Tokyo jumped ahead the next day. Its low for airlines with a bag is known only from the saved bag history.
+        self.assertEqual([(r['city'], r['tier'], r['flights']) for r in audit['records']], [('TYO', 'jump', ['CI 100', 'CI 101'])])
 
     def test_verified_baseline_keeps_medians_lows_and_checks(self):
         baseline = self.saved('verified_baseline.json')
@@ -158,7 +160,7 @@ class StateRoundTripTests(unittest.TestCase):
         self.assertEqual({(d['destination'], d['price']) for d in baseline['verified_fares']}, {('NRT', 8300), ('KIX', 12000)})
         seed = json.loads((ROOT/'verified_checks_seed.json').read_text(encoding='utf-8'))
         self.assertEqual(len(baseline['verified_checks']), len(seed)+3)
-        self.assertEqual([c['price'] for c in baseline['verified_checks'][-3:]], [8500, 12000, 8300])
+        self.assertEqual([c['price'] for c in baseline['verified_checks'][-3:]], [12000, 8500, 8300])
 
     def test_notified_tickets_and_slots_are_remembered(self):
         seen = self.saved('verified_seen.json')

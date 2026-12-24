@@ -136,18 +136,19 @@ class QuotaTests(unittest.TestCase):
         return {'origin_airport': 'TPE', 'dest_airport': airport, 'dest': airport, 'depart': '2026-12-03',
                 'return': '2026-12-09', 'price': price, **changes}
 
-    def verify(self, fares, lows, budget=3, day=DAY):
+    def verify(self, fares, lows, budget=3, day=DAY, bag_lows=None):
         class Stub:
-            used = 0
+            used, flights = 0, ['CI 100', 'CI 101']
             def available(self):
                 return budget - self.used
             def verify(self, fare):
                 self.used += 3
+                self.asked = fare
                 return None, 'no-option-with-included-checked-bag'
-        stub = Stub()
+        self.stub = stub = Stub()
         stub.day = day
         with patch.object(s, 'Provider', return_value=stub):
-            _, audit = s.verify_candidates(fares, self.directory, self.limits, lows)
+            _, audit = s.verify_candidates(fares, self.directory, self.limits, lows, bag_lows)
         return [(r['city'], r['tier']) for r in audit['records']], audit
 
     def test_jump_then_core_then_rotation(self):
@@ -174,6 +175,58 @@ class QuotaTests(unittest.TestCase):
         self.assertEqual(self.verify(fares, lows)[0], [('SEL', 'core')])
         # A new day allows one more jump; the core city was visited recently.
         self.assertEqual(self.verify(fares, lows, budget=6, day='2026-10-24')[0], [('KUL', 'jump'), ('TYO', 'rotation')])
+
+    def test_a_cheaper_airline_on_the_same_dates_does_not_hide_one_that_includes_a_bag(self):
+        other_dates = self.fare('KUL', 3000, airline='AK', depart='2026-12-04')
+        order, audit = self.verify([self.fare('KUL', 4000, airline='AK'), self.fare('KUL', 9500, airline='CI'),
+                                    self.fare('KUL', 9000, airline='BR'), other_dates], {})
+        self.assertEqual((order, self.stub.asked['airline'], self.stub.asked['price']), ([('KUL', 'rotation')], 'BR', 9000))
+        self.assertEqual(audit['records'][0]['flights'], ['CI 100', 'CI 101'])
+        self.assertEqual(self.stub.asked['_first'], d.BAG_AIRLINES)
+
+    def test_a_jump_compares_a_bag_airline_with_the_low_of_bag_airlines(self):
+        cheap, bags = self.fare('KUL', 4000, airline='AK'), self.fare('BKK', 8000, airline='CI')
+        lows = {'TPE|KUL': 4000, 'TPE|BKK': 3000}
+        self.assertEqual(self.verify([cheap, bags], lows, bag_lows={'TPE|BKK': 7700})[0], [('BKK', 'jump')])
+        # Not near its own low: the other airline's near-record is checked, as before.
+        self.assertEqual(self.verify([cheap, bags], lows, bag_lows={'TPE|BKK': 7000}, day='2026-10-24')[0], [('KUL', 'jump')])
+        # The live check starts with the airline whose price caused the jump.
+        self.assertEqual((self.stub.asked['airline'], self.stub.asked['_first']), ('AK', {'AK'}))
+
+    def test_the_list_decides_the_order_of_live_flights_never_the_result(self):
+        def flight(number, price, token):
+            return {'price': price, token: 'token', 'flights': [{'flight_number': number or None}]}
+        def verify(visit, back=None, **candidate):
+            def request(url, **kwargs):
+                query = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
+                if '/account.json?' in url:
+                    return {'plan_monthly_price': 0, 'total_searches_left': 250, 'this_month_usage': 0,
+                            'searches_per_month': 250, 'plan_renewal_date': '2026-11-23'}
+                if 'booking_token' in query:
+                    page = response(fare)
+                    page['booking_options'][0]['together']['baggage_prices'] = ['1 free carry-on']
+                    return page
+                if 'departure_token' in query:
+                    rows = [flight(n, 1000, 'booking_token') for n in back or [n and n[:-1]+'1' for n in offered]]
+                else:
+                    rows = [flight(n, p, 'departure_token') for n, p in offered.items()]
+                return {'search_metadata': {'status': 'Success'}, 'best_flights': rows}
+            fare = {**d.label_fare(self.fare('NRT', 9000)), '_visit': visit, **candidate}
+            offered = {'': 8000} if candidate.get('unnumbered') else {'IT 200': 5000, 'MM 300': 6000, 'CI 100': 9000, 'BR 400': 9500}
+            with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {'SERPAPI_KEY': 'fixture'}):
+                provider = s.Provider(Path(directory), {**self.limits, 'run_limit': 6}, request=request)
+                # Two checks in one run: each notes only its own flights.
+                provider.verify(fare)
+                return provider.verify(fare), provider.flights
+        # Airlines on the list first, then every other one on later visits; the return stays with the same airline.
+        self.assertEqual([verify(n)[1] for n in range(4)], [['CI 100', 'CI 101'], ['BR 400', 'BR 401'], ['IT 200', 'IT 201'], ['MM 300', 'MM 301']])
+        self.assertEqual(verify(0, _first={'IT'})[1], ['IT 200', 'IT 201'])
+        self.assertEqual(verify(0, _preferred_flights=['MM 300', 'MM 301'])[1], ['MM 300', 'MM 301'])
+        self.assertEqual(verify(0, unnumbered=True)[1], ['', ''])
+        # No return with the same airline: another one is still checked.
+        self.assertEqual(verify(0, back=['IT 201', 'BR 401'])[1], ['CI 100', 'IT 201'])
+        # China Airlines is on the list, but this booking option names no checked bag.
+        self.assertEqual(verify(0)[0], (None, 'no-option-with-included-checked-bag'))
 
     def test_a_route_checked_today_does_not_jump_again(self):
         self.limits['jump_daily_limit'] = 2
@@ -294,7 +347,7 @@ class RecordRunTests(unittest.TestCase):
                 raise ServiceError('POST HTTP 404')
             self.entries = [text for key, text in entries if not key.startswith('manual-review|')]
             on_sent([key for key, _ in entries])
-        def verify(plans, directory, limits, lows=None):
+        def verify(plans, directory, limits, lows=None, bag_lows=None):
             fare = next(p for p in plans if p['candidate_kind'] == 'cache')
             quote = booking_quote(response({**fare, 'price': price}), fare, {fare['dest_airport']})[0]
             return ([quote] if verified else []), {'candidate_count': 1, 'attempted': int(verified), 'queries': 0}

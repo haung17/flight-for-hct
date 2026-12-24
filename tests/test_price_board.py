@@ -91,9 +91,11 @@ class DealBookTests(unittest.TestCase):
         self.assertEqual([d['depart'] for d in kept], ['2027-02-04', '2027-02-05'])
 
     def test_fare_that_lost_its_baggage_option_is_removed(self):
-        def record(status):
-            return [{'candidate': 'TPE|NRT|2027-02-04|2027-02-08', 'status': status}]
+        def record(status, *flights):
+            return [{'candidate': 'TPE|NRT|2027-02-04|2027-02-08', 'status': status, 'flights': [*flights] or deal()['flight'].split(' / ')}]
         self.assertEqual(records.keep_fares([deal()], [], '2026-12-24', record('no-option-with-included-checked-bag')), [])
+        # Another flight on the same dates without a bag says nothing about this one.
+        self.assertEqual(len(records.keep_fares([deal()], [], '2026-12-24', record('no-option-with-included-checked-bag', 'IT 200', 'IT 201'))), 1)
         # An outage or an unmatched flight says nothing about baggage.
         self.assertEqual(len(records.keep_fares([deal()], [], '2026-12-24', record('itinerary-unconfirmed'))), 1)
 

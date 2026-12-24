@@ -7,7 +7,7 @@ import urllib.parse
 
 from runtime import ServiceError, load_json, save_json, request_json
 from verification import booking_quote
-from destination_search import DestinationQueue, label_fare, fare_identity, route_slot, coverage, BY_CODE, STATUS_TEXT
+from destination_search import BAG_AIRLINES, DestinationQueue, label_fare, fare_identity, route_slot, coverage, BY_CODE, STATUS_TEXT
 
 NO_RESULTS = re.compile(r"Google(?: Flights)? hasn't returned any results for this query\.?")
 
@@ -32,7 +32,7 @@ class Provider:
         self.day = self.now.date().isoformat()
         self.path = directory / 'verification_budget.json'
         self.ledger = load_json(self.path, {})
-        self.used = 0
+        self.used, self.flights = 0, []
         self.account = self.request('https://serpapi.com/account.json?' + urllib.parse.urlencode({'api_key': self.key}), attempts=1)
         account = self.account
         if not isinstance(account, dict) or type(account.get('plan_monthly_price')) not in (int, float) or account['plan_monthly_price'] != 0:
@@ -80,6 +80,7 @@ class Provider:
         return payload
 
     def verify(self, candidate):
+        self.flights = []
         airports = candidate.get('search_airports') or CITY_AIRPORTS.get(candidate['dest_airport'], [candidate['dest_airport']])
         params = {'departure_id': candidate['origin_airport'], 'arrival_id': ','.join(airports),
                   'outbound_date': candidate['depart'], 'return_date': candidate['return'],
@@ -100,9 +101,13 @@ class Provider:
         # Rotate flight selections on later visits; cheapest basic fare cannot starve all others.
         index = candidate.get('_visit', 0)
         preferred = candidate.get('_preferred_flights', [])
-        def flight_numbers(option):
-            return [segment.get('flight_number') for segment in option.get('flights', [])]
-        outgoing = next((o for o in outbound if preferred and flight_numbers(o) == [preferred[0]]), outbound[index % len(outbound)])
+        def number(option):
+            return str(option['flights'][0].get('flight_number') or '')
+        # The list only decides which flight is checked first; its booking option must still prove the bag.
+        first = candidate.get('_first', BAG_AIRLINES)
+        outbound.sort(key=lambda o: number(o)[:2] not in first)
+        outgoing = next((o for o in outbound if preferred and number(o) == preferred[0]), outbound[index % len(outbound)])
+        self.flights.append(number(outgoing))
         returning = choices(self.search({**params, 'departure_token': outgoing['departure_token']}), 'booking_token')
         # Cities with several airports can offer returns from another one; those never qualify.
         landed = outgoing['flights'][0].get('arrival_airport', {}).get('id')
@@ -110,12 +115,14 @@ class Provider:
                      or o['flights'][0].get('departure_airport', {}).get('id') in (None, landed)]
         if not returning:
             return None, 'no-return-results'
-        incoming = next((o for o in returning if len(preferred) == 2 and flight_numbers(o) == [preferred[1]]), returning[index % len(returning)])
+        same = [o for o in returning if number(o)[:2] == number(outgoing)[:2]] or returning
+        incoming = next((o for o in returning if len(preferred) == 2 and number(o) == preferred[1]), same[index % len(same)])
+        self.flights.append(number(incoming))
         booking = self.search({**params, 'booking_token': incoming['booking_token']})
         return booking_quote(booking, candidate, set(airports))
 
 
-def verify_candidates(fares, directory, config, lows=None):
+def verify_candidates(fares, directory, config, lows=None, bag_lows=None):
     audit_path = directory / 'verification_audit.json'
     previous = load_json(audit_path, {})
     visits = previous.get('visits', {})
@@ -136,14 +143,15 @@ def verify_candidates(fares, directory, config, lows=None):
     for fare in fares:
         f = fare if 'destination_group' in fare else label_fare(fare)
         if f['origin_airport'] in {'TPE','RMQ'}:
-            key = fare_identity(f)
+            # A cheaper airline on the same dates must not hide one whose fares include a bag.
+            key = (fare_identity(f), f.get('airline') in BAG_AIRLINES)
             if key not in unique or priority(f) < priority(unique[key]):
                 unique[key] = f
     if 'watchlist' not in previous:
         try:
             for quote in previous.get('quotes', []):
                 key = fare_identity(quote)
-                if key in unique:
+                if (key, True) in unique or (key, False) in unique:
                     watchlist[key] = {'price': quote['price'], 'at': quote['verification']['checked_at'],
                                       'flights': [s['flight_number'] for s in quote['verification']['itinerary']]}
         except (KeyError, TypeError, ValueError):
@@ -151,7 +159,7 @@ def verify_candidates(fares, directory, config, lows=None):
     plans = list(unique.values())
     queue = DestinationQueue(plans, {**previous, 'watchlist':watchlist})
     provider = Provider(directory, config)
-    queue.prioritize(lows or {}, config, provider.day, visits)
+    queue.prioritize(lows or {}, config, provider.day, visits, bag_lows)
     while queue.remaining and provider.available() >= 3:
         candidate = queue.choose()
         tier = candidate.pop('_tier')
@@ -166,17 +174,18 @@ def verify_candidates(fares, directory, config, lows=None):
         save_json(audit_path, {'visits':visits, 'watchlist':watchlist, 'rotation':queue.rotation})
         try:
             preferred = watchlist.get(key, {}).get('flights', [])
-            quote, reason = provider.verify({**candidate, '_visit':old.get('count',0), '_preferred_flights':preferred})
+            # A jump checks the airline whose price caused it.
+            first = {candidate.get('airline')} if tier == 'jump' else BAG_AIRLINES
+            quote, reason = provider.verify({**candidate, '_visit':old.get('count',0), '_preferred_flights':preferred, '_first':first})
         except ServiceError as exc:
             quote, reason = None, str(exc)
             failures += 1
         records.append({'candidate':key, 'at':stamp, 'status':reason, 'status_text':STATUS_TEXT.get(reason,reason),
                         'group':candidate['destination_group'], 'city':candidate['destination_city'],
                         'city_name':candidate['destination_label'], 'origin':candidate['origin_airport'],
-                        'kind':candidate['candidate_kind'], 'tier':tier})
+                        'kind':candidate['candidate_kind'], 'tier':tier, 'flights':provider.flights})
         if quote:
-            quote.pop('_visit',None)
-            quote.pop('_preferred_flights',None)
+            quote = {k:v for k,v in quote.items() if not k.startswith('_')}
             verified.append(quote)
             watchlist[fare_identity(quote)] = {'price':quote['price'], 'at':stamp, 'slot':route_slot(candidate),
                               'flights':[s['flight_number'] for s in quote['verification']['itinerary']]}

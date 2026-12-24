@@ -40,7 +40,7 @@ class WatchTests(unittest.TestCase):
                                          "GITHUB_EVENT_NAME":"", "GITHUB_RUN_ID":"", "GITHUB_RUN_ATTEMPT":""})
         self.env.start()
         self.addCleanup(self.env.stop)
-        def verified(fares, directory, config, lows=None):
+        def verified(fares, directory, config, lows=None, bag_lows=None):
             quotes = [booking_quote(response(fare), fare, {fare['dest_airport']})[0] for fare in fares]
             return quotes, {'candidate_count': len(fares), 'attempted': len(fares), 'verified': len(quotes), 'queries': 0}
         verifier = patch.object(f, 'verify_candidates', side_effect=verified)
@@ -404,6 +404,13 @@ class WatchTests(unittest.TestCase):
             self.assertEqual(f.main(['--mode','daily']),0)
         self.assertIn('尚未即時核對新票價',send.call_args.args[2])
         self.assertNotIn('已查核，但未取得',send.call_args.args[2])
+
+    def test_digest_names_the_flights_that_were_checked(self):
+        record={'candidate':'TPE|NRT|2026-11-20|2026-11-25','origin':'TPE','city_name':'東京','status':'no-option-with-included-checked-bag','status_text':'未找到'}
+        audit={'candidate_count':1,'attempted':1,'queries':3,'records':[{**record,'flights':['JX 800','JX 801']},{**record,'city_name':'曼谷','flights':[]}]}
+        with patch.object(f,'load_catalog',return_value=[]), patch.object(f,'fetch_direct_fares',return_value=([],[])), patch.object(f,'verify_candidates',return_value=([],audit)), patch.object(f,'deliver') as send, self.quiet():
+            self.assertEqual(f.main(['--mode','daily']),0)
+        self.assertIn('本輪查核：TPE→東京（JX 800 / JX 801）：未找到；TPE→曼谷：未找到',send.call_args.args[2])
 
     def test_delivery_failure_never_marks_daily_complete(self):
         with patch.object(f, "load_catalog", return_value=[]), patch.object(f, "fetch_direct_fares", return_value=([self.fare()], [])), patch.object(f, "deliver", side_effect=runtime.ServiceError("POST HTTP 404")), self.quiet(), contextlib.redirect_stderr(io.StringIO()):
