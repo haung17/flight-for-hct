@@ -40,7 +40,7 @@ class RuleTests(unittest.TestCase):
         self.assertFalse(set(bags.RULES) & {'IT', 'MM', 'TR', 'VJ', 'EY', 'MF', 'UA'})
 
     def test_only_listed_airlines_and_the_cheapest_of_each_date_are_kept(self):
-        found = rows(fare('IT', 5000), fare('EY', 5100), fare('CI', 9000), fare('CI', 8800), fare('BR', 9500),
+        found = rows(fare('IT', 5000), fare('EY', 5100), fare('CI', 9000), fare('CI', 8800), fare('JX', 9300), fare('BR', 9500, depart='2027-02-03'),
                      fare('CI', 7000, candidate_kind='probe'), fare('CI', None))
         self.assertEqual([(r['airline'], r['price']) for r in found], [('a-CI', 8800), ('a-BR', 9500)])
         self.assertEqual((found[0]['city_id'], found[0]['city_name'], found[0]['bag_text']), ('TYO', d.BY_CODE['TYO']['name'], '每程至少 1 件 23 公斤'))
@@ -57,6 +57,14 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(state['daily']['TPE|TYO']['2026-12-24'], 8000)
         published = bags.published(state, AT)
         self.assertEqual({r['price']: r['price_tier'] for r in published}, {8700: '合理', 8500: '合理'})
+
+    def test_a_date_pair_keeps_one_row_whatever_the_airline(self):
+        earlier, dearer = rows(fare('BR', 8000), at='2026-12-23T12:00+08:00'), rows(fare('BR', 9900), fare('JX', 9300))
+        state = bags.observe(bags.observe({}, earlier, '2026-12-23T12:00+08:00'), dearer, AT)
+        self.assertEqual([(r['airline'], r['price']) for r in state['seen']], [('a-JX', 9300)])
+        # States saved until 2026-12-24 may hold one row per airline: the latest wins, then the cheapest.
+        old = {'version': 1, 'daily': state['daily'], 'seen': [*earlier, *rows(fare('JX', 9300)), *rows(fare('BR', 9900))]}
+        self.assertEqual([(r['airline'], r['price']) for r in bags.observe(old, [], AT)['seen']], [('a-JX', 9300)])
 
     def test_every_price_is_compared_with_the_route_history(self):
         def published(price, **daily):

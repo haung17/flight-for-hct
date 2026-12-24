@@ -24,11 +24,11 @@ def day_of(at):
 
 
 def identity(row):
-    return tuple(row[k] for k in ('origin', 'city_id', 'destination', 'depart', 'return', 'airline'))
+    return tuple(row[k] for k in ('origin', 'city_id', 'destination', 'depart', 'return'))
 
 
 def rows(fares, at, *, name, airline_name):
-    """The cheapest cached fare of each airline and date pair, for airlines with a rule."""
+    """The cheapest cached fare of each date pair, among airlines with a rule."""
     best = {}
     for fare in fares:
         code = fare.get('airline', '')
@@ -74,7 +74,8 @@ def observe(state, found, at):
     """Add this run: each route's daily low, and the latest price of every upcoming trip."""
     validate(state)
     daily, day = copy.deepcopy(state.get('daily', {})), day_of(at)
-    seen = {identity(r): r for r in state.get('seen', [])}
+    # Older states hold one row per airline: the latest wins, then the cheapest.
+    seen = {identity(r): r for r in sorted(state.get('seen', []), key=lambda r: (timestamp(r['observed_at']), -r['price']))}
     for row in found:
         lows = daily.setdefault(row['origin']+'|'+row['city_id'], {})
         lows[day.isoformat()] = min(row['price'], lows.get(day.isoformat(), row['price']))
