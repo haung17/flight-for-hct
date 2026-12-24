@@ -68,12 +68,13 @@ test.describe('HAPPY PATH', () => {
       await page.getByRole('button', { name: view, exact: true }).click();
       await noOverflow(page);
       if (isMobile(info)) {
-        for (const card of await results(page, info).all()) {
-          const box = await card.boundingBox();
-          expect(box.x).toBeGreaterThanOrEqual(0);
-          expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize().width);
-          expect(await card.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
-        }
+        // Measured in one call: asking the browser card by card takes seconds under load.
+        const cards = await results(page, info).evaluateAll((all, width) => all.map(el => {
+          const box = el.getBoundingClientRect();
+          return box.x >= 0 && box.x + box.width <= width && el.scrollWidth <= el.clientWidth;
+        }), page.viewportSize().width);
+        expect(cards.length).toBeGreaterThan(0);
+        expect(cards).not.toContain(false);
       }
     }
     await page.getByRole('button', { name: '目的地總覽', exact: true }).click();
@@ -81,7 +82,6 @@ test.describe('HAPPY PATH', () => {
     await expect(link).toHaveAttribute('href', 'https://www.google.com/travel/flights?q=TPE+HKG');
     await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
     if (isMobile(info)) expect((await link.boundingBox()).height).toBeGreaterThanOrEqual(44);
-    await page.screenshot({ path: test.info().outputPath('responsive.png'), fullPage: true });
   });
 });
 

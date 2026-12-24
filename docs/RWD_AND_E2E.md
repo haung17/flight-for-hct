@@ -34,7 +34,7 @@ npm run test:e2e
 
 若本機沒有 public-dist/index.html，4 個生產成品 smoke test 會明確略過；GitHub 發布流程先建置 public-dist，32 個案例全部必須執行成功才能部署。測試自行啟停 8766 埠的測試伺服器，不能同時占用該埠。
 
-在 GitHub Actions 的 Publish public flight website → Desktop and mobile E2E gate 可查看結果；browser-test-results artifact 保留 7 天，包含 HTML 報告、畫面與失敗時的 trace。E2E 失敗會阻擋新網站發布，原線上版本保持可用。
+在 GitHub Actions 的 Publish public flight website → Desktop and mobile E2E gate 可查看結果；browser-test-results artifact 保留 7 天，包含 HTML 報告，以及失敗時的畫面與 trace。E2E 失敗會阻擋新網站發布，原線上版本保持可用。
 
 ## 驗證結果
 
