@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-24T04:42:11.461577+00:00",
+  "at": "2026-12-24T04:49:34.735644+00:00",
   "visits": {
     "TPE|AKL|2027-03-29|2027-04-10": {
       "at": "2026-10-30T08:39:06.545840+00:00",
@@ -411,86 +411,22 @@
       "day": "2026-12-24",
       "count": 1,
       "tier": "jump"
+    },
+    "RMQ|NRT|2027-02-07|2027-02-12": {
+      "at": "2026-12-24T04:49:30.336367+00:00",
+      "day": "2026-12-24",
+      "count": 1,
+      "tier": "core"
     }
   },
   "candidate_count": 211,
   "cache_candidates": 143,
   "attempted": 1,
-  "verified": 1,
+  "verified": 0,
   "queries": 3,
   "remaining_run_budget": 0,
   "failed": 0,
-  "quotes": [
-    {
-      "origin": "RMQ",
-      "origin_airport": "RMQ",
-      "dest": "CTU",
-      "dest_airport": "TFU",
-      "region": "其他國際",
-      "price": 21338,
-      "airline": "GJ",
-      "flight": "GJ 8302 / GJ 8301",
-      "depart": "2027-06-01",
-      "return": "2027-06-08",
-      "departure_at": "2027-06-01T14:00:00+08:00",
-      "return_at": "2027-06-08T09:40:00+08:00",
-      "transfers": 0,
-      "return_transfers": 0,
-      "cabin": "economy",
-      "currency": "twd",
-      "market": "tw",
-      "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAhpCEgoyMDI3LTA2LTAxIiAKA1JNURIKMjAyNy0wNi0wMRoDVEZVKgJHSjIEODMwMigAagcIARIDUk1RcgcIARIDVEZVGkISCjIwMjctMDYtMDgiIAoDVEZVEgoyMDI3LTA2LTA4GgNSTVEqAkdKMgQ4MzAxKABqBwgBEgNURlVyBwgBEgNSTVFAAUgBcAGYAQE&tfu=EgIIAQ",
-      "found_at": "2026-12-24T04:42:11.460798+00:00",
-      "expires_at": null,
-      "source_search_date": "2026-12-23",
-      "airport_confirmed": true,
-      "country_code": "CN",
-      "destination_label": "Chengdu",
-      "days": 8,
-      "destination_group": "OTHER",
-      "destination_city": "CTU",
-      "search_airports": [
-        "TFU"
-      ],
-      "candidate_kind": "cache",
-      "verification": {
-        "provider": "serpapi-google-flights",
-        "checked_at": "2026-12-24T04:42:11.460798+00:00",
-        "search_id": "6b2ca299136b1a7aa5ab9af7",
-        "source_at": "2026-12-24T04:42:01+00:00",
-        "seller": "Trip.com",
-        "fare_name": "票種名稱未提供",
-        "currency": "TWD",
-        "adults": 1,
-        "itinerary": [
-          {
-            "departure": "RMQ",
-            "arrival": "TFU",
-            "departure_time": "2027-06-01 14:00",
-            "arrival_time": "2027-06-01 17:15",
-            "flight_number": "GJ 8302",
-            "airline": "Zhejiang Loong Airlines"
-          },
-          {
-            "departure": "TFU",
-            "arrival": "RMQ",
-            "departure_time": "2027-06-08 09:40",
-            "arrival_time": "2027-06-08 13:00",
-            "flight_number": "GJ 8301",
-            "airline": "Zhejiang Loong Airlines"
-          }
-        ],
-        "outbound_baggage": "1st checked bag free",
-        "return_baggage": "1st checked bag free",
-        "bag_scope": "together",
-        "policy": [
-          "1 free carry-on",
-          "1st checked bag free"
-        ],
-        "seller_checkout_checked": false
-      }
-    }
-  ],
+  "quotes": [],
   "watchlist": {
     "TPE|PEK|2026-12-28|2027-01-06": {
       "price": 12050,
@@ -623,7 +559,7 @@
   },
   "rotation": {
     "groups": {
-      "JP": 19,
+      "JP": 20,
       "KR": 19,
       "MY": 19,
       "TH": 19,
@@ -631,7 +567,7 @@
       "OTHER": 19
     },
     "cities": {
-      "TYO": 1,
+      "TYO": 2,
       "SEL": 5,
       "KUL": 7,
       "BKK": 7,
@@ -754,11 +690,12 @@
       "TPE|KMQ": 1,
       "TPE|LAX": 1,
       "TPE|KKJ": 1,
-      "RMQ|CTU": 1
+      "RMQ|CTU": 1,
+      "RMQ|TYO": 1
     },
     "origins": {
       "TPE": 62,
-      "RMQ": 52
+      "RMQ": 53
     }
   },
   "groups": {
@@ -785,7 +722,7 @@
         "TYO"
       ],
       "planned_routes": 34,
-      "attempted": 0,
+      "attempted": 1,
       "verified": 0
     },
     "KR": {
@@ -861,23 +798,23 @@
         "SZX"
       ],
       "planned_routes": 17,
-      "attempted": 1,
-      "verified": 1
+      "attempted": 0,
+      "verified": 0
     }
   },
-  "unverified_candidates": 210,
+  "unverified_candidates": 211,
   "records": [
     {
-      "candidate": "RMQ|TFU|2027-06-01|2027-06-08",
-      "at": "2026-12-24T04:41:54.022240+00:00",
-      "status": "verified",
-      "status_text": "已核對含雙向托運",
-      "group": "OTHER",
-      "city": "CTU",
-      "city_name": "Chengdu",
+      "candidate": "RMQ|NRT|2027-02-07|2027-02-12",
+      "at": "2026-12-24T04:49:30.336367+00:00",
+      "status": "itinerary-unconfirmed",
+      "status_text": "去回航班或機場無法核對",
+      "group": "JP",
+      "city": "TYO",
+      "city_name": "東京",
       "origin": "RMQ",
-      "kind": "cache",
-      "tier": "jump"
+      "kind": "probe",
+      "tier": "core"
     }
   ],
   "skip_reason": "",
