@@ -114,6 +114,19 @@ class FareCacheTests(unittest.TestCase):
         self.assertIn('網路連線失敗或逾時', errors[0])
         self.assertNotIn('private-test-value', errors[0])
 
+    def test_losing_many_date_pairs_is_reported_but_a_small_sample_may_lose_one(self):
+        for asked, lost, problems in ((10, 3, 0), (10, 4, 1), (80, 24, 0), (80, 64, 1), (9, 1, 0), (9, 2, 1)):
+            tickets = [ticket('TYO', 'NRT', 'IT', 8500, ahead=15+n) for n in range(asked)]
+            gone = {dates(t) for t in tickets[:lost]}
+            source = Source(tickets, fail=lambda q: (q['departure_at'], q.get('return_at')) in gone)
+            with self.subTest(asked=asked, lost=lost):
+                # A long time limit: only the number of failures decides here.
+                with patch.object(f, 'FETCH_SECONDS', 10000):
+                    _, errors, stats = self.fetch(source, cities=('TYO',), months=('2027-01', '2027-02', '2027-03'))
+                self.assertEqual((len(source.exact()), stats['failed_queries'], len(errors)), (asked, lost, problems))
+                if problems:
+                    self.assertIn(f'指定日期查詢 {asked} 筆中有 {lost} 筆', errors[0])
+
     def test_no_answer_at_all_is_never_taken_for_no_tickets(self):
         for name, dated, fail, problems in (('one month asked, no answer', 1, lambda q: True, 1),
                                             ('no exact date answered', 2, lambda q: 'return_at' in q, 1),
@@ -142,9 +155,10 @@ class FareCacheTests(unittest.TestCase):
         # Tests, baggage checks and Discord need about 40 seconds of the three minutes.
         self.assertLessEqual(source.now, 125)
         self.assertIn(('JX', 9900), fares)
-        # Every month was answered, so the cheapest tickets are complete; only dearer airlines are missing.
+        # The cheapest tickets are complete, but most dearer airlines were never asked for: that is reported.
         self.assertGreater(stats['skipped_queries'], 100)
-        self.assertEqual((errors, len([x for x in fares if x[0] == 'IT'])), ([], 27))
+        self.assertEqual((len(errors), len([x for x in fares if x[0] == 'IT'])), (1, 27))
+        self.assertIn('秒上限', errors[0])
 
 
 if __name__ == '__main__':

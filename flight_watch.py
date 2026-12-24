@@ -393,7 +393,9 @@ REQUEST_GAP = 0.15
 FETCH_SECONDS = 100
 # Losing more than this share of the answers is a reported problem; one lost answer never is.
 # A lost month hides the cheapest tickets, a lost date pair only the dearer airlines of those dates.
-LOST_MONTHS, LOST_DATES = 0.1, 0.9
+LOST_MONTHS, LOST_DATES = 0.1, 0.3
+# A share says little about fewer questions than this: one lost answer is accepted, two are not.
+SMALL_SAMPLE = 10
 
 
 def fare_page(token, question):
@@ -456,7 +458,8 @@ def fetch_direct_fares(token):
                     break
             else:
                 stats["truncated"] += 1
-        if lost.total() > max(1, tolerated * len(questions)) or lost and not stats["successful_queries"]:
+        allowed = tolerated * len(questions) if len(questions) >= SMALL_SAMPLE else 1
+        if lost.total() > allowed or lost and not stats["successful_queries"]:
             reasons = "、".join(f"{reason} {count} 筆" for reason, count in lost.most_common())
             errors.append(f"{label}查詢 {len(questions)} 筆中有 {lost.total()} 筆沒有結果：{reasons}")
         return found
