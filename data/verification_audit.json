@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-24T08:51:15.033744+00:00",
+  "at": "2026-12-24T18:43:34.306968+00:00",
   "visits": {
     "TPE|AKL|2027-03-29|2027-04-10": {
       "at": "2026-10-30T08:39:06.545840+00:00",
@@ -19,11 +19,6 @@
     "TPE|PEK|2026-12-28|2027-01-06": {
       "at": "2026-11-08T08:58:51.963685+00:00",
       "day": "2026-11-08",
-      "count": 1
-    },
-    "RMQ|FUK|2026-12-24|2026-12-29": {
-      "at": "2026-11-08T17:54:57.358302+00:00",
-      "day": "2026-11-09",
       "count": 1
     },
     "RMQ|PEN|2026-12-25|2026-12-30": {
@@ -417,16 +412,93 @@
       "day": "2026-12-24",
       "count": 1,
       "tier": "core"
+    },
+    "TPE|SIN|2027-05-31|2027-06-03": {
+      "at": "2026-12-24T18:43:28.713623+00:00",
+      "day": "2026-12-25",
+      "count": 1,
+      "tier": "jump",
+      "slot": "TPE|SIN"
     }
   },
-  "candidate_count": 82,
-  "cache_candidates": 64,
-  "attempted": 0,
-  "verified": 0,
-  "queries": 0,
-  "remaining_run_budget": 1,
+  "candidate_count": 132,
+  "cache_candidates": 115,
+  "attempted": 1,
+  "verified": 1,
+  "queries": 3,
+  "remaining_run_budget": 0,
   "failed": 0,
-  "quotes": [],
+  "quotes": [
+    {
+      "origin": "TPE",
+      "origin_airport": "TPE",
+      "dest": "SIN",
+      "dest_airport": "SIN",
+      "region": "東南亞",
+      "price": 10951,
+      "airline": "CI",
+      "flight": "CI 755 / CI 754",
+      "depart": "2027-05-31",
+      "return": "2027-06-03",
+      "departure_at": "2027-05-31T20:05:00+08:00",
+      "return_at": "2027-06-03T13:20:00+08:00",
+      "transfers": 0,
+      "return_transfers": 0,
+      "cabin": "economy",
+      "currency": "twd",
+      "market": "tw",
+      "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAhpBEgoyMDI3LTA1LTMxIh8KA1RQRRIKMjAyNy0wNS0zMRoDU0lOKgJDSTIDNzU1KABqBwgBEgNUUEVyBwgBEgNTSU4aQRIKMjAyNy0wNi0wMyIfCgNTSU4SCjIwMjctMDYtMDMaA1RQRSoCQ0kyAzc1NCgAagcIARIDU0lOcgcIARIDVFBFQAFIAXABmAEB&tfu=EgIIAQ",
+      "found_at": "2026-12-24T18:43:34.306065+00:00",
+      "expires_at": null,
+      "source_search_date": "2026-12-24",
+      "airport_confirmed": true,
+      "country_code": "SG",
+      "destination_label": "新加坡",
+      "days": 4,
+      "destination_group": "OTHER",
+      "destination_city": "SIN",
+      "search_airports": [
+        "SIN"
+      ],
+      "candidate_kind": "cache",
+      "verification": {
+        "provider": "serpapi-google-flights",
+        "checked_at": "2026-12-24T18:43:34.306065+00:00",
+        "search_id": "6b2d67d51e760bf649ca0c21",
+        "source_at": "2026-12-24T18:43:33+00:00",
+        "seller": "China Airlines",
+        "fare_name": "票種名稱未提供",
+        "currency": "TWD",
+        "adults": 1,
+        "itinerary": [
+          {
+            "departure": "TPE",
+            "arrival": "SIN",
+            "departure_time": "2027-05-31 20:05",
+            "arrival_time": "2027-06-01 00:45",
+            "flight_number": "CI 755",
+            "airline": "China Airlines"
+          },
+          {
+            "departure": "SIN",
+            "arrival": "TPE",
+            "departure_time": "2027-06-03 13:20",
+            "arrival_time": "2027-06-03 18:10",
+            "flight_number": "CI 754",
+            "airline": "China Airlines"
+          }
+        ],
+        "outbound_baggage": "1st checked bag free",
+        "return_baggage": "1st checked bag free",
+        "bag_scope": "together",
+        "policy": [
+          "1 free carry-on",
+          "1st checked bag free"
+        ],
+        "seller_checkout_checked": false
+      }
+    }
+  ],
   "watchlist": {
     "TPE|PEK|2026-12-28|2027-01-06": {
       "price": 12050,
@@ -555,6 +627,15 @@
         "GJ 8302",
         "GJ 8301"
       ]
+    },
+    "TPE|SIN|2027-05-31|2027-06-03": {
+      "price": 10951,
+      "at": "2026-12-24T18:43:28.713623+00:00",
+      "slot": "TPE|SIN",
+      "flights": [
+        "CI 755",
+        "CI 754"
+      ]
     }
   },
   "rotation": {
@@ -564,7 +645,7 @@
       "MY": 19,
       "TH": 19,
       "VN": 19,
-      "OTHER": 19
+      "OTHER": 20
     },
     "cities": {
       "TYO": 2,
@@ -619,7 +700,8 @@
       "JKT": 1,
       "KMQ": 1,
       "LAX": 1,
-      "KKJ": 1
+      "KKJ": 1,
+      "SIN": 1
     },
     "routes": {
       "TPE|TYO": 1,
@@ -691,17 +773,18 @@
       "TPE|LAX": 1,
       "TPE|KKJ": 1,
       "RMQ|CTU": 1,
-      "RMQ|TYO": 1
+      "RMQ|TYO": 1,
+      "TPE|SIN": 1
     },
     "origins": {
-      "TPE": 62,
+      "TPE": 63,
       "RMQ": 53
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 28,
+      "cache_candidates": 62,
       "cities": [
         "FUK",
         "NGO",
@@ -716,7 +799,7 @@
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 11,
+      "cache_candidates": 13,
       "cities": [
         "CJU",
         "PUS",
@@ -738,7 +821,7 @@
     },
     "TH": {
       "name": "泰國",
-      "cache_candidates": 3,
+      "cache_candidates": 1,
       "cities": [
         "BKK",
         "CNX",
@@ -750,7 +833,7 @@
     },
     "VN": {
       "name": "越南",
-      "cache_candidates": 1,
+      "cache_candidates": 7,
       "cities": [
         "DAD",
         "HAN",
@@ -762,7 +845,7 @@
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 20,
+      "cache_candidates": 31,
       "cities": [
         "CEB",
         "DPS",
@@ -772,12 +855,29 @@
         "SIN"
       ],
       "planned_routes": 6,
-      "attempted": 0,
-      "verified": 0
+      "attempted": 1,
+      "verified": 1
     }
   },
-  "unverified_candidates": 82,
-  "records": [],
-  "skip_reason": "不足完整三次查核額度，保留待查計畫",
+  "unverified_candidates": 131,
+  "records": [
+    {
+      "candidate": "TPE|SIN|2027-05-31|2027-06-03",
+      "at": "2026-12-24T18:43:28.713623+00:00",
+      "status": "verified",
+      "status_text": "已核對含雙向托運",
+      "group": "OTHER",
+      "city": "SIN",
+      "city_name": "新加坡",
+      "origin": "TPE",
+      "kind": "cache",
+      "tier": "jump",
+      "flights": [
+        "CI 755",
+        "CI 754"
+      ]
+    }
+  ],
+  "skip_reason": "",
   "coverage": "疑似破紀錄優先、核心城市次之，其餘依群組與城市輪替；搜尋計畫沒有票價，未核對不推票"
 }
