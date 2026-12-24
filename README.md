@@ -137,6 +137,8 @@ DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/你的ID/你的密鑰
 - data/verified_baseline.json：最近 30 天、每天最後一次掃描中相同可辨識條件的價格中位數。資料變少不代表沒有其他更便宜機票。
 - data/verified_seen.json：每批送達後立即保存的通知紀錄；失敗批次保留待重試。
 - data/verified_state.json：當日日報與來源故障通知狀態。
+- data/bag_history.json：傳航快取價的每日最低價（365 天）與近 30 天看過的行程，由 `bag_history_seed.json` 起始。
+- 新增狀態檔時，`daily.yml` 的還原與保存清單都要加；`tests/test_state_roundtrip.py` 會用真實的 workflow 步驟連跑四輪，漏存、漏讀或漏列都會失敗。
 - data/last_run.json：本輪 run ID／attempt、原排程、抓取筆數、截斷與錯誤、已確認發送筆數及 Discord 回執。沒有 Token 或 Webhook。
 - data/verification_budget.json：每個帳號額度週期與台北日曆日的保守查詢計數；preview 也保存，以免重跑繞過額度。
 - data/verification_audit.json：本輪候選／查核／通過數、未通過原因、合格報價證據及輪替進度。只保存允許的欄位，排除 API Key 與賣家 POST 訂票資料。

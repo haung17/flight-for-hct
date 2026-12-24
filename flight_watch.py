@@ -769,7 +769,7 @@ def run(args):
     checks = verified_records.add_checks(checks or [], passed)
     review['verified_fares'], review['verified_checks'] = bag_fares, checks
     bag_file = DATA_DIR/'bag_history.json'
-    bag_state = {} if args.demo else load_json(bag_file, None) or load_json(BAG_SEED_FILE, {})
+    bag_state = {} if args.demo else load_json(bag_file, {}) or load_json(BAG_SEED_FILE, {})
     bag_state = bag_prices.observe(bag_state, bag_prices.rows([d for d in review_fares if trip_ok(d)[0]], at, name=name, airline_name=airline_name), at)
     review['bag_dates'] = bag_prices.published(bag_state, at)
     for section in ('verified_deals', 'verified_fares', 'verified_checks', 'bag_dates'):
@@ -780,6 +780,7 @@ def run(args):
     review_entries = manual_review.entries(review) if mode in {'daily','manual-review'} else []
     if not dry:
         save_json(DATA_DIR/'destination_history.json',history)
+        save_json(bag_file, bag_state)
         save_json(DATA_DIR/'manual_review.json', review)
         (DATA_DIR/'manual_review.md').write_text(manual_review.markdown(review), encoding='utf-8')
         (DATA_DIR/'flight-prices.html').write_text(dashboard,encoding='utf-8')
