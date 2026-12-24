@@ -5,6 +5,7 @@ import datetime
 import io
 import json
 import os
+import time
 import urllib.parse
 import urllib.request
 
@@ -25,6 +26,7 @@ def google_flights(query, price):
 
 
 def install(world):
+    from fare_source import answer as cached_fares
     now = datetime.datetime.fromisoformat(world['now']).timestamp()
 
     class Clock(datetime.datetime):
@@ -40,8 +42,9 @@ def install(world):
         if place == 'api.travelpayouts.com/data/en/cities.json':
             answer = [{'code': 'TYO', 'name': 'Tokyo', 'country_code': 'JP'}, {'code': 'OSA', 'name': 'Osaka', 'country_code': 'JP'}]
         elif place == 'api.travelpayouts.com/aviasales/v3/prices_for_dates':
-            answer = {'success': True, 'currency': 'twd',
-                      'data': [f for f in world['fares'] if f['departure_at'].startswith(query['departure_at'])]}
+            if query.get('return_at') and query['departure_at'] == world['timeout']:
+                raise TimeoutError()
+            answer = {'success': True, 'currency': 'twd', 'data': cached_fares(query, world['fares'])}
         elif place == 'serpapi.com/account.json':
             # Always zero used, so only the saved ledger can remember what earlier runs spent.
             answer = {'plan_monthly_price': 0, 'total_searches_left': 250, 'this_month_usage': 0,
@@ -55,6 +58,8 @@ def install(world):
         return Reply(json.dumps(answer).encode())
 
     datetime.datetime, urllib.request.urlopen = Clock, urlopen
+    # The pauses between requests are checked in test_fare_cache.py.
+    time.sleep = lambda seconds: None
 
 
 if os.environ.get('FLIGHT_FAKE_WORLD'):

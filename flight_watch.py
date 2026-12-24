@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Taiwan round-trip prices -> Discord. Adapted from flight-watch; see UPSTREAM.md."""
 import argparse
+import collections
 import hashlib
 import datetime as dt
 import json
@@ -132,10 +133,9 @@ def validate_config():
         raise ServiceError("destinations 應為大寫三碼城市清單，或 [] 表示不限")
     if not re.fullmatch(r"[a-z]{2}|", CONFIG.get("market", "")):
         raise ServiceError("market 應為空字串或 API 支援的小寫兩碼市場")
-    for key, pattern in (("extra_markets", r"[a-z]{2}"), ("excluded_countries", r"[A-Z]{2}")):
-        values = CONFIG.get(key, [])
-        if not isinstance(values, list) or any(not isinstance(v, str) or not re.fullmatch(pattern, v) for v in values):
-            raise ServiceError(f"{key} 應為兩碼代碼清單")
+    countries = CONFIG.get("excluded_countries", [])
+    if not isinstance(countries, list) or any(not isinstance(v, str) or not re.fullmatch(r"[A-Z]{2}", v) for v in countries):
+        raise ServiceError("excluded_countries 應為兩碼代碼清單")
     try:
         for key in ("departure_from", "departure_to"):
             if CONFIG.get(key):
@@ -289,14 +289,11 @@ def trip_ok(f):
         return False, None
 
 
-def normalize_fare(t, origin, payload_currency=None):
-    if not isinstance(t, dict):
-        return None
-    dest = t.get("destination")
+def region_in_scope(dest):
+    """The region whose trip rules apply, or None for a destination that is not followed."""
     if not isinstance(dest, str) or not re.fullmatch(r"[A-Z]{3}", dest):
         return None
     dest_city = BY_CODE.get(dest)
-    region = dest_city['region'] if dest_city else city_to_region().get(dest, "其他國際")
     source_country = CATALOG.get(dest, {}).get("country_code")
     if dest in {"TPE", "TSA", "KHH", "RMQ"} or source_country == "TW" or country(dest) == "台灣":
         return None
@@ -305,6 +302,17 @@ def normalize_fare(t, origin, payload_currency=None):
     destinations = CONFIG.get("destinations", [])
     if destinations and dest not in destinations and not (dest_city and set(destinations)&{dest_city['id'],*dest_city['airports']}):
         return None
+    return dest_city['region'] if dest_city else city_to_region().get(dest, "其他國際")
+
+
+def normalize_fare(t, origin, payload_currency=None):
+    if not isinstance(t, dict):
+        return None
+    dest = t.get("destination")
+    region = region_in_scope(dest)
+    if region is None:
+        return None
+    dest_city, destinations = BY_CODE.get(dest), CONFIG.get("destinations", [])
     for key in ("transfers", "return_transfers"):
         if type(t.get(key)) is not int or not 0 <= t[key] <= CONFIG["max_transfers"]:
             return None
@@ -379,64 +387,98 @@ def normalize_fare(t, origin, payload_currency=None):
     return f
 
 
-# Optional markets stop here so a slow source cannot stretch the run past three minutes.
-EXTRA_MARKET_SECONDS = 75
+# One run asks about 350 questions; the service allows 600 a minute.
+REQUEST_GAP = 0.15
+# The rest of a run needs about 40 seconds, so the whole run stays within three minutes.
+FETCH_SECONDS = 100
+# Losing more than this share of the answers is a reported problem; one lost answer never is.
+# A lost month hides the cheapest tickets, a lost date pair only the dearer airlines of those dates.
+LOST_MONTHS, LOST_DATES = 0.1, 0.9
+
+
+def fare_page(token, question):
+    params = {"direct": str(CONFIG["max_transfers"] == 0).lower(), "sorting": "price", "currency": "twd",
+              "one_way": "false", "unique": "false", "limit": CONFIG["page_limit"], **question}
+    if CONFIG.get("market"):
+        params["market"] = CONFIG["market"]
+    payload = request_json("https://api.travelpayouts.com/aviasales/v3/prices_for_dates?" + urllib.parse.urlencode(params),
+                           headers={"X-Access-Token": token}, timeout=10, attempts=2)
+    if not isinstance(payload, dict) or payload.get("success") is not True:
+        raise ServiceError("API 回報查詢失敗")
+    rows = payload.get("data")
+    if rows == {}:
+        rows = []
+    if not isinstance(rows, list):
+        raise ServiceError("API 票價清單格式錯誤")
+    if payload.get("currency") and str(payload["currency"]).lower() != "twd":
+        raise ServiceError("API 回傳幣別不符 TWD")
+    return rows, payload.get("currency")
 
 
 def fetch_direct_fares(token):
+    """A monthly answer holds only the cheapest ticket of each date pair, so it is used to find dates.
+    Asking for those exact dates then returns every airline."""
     global FETCH_STATS
-    fares, errors, seen = [], [], set()
-    stats = {"requests": 0, "successful_queries": 0, "failed_queries": 0, "rejected": 0, "truncated": 0}
-    started, stopped = time.monotonic(), set()
-    # Each market caches what its own users searched, so extra ones add fares for free.
-    searches = [(market, origin, month) for market in [CONFIG.get("market", ""), *CONFIG.get("extra_markets", [])]
-                for origin in all_origins() for month in months_ahead()]
-    for market, origin, month in searches:
-        extra = market != CONFIG.get("market", "")
-        if market in stopped or (extra and time.monotonic()-started > EXTRA_MARKET_SECONDS):
-            continue
-        for page in range(1, CONFIG["max_pages"] + 1):
-            params = {"origin": origin, "departure_at": month, "direct": str(CONFIG["max_transfers"] == 0).lower(),
-                      "sorting": "price", "currency": "twd", "one_way": "false", "unique": "false",
-                      "limit": CONFIG["page_limit"], "page": page}
-            if market:
-                params["market"] = market
-            stats["requests"] += 1
-            try:
-                payload = request_json("https://api.travelpayouts.com/aviasales/v3/prices_for_dates?" +
-                                       urllib.parse.urlencode(params), headers={"X-Access-Token": token})
-                if not isinstance(payload, dict) or payload.get("success") is not True:
-                    raise ServiceError("API 回報查詢失敗")
-                rows = payload.get("data")
-                if rows == {}:
-                    rows = []
-                if not isinstance(rows, list):
-                    raise ServiceError("API 票價清單格式錯誤")
-                if payload.get("currency") and str(payload["currency"]).lower() != "twd":
-                    raise ServiceError("API 回傳幣別不符 TWD")
+    stats = FETCH_STATS = dict.fromkeys(("requests", "successful_queries", "failed_queries", "skipped_queries",
+                                         "rejected", "truncated"), 0)
+    fares, errors = {}, []
+    ready = time.monotonic()
+    stop = ready + FETCH_SECONDS
+
+    def ask(label, questions, tolerated):
+        """Every row found. Losing too many answers, or having none at all, is one reported problem."""
+        nonlocal ready
+        found, lost = [], collections.Counter()
+        for question in questions:
+            for page in range(1, CONFIG["max_pages"] + 1):
+                time.sleep(max(0, ready - time.monotonic()))
+                if time.monotonic() > stop:
+                    stats["skipped_queries"] += 1
+                    lost[f"超過 {FETCH_SECONDS} 秒上限"] += 1
+                    break
+                ready = time.monotonic() + REQUEST_GAP
+                stats["requests"] += 1
+                try:
+                    rows, currency = fare_page(token, {**question, "page": page})
+                except ServiceError as exc:
+                    stats["failed_queries"] += 1
+                    lost[str(exc)] += 1
+                    break
                 stats["successful_queries"] += 1
-            except ServiceError as exc:
-                stats["failed_queries"] += 1
-                errors.append(f"{market or '預設'} 市場 {origin} {month} 第 {page} 頁：{exc}")
-                if extra:
-                    stopped.add(market)
-                break
-            for row in rows:
-                f = normalize_fare(row, origin, payload.get("currency"))
-                if f is None:
-                    stats["rejected"] += 1
-                    continue
-                identity = (comparison_key(f), f["price"])
-                if identity not in seen:
-                    seen.add(identity)
-                    fares.append(f)
-            if len(rows) < CONFIG["page_limit"]:
-                break
-            if page == CONFIG["max_pages"]:
+                found += [(question["origin"], row) for row in rows if isinstance(row, dict)]
+                for row in rows:
+                    f = normalize_fare(row, question["origin"], currency)
+                    if f is None:
+                        stats["rejected"] += 1
+                    else:
+                        fares.setdefault((comparison_key(f), f["price"]), f)
+                if len(rows) < CONFIG["page_limit"]:
+                    break
+            else:
                 stats["truncated"] += 1
-                errors.append(f"{origin} {month} 達分頁上限，結果可能截斷")
-    FETCH_STATS = stats
-    return fares, errors
+        if lost.total() > max(1, tolerated * len(questions)) or lost and not stats["successful_queries"]:
+            reasons = "、".join(f"{reason} {count} 筆" for reason, count in lost.most_common())
+            errors.append(f"{label}查詢 {len(questions)} 筆中有 {lost.total()} 筆沒有結果：{reasons}")
+        return found
+
+    cities = CONFIG.get("destinations") or [None]
+    months = [{"origin": origin, "departure_at": month, **({"destination": city} if city else {})}
+              for month in months_ahead() for origin in all_origins() for city in cities]
+    routes = {}
+    for origin, row in ask("每月", months, LOST_MONTHS):
+        # The dates count even when this very ticket is too old or leaves from another airport.
+        city, depart, back = row.get("destination"), str(row.get("departure_at"))[:10], str(row.get("return_at"))[:10]
+        if trip_ok({"region": region_in_scope(city), "depart": depart, "return": back})[0]:
+            price = row["price"] if type(row.get("price")) in (int, float) else math.inf
+            routes.setdefault((origin, city), {}).setdefault((depart, back), price)
+    # Every route gets a turn, cheapest dates first, in case the time runs out.
+    turns = sorted((turn, price, route, dates) for route, found in routes.items()
+                   for turn, (price, dates) in enumerate(sorted((p, d) for d, p in found.items())))
+    ask("指定日期", [{"origin": origin, "destination": city, "departure_at": depart, "return_at": back}
+                 for _, _, (origin, city), (depart, back) in turns], LOST_DATES)
+    if stats["truncated"]:
+        errors.append(f"{stats['truncated']} 筆查詢達分頁上限，結果可能截斷")
+    return list(fares.values()), errors
 
 
 def group_today(fares):

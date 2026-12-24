@@ -135,20 +135,3 @@ class ScopeTests(unittest.TestCase):
         base = dict(days=5, country_code='JP', candidate_kind='cache')
         plans = [d.label_fare(fare('IT', 5000, **base)), d.label_fare(fare('CI', 9000, depart='2027-02-11', **base))]
         self.assertEqual(d.DestinationQueue(plans, {}).choose()['airline'], 'CI')
-
-    def test_extra_markets_add_fares_and_stop_at_the_first_failure(self):
-        calls = []
-        def request(url, **kwargs):
-            market = url.partition('&market=')[2]
-            calls.append(market)
-            if market == 'kr':
-                raise ServiceError('down')
-            return {'success': True, 'currency': 'twd', 'data': [market]}
-        with patch.object(f, 'request_json', request), patch.object(f, 'months_ahead', lambda: ['2027-02', '2027-03']), \
-                patch.dict(f.CONFIG, {'extra_markets': ['jp', 'kr']}), \
-                patch.object(f, 'normalize_fare', lambda row, origin, currency: {'price': 100 if row else 200, 'origin': origin, 'row': row}), \
-                patch.object(f, 'comparison_key', lambda x: x['origin']):
-            fares, errors = f.fetch_direct_fares('token')
-        self.assertEqual([calls.count(m) for m in ('', 'jp', 'kr')], [2, 2, 1])
-        self.assertEqual((len(fares), len(errors)), (2, 1))
-        self.assertIn('kr', errors[0])

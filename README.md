@@ -43,7 +43,9 @@
 - **含托運比價**：`?view=compare` 依路線列出未出發日期的最低含托運價（近 30 天內看到的）、歷史最低價，以及貴多少。每次查核通過都會累積到 `verified_baseline.json` 的 `verified_checks`（上限 2000 筆，已出發的也保留）；第一次執行由 `verified_checks_seed.json` 補回過去的 26 筆。
 - **圖表總覽**：`?view=charts` 顯示所有累計航線的價格範圍、每日觀測數，以及已查核含托運的票（分開畫）。
 - **推播網站連結**：每次日報的附件訊息都附線上版連結；單獨推播用 `--mode share-site`，只讀已保存的報表，不查價。
-- **多市場快取**：`extra_markets` 會多抓其他市場的快取價，最多 75 秒，單一市場失敗就跳過。`excluded_countries` 排除不想去的國家，歷史仍保留。
+- **指定日期查詢**：來源的每月查詢對每組去回日期只回最便宜的一張票，同日期較貴的航空（例如傳統航空）看不到。所以先逐城市逐月查出有哪些日期，再用確切的去回日期各查一次，取得所有航空。一輪約 350 次請求，間隔至少 0.15 秒（官方上限每分鐘 600 次），最多 100 秒。
+- **查詢失敗的處理**：單次失敗只影響那個城市的那個月，或那組日期的較貴航空，並記在 Actions Summary。每月查詢掉超過一成、指定日期查詢掉超過九成，或完全沒有回應，才標示本輪來源不完整。
+- **排除國家**：`excluded_countries` 排除不想去的國家，歷史仍保留。
 - **網址可分享**：`origin`、`region`、`tag`、`q`、`status`、`sort`、`view`。`deals.xml` 只收近 14 天已查核的降價與破紀錄，可能是空的。
 
 ## 多目的地與查價時間依據
@@ -113,7 +115,7 @@ DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/你的ID/你的密鑰
 | departure_from / departure_to | 可選 YYYY-MM-DD，限出去日期範圍 |
 | excluded_departure_dates / excluded_return_dates | 可選日期清單，排除不方便的出發或回程日 |
 | ranking | 通知筆數、最低降幅、最低節省金額、最低歷史觀測天數 |
-| page_limit / max_pages | 每個出發點每月份的分頁預算，避免無界請求 |
+| page_limit / max_pages | 每次查詢的分頁上限，避免無界請求 |
 
 目前只啟用經濟艙來回；one_way 必須為 false，currency 必須為 twd。沒有假日／班表資料時不估算請假天數。旅程天數以回程起飛日計算，不包含跨時區後返台抵達時間；跨夜或換日線行程請檢查訂票頁。
 
