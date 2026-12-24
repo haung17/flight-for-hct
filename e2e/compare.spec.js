@@ -79,7 +79,6 @@ test('sorting by distance from the record stays here and the layout fits', async
     for (const list of [results(page, info), unverified(page, info)]) await list.first().locator('details').evaluate(d => { d.open = true; });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth
       && [...document.querySelectorAll('.fare-card')].every(c => c.scrollWidth <= c.clientWidth))).toBe(true);
-    await page.screenshot({ path: test.info().outputPath(`compare-${width}.png`), fullPage: true });
   }
   await page.getByRole('button', { name: '目的地總覽', exact: true }).click();
   await expect(select(page, '排序')).toHaveValue('price');

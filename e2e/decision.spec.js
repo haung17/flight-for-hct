@@ -107,8 +107,6 @@ for (const width of [1365, 900, 360]) {
       });
       expect(clipped).toEqual([]);
     }
-    await page.goto('/?view=overview');
-    await page.screenshot({ path: test.info().outputPath(`board-${width}.png`), fullPage: true });
   });
 }
 

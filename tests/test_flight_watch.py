@@ -4,6 +4,7 @@ import datetime as dt
 import io
 import json
 import os
+import re
 from pathlib import Path
 import tempfile
 import unittest
@@ -599,6 +600,19 @@ class DiscordAndRuntimeTests(unittest.TestCase):
             path.write_text('\ufeffTRAVELPAYOUTS_TOKEN="file-value"\nDISCORD_WEBHOOK_URL=\n', encoding="utf-8")
             runtime.load_env(path)
             self.assertEqual(os.environ["TRAVELPAYOUTS_TOKEN"], "existing")
+
+    def test_a_filled_in_copy_of_the_example_env_file_loads(self):
+        example = (Path(runtime.__file__).with_name('.env.example')).read_text(encoding='utf-8')
+        names = re.findall(r'^(\w+)=$', example, re.M)
+        self.assertIn('SEARCHAPI_KEY', names)
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, clear=True):
+            path = Path(tmp) / '.env'
+            path.write_text(re.sub(r'=$', '=filled', example, flags=re.M), encoding='utf-8')
+            runtime.load_env(path)
+            self.assertEqual({name: os.environ.get(name) for name in names}, dict.fromkeys(names, 'filled'))
+            path.write_text('UNKNOWN_KEY=x\n', encoding='utf-8')
+            with self.assertRaises(runtime.ServiceError):
+                runtime.load_env(path)
 
     def test_http_429_retries_using_retry_after_and_redacts_failures(self):
         error = urllib.error.HTTPError("https://secret.invalid/token", 429, "rate", {}, io.BytesIO(b'{"retry_after":0.25}'))

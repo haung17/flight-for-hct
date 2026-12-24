@@ -54,6 +54,5 @@ test('charts fit and marks stay inside their track', async ({ page }) => {
       });
       return bad;
     })).toEqual([]);
-    await page.screenshot({ path: test.info().outputPath(`charts-${width}.png`), fullPage: true });
   }
 });
