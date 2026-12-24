@@ -16,23 +16,28 @@ main{max-width:1440px;margin:auto;padding:32px}header{display:flex;align-items:f
 .cards{display:none}.filter-help{padding:0 20px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px}.reset{min-height:44px;padding:8px 14px;background:#fff;border:1px solid var(--line);border-radius:8px;color:var(--teal);white-space:nowrap}label{min-width:0}input,select{min-height:44px;font-size:16px}.notice summary{font-weight:700;color:inherit;min-height:28px}.notice p{margin-top:8px}.card-heading h2{font-size:18px;margin:0}.card-heading h2 small{font-weight:400}.card-price{font-weight:700;font-size:25px;white-space:nowrap;font-variant-numeric:tabular-nums}.card-price small{font-weight:400;font-size:12px}.card-fields{margin:16px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.card-fields>div{min-width:0}.card-fields>div:last-child{grid-column:1/-1}.card-fields dt{font-size:12px;color:var(--muted);margin-bottom:4px}.card-fields dd{margin:0;overflow-wrap:anywhere}.card-fields .dates{white-space:normal}.card-heading h2,.card-heading h3{flex:1;min-width:0}.card-heading .chip{white-space:normal}.card-price{flex:none}.card-price .plot{max-width:132px}.card-price .plot svg{margin-left:auto}.card-fields details{min-width:0}.card-fields summary{min-height:44px;display:flex;align-items:center}.card-fields table{font-size:13px}.card-fields .links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;background:var(--soft);border-radius:8px;text-decoration:none}.card-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.fare-card{padding:18px;border:1px solid var(--line);border-radius:12px;background:white;min-width:0}
 .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;white-space:normal}.chip{display:inline-block;padding:2px 8px;border-radius:6px;background:var(--soft);color:#075e67;font-size:12px;font-weight:400;letter-spacing:0;white-space:nowrap}.chip.red-eye{background:#eaf0f4;color:#3d5666}.chip.record{background:#fff1dc;color:#7a4808;font-weight:700}
 .plot{display:block;margin-top:8px;font-size:12px;font-weight:400;letter-spacing:0;color:var(--muted);white-space:normal}.plot svg{display:block;width:132px;max-width:100%}.num .plot svg{margin-left:auto}.tier{font-weight:700;color:var(--ink)}
+[hidden]{display:none!important}.charts{padding:4px 20px 20px}.charts h2{font-size:17px;margin:20px 0 2px}.charts svg{display:block;width:100%}.axis text,.volume text{font-size:11px;fill:#526572}
+.range{display:grid;grid-template-columns:minmax(150px,190px) minmax(0,1fr) 200px;gap:4px 16px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}.range.axis{border:0;padding:8px 0 0}.range strong{font-variant-numeric:tabular-nums}.range .value{text-align:right}.range:not(.axis):hover{background:#f6fafb}.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:12px;color:var(--muted);margin-top:6px}.key svg{display:inline-block;width:26px;height:12px;vertical-align:middle;margin-right:6px}
+.compare-track{width:100%;min-width:180px;height:22px;display:block}
 .verified{margin-bottom:24px}.verified h2{font-size:18px;margin:0 0 4px}.deals{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px;margin-top:12px}.deals .links a{display:inline-flex;align-items:center;min-height:44px}.deals p{margin-top:6px;overflow-wrap:anywhere}
 @media(max-width:900px){main{padding:16px;max-width:700px}header{display:block;margin-bottom:16px}h1{font-size:26px}.stamp{text-align:left;margin-top:10px}.stamp small{font-size:11px}.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:16px}.stat{padding:12px;min-width:0}.stat strong{font-size:23px;white-space:nowrap}.stat:last-child{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}.stat:last-child strong{font-size:19px}.controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:14px;gap:12px}.controls label:first-child{grid-column:1/-1}.description{display:block;padding:0 14px 12px}.description strong{display:block;margin-top:6px}.tabs{padding:4px 8px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}.tab{padding:12px 4px;font-size:13px;min-height:48px}.table-wrap{display:none}.cards{display:grid;gap:12px;padding:0 12px 14px}.workspace{background:#edf3f6}.notice{font-size:13px;padding:10px 12px;margin-bottom:16px}.notice summary{min-height:44px;display:flex;align-items:center;gap:6px}.notice summary::before{content:'＋';font-size:18px}.notice[open] summary::before{content:'－'}.filter-help{padding:0 14px 12px}.legend{display:block}.legend span{display:block;margin-bottom:6px}}
+@media(max-width:900px){.charts{padding:4px 14px 14px;background:var(--paper)}.range{grid-template-columns:minmax(0,1fr) auto}.range .track{grid-column:1/-1;grid-row:2}.range.axis>:not(.track){display:none}}
 @media(max-width:360px){main{padding:10px}.fare-card{padding:14px}.card-heading{display:block}.card-price{margin-top:10px}.card-price .plot svg{margin-left:0}.tab{font-size:12px}.card-fields{gap:12px}.stat strong{font-size:21px}}
 @media print{.controls,.tabs,.cards,.filter-help{display:none}main{padding:0}.workspace{border:0}body{background:white}.table-wrap{display:block;overflow:visible}}
 </style>
 </head>
 <body><main>
 <header><div><div class="eyebrow">TAIWAN FLIGHT WATCH</div><h1>下一趟旅行，先看價格</h1><p class="muted">把目的地最低價與過去紀錄放在一起，方便挑選旅行日期。</p></div><div class="stamp"><small>本輪擷取時間 · 台灣時間</small><strong id="updated"></strong><small>此檔為當次快照；每輪推播會附上新版</small></div></header>
-<details class="notice"><summary>快取參考價，雙向托運尚未確認</summary><p>歷史比較以相同出發機場與目的地城市為單位，可能是不同日期、航空或機場；不是同航班降價，也不是保證可訂的含行李總價。點開比價平台後，請再核對去回程托運與最後總價。</p></details>
-<section class="stats" aria-label="本輪摘要"><div class="stat"><span>本輪有票價的目的地</span><strong id="cities"></strong></div><div class="stat"><span>本輪最低單人來回參考價</span><strong id="cheapest"></strong></div><div class="stat"><span>低於先前紀錄的路線</span><strong id="new-lows"></strong></div></section>
+<details class="notice"><summary>參考價，訂票前請再確認價格與托運</summary><p>「已查核」是逐筆核對過去回都含托運的總價。「航空規定含托運」是快取價：該航空最便宜的經濟艙票種也含托運，但回程若換成別家航空就不一定。其他分頁的價格未確認托運。</p><p>歷史比較以相同出發機場與目的地城市為單位，可能是不同日期、航空或機場；不是同航班降價，也不是保證可訂的含行李總價。點開比價平台後，請再核對去回程托運與最後總價。</p></details>
+<section class="stats" aria-label="本輪摘要"><div class="stat"><span id="cities-label">本輪有票價的目的地</span><strong id="cities"></strong></div><div class="stat"><span id="cheapest-label">本輪最低單人來回參考價</span><strong id="cheapest"></strong></div><div class="stat"><span id="new-lows-label">低於先前紀錄的路線</span><strong id="new-lows"></strong></div></section>
 <section class="verified" id="verified" aria-label="已驗證含托運" hidden><h2>已驗證含雙向托運</h2><p class="muted">近 14 天查核時的含托運總價；與下方快取參考價分開計算，訂購前請再確認。</p><div class="deals" id="deals"></div></section>
 <section class="workspace" aria-label="價格比較表">
-<nav class="tabs" aria-label="表格檢視"><button class="tab" data-view="overview" aria-pressed="true">目的地總覽</button><button class="tab" data-view="dates" aria-pressed="false">各地三組日期</button><button class="tab" data-view="history" aria-pressed="false">歷史最低紀錄</button></nav>
-<div class="controls"><label>搜尋目的地／航空公司<input id="search" type="search" placeholder="東京、HKG、酷航" aria-label="搜尋目的地或航空公司"></label><label>出發機場<select id="origin"><option value="">全部出發機場</option><option value="TPE">桃園 TPE</option><option value="RMQ">台中 RMQ</option></select></label><label>地區<select id="region"><option value="">全部地區</option></select></label><label>決策標籤<select id="tag"><option value="">全部行程</option><option>連假可飛</option><option>請假≤2天</option><option>週末快閃</option><option>早去晚回</option><option>排除紅眼</option><option>破紀錄</option></select></label><label>歷史比較<select id="status"><option value="">全部比較結果</option><option value="new-low">創觀測新低</option><option value="equal">持平歷史最低</option><option value="higher">高於歷史最低</option><option value="first">首次紀錄</option></select></label><label>排序<select id="sort"><option value="price">價格由低到高</option><option value="price-desc">價格由高到低</option><option value="saving">低於先前紀錄最多</option><option value="name">目的地名稱</option><option value="leave">請假天數由少到多</option><option value="tier">近 90 天低檔優先</option></select></label></div>
-<div class="filter-help"><span>目前追蹤：桃園 TPE、台中 RMQ</span><button type="button" class="reset" id="reset">清除篩選</button></div>
+<nav class="tabs" aria-label="表格檢視"><button class="tab" data-view="bags" aria-pressed="false">含來回托運</button><button class="tab" data-view="compare" aria-pressed="false">含托運比價</button><button class="tab" data-view="overview" aria-pressed="true">目的地總覽</button><button class="tab" data-view="dates" aria-pressed="false">各地三組日期</button><button class="tab" data-view="history" aria-pressed="false">歷史最低紀錄</button><button class="tab" data-view="charts" aria-pressed="false">圖表總覽</button></nav>
+<div class="controls"><label>搜尋目的地／航空公司<input id="search" type="search" placeholder="東京、HKG、酷航" aria-label="搜尋目的地或航空公司"></label><label>出發機場<select id="origin"><option value="">全部出發機場</option><option value="TPE">桃園 TPE</option><option value="RMQ">台中 RMQ</option></select></label><label>地區<select id="region"><option value="">全部地區</option></select></label><label>決策標籤<select id="tag"><option value="">全部行程</option><option>連假可飛</option><option>請假≤2天</option><option>週末快閃</option><option>早去晚回</option><option>排除紅眼</option><option>破紀錄</option></select></label><label>歷史比較<select id="status"><option value="">全部比較結果</option><option value="new-low">創觀測新低</option><option value="equal">持平歷史最低</option><option value="higher">高於歷史最低</option><option value="first">首次紀錄</option></select></label><label>排序<select id="sort"><option value="price">價格由低到高</option><option value="price-desc">價格由高到低</option><option value="saving">低於先前紀錄最多</option><option value="gap">含托運最接近歷史最低</option><option value="name">目的地名稱</option><option value="leave">請假天數由少到多</option><option value="tier">近 90 天低檔優先</option></select></label></div>
+<div class="filter-help"><span id="origins"></span><button type="button" class="reset" id="reset">清除篩選</button></div>
 <div class="description"><span id="scope"></span><strong id="count" aria-live="polite"></strong></div>
 <div class="table-wrap"><table aria-label="機票觀測資料"><thead id="head"></thead><tbody id="rows"></tbody></table></div>
+<section class="charts" id="charts" aria-label="圖表總覽" hidden></section>
 <section class="cards" id="cards" aria-label="機票觀測卡片"></section>
 </section>
 <footer><div class="legend"><span><i class="dot"></i>最低紀錄保留觀測日期及對應旅程</span><span>同日多次查詢只在日表保留當日最低</span><span>價位區間：近 90 天每日最低的低點到高點，前 25% 為低檔、後 25% 為偏高</span><span>請假天數依台灣國定假日計算；排除紅眼只排除來源有起飛時刻者</span><span>日表保留最近 365 天，累計最低價持續保留</span></div><p id="provenance"></p><p>未列出的目的地表示本輪沒有取得候選，不代表沒有機票。未來查詢會持續累積紀錄，不回填未曾觀測的價格。</p></footer>
@@ -44,7 +49,9 @@ const $=id=>document.getElementById(id);
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=value=>value==null?'—':'NT$'+Number(value).toLocaleString('en-US');
 const comparisons=new Map((report.route_comparisons||[]).map(r=>[r.key,r]));
-let view='overview';
+// Trips without a checked bag are not useful here, so bag-inclusive fares open first when there are any.
+const HOME=(report.bag_dates||[]).length||(report.verified_fares||[]).length?'bags':'overview';
+let view=HOME;
 const tag=row=>`<span class="tag ${esc(row?.status||'')}">${esc(row?.label||'本輪未觀測')}</span>`;
 const delta=value=>value==null?'—':`${value>0?'+':''}${Number(value).toLocaleString('en-US')}`;
 const trip=item=>`<span class="dates">${esc(item.depart)}<br>→ ${esc(item.return)}</span>`;
@@ -79,11 +86,102 @@ function tagged(r,tag){
  if(tag==='排除紅眼')return !words(r.time_band_text).includes('紅眼班機');
  return [...words(r.trip_tags_text),...words(r.time_band_text)].includes(tag);
 }
+const checkedAt=value=>new Date(value).toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'});
+function checkedAge(value){
+ const days=Math.max(0,Math.round((Date.parse(new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}))-Date.parse(checkedAt(value)))/864e5));
+ return `${chip(days?`${days} 天前查核`:'今天查核',days>3?'record':'')}${days>3?'<small>價格可能已變，請重新查詢</small>':''}`;
+}
 function links(item){return Object.entries(item.links||{}).filter(([_,url])=>/^https:\/\/(www\.google\.com\/travel\/flights\?|www\.skyscanner\.com\.tw\/transport\/flights\/)/.test(url)).map(([name,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${name==='google'?'Google':'Skyscanner'}</a>`).join(' ')}
 function data(){
  if(view==='overview')return (report.route_comparisons||[]).map(r=>({...r.current,key:r.key,comparison:r,links:(report.route_quotes||[]).find(q=>q.origin===r.origin&&q.city_id===r.city_id)?.links}));
- if(view==='history')return (report.history_routes||[]).map(h=>({...h.best,key:h.key,comparison:comparisons.get(h.key),history:h}));
+ if(view==='bags')return [...(report.verified_fares||[]).map(r=>({...r,tier:'verified'})),...recentBags()];
+ if(view==='compare')return [...(report.verified_checks||[]).map(r=>({...r,tier:'verified'})),...(report.bag_dates||[]).map(r=>({...r,tier:'rule',checked_at:r.observed_at}))];
+ if(view==='history'||view==='charts')return (report.history_routes||[]).map(h=>({...h.best,key:h.key,comparison:comparisons.get(h.key),history:h}));
  return report.cities.flatMap(c=>c.options.map((o,index)=>({...o,city_name:c.name,city_id:c.id,key:o.origin+'|'+c.id,rank:index+1,available:c.options.length,comparison:comparisons.get(o.origin+'|'+c.id)})));
+}
+// The source keeps prices for 48 hours; older ones only help to compare dates.
+function recentBags(){return (report.bag_dates||[]).filter(r=>Date.parse(report.at)-Date.parse(r.observed_at)<=48*36e5).map(r=>({...r,tier:'rule'}))}
+function cheapestPerRoute(rows){
+ const best=new Map();
+ rows.forEach((r,i)=>{const key=r.tier==='rule'?r.origin+'|'+r.city_id:i;if(!best.has(key)||r.price<best.get(key).price)best.set(key,r)});
+ return [...best.values()];
+}
+// A verified price older than a week is a lead, not a price to act on.
+const staleCheck=r=>r.tier==='verified'&&Date.now()-Date.parse(r.checked_at)>7*864e5;
+const TIERS={verified:'已查核',rule:'航空規定含托運'};
+const tierChip=r=>chip(TIERS[r.tier],r.tier==='verified'?'record':'');
+function searchLinks(r){
+ const day=value=>value.slice(2).replaceAll('-','');
+ const google='https://www.google.com/travel/flights?'+new URLSearchParams({q:`${r.origin} to ${r.destination} round trip ${r.depart} return ${r.return} 1 adult economy nonstop TWD`,hl:'zh-TW',curr:'TWD'});
+ return links({links:{google,skyscanner:`https://www.skyscanner.com.tw/transport/flights/${r.origin.toLowerCase()}/${r.destination.toLowerCase()}/${day(r.depart)}/${day(r.return)}/?adults=1&cabinclass=economy&preferdirects=true`}});
+}
+const HISTORY={first:'首次紀錄','new-low':'創觀測新低',equal:'持平歷史最低',higher:'高於歷史最低'};
+// The lowest price ever seen for this route and kind of evidence, departed trips included.
+function record(r){
+ let price=r.hist_low_price,day=r.hist_low_day,status=r.hist_status;
+ if(r.tier==='verified'){
+  const same=c=>c.checked_at===r.checked_at&&c.depart===r.depart&&c.return===r.return;
+  const others=(report.verified_checks||[]).filter(c=>c.origin===r.origin&&c.city_id===r.city_id&&!same(c));
+  const best=[r,...others].reduce((a,b)=>b.price<a.price?b:a),rest=Math.min(...others.map(c=>c.price));
+  price=best.price;day=checkedAt(best.checked_at);status=!others.length?'first':r.price<rest?'new-low':r.price===rest?'equal':'higher';
+ }
+ return {low_price:price,low_day:day,gap:price==null?null:r.price-price,comparison:status?{status,label:HISTORY[status]}:undefined};
+}
+// One row per route and kind of evidence, built from the prices left after filtering.
+function byRoute(checks){
+ const routes=new Map(),today=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'});
+ checks.forEach(c=>{const key=c.origin+'|'+c.city_id+'|'+c.tier;routes.set(key,[...(routes.get(key)||[]),c])});
+ return [...routes].map(([key,list])=>{
+  const sorted=[...list].sort((a,b)=>a.price-b.price||a.depart.localeCompare(b.depart)),now=sorted.find(c=>c.depart>=today);
+  // A route whose checked trips have all departed has a history, but no current price.
+  return {...sorted[0],...record(now||sorted[0]),key,checks:sorted,now,price:now?now.price:Infinity,gap:now?record(now).gap:Infinity,comparison:now?record(now).comparison:undefined};
+ });
+}
+function compareRow(r,scale){
+ const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),gone=c=>c.depart<today?chip('已出發'):'',seen=r.tier==='verified'?'查核':'觀測';
+ const text=`${r.now?'未出發的最低價 '+money(r.now.price):'沒有未出發的票'}，歷史最低 ${money(r.low_price)}`;
+ const dots=r.checks.filter(c=>c.depart>=today).map(c=>`<circle cx="${scale.x(c.price)}" cy="11" r="5" fill="#006d77" stroke="#fff" stroke-width="2"><title>${esc(`${money(c.price)}｜${c.depart} → ${c.return}`)}</title></circle>`).join('');
+ const mark=`<circle cx="${scale.x(r.low_price)}" cy="11" r="7" fill="none" stroke="#9a5b13" stroke-width="2"><title>${esc(`歷史最低 ${money(r.low_price)}`)}</title></circle>`;
+ return `<tr><td>${city({...r,destination:''})}<div class="chips">${tierChip(r)}</div></td><td class="num price">${r.now?`${money(r.now.price)}<small>${esc(r.now.depart)} → ${esc(r.now.return)}<br>${esc(r.now.airline)}｜${seen} ${esc(checkedAt(r.now.checked_at))}</small>`:'—<small>沒有未出發的票</small>'}</td><td class="num">${money(r.low_price)}<small>${seen} ${esc(r.low_day)}</small></td><td>${r.now?`${tag(r.comparison)}${r.gap>0?`<small>貴 ${money(r.gap)}（${Math.round(r.gap/r.low_price*100)}%）</small>`:''}`:'—'}</td><td><svg class="compare-track" role="img" aria-label="${esc(text)}">${dots}${mark}</svg></td><td><details><summary>展開 ${r.checks.length} 筆</summary><table><thead><tr><th>去回日期</th><th>含托運價</th></tr></thead><tbody>${r.checks.map((c,i)=>`<tr><td class="dates">${esc(c.depart)}<br>→ ${esc(c.return)}<small>${esc(c.airline)}｜${seen} ${esc(checkedAt(c.checked_at))}</small>${gone(c)}<div class="links">${c.depart<today?'':searchLinks(c)}</div></td><td class="num">${money(c.price)}<small>${i?delta(c.price-r.checks[0].price):'最低'}</small></td></tr>`).join('')}</tbody></table></details></td></tr>`;
+}
+// All prices share one logarithmic axis, so NT$4,000 and NT$60,000 routes stay readable together.
+function axis(prices){
+ const low=Math.log(Math.min(...prices)*.94),high=Math.log(Math.max(...prices)*1.06);
+ const x=price=>(2+96*(Math.log(price)-low)/(high-low)).toFixed(2)+'%';
+ const ticks=[2000,3000,5000,10000,20000,30000,50000,100000].filter(t=>Math.log(t)>low&&Math.log(t)<high);
+ const grid=ticks.map(t=>`<line x1="${x(t)}" x2="${x(t)}" y1="0" y2="22" stroke="#e3eaee"/>`).join('');
+ const label=t=>t<10000?t/1000+' 千':t/10000+' 萬';
+ return {x,grid,head:`<div class="range axis"><span></span><div class="track"><svg height="16" aria-hidden="true">${ticks.map(t=>`<text x="${x(t)}" y="12" text-anchor="middle">${label(t)}</text>`).join('')}</svg></div><span></span></div>`};
+}
+function rangeRow(r,scale,{low,high,now,present,value,note}){
+ const text=`${r.city_name}：${low===high?money(now):money(low)+'–'+money(high)}，${note}`;
+ const span=low===high?'':`<line x1="${scale.x(low)}" x2="${scale.x(high)}" y1="11" y2="11" stroke="#a9c3cb" stroke-width="6" stroke-linecap="round"/>`;
+ return `<div class="range"><div>${city({...r,destination:''})}</div><div class="track"><svg height="22" role="img" aria-label="${esc(text)}"><title>${esc(text)}</title>${scale.grid}${span}<circle cx="${scale.x(now)}" cy="11" r="5" fill="${present?'#006d77':'#fff'}" stroke="${present?'#fff':'#006d77'}" stroke-width="2"/></svg></div><div class="value"><strong>${esc(value)}</strong><small>${esc(note)}</small></div></div>`;
+}
+function volume(rows){
+ const counts=new Map();
+ rows.forEach(r=>Object.keys(r.history.daily).forEach(d=>counts.set(d,(counts.get(d)||0)+1)));
+ const known=[...counts.keys()].sort(),days=[];
+ for(let t=Date.parse(known[0]);t<=Date.parse(known.at(-1));t+=864e5)days.push(new Date(t).toISOString().slice(0,10));
+ const top=Math.max(...counts.values()),step=100/days.length;
+ return {days:known.length,total:[...counts.values()].reduce((a,b)=>a+b,0),svg:`<svg id="volume" class="volume" height="112" role="img" aria-label="每天觀測到的航線數，最多 ${top} 條">${days.map((d,i)=>counts.has(d)?`<rect x="${(i*step+step*.12).toFixed(3)}%" y="${(90-76*counts.get(d)/top).toFixed(1)}" width="${(step*.76).toFixed(3)}%" height="${(76*counts.get(d)/top).toFixed(1)}" fill="#006d77"><title>${d}：${counts.get(d)} 條航線</title></rect>`:'').join('')}<text x="0" y="10">最多 ${top} 條／天</text><text x="0" y="106">${days[0]}</text><text x="100%" y="106" text-anchor="end">${days.at(-1)}</text></svg>`};
+}
+function charts(rows,lows){
+ if(!rows.length&&!lows.length)return '<p class="empty">沒有符合條件的觀測資料，請調整篩選。</p>';
+ const out=[];
+ if(rows.length){
+  const items=rows.map(r=>{
+   const points=Object.entries(r.history.daily).sort(([a],[b])=>a.localeCompare(b)),[day,last]=points.at(-1),prices=points.map(([,p])=>p.price);
+   return [r,{low:Math.min(r.price,...prices),high:Math.max(r.price,...prices),now:last.price,present:r.history.present,value:'最低 '+money(r.price),note:r.history.present?`本輪 ${money(last.price)}`:`本輪未觀測，${day.slice(5)} 為 ${money(last.price)}`}];
+  });
+  const scale=axis(items.flatMap(([,v])=>[v.low,v.high])),seen=volume(rows);
+  out.push(`<p id="chart-summary" class="muted">${rows.length} 條航線，${seen.days} 個觀測日，共 ${seen.total.toLocaleString('en-US')} 筆每日最低價。</p><h2>每天觀測到幾條航線</h2>${seen.svg}<h2>每條航線的價格範圍</h2><p class="muted">快取參考價，托運未確認。橫軸為對數刻度，單位新台幣。</p><div class="key"><span><svg aria-hidden="true"><line x1="4" x2="22" y1="6" y2="6" stroke="#a9c3cb" stroke-width="6" stroke-linecap="round"/></svg>歷史最低到最高</span><span><svg aria-hidden="true"><circle cx="13" cy="6" r="5" fill="#006d77"/></svg>本輪價格</span><span><svg aria-hidden="true"><circle cx="13" cy="6" r="4" fill="#fff" stroke="#006d77" stroke-width="2"/></svg>最近一次價格（本輪未觀測）</span></div><div id="ranges">${scale.head}${items.map(([r,v])=>rangeRow(r,scale,v)).join('')}</div>`);
+ }
+ if(lows.length){
+  const scale=axis(lows.map(r=>r.price));
+  out.push(`<h2>已查核含來回托運的票</h2><p class="muted">查核當時的含托運總價，與上方快取價分開計算；現在的價格可能不同。</p><div id="verified-chart">${scale.head}${lows.map(r=>rangeRow(r,scale,{low:r.price,high:r.price,now:r.price,present:true,value:money(r.price),note:`${r.airline}｜${r.depart} 去 ${r.return.slice(5)} 回`})).join('')}</div>`);
+ }
+ return out.join('');
 }
 const FILTERS={q:'search',origin:'origin',region:'region',tag:'tag',status:'status',sort:'sort'};
 const DEFAULTS={sort:'price'};
@@ -94,12 +192,12 @@ function readUrl(){
   if(value!=null&&(field.tagName==='INPUT'||[...field.options].some(o=>o.value===value)))field.value=value;
  }
  const button=[...document.querySelectorAll('.tab')].find(b=>b.dataset.view===params.get('view'));
- if(button)show(button);
+ show(button||document.querySelector(`.tab[data-view="${HOME}"]`));
 }
 function writeUrl(){
  const params=new URLSearchParams(location.search);
  for(const [key,value] of [...Object.entries(FILTERS).map(([key,id])=>[key,$(id).value.trim()]),['view',view]]){
-  if(!value||value===(key==='view'?'overview':DEFAULTS[key]))params.delete(key);else params.set(key,value);
+  if(!value||value===(key==='view'?HOME:DEFAULTS[key]))params.delete(key);else params.set(key,value);
  }
  const query=params.toString();
  // A downloaded file:// copy may refuse address changes; filtering still works.
@@ -114,17 +212,36 @@ function verified(match){
 function render(){
  const query=$('search').value.trim().toLocaleLowerCase(),origin=$('origin').value,status=$('status').value,region=$('region').value,wanted=$('tag').value;
  const match=r=>(!origin||r.origin===origin)&&(!region||r.group_id===region)&&tagged(r,wanted)&&(!query||[r.city_name,r.city_id,r.origin,r.destination,r.airline].join(' ').toLocaleLowerCase().includes(query));
- let rows=data().filter(r=>match(r)&&(!status||r.comparison?.status===status));
+ let rows=data().filter(r=>match(r)&&(['bags','compare'].includes(view)||!status||r.comparison?.status===status));
+ const all=rows.length;
+ if(view==='compare')rows=byRoute(rows);
+ if(view==='bags')rows=cheapestPerRoute(rows).map(r=>({...r,...record(r)}));
+ if(['bags','compare'].includes(view)&&status)rows=rows.filter(r=>r.comparison?.status===status);
+ const gapOption=[...$('sort').options].find(o=>o.value==='gap');
+ gapOption.disabled=!['bags','compare'].includes(view);
+ if(gapOption.disabled&&$('sort').value==='gap')$('sort').value=DEFAULTS.sort;
  verified(match);
  writeUrl();
+ $('charts').hidden=view!=='charts';
+ $('cards').hidden=document.querySelector('.table-wrap').hidden=view==='charts';
  const sort=$('sort').value;
- rows.sort((a,b)=>sort==='leave'?(a.leave_days??Infinity)-(b.leave_days??Infinity)||a.price-b.price:sort==='tier'?(a.hist_percentile??Infinity)-(b.hist_percentile??Infinity)||a.price-b.price:sort==='price-desc'?b.price-a.price:sort==='name'?a.city_name.localeCompare(b.city_name,'zh-Hant'):sort==='saving'?(a.comparison?.delta??Infinity)-(b.comparison?.delta??Infinity):a.price-b.price);
+ rows.sort((a,b)=>sort==='gap'?(a.gap===b.gap?0:(a.gap??Infinity)-(b.gap??Infinity))||a.price-b.price:sort==='leave'?(a.leave_days??Infinity)-(b.leave_days??Infinity)||a.price-b.price:sort==='tier'?(a.hist_percentile??Infinity)-(b.hist_percentile??Infinity)||a.price-b.price:sort==='price-desc'?b.price-a.price:sort==='name'?a.city_name.localeCompare(b.city_name,'zh-Hant'):sort==='saving'?(a.comparison?.delta??Infinity)-(b.comparison?.delta??Infinity):a.price-b.price);
+ if(view==='charts')$('charts').innerHTML=charts(rows,(report.verified_fares||[]).filter(match).sort((a,b)=>sort==='price-desc'?b.price-a.price:a.price-b.price));
  $('count').textContent=`顯示 ${rows.length} 筆`;
- $('scope').textContent=view==='overview'?'各出發機場 → 城市的本輪最低候選，與本輪之前的歷史最低比較。':view==='dates'?'每城市按本輪價格挑選最多三組日期；比較標籤採該出發地 → 城市的最低價，不是此日期的降幅。':'累計觀測最低價及其旅程；即使本輪沒有候選，仍保留歷史紀錄。';
- const headers=view==='overview'?['路線','本輪最低','先前歷史最低','差額 TWD','歷史比較','本輪去回日期','來源航空／查詢']:view==='dates'?['目的地／排序','來回參考價','去程起飛','回程起飛','航空／來源','路線最低比較','手動比價']:['路線','累計最低','最低價觀測日','當時去回日期','航空／本輪狀態','每日最低紀錄'];
+ const checkedRoutes=new Set([...(report.verified_checks||[]),...(report.bag_dates||[])].map(c=>c.origin+'|'+c.city_id)),missing=(report.history_routes||[]).filter(h=>!checkedRoutes.has(h.key)).length;
+ $('scope').textContent=view==='compare'?`同一路線不同日期的含托運價，共 ${all} 筆；實心圓是未出發各日期最後看到的價格，空心圓是歷史最低，越左越便宜。「已查核」與快取價分開比較。${missing?`另有 ${missing} 條航線尚未查到含托運價。`:''}`:view==='overview'?'各出發機場 → 城市的本輪最低候選，與本輪之前的歷史最低比較。':view==='bags'?'只列出去程與回程都含托運的票，每條航線先看最便宜的一組；超過 7 天前查核的價格僅供參考，不計入上方的最低價。其他日期請看「含托運比價」。':view==='charts'?'所有累計觀測過的航線，篩選與排序同樣適用。':view==='dates'?'每城市按本輪價格挑選最多三組日期；比較標籤採該出發地 → 城市的最低價，不是此日期的降幅。':'累計觀測最低價及其旅程；即使本輪沒有候選，仍保留歷史紀錄。';
+ const past=r=>r.low_price==null?'':`<small>歷史最低 ${money(r.low_price)}（${esc(r.low_day)}）</small>${tag(r.comparison)}`;
+ const headers=view==='compare'?['路線','未出發的最低價','歷史最低','和歷史最低比','價格位置','各日期比較']:view==='bags'?['路線','含托運總價','去程起飛','回程起飛','航空／班次','托運','查核與查詢']:view==='overview'?['路線','本輪最低','先前歷史最低','差額 TWD','歷史比較','本輪去回日期','來源航空／查詢']:view==='dates'?['目的地／排序','來回參考價','去程起飛','回程起飛','航空／來源','路線最低比較','手動比價']:['路線','累計最低','最低價觀測日','當時去回日期','航空／本輪狀態','每日最低紀錄'];
  $('head').innerHTML='<tr>'+headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr>';
+ const scale=view==='compare'&&rows.length?axis(rows.flatMap(r=>[r.low_price,...r.checks.map(c=>c.price)])):null;
  $('rows').innerHTML=rows.map(r=>{
+  if(view==='compare')return compareRow(r,scale);
   const comp=r.comparison,prev=comp?.previous_low;
+  if(view==='bags'){
+   if(r.tier==='rule')return `<tr><td>${city(r)}<div class="chips">${tierChip(r)}</div>${chips(r)}</td><td class="num price">${money(r.price)}${past(r)}${meter(r)}</td><td class="dates">${esc(r.departure_time)}</td><td class="dates">${esc(r.return_time)}</td><td>${esc(r.airline)}<small>${esc(r.flight)}</small></td><td>${esc(r.bag_text)}${/^https:\/\//.test(r.rule_source||'')?`<div class="links"><a href="${esc(r.rule_source)}" target="_blank" rel="noopener noreferrer">航空公司規定</a></div>`:''}</td><td>${chip('快取 '+checkedAt(r.observed_at).slice(5))}<small>訂票前請再確認</small><div class="links">${searchLinks(r)}</div></td></tr>`;
+   const time=(value,date)=>value?esc(value):`${esc(date)}<small>起飛時刻未保存</small>`,bag=esc(r.baggage||'已核對含托運');
+   return `<tr><td>${city(r)}<div class="chips">${tierChip(r)}</div>${chips(r)}</td><td class="num price">${money(r.price)}${past(r)}</td><td class="dates">${time(r.departure_time,r.depart)}</td><td class="dates">${time(r.return_time,r.return)}</td><td>${esc(r.airline)}<small>${esc(r.flight)}${r.seller?'<br>'+esc(r.seller):''}</small></td><td>去程：${bag}<br>回程：${bag}</td><td>${checkedAge(r.checked_at)}<div class="links">${links(r)}</div></td></tr>`;
+  }
   if(view==='overview')return `<tr><td>${city(r)}${chips(r)}</td><td class="num price">${money(r.price)}${meter(r)}</td><td class="num">${money(prev?.price)}${prev?'<small>'+esc(prev.at.slice(0,10))+'<br>'+esc(prev.depart)+'<br>→ '+esc(prev.return)+'</small>':''}</td><td class="num ${comp.delta<0?'saving':''}">${delta(comp.delta)}</td><td>${tag(comp)}${spark(r)}</td><td>${trip(r)}</td><td>${esc(r.airline)}<div class="links">${links(r)}</div></td></tr>`;
   if(view==='dates')return `<tr><td>${city(r)}<small>第 ${r.rank} 組／共 ${r.available} 組${r.available<3?'（不足三組）':''}</small>${chips(r)}</td><td class="num price">${money(r.price)}${meter(r)}</td><td class="dates">${esc(r.departure_time)}</td><td class="dates">${esc(r.return_time)}</td><td>${esc(r.airline)}<small>${esc(r.outbound_flight)}<br>快取：${esc(r.source_observed_at)}<br>${r.airport_confirmed?'來源列出機場':'機場待確認'}／托運未確認</small></td><td>${tag(comp)}<small>路線最低 ${money(comp?.current.price)}<br>先前最低 ${money(prev?.price)}</small></td><td><div class="links">${links(r)}</div></td></tr>`;
   const points=Object.entries(r.history.daily).sort(([a],[b])=>b.localeCompare(a));
@@ -140,7 +257,15 @@ $('updated').textContent=report.at.replace('T',' ').replace('+08:00','');
 $('cities').textContent=report.cities.length+' 個城市';
 const prices=(report.route_comparisons||[]).map(r=>r.current.price);
 $('cheapest').textContent=prices.length?money(Math.min(...prices)):'尚無候選';
-$('new-lows').textContent=(report.history_new_lows||0)+' 條路線';
+if(HOME==='bags'){
+ const bags=[...(report.verified_fares||[]).map(r=>({...r,tier:'verified'})),...recentBags()],current=bags.filter(r=>!staleCheck(r));
+ $('cities-label').textContent='可帶托運行李的目的地';
+ $('cheapest-label').textContent='最低含來回托運價';
+ $('cities').textContent=new Set(bags.map(r=>r.city_id)).size+' 個城市';
+ $('cheapest').textContent=current.length?money(Math.min(...current.map(r=>r.price))):'尚無候選';
+}
+$('new-lows').textContent=(HOME==='bags'?cheapestPerRoute(recentBags()).filter(r=>r.price_tier==='低檔').length:report.history_new_lows||0)+' 條路線';
+if(HOME==='bags')$('new-lows-label').textContent='含托運價在近 90 天低檔';
 $('provenance').textContent=`來源：Travelpayouts／Aviasales 快取 · ${report.source_candidates} 筆有效候選 · ${report.options_count} 組展示日期${report.incomplete||report.source_errors?.length?' · 部分來源失敗，結果不完整':''}`;
 document.querySelectorAll('.tab').forEach(button=>button.addEventListener('click',()=>{show(button);render()}));
 Object.values(FILTERS).forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
@@ -150,6 +275,9 @@ $('reset').addEventListener('click',()=>{Object.entries(FILTERS).forEach(([key,i
 new Set((report.history_routes||[]).map(r=>r.best.origin)).forEach(code=>{
  if(![...$('origin').options].some(o=>o.value===code))$('origin').add(new Option(code,code));
 });
+const used=new Set([...(report.history_routes||[]).map(r=>r.best.origin),...(report.bag_dates||[]).map(r=>r.origin),...(report.verified_checks||[]).map(r=>r.origin)]);
+[...$('origin').options].forEach(o=>{if(o.value&&!used.has(o.value))o.remove()});
+$('origins').textContent='目前追蹤：'+[...$('origin').options].filter(o=>o.value).map(o=>o.text).join('、');
 readUrl();
 render();
 </script></body></html>

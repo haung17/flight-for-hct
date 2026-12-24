@@ -277,6 +277,7 @@ class RecordRunTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.data = Path(temp.name)/'data'
         self.config = copy.deepcopy(f.CONFIG)
+        self.config.update(origins=['TPE', 'RMQ'], destinations=[])  # mechanism tests do not depend on personal choices
         self.config['origins'] = ['TPE']
         env = patch.dict(os.environ, {'TRAVELPAYOUTS_TOKEN': 'x', 'DISCORD_WEBHOOK_URL': WEBHOOK, 'GITHUB_EVENT_NAME': '',
                                       'GITHUB_RUN_ID': '', 'GITHUB_RUN_ATTEMPT': ''})
@@ -333,6 +334,17 @@ class RecordRunTests(unittest.TestCase):
         self.scan(7400, '2026-10-26', hour=20)
         self.assertIn('原最低紀錄 NT$7,500 → 本次新低 NT$7,400', self.entries[0])
         self.assertEqual(self.low(), 7400)
+        fares = self.report()['verified_fares']
+        self.assertEqual([(x['origin'], x['city_name'], x['price'], x['airline']) for x in fares], [('TPE', '東京', 7400, '華航')])
+        self.assertIn('checked bag', fares[0]['baggage'])
+        self.assertEqual(load_json(self.data/'b.json', {})[records.FARES][0]['price'], 7400)
+        saved = load_json(self.data/'b.json', {})[records.CHECKS]
+        self.assertEqual(len([c for c in saved if c['city_id'] == 'TYO' and c['price'] == 7400]), 1)
+        # Out of scope means hidden from the report, never dropped from the saved history.
+        hidden = {(c['origin'], c['city_id']) for c in saved} - {(c['origin'], c['city_id']) for c in self.report()['verified_checks']}
+        self.assertIn(('TPE', 'BNE'), hidden)
+        self.assertIn(('RMQ', 'SEL'), hidden)
+        self.assertNotIn(('TPE', 'TYO'), hidden)
         # 2026-12-20 (Sun) to 12-25 (holiday): four leave days; the fixture flies 09:00 both ways.
         self.assertIn('請假 4 天（行憲紀念日連假）｜連假可飛', self.entries[0])
 
@@ -371,6 +383,7 @@ class RecordRunTests(unittest.TestCase):
 class ConfigTests(unittest.TestCase):
     def setUp(self):
         self.config = copy.deepcopy(f.CONFIG)
+        self.config.update(origins=['TPE', 'RMQ'], destinations=[])  # mechanism tests do not depend on personal choices
         patcher = patch.object(f, 'CONFIG', self.config)
         patcher.start()
         self.addCleanup(patcher.stop)

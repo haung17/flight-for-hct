@@ -11,7 +11,7 @@ async function noOverflow(page) {
 test.beforeEach(async ({ page }) => {
   // Keep stale-data assertions deterministic, independent of the test run date.
   await page.clock.install({ time: new Date('2026-10-28T20:00:00+08:00') });
-  await page.goto('/');
+  await page.goto('/?view=overview');
 });
 
 test.describe('HAPPY PATH', () => {
@@ -53,7 +53,8 @@ test.describe('HAPPY PATH', () => {
     }
     await status.selectOption('');
     const sort = page.getByRole('combobox', { name: '排序', exact: true });
-    await expect(sort.locator('option')).toHaveCount(6);
+    await expect(sort.locator('option')).toHaveCount(7);
+    await expect(sort.locator('option[value=gap]')).toHaveJSProperty('disabled', true);
     await sort.selectOption('price-desc');
     await expect(results(page, info).first()).toContainText('首爾');
     await sort.selectOption('price');
@@ -107,7 +108,7 @@ test.describe('ERROR / EXCEPTION PATHS', () => {
     await page.goto('/stale.html');
     await expect(page.locator('#freshness')).toBeVisible();
     await expect(page.locator('#freshness')).toContainText('超過 36 小時');
-    await page.goto('/incomplete.html');
+    await page.goto('/incomplete.html?view=overview');
     await expect(page.locator('#provenance')).toContainText('結果不完整');
     await expect(page.locator('body')).not.toContainText('PRIVATE_ERROR_DETAIL');
   });
@@ -118,7 +119,7 @@ test.describe('INPUT VALIDATION', () => {
     const errors = [], requests = [];
     page.on('pageerror', error => errors.push(error.message));
     page.on('request', req => { if (!req.url().startsWith('http://127.0.0.1:8766/')) requests.push(req.url()); });
-    await page.goto('/incomplete.html');
+    await page.goto('/incomplete.html?view=overview');
     await page.getByRole('button', { name: '各地三組日期', exact: true }).click();
     await expect(results(page, info).filter({ hasText: '<img src=x onerror=alert(1)>' })).toHaveCount(3);
     await expect(page.locator('img')).toHaveCount(0);

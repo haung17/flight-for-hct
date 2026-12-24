@@ -9,9 +9,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'manual-review: cached prices, 3 date pairs/city, no SerpAPI; daily: baggage check + comparison'
+        description: 'manual-review: cached prices, 3 date pairs/city, no SerpAPI; daily: baggage check + comparison; share-site: only post the website link; probe-searchapi: at most 3 SearchAPI trial searches, nothing saved or posted'
         type: choice
-        options: [preview, test-discord, daily, alert, auto, manual-review]
+        options: [preview, test-discord, daily, alert, auto, manual-review, share-site, probe-searchapi]
         default: daily
 permissions:
   contents: write
@@ -50,7 +50,7 @@ jobs:
           found="$(git ls-remote --heads origin flight-state)"
           if [ -n "$found" ]; then
             git fetch --depth=1 origin flight-state
-            for f in baseline.json seen.json state.json last_run.json cities.json verified_baseline.json verified_seen.json verified_state.json verification_budget.json verification_audit.json candidate_coverage.json manual_review.json manual_review.md destination_history.json flight-prices.html; do
+            for f in baseline.json seen.json state.json last_run.json cities.json verified_baseline.json verified_seen.json verified_state.json verification_budget.json verification_audit.json candidate_coverage.json manual_review.json manual_review.md destination_history.json bag_history.json flight-prices.html; do
               if git cat-file -e "FETCH_HEAD:data/$f" 2>/dev/null; then
                 git show "FETCH_HEAD:data/$f" > "data/$f"
               fi
@@ -62,6 +62,7 @@ jobs:
         env:
           TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          SEARCHAPI_KEY: ${{ inputs.mode == 'probe-searchapi' && secrets.SEARCHAPI_KEY || '' }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           SELECTED_MODE: ${{ inputs.mode || 'auto' }}
           FLIGHT_SCHEDULE_CRON: ${{ github.event.schedule }}
@@ -72,11 +73,13 @@ jobs:
           set -euo pipefail
           if [ "$SELECTED_MODE" = "test-discord" ]; then
             python flight_watch.py --test-discord
+          elif [ "$SELECTED_MODE" = "probe-searchapi" ]; then
+            python searchapi_probe.py
           else
             python flight_watch.py --mode "$SELECTED_MODE"
           fi
       - name: Save acknowledged notifications and observations
-        if: always() && steps.scan.outcome != 'skipped' && inputs.mode != 'test-discord'
+        if: always() && steps.scan.outcome != 'skipped' && inputs.mode != 'test-discord' && inputs.mode != 'share-site' && inputs.mode != 'probe-searchapi'
         shell: bash
         run: |
           set -euo pipefail
@@ -85,7 +88,7 @@ jobs:
           git config user.email flight-watch-bot@users.noreply.github.com
           export GIT_INDEX_FILE="$RUNNER_TEMP/flight-state-index"
           git read-tree --empty
-          for f in baseline.json seen.json state.json last_run.json cities.json verified_baseline.json verified_seen.json verified_state.json verification_budget.json verification_audit.json candidate_coverage.json manual_review.json manual_review.md destination_history.json flight-prices.html; do
+          for f in baseline.json seen.json state.json last_run.json cities.json verified_baseline.json verified_seen.json verified_state.json verification_budget.json verification_audit.json candidate_coverage.json manual_review.json manual_review.md destination_history.json bag_history.json flight-prices.html; do
             if [ -f "data/$f" ]; then git add -f "data/$f"; fi
           done
           tree="$(git write-tree)"

@@ -36,9 +36,13 @@ def prepare(report):
     for city_id, item in items:
         item.update(price_stats(history.get(item['origin']+'|'+city_id, {}), item['price'], day))
     report.setdefault('verified_deals', [])
-    for deal in report['verified_deals']:
+    report.setdefault('verified_fares', [])
+    report.setdefault('verified_checks', [])
+    report.setdefault('bag_dates', [])
+    verified = report['verified_deals']+report['verified_fares']+report['verified_checks']+report['bag_dates']
+    for deal in verified:
         deal.update(trip_tags.public_fields(deal['depart'], deal['return'], deal.get('departure_time'), deal.get('return_time')))
-    for city_id, item in items+[(d['city_id'], d) for d in report['verified_deals']]:
+    for city_id, item in items+[(d['city_id'], d) for d in verified]:
         city = BY_CODE.get(city_id)
         item['group_id'] = group_of(city['country'], city) if city else FALLBACK_GROUP
     report['groups'] = [{'id': key, 'name': name} for key, name in GROUPS.items()]

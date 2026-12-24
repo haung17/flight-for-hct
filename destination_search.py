@@ -10,6 +10,7 @@ DESTINATIONS = load_json(Path(__file__).with_name('destinations.json'), {})
 GROUPS = DESTINATIONS['groups']
 FALLBACK_GROUP = DESTINATIONS.get('fallback_group', 'OTHER')
 CITIES = DESTINATIONS['cities']
+BAG_AIRLINES = set(load_json(Path(__file__).with_name('baggage_rules.json'), {})['airlines'])
 AIRPORT_NAMES = DESTINATIONS.get('airport_names',{})
 BY_CODE = {code: city for city in CITIES for code in [city['id'], *city['airports']]}
 STATUS_TEXT = {'verified':'已核對含雙向托運', 'no-outbound-results':'這組日期未取得直飛去程',
@@ -103,7 +104,7 @@ def build_search_plans(fares, config, today, trip_check, previous=None):
     def allowed(city):
         return not requested or bool(requested & {city['id'], *city['airports']})
     for city in CITIES:
-        if not allowed(city):
+        if not allowed(city) or city['country'] in config.get('excluded_countries', []):
             continue
         airports = [a for a in city['airports'] if not requested or city['id'] in requested or a in requested]
         for origin in config['origins']:
@@ -204,7 +205,8 @@ class DestinationQueue:
         def priority(f):
             identity = fare_identity(f)
             monitored = identity in self.watchlist
-            return (not monitored, f['candidate_kind']!='cache',
+            # Airlines that always include a bag rarely waste a check.
+            return (not monitored, f['candidate_kind']!='cache', f.get('airline') not in BAG_AIRLINES,
                     f['price'] if type(f.get('price')) in (int,float) and math.isfinite(f['price']) else math.inf,
                     f['depart'],f['dest_airport'])
         return min(pool, key=priority)

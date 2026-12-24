@@ -38,6 +38,12 @@
 - **額度參數**（`verification`）：`record_jump_threshold_ratio` 決定誰能插隊；`jump_daily_limit` 限制每日插隊組數；`core_destinations` 每 `core_recheck_days` 天到期一次。`[]` 可停用核心層。
 - **標籤**：請假天數依 `holidays.json` 計算；補班日填 `makeup_workdays`。超出收錄年份只算週末，並標示未含國定假日資料。沒有起飛時刻就不給時段標籤。
 - **價位區間**：近 90 天每日最低價的低點到高點，位置 ≤25% 低檔、≤75% 合理、其餘偏高；少於兩個觀測日不判斷。
+- **含來回托運（首頁）**：只列去回程都含托運的票，分成兩種來源：「已查核」是 SerpAPI 逐筆核對的總價；「航空規定含托運」是 Travelpayouts 快取價，只收 `baggage_rules.json` 裡官網載明最便宜經濟艙也含托運的航空。兩者不混算最低價，歷史存於 `bag_history.json`。新增航空前必須先查官方票種表，只要有任何經濟艙票種不含托運就不能列入。
+- **已查核的票**：存於 `verified_baseline.json` 的 `verified_fares`。每次查核通過就更新，再查發現沒有托運就移除；超過 3 天的查核會提醒價格可能已變。
+- **含托運比價**：`?view=compare` 依路線列出未出發日期的最低含托運價（近 30 天內看到的）、歷史最低價，以及貴多少。每次查核通過都會累積到 `verified_baseline.json` 的 `verified_checks`（上限 2000 筆，已出發的也保留）；第一次執行由 `verified_checks_seed.json` 補回過去的 26 筆。
+- **圖表總覽**：`?view=charts` 顯示所有累計航線的價格範圍、每日觀測數，以及已查核含托運的票（分開畫）。
+- **推播網站連結**：每次日報的附件訊息都附線上版連結；單獨推播用 `--mode share-site`，只讀已保存的報表，不查價。
+- **多市場快取**：`extra_markets` 會多抓其他市場的快取價，最多 75 秒，單一市場失敗就跳過。`excluded_countries` 排除不想去的國家，歷史仍保留。
 - **網址可分享**：`origin`、`region`、`tag`、`q`、`status`、`sort`、`view`。`deals.xml` 只收近 14 天已查核的降價與破紀錄，可能是空的。
 
 ## 多目的地與查價時間依據
@@ -97,7 +103,7 @@ DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/你的ID/你的密鑰
 | origins | 僅 TPE、RMQ；以實際去回機場驗證 |
 | min_days_ahead / max_days_ahead | 最早／最晚出發天數；預設 7 / 180 |
 | regions.*.trip_days | 各地區含首尾天數；預設 [3,14]，長程可改 [7,21] |
-| destinations | [] 為所有可辨識國際目的地；例如 ["TYO","OSA","SEL"] 限定城市 |
+| destinations | 目前限定 22 個熱門城市；[] 為所有可辨識國際目的地。不在清單的路線只是不顯示，歷史仍保留 |
 | max_price | 單人來回上限；null 為不限制 |
 | budgets | 目的地上限，例如 {"TYO":8000,"SEL":6000}，優先於全域上限 |
 | max_transfers | 目前必須為 0：雙向直飛；未知仍排除 |

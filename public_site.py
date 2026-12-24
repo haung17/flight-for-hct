@@ -13,8 +13,9 @@ from urllib.parse import urlsplit
 from price_dashboard import prepare, render
 from trip_tags import label_line
 from verification import google_link
+from runtime import SITE
+import bag_prices
 
-SITE = 'https://flight-for-hct.pages.dev/'
 FEED_TITLE = '台灣出發機票：已驗證降價與破紀錄'
 
 
@@ -43,31 +44,42 @@ def pick(value, fields):
     return result
 
 
+def safe_links(value):
+    links = {}
+    for name, url in value.get('links', {}).items():
+        parsed = urlsplit(url)
+        allowed = ((name == 'google' and parsed.hostname == 'www.google.com' and parsed.path == '/travel/flights')
+                   or (name == 'skyscanner' and parsed.hostname == 'www.skyscanner.com.tw' and parsed.path.startswith('/transport/flights/')))
+        if allowed and parsed.scheme == 'https' and not parsed.username and not parsed.password:
+            links[name] = url
+    return links
+
+
 def quote(value):
     result = pick(value, QUOTE_FIELDS)
     if not isinstance(result.get('price'), (int, float)) or isinstance(result['price'], bool) or result['price'] <= 0:
         raise ValueError('Invalid public fare price')
     for field in ('depart', 'return'):
         dt.date.fromisoformat(result[field])
-    result['links'] = {}
-    for name, url in value.get('links', {}).items():
-        parsed = urlsplit(url)
-        allowed = ((name == 'google' and parsed.hostname == 'www.google.com' and parsed.path == '/travel/flights')
-                   or (name == 'skyscanner' and parsed.hostname == 'www.skyscanner.com.tw' and parsed.path.startswith('/transport/flights/')))
-        if allowed and parsed.scheme == 'https' and not parsed.username and not parsed.password:
-            result['links'][name] = url
+    result['links'] = safe_links(value)
     return result
 
 
-def verified_deal(value):
-    result = pick(value, DEAL_FIELDS)
+CHECK_FIELDS = [f for f in DEAL_FIELDS if f not in {'flight', 'departure_time', 'return_time', 'seller', 'baggage', 'is_new_record',
+                                                    'previous_record', 'record_saving', 'base'}]
+
+BAG_FIELDS = [*CHECK_FIELDS, *('flight departure_time return_time bag_text rule_source observed_at '
+                               'hist_min_90d hist_max_90d hist_percentile price_tier hist_low_price hist_low_day hist_status').split()]
+
+
+def verified_quote(value, fields=DEAL_FIELDS):
+    result = pick(value, fields)
     if type(result.get('price')) not in (int, float) or result['price'] <= 0:
         raise ValueError('Invalid verified fare price')
     for field in ('depart', 'return'):
         dt.date.fromisoformat(result[field])
     if dt.datetime.fromisoformat(result['checked_at']).utcoffset() is None:
         raise ValueError('Verification timestamp needs a timezone')
-    result['link'] = google_link(value.get('link'))
     return result
 
 
@@ -118,7 +130,15 @@ def public_report(report):
                                         current=quote(c['current']),
                                         previous_low=quote(c['previous_low']) if c['previous_low'] else None)
                                    for c in report['route_comparisons']]
-    result['verified_deals'] = [verified_deal(d) for d in report['verified_deals']]
+    result['verified_deals'] = [{**verified_quote(d), 'link': google_link(d.get('link'))} for d in report['verified_deals']]
+    result['verified_fares'] = [{**verified_quote(d), 'links': safe_links(d)} for d in report['verified_fares']]
+    result['verified_checks'] = [verified_quote(d, CHECK_FIELDS) for d in report['verified_checks']]
+    result['bag_dates'] = []
+    for row in report['bag_dates']:
+        row = verified_quote({**row, 'checked_at': row['observed_at']}, BAG_FIELDS)
+        if row.get('rule_source') not in bag_prices.SOURCES:
+            row['rule_source'] = None
+        result['bag_dates'].append(row)
     result['groups'] = [pick(g, ['id', 'name']) for g in report['groups']]
     result['history_routes'] = []
     for route in report['history_routes']:

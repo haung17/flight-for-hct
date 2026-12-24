@@ -6,6 +6,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from bag_prices import RULES
 from price_history import mark_suspected, observe
 from public_site import build
 
@@ -41,6 +42,34 @@ current['verified_deals'] = [dict(
     seller='測試賣家', baggage='1 free checked bag', checked_at='2026-10-28T02:20:00+00:00', is_new_record=True,
     previous_record=8200, record_saving=522, base=None, link='https://www.google.com/travel/flights/booking?tfs=fixture',
     private_note='PRIVATE_DEAL_DETAIL', **{'return': '2026-12-14'})]
+links = {'google': 'https://www.google.com/travel/flights?q=bag'}
+current['verified_fares'] = [
+    dict(current['verified_deals'][0], links=links),
+    dict(current['verified_deals'][0], links=links, origin='RMQ', origin_name='台中', city_id='TYO', city_name='東京', destination='NRT',
+         price=12000, departure_time=None, return_time=None, baggage='', seller='', is_new_record=False, checked_at='2026-10-08T02:20:00+00:00')]
+def check(origin, city, name, price, depart, back, checked):
+    return dict(origin=origin, origin_name=origin, city_id=city, city_name=name, destination=city, depart=depart, price=price,
+                airline='測試航空', checked_at=checked, **{'return': back})
+
+
+current['verified_checks'] = [
+    check('TPE', 'SEL', '首爾', 7678, '2026-12-11', '2026-12-14', '2026-10-28T02:20:00+00:00'),
+    check('TPE', 'SEL', '首爾', 9178, '2026-12-25', '2026-12-28', '2026-10-20T02:20:00+00:00'),
+    check('TPE', 'SEL', '首爾', 7000, '2026-10-20', '2026-10-24', '2026-10-01T02:20:00+00:00'),
+    check('TPE', 'OSA', '大阪', 10000, '2026-12-01', '2026-12-05', '2026-10-10T02:20:00+00:00'),
+    check('TPE', 'OSA', '大阪', 13000, '2026-12-01', '2026-12-05', '2026-10-15T02:20:00+00:00'),
+    check('RMQ', 'TYO', '東京', 12000, '2026-12-11', '2026-12-14', '2026-10-08T02:20:00+00:00')]
+def bag(origin, city, name, price, depart, back, observed, tier=None, position=None, low=None, status='first'):
+    return dict(origin=origin, origin_name=origin, city_id=city, city_name=name, destination=city, depart=depart, price=price, airline='華航',
+                flight='CI 100', departure_time=depart+' 09:00', return_time=back+' 15:00', bag_text='每程至少 1 件 23 公斤',
+                rule_source=RULES['CI']['source'], observed_at=observed, hist_min_90d=8000, hist_max_90d=12000,
+                hist_percentile=position, price_tier=tier, hist_low_price=low or price, hist_low_day='2026-10-20', hist_status=status, **{'return': back})
+
+
+current['bag_dates'] = [
+    bag('TPE', 'TYO', '東京', 8800, '2026-12-02', '2026-12-05', '2026-10-28T10:17+08:00', '低檔', 20, 8000, 'higher'),
+    bag('TPE', 'TYO', '東京', 9900, '2026-12-10', '2026-12-13', '2026-10-28T10:17+08:00', '合理', 48, 8000, 'higher'),
+    bag('TPE', 'OSA', '大阪', 6500, '2026-12-10', '2026-12-13', '2026-10-23T10:17+08:00', status='new-low')]
 incomplete = copy.deepcopy(current)
 incomplete['source_errors'] = ['PRIVATE_ERROR_DETAIL']
 incomplete['cities'][0]['name'] = '<img src=x onerror=alert(1)>'

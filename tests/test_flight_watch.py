@@ -27,6 +27,8 @@ class WatchTests(unittest.TestCase):
         root = Path(self.tmp.name)
         config = copy.deepcopy(f.CONFIG)
         config["origins"] = ["TPE"]
+        config["extra_markets"] = []
+        config["destinations"] = []
         updates = {"ROOT": root, "DATA_DIR": root / "data", "CONFIG": config,
                    "TODAY": dt.date(2026, 10, 23), "TODAY_S": "2026-10-23", "CATALOG": {}, "FETCH_STATS": {}}
         for name, filename in [("BASELINE_FILE", "baseline.json"), ("SEEN_FILE", "seen.json"),
@@ -329,6 +331,15 @@ class WatchTests(unittest.TestCase):
         self.assertIn('KUL',data['groups']['MY']['cities'])
         self.assertEqual(data['groups']['MY']['cache_candidates'],0)
         self.assertFalse(f.SEEN_FILE.exists())
+
+    def test_share_site_only_sends_the_link(self):
+        runtime.save_json(f.DATA_DIR/'manual_review.json',{'at':'x'})
+        blocked = {n: patch.object(f,n,side_effect=AssertionError(n)) for n in ('load_catalog','fetch_direct_fares','verify_candidates','deliver','deliver_dashboard','save_json')}
+        with contextlib.ExitStack() as stack, self.quiet():
+            for item in blocked.values(): stack.enter_context(item)
+            with patch.object(f,'deliver_site') as send:
+                self.assertEqual(f.main(['--mode','share-site']),0)
+        send.assert_called_once_with({'at':'x'})
 
     def test_auto_outside_configured_slots_does_not_call_any_source(self):
         with patch.object(f,'current_hour',return_value=16), patch.object(f,'fetch_direct_fares',side_effect=AssertionError('query')), patch.object(f,'load_catalog',side_effect=AssertionError('query')), self.quiet():
