@@ -1,60 +1,64 @@
 """One-off trial of SearchAPI.io: does its bag filter really return bag-inclusive prices?
 
-Spends at most three searches, saves nothing, and never prints the key."""
-import collections
+Spends at most two searches, saves nothing, and never prints the key."""
 import datetime as dt
+import json
 import os
 from pathlib import Path
 import sys
+import urllib.error
 import urllib.parse
+import urllib.request
 
-from runtime import ServiceError, load_env, request_json
-
-LIMIT = 3
+from runtime import ServiceError, load_env
 
 
-def run(request=request_json, today=None, out=print):
+def fetch(url, headers):
+    """One attempt only: a retry could spend another search."""
+    key = headers['Authorization'].removeprefix('Bearer ')
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=60) as response:
+            return json.loads(response.read())
+    except urllib.error.HTTPError as exc:
+        reason = exc.read(500).decode('utf-8', 'replace').replace(key, '***')
+        raise ServiceError(f'HTTP {exc.code}：{reason}') from None
+    except (OSError, ValueError):
+        raise ServiceError('連線失敗或回傳內容無法解析') from None
+
+
+def run(request=fetch, today=None, out=print):
     key = os.environ.get('SEARCHAPI_KEY', '').strip()
     if not key:
         raise ServiceError('缺少 SEARCHAPI_KEY')
     today, used = today or dt.date.today(), 0
     day = lambda n: (today+dt.timedelta(days=n)).isoformat()
-    route = {'departure_id': 'TPE', 'arrival_id': 'KIX', 'flight_type': 'round_trip', 'stops': 'nonstop', 'currency': 'TWD', 'gl': 'tw',
-             'outbound_date': day(60), 'return_date': day(65)}
+    route = {'departure_id': 'TPE', 'arrival_id': 'KIX', 'flight_type': 'round_trip', 'stops': 'nonstop', 'currency': 'TWD', 'gl': 'tw'}
 
     def search(label, **params):
         nonlocal used
-        if used >= LIMIT:
-            raise ServiceError('試查已達 3 次上限')
         used += 1
-        url = 'https://www.searchapi.io/api/v1/search?'+urllib.parse.urlencode({**route, **params})
-        data = request(url, headers={'Authorization': 'Bearer '+key}, attempts=1, timeout=60)
+        data = request('https://www.searchapi.io/api/v1/search?'+urllib.parse.urlencode({**route, **params}),
+                       headers={'Authorization': 'Bearer '+key, 'User-Agent': 'Taiwan-Flight-Watch/1.0'})
         if not isinstance(data, dict) or data.get('error'):
-            raise ServiceError(f'{label}：來源回報錯誤（已隱藏內容）')
+            raise ServiceError(f'{label}：來源回報錯誤')
         out(f'== {label}｜回應欄位：{sorted(data)}')
         return data
 
-    def calendar(label, **params):
-        rows = search(label, engine='google_flights_calendar', outbound_date_start=day(60), outbound_date_end=day(73),
-                      return_date_start=day(63), return_date_end=day(80), **params).get('calendar') or []
-        prices = {(r.get('departure'), r.get('return')): r['price'] for r in rows if type(r.get('price')) in (int, float)}
-        out(f'日期組合 {len(rows)}，有價格 {len(prices)}，最低 {min(prices.values(), default=None)}')
-        return prices
-
-    bag = calendar('日曆：只要含托運', has_checked_bag='true')
-    plain = calendar('日曆：不限托運')
-    both = bag.keys() & plain.keys()
-    out(f'同日期可比 {len(both)} 組；含托運較貴 {sum(bag[k] > plain[k] for k in both)}、相同 {sum(bag[k] == plain[k] for k in both)}、較便宜 {sum(bag[k] < plain[k] for k in both)}')
-    trip = min(both or bag, key=lambda k: bag[k], default=None)
-    if trip:
-        data = search(f'航班：{trip[0]} → {trip[1]}，1 件托運', engine='google_flights', outbound_date=trip[0], return_date=trip[1], checked_bags=1)
-        out(f'日曆含托運價 {bag[trip]}，不限托運價 {plain.get(trip)}')
-        seen = collections.Counter()
-        for flight in (data.get('best_flights') or [])+(data.get('other_flights') or []):
-            legs = flight.get('flights') or [{}]
-            seen[legs[0].get('airline')] += 1
-            out(f"{legs[0].get('airline')} {legs[0].get('flight_number')}｜{flight.get('price')}｜{flight.get('baggage')}｜{flight.get('extensions')}")
-        out(f'航空公司：{dict(seen)}')
+    # 10 outbound x 20 return dates: the documented limit of 200 combinations per search.
+    rows = search('日曆：含 1 件托運', engine='google_flights_calendar', checked_bags=1, outbound_date=day(60), return_date=day(65),
+                  outbound_date_start=day(60), outbound_date_end=day(69), return_date_start=day(63), return_date_end=day(82)).get('calendar') or []
+    bag = {(r['departure'], r['return']): r['price'] for r in rows if type(r.get('price')) in (int, float) and r.get('departure') and r.get('return')}
+    out(f'日期組合 {len(rows)}，有價格 {len(bag)}，去程 {len({k[0] for k in bag})} 天，最低 {min(bag.values(), default=None)}，最高 {max(bag.values(), default=None)}')
+    out(f'單筆範例：{rows[:2]}')
+    if bag:
+        trip = min(bag, key=bag.get)
+        data = search(f'航班：{trip[0]} → {trip[1]}，不限托運', engine='google_flights', outbound_date=trip[0], return_date=trip[1])
+        flights = [f for f in (data.get('best_flights') or [])+(data.get('other_flights') or []) if type(f.get('price')) in (int, float)]
+        for f in sorted(flights, key=lambda f: f['price']):
+            leg = (f.get('flights') or [{}])[0]
+            out(f"{leg.get('airline')} {leg.get('flight_number')}｜{f['price']}｜{f.get('baggage')}")
+        plain = min((f['price'] for f in flights), default=None)
+        out(f'含托運日曆價 {bag[trip]}，同日期不限托運最低 {plain}，差 {bag[trip]-plain if plain is not None else None}')
     out(f'共用 {used} 次查詢')
     return used
 

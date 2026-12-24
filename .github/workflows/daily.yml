@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'manual-review: cached prices, 3 date pairs/city, no SerpAPI; daily: baggage check + comparison; share-site: only post the website link; probe-searchapi: at most 3 SearchAPI trial searches, nothing saved or posted'
+        description: 'manual-review: cached prices, 3 date pairs/city, no SerpAPI; daily: baggage check + comparison; share-site: only post the website link; probe-searchapi: at most 2 SearchAPI trial searches, nothing saved or posted'
         type: choice
         options: [preview, test-discord, daily, alert, auto, manual-review, share-site, probe-searchapi]
         default: daily
@@ -105,7 +105,7 @@ jobs:
           SCAN_OUTCOME: ${{ steps.scan.outcome }}
         run: python workflow_report.py
       - name: Notify workflow failure
-        if: failure()
+        if: failure() && inputs.mode != 'probe-searchapi'
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: python workflow_report.py --notify-failure
