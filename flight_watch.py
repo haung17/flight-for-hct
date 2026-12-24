@@ -735,7 +735,8 @@ def run(args):
     review_fares = []
     history = load_json(DATA_DIR/'destination_history.json',{}) if not args.demo else {}
     price_history.validate(history)
-    lows, new_lows, audit_state, sections = {}, {}, {}, {}
+    lows, new_lows, audit_state, sections, bag_state = {}, {}, {}, {}, {}
+    bag_file = DATA_DIR/'bag_history.json'
     if args.demo:
         fares, errors, baseline, seen = demo_fares(), [], {}, {}
         review_fares = list(fares)
@@ -745,6 +746,7 @@ def run(args):
         errors += fetch_errors
         review_fares = list(fares)
         candidate_count = len(fares)
+        bag_state = load_json(bag_file, {}) or load_json(BAG_SEED_FILE, {})
         audit_state = load_json(DATA_DIR/'verification_audit.json',{})
         plans = build_search_plans(fares,CONFIG,TODAY,trip_ok,audit_state)
         group_coverage = coverage(plans)
@@ -763,7 +765,8 @@ def run(args):
                 # for the evening check, rather than spending the quota at midnight.
                 limits = {**CONFIG["verification"], "run_limit": min(3, CONFIG["verification"]["run_limit"])}
                 fares, audit = verify_candidates(plans, DATA_DIR, limits,
-                                                 {key:route['best']['price'] for key,route in history.get('routes',{}).items()})
+                                                 {key:route['best']['price'] for key,route in history.get('routes',{}).items()},
+                                                 bag_prices.lows(bag_state))
             if audit.get("failed"):
                 errors.append(f"{audit['failed']} 組即時查核失敗，詳見 verification_audit.json")
         except ServiceError as exc:
@@ -813,8 +816,6 @@ def run(args):
         checks = verified_records.add_checks(recover(load_json(CHECKS_SEED_FILE, [])), watched)
     checks = verified_records.add_checks(checks or [], passed)
     review['verified_fares'], review['verified_checks'] = bag_fares, checks
-    bag_file = DATA_DIR/'bag_history.json'
-    bag_state = {} if args.demo else load_json(bag_file, {}) or load_json(BAG_SEED_FILE, {})
     bag_state = bag_prices.observe(bag_state, bag_prices.rows([d for d in review_fares if trip_ok(d)[0]], at, name=name, airline_name=airline_name), at)
     review['bag_dates'] = bag_prices.published(bag_state, at)
     for section in ('verified_deals', 'verified_fares', 'verified_checks', 'bag_dates'):
@@ -836,7 +837,7 @@ def run(args):
         footer += '\n各地快取候選：' + '、'.join(f"{g['name']} {g['cache_candidates']}" for g in audit['groups'].values())
         footer += '\n已排入城市／出發機場查詢計畫；沒有快取不代表沒有航班，尚未查核不代表含行李。'
     if audit.get('records'):
-        footer += '\n本輪查核：' + '；'.join(f"{r['origin']}→{r['city_name']}：{r.get('status_text',r['status'])}" for r in audit['records'])
+        footer += '\n本輪查核：' + '；'.join(f"{r['origin']}→{r['city_name']}{'（'+' / '.join(r['flights'])+'）' if r['flights'] else ''}：{r.get('status_text',r['status'])}" for r in audit['records'])
     if audit.get("skip_reason"):
         footer += "\n" + audit["skip_reason"]
     if not fares:

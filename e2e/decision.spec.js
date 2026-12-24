@@ -57,8 +57,8 @@ test('unknown address values are ignored and never executed', async ({ page }, i
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/?origin=XXX&region=ZZ&tag=nope&sort=bad&view=bad&status=%3Cimg%3E');
-  // The home view lists bag-inclusive fares.
-  await expect(results(page, info)).toHaveCount(3);
+  // The home view lists fares checked for baggage.
+  await expect(results(page, info)).toHaveCount(2);
   expect(query(page)).toEqual({});
   await page.goto('/?view=overview&q=%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E');
   await expect(page.locator(info.project.name.includes('mobile') ? '#cards' : '#rows')).toContainText('沒有符合條件');

@@ -129,7 +129,7 @@ class DestinationTests(unittest.TestCase):
         directory=self.directory
         class Stub:
             day='2026-10-23'
-            used=0
+            used, flights = 0, []
             def available(self): return 3-self.used
             def verify(self,candidate):
                 saved=load_json(directory/'verification_audit.json',{})
@@ -181,7 +181,7 @@ class DestinationTests(unittest.TestCase):
         from verification import booking_quote
         quote,_=booking_quote(response({**plan,'dest_airport':'HND','price':8000}),plan,{'NRT','HND'})
         class Stub:
-            used=0
+            used, flights = 0, []
             day='2026-10-23'
             def available(self): return 3-self.used
             def verify(self,p):

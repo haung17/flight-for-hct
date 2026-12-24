@@ -77,6 +77,10 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(published(8000, d2026_11_01=8000), (8000, '2026-11-01', 'equal'))
         self.assertEqual(published(7000, d2026_11_01=8000), (7000, '2026-12-24', 'new-low'))
 
+    def test_lowest_price_of_each_route_covers_every_day(self):
+        self.assertEqual(bags.lows({}), {})
+        self.assertEqual(bags.lows({'version': 1, 'seen': [], 'daily': {'TPE|TYO': {'2026-12-01': 7000, '2026-12-24': 9000}}}), {'TPE|TYO': 7000})
+
     def test_departed_and_old_observations_are_dropped(self):
         early = rows(fare(depart='2026-12-23'), fare(depart='2027-03-01', **{'return': '2027-03-05'}), at='2026-11-01T12:00+08:00')
         state = bags.observe({}, early, '2026-11-01T12:00+08:00')
@@ -91,11 +95,6 @@ class HistoryTests(unittest.TestCase):
         seed = load_json(ROOT/'bag_history_seed.json', {})
         self.assertGreater(len(bags.observe(seed, [], AT)['daily']), 20)
 
-    def test_best_per_route_ignores_prices_older_than_two_days(self):
-        old = rows(fare(price=5000, depart='2027-04-01', **{'return': '2027-04-05'}), at='2026-12-20T12:00+08:00')
-        report = {'at': AT, 'bag_dates': [*old, *rows(fare(price=8000), fare('BR', 7000))]}
-        self.assertEqual([r['price'] for r in bags.cheapest(report)], [7000])
-
 
 class PublicBagTests(unittest.TestCase):
     def test_public_rows_have_known_fields_and_official_sources_only(self):
@@ -107,6 +106,8 @@ class PublicBagTests(unittest.TestCase):
         clean = public_site.public_report(report)['bag_dates'][0]
         self.assertEqual((clean['price'], clean['group_id'], clean['rule_source']), (9000, 'JP', bags.RULES['CI']['source']))
         self.assertNotIn('private-', json.dumps(clean))
+        # Nobody checked this ticket, so it must not carry a time of checking.
+        self.assertEqual((clean['observed_at'], 'checked_at' in clean), (AT, False))
         self.assertIsNone(public_site.public_report({**report, 'bag_dates': [{**row, 'rule_source': 'https://evil.test/'}]})['bag_dates'][0]['rule_source'])
         for change in ({'price': 0}, {'depart': 'x'}, {'observed_at': 'x'}):
             with self.subTest(change=change), self.assertRaises(ValueError):

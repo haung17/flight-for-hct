@@ -138,6 +138,8 @@ def public_report(report):
         row = verified_quote({**row, 'checked_at': row['observed_at']}, BAG_FIELDS)
         if row.get('rule_source') not in bag_prices.SOURCES:
             row['rule_source'] = None
+        # Seen in the cache, never checked: checked_at was only needed to validate the time above.
+        del row['checked_at']
         result['bag_dates'].append(row)
     result['groups'] = [pick(g, ['id', 'name']) for g in report['groups']]
     result['history_routes'] = []
