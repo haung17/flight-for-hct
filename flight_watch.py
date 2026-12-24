@@ -694,7 +694,8 @@ def run(args):
         baseline, sections = verified_records.split(baseline)
         validate_state(baseline, seen, state)
         verified_records.validate(sections)
-        lows = verified_records.seed(sections.get(verified_records.LOWS, {}), audit_state.get('watchlist', {}))
+        lows = verified_records.seed(sections.get(verified_records.LOWS, {}), audit_state.get('watchlist', {}),
+                                     price_history.airport_cities(history))
         new_lows, fares = verified_records.compare(lows, fares, CONFIG["ranking"].get("min_record_drop_twd", 100))
         cutoff = (TODAY - dt.timedelta(days=CONFIG["dedupe_days"])).isoformat()
         seen = {key: record for key, record in seen.items() if record["date"] >= cutoff}
