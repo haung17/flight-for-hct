@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-24T04:49:34.735644+00:00",
+  "at": "2026-12-24T06:36:11.400223+00:00",
   "visits": {
     "TPE|AKL|2027-03-29|2027-04-10": {
       "at": "2026-10-30T08:39:06.545840+00:00",
@@ -419,12 +419,12 @@
       "tier": "core"
     }
   },
-  "candidate_count": 211,
-  "cache_candidates": 143,
-  "attempted": 1,
+  "candidate_count": 79,
+  "cache_candidates": 61,
+  "attempted": 0,
   "verified": 0,
-  "queries": 3,
-  "remaining_run_budget": 0,
+  "queries": 0,
+  "remaining_run_budget": 1,
   "failed": 0,
   "quotes": [],
   "watchlist": {
@@ -701,40 +701,28 @@
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 86,
+      "cache_candidates": 27,
       "cities": [
-        "AOJ",
-        "FSZ",
         "FUK",
-        "HIJ",
-        "HKD",
-        "IBR",
-        "KIJ",
-        "KMJ",
-        "KOJ",
         "NGO",
         "OKA",
-        "OKJ",
         "OSA",
-        "SDJ",
         "SPK",
-        "TAK",
         "TYO"
       ],
-      "planned_routes": 34,
-      "attempted": 1,
+      "planned_routes": 6,
+      "attempted": 0,
       "verified": 0
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 11,
+      "cache_candidates": 10,
       "cities": [
         "CJU",
         "PUS",
-        "SEL",
-        "TAE"
+        "SEL"
       ],
-      "planned_routes": 8,
+      "planned_routes": 3,
       "attempted": 0,
       "verified": 0
     },
@@ -742,11 +730,9 @@
       "name": "馬來西亞",
       "cache_candidates": 1,
       "cities": [
-        "BKI",
-        "KUL",
-        "PEN"
+        "KUL"
       ],
-      "planned_routes": 6,
+      "planned_routes": 1,
       "attempted": 0,
       "verified": 0
     },
@@ -758,7 +744,7 @@
         "CNX",
         "HKT"
       ],
-      "planned_routes": 6,
+      "planned_routes": 3,
       "attempted": 0,
       "verified": 0
     },
@@ -766,57 +752,31 @@
       "name": "越南",
       "cache_candidates": 1,
       "cities": [
-        "CXR",
         "DAD",
         "HAN",
-        "PQC",
         "SGN"
       ],
-      "planned_routes": 10,
+      "planned_routes": 3,
       "attempted": 0,
       "verified": 0
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 41,
+      "cache_candidates": 19,
       "cities": [
-        "AUH",
-        "BJS",
         "CEB",
-        "CTU",
         "DPS",
-        "FOC",
         "HKG",
-        "LON",
-        "MEL",
         "MNL",
-        "ROR",
-        "SEA",
-        "SHA",
-        "SIN",
-        "SYD",
-        "SZX"
+        "SIN"
       ],
-      "planned_routes": 17,
+      "planned_routes": 5,
       "attempted": 0,
       "verified": 0
     }
   },
-  "unverified_candidates": 211,
-  "records": [
-    {
-      "candidate": "RMQ|NRT|2027-02-07|2027-02-12",
-      "at": "2026-12-24T04:49:30.336367+00:00",
-      "status": "itinerary-unconfirmed",
-      "status_text": "去回航班或機場無法核對",
-      "group": "JP",
-      "city": "TYO",
-      "city_name": "東京",
-      "origin": "RMQ",
-      "kind": "probe",
-      "tier": "core"
-    }
-  ],
-  "skip_reason": "",
+  "unverified_candidates": 79,
+  "records": [],
+  "skip_reason": "不足完整三次查核額度，保留待查計畫",
   "coverage": "疑似破紀錄優先、核心城市次之，其餘依群組與城市輪替；搜尋計畫沒有票價，未核對不推票"
 }
