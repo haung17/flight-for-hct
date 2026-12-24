@@ -51,6 +51,12 @@ def validate(history):
         raise ServiceError('目的地歷史紀錄格式錯誤，已保留原檔；不重設最低價') from None
 
 
+def airport_cities(history):
+    """Airport to city codes seen in cached fares, for cities outside the catalog."""
+    return {point['destination']:point['city_id'] for route in history.get('routes', {}).values()
+            for point in (route['best'], route.get('latest', {})) if point.get('destination') and point.get('city_id')}
+
+
 def cache_all_time_low(history, key):
     """The lifetime cached minimum. `best` stays the only stored copy."""
     best = history.get('routes', {}).get(key, {}).get('best')

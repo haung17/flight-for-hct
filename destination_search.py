@@ -65,14 +65,18 @@ def fare_identity(fare):
     return '|'.join(fare[k] for k in ('origin_airport','dest_airport','depart','return'))
 
 
-def slot_of(identity):
-    """Route slot of a saved identity: airports of one city share a slot."""
+def slot_of(identity, saved=None):
+    """Route slot of a saved identity: airports of one city share a slot.
+
+    Cities outside the catalog can only be resolved from the slot stored with the record."""
+    if saved and saved.get('slot'):
+        return saved['slot']
     origin, airport = identity.split('|')[:2]
     return origin+'|'+BY_CODE.get(airport, {}).get('id', airport)
 
 
 def visited_routes(visits, day):
-    return {slot_of(key) for key, visit in visits.items() if visit.get('day') == day}
+    return {slot_of(key, visit) for key, visit in visits.items() if visit.get('day') == day}
 
 
 def read_rotation(previous):
@@ -159,7 +163,7 @@ class DestinationQueue:
         self.jumps_left = max(0, settings.get('jump_daily_limit', 1)-used)
         self.checked = visited_routes(visits, day)
         since = (dt.date.fromisoformat(day)-dt.timedelta(days=settings.get('core_recheck_days', 7)-1)).isoformat()
-        recent = {slot_of(k).split('|')[1] for k, v in visits.items() if v.get('day', '') >= since}
+        recent = {slot_of(k, v).split('|')[1] for k, v in visits.items() if v.get('day', '') >= since}
         self.core_due = [c for c in settings.get('core_destinations', []) if c not in recent]
 
     def jump_ratio(self, fare):

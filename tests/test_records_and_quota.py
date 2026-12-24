@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import tempfile
 import unittest
+import urllib.parse
 from unittest.mock import patch
 
 import destination_search as d
@@ -96,6 +97,23 @@ class AllTimeLowTests(unittest.TestCase):
         self.assertEqual((lows['TPE|TYO']['price_twd'], lows['TPE|TYO']['airline']), (8000, 'CI'))
         self.assertEqual(records.seed(lows, {}), lows)
 
+    def test_city_outside_the_catalog_keeps_one_key_for_seed_and_quote(self):
+        # Chengdu: city code CTU, airport TFU, and not listed in destinations.json.
+        watchlist = {'RMQ|TFU|2027-06-01|2027-06-08': {'price': 21338, 'at': '2026-12-24T04:41:54+00:00', 'flights': ['GJ 1', 'GJ 2']}}
+        aliases = price_history.airport_cities({'routes': {'RMQ|CTU': {'best': {'destination': 'TFU', 'city_id': 'CTU'}, 'latest': {}}}})
+        lows = records.seed({}, watchlist, aliases)
+        self.assertEqual(list(lows), ['RMQ|CTU'])
+        quote = self.quote(20000, origin_airport='RMQ', dest='CTU', dest_airport='TFU')
+        self.assertTrue(records.compare(lows, [quote], 100)[1][0]['is_new_record'])
+
+    def test_lows_already_saved_under_an_airport_are_moved_to_the_city(self):
+        low = {'price_twd': 21338, 'observed_at': '2026-12-24T04:41:54+00:00', 'depart_date': '2027-06-01', 'return_date': '2027-06-08', 'airline': 'GJ'}
+        aliases = {'TFU': 'CTU'}
+        self.assertEqual(records.seed({'RMQ|TFU': low}, {}, aliases), {'RMQ|CTU': low})
+        cheaper = {**low, 'price_twd': 20000}
+        self.assertEqual(records.seed({'RMQ|TFU': low, 'RMQ|CTU': cheaper}, {}, aliases), {'RMQ|CTU': cheaper})
+        self.assertEqual(records.seed({'RMQ|TFU': cheaper, 'RMQ|CTU': low}, {}, aliases), {'RMQ|CTU': cheaper})
+
     def test_cache_low_is_read_from_the_existing_history_not_a_second_copy(self):
         history = {'routes': {'TPE|TYO': {'best': {'price': 5000, 'at': '2026-10-20T10:00+08:00', 'depart': '2026-12-01', 'return': '2026-12-05'}}}}
         self.assertEqual(price_history.cache_all_time_low(history, 'TPE|TYO'),
@@ -114,8 +132,8 @@ class QuotaTests(unittest.TestCase):
         self.limits = {'month_limit': 240, 'day_limit': 8, 'run_limit': 3, 'core_destinations': ['SEL'],
                        'record_jump_threshold_ratio': 1.05, 'jump_daily_limit': 1, 'core_recheck_days': 7}
 
-    def fare(self, dest, price, **changes):
-        return {'origin_airport': 'TPE', 'dest_airport': dest, 'dest': dest, 'depart': '2026-12-03',
+    def fare(self, airport, price, **changes):
+        return {'origin_airport': 'TPE', 'dest_airport': airport, 'dest': airport, 'depart': '2026-12-03',
                 'return': '2026-12-09', 'price': price, **changes}
 
     def verify(self, fares, lows, budget=3, day=DAY):
@@ -162,6 +180,39 @@ class QuotaTests(unittest.TestCase):
         fares = [self.fare('KUL', 4000), self.fare('KUL', 4100, depart='2026-12-04')]
         self.assertEqual(self.verify(fares, {'TPE|KUL': 5000})[0], [('KUL', 'jump')])
         self.assertEqual(self.verify(fares, {'TPE|KUL': 5000})[0], [('KUL', 'rotation')])
+
+    def test_city_outside_the_catalog_does_not_jump_twice_a_day(self):
+        self.limits['jump_daily_limit'] = 2
+        fares = [self.fare('TFU', 4000, dest='CTU'), self.fare('TFU', 4100, dest='CTU', depart='2026-12-04')]
+        lows = {'TPE|CTU': 5000}
+        self.assertEqual(self.verify(fares, lows)[0], [('CTU', 'jump')])
+        self.assertEqual(self.verify(fares, lows)[0], [('CTU', 'rotation')])
+        visits = load_json(self.directory/'verification_audit.json', {})['visits']
+        self.assertEqual(d.visited_routes(visits, self.DAY), {'TPE|CTU'})
+
+    def test_return_flight_must_leave_from_the_airport_of_arrival(self):
+        account = {'plan_monthly_price': 0, 'total_searches_left': 250, 'this_month_usage': 0,
+                   'searches_per_month': 250, 'plan_renewal_date': '2026-11-23'}
+        fare = d.label_fare(self.fare('NRT', 9000))
+        def flight(origin, dest, price, token):
+            return {'price': price, token: origin+'-'+dest, 'flights': [{'departure_airport': {'id': origin}, 'arrival_airport': {'id': dest}}]}
+        def verify(returns):
+            chosen = []
+            def request(url, **kwargs):
+                query = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
+                if '/account.json?' in url:
+                    return account
+                if 'booking_token' in query:
+                    chosen.append(query['booking_token'][0])
+                    return response(fare)
+                rows = returns if 'departure_token' in query else [flight('TPE', 'NRT', 9000, 'departure_token')]
+                return {'search_metadata': {'status': 'Success'}, 'best_flights': rows}
+            with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {'SERPAPI_KEY': 'fixture'}):
+                return s.Provider(Path(directory), self.limits, request=request).verify(fare)[1], chosen
+        haneda, narita = flight('HND', 'TPE', 5000, 'booking_token'), flight('NRT', 'TPE', 9000, 'booking_token')
+        self.assertEqual(verify([haneda, narita]), ('verified', ['NRT-TPE']))
+        # No matching return: stop before spending the third request.
+        self.assertEqual(verify([haneda]), ('no-return-results', []))
 
     def test_revisiting_the_jumped_itinerary_does_not_refund_the_daily_cap(self):
         kul = self.fare('KUL', 4000)

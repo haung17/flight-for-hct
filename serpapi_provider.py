@@ -7,7 +7,7 @@ import urllib.parse
 
 from runtime import ServiceError, load_json, save_json, request_json
 from verification import booking_quote
-from destination_search import DestinationQueue, label_fare, fare_identity, coverage, BY_CODE, STATUS_TEXT
+from destination_search import DestinationQueue, label_fare, fare_identity, route_slot, coverage, BY_CODE, STATUS_TEXT
 
 NO_RESULTS = re.compile(r"Google(?: Flights)? hasn't returned any results for this query\.?")
 
@@ -104,6 +104,10 @@ class Provider:
             return [segment.get('flight_number') for segment in option.get('flights', [])]
         outgoing = next((o for o in outbound if preferred and flight_numbers(o) == [preferred[0]]), outbound[index % len(outbound)])
         returning = choices(self.search({**params, 'departure_token': outgoing['departure_token']}), 'booking_token')
+        # Cities with several airports can offer returns from another one; those never qualify.
+        landed = outgoing['flights'][0].get('arrival_airport', {}).get('id')
+        returning = [o for o in returning if not landed
+                     or o['flights'][0].get('departure_airport', {}).get('id') in (None, landed)]
         if not returning:
             return None, 'no-return-results'
         incoming = next((o for o in returning if len(preferred) == 2 and flight_numbers(o) == [preferred[1]]), returning[index % len(returning)])
@@ -156,7 +160,8 @@ def verify_candidates(fares, directory, config, lows=None):
         # A later visit on the same day must not hand back the daily jump allowance.
         spent = 'jump' if old.get('day') == provider.day and old.get('tier') == 'jump' else tier
         stamp = dt.datetime.now(dt.timezone.utc).isoformat()
-        visits[key] = {'at': stamp, 'day':provider.day, 'count':old.get('count',0)+1, 'tier':spent}
+        visits[key] = {'at': stamp, 'day':provider.day, 'count':old.get('count',0)+1, 'tier':spent,
+                       'slot':route_slot(candidate)}
         # Rotation and visit progress survive a timeout or interrupted request.
         save_json(audit_path, {'visits':visits, 'watchlist':watchlist, 'rotation':queue.rotation})
         try:
@@ -173,7 +178,7 @@ def verify_candidates(fares, directory, config, lows=None):
             quote.pop('_visit',None)
             quote.pop('_preferred_flights',None)
             verified.append(quote)
-            watchlist[fare_identity(quote)] = {'price':quote['price'], 'at':stamp,
+            watchlist[fare_identity(quote)] = {'price':quote['price'], 'at':stamp, 'slot':route_slot(candidate),
                               'flights':[s['flight_number'] for s in quote['verification']['itinerary']]}
     # Retain a monitor for EACH city/origin, without giving it priority over other cities.
     keep = {}

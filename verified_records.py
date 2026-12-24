@@ -45,12 +45,21 @@ def validate(sections):
         raise ServiceError('已驗證最低價紀錄格式錯誤，已保留原檔；不重設最低價') from None
 
 
-def seed(lows, watchlist):
+def seed(lows, watchlist, aliases=None):
     """Start from fares that already passed verification instead of discarding them."""
-    result = copy.deepcopy(lows)
+    def by_city(slot):
+        origin, code = slot.split('|')
+        return origin+'|'+(aliases or {}).get(code, code)
+    # Lows once saved under an airport code belong to its city; keep the cheaper one.
+    result = {}
+    for slot, low in copy.deepcopy(lows).items():
+        slot = by_city(slot)
+        if slot not in result or low['price_twd'] < result[slot]['price_twd']:
+            result[slot] = low
+    known = set(result)
     for key, value in watchlist.items():
-        slot = slot_of(key)
-        if slot in lows or (slot in result and result[slot]['price_twd'] <= value['price']):
+        slot = by_city(slot_of(key, value))
+        if slot in known or (slot in result and result[slot]['price_twd'] <= value['price']):
             continue
         _, _, depart, back = key.split('|')
         result[slot] = {'price_twd': value['price'], 'observed_at': value['at'], 'depart_date': depart,
