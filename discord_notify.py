@@ -21,6 +21,14 @@ def webhook_url(value=None):
     return urllib.parse.urlunsplit(parts._replace(query=urllib.parse.urlencode(query, doseq=True)))
 
 
+RECORD_MARK = '🏆 破紀錄新低'
+
+
+def record_line(deal):
+    return (f"{RECORD_MARK}｜原最低紀錄 NT${deal['previous_record']:,} → 本次新低 NT${deal['price']:,}"
+            f"（再省 NT${deal['record_saving']:,}）")
+
+
 def batches(heading, entries, footer):
     content = (heading + "\n" + footer).strip()
     if len(content) > 1900:
@@ -32,7 +40,7 @@ def batches(heading, entries, footer):
         if embeds and (len(embeds) >= 5 or size + len(text) > 5800):
             yield keys, {"content": content, "embeds": embeds, "allowed_mentions": {"parse": []}}
             embeds, keys, size = [], [], 0
-        embeds.append({"description": text, "color": 3447003})
+        embeds.append({"description": text, "color": 15844367 if RECORD_MARK in text else 3447003})
         keys.append(key)
         size += len(text)
     yield keys, {"content": content, "embeds": embeds, "allowed_mentions": {"parse": []}}

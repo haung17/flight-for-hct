@@ -7,7 +7,7 @@ module.exports = defineConfig({
   retries: 0,
   workers: 2,
   timeout: 20000,
-  globalTimeout: 180000,
+  globalTimeout: 300000,
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
     baseURL: 'http://127.0.0.1:8766',

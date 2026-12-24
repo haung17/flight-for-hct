@@ -6,6 +6,7 @@ import urllib.parse
 
 from destination_search import BY_CODE
 from price_history import table_markdown
+from trip_tags import label_line
 
 
 NOTICE = '快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。'
@@ -94,6 +95,8 @@ def city_card(city):
                   f"{item['origin_name']} {item['origin']} ⇄ {item['destination']}{airport_note}",
                   f"去程起飛：{item['departure_time']}；回程起飛：{item['return_time']}",
                   f"來源航空：{item['airline']}｜去程班號：{item['outbound_flight'] or '未提供'}｜回程班號未提供",
+                  *([label_line(item)] if 'leave_days' in item else []),
+                  *(['⚡ 疑似破紀錄（待確認托運）'] if item.get('suspected_record_low') else []),
                   f"來源標示雙向直飛；快取觀測時間：{item['source_observed_at']}",
                   f"[Google Flights 查詢]({item['links']['google']}) · [Skyscanner 查詢]({item['links']['skyscanner']})"]
     return '\n'.join(lines)

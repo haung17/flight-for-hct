@@ -1,0 +1,363 @@
+"""Phase 1: catalog single source, all-time lows, and the mixed SerpAPI quota."""
+import contextlib
+import copy
+import datetime as dt
+import io
+import os
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import destination_search as d
+import flight_watch as f
+import price_history
+import runtime
+import serpapi_provider as s
+import verified_records as records
+from runtime import ServiceError, load_json, save_json
+from test_verification import response
+from verification import booking_quote
+
+WEBHOOK = 'https://discord.com/api/webhooks/123456/test-only-not-a-real-token'
+
+
+class CatalogTests(unittest.TestCase):
+    def test_groups_come_from_the_settings_file_in_any_order_or_number(self):
+        groups = {'KR': '韓國', 'JP': '日本', 'OTHER': '其他國際'}
+        with patch.object(d, 'GROUPS', groups):
+            d.validate_catalog(f.CONFIG)
+            self.assertEqual(d.group_of('JP'), 'JP')
+            self.assertEqual(d.group_of('TH'), 'OTHER')
+            self.assertEqual(list(d.coverage([])), ['KR', 'JP', 'OTHER'])
+
+    def test_broken_groups_or_airports_are_rejected(self):
+        city = d.CITIES[0]
+        cases = [('GROUPS', {}), ('GROUPS', {'JP': '日本'}), ('GROUPS', {'JP': '', 'OTHER': '其他'}),
+                 ('CITIES', [{**city, 'group': 'MISSING'}]), ('CITIES', [{**city, 'airports': ['nrt']}]),
+                 ('CITIES', [city, {**city, 'id': 'ZZZ'}])]
+        for name, value in cases:
+            with self.subTest(name=name, value=str(value)[:60]), patch.object(d, name, value):
+                with self.assertRaises(ServiceError):
+                    d.validate_catalog(f.CONFIG)
+
+    def test_city_can_override_its_country_group(self):
+        self.assertEqual(d.group_of('JP', {'country': 'JP', 'group': 'OTHER'}), 'OTHER')
+
+    def test_long_haul_regions_use_longer_trips(self):
+        for name, spec in f.CONFIG['regions'].items():
+            self.assertEqual(spec['trip_days'], [7, 21] if spec['long_haul'] else [3, 14], name)
+
+
+class AllTimeLowTests(unittest.TestCase):
+    def quote(self, price, **changes):
+        fare = {'origin_airport': 'TPE', 'dest': 'TYO', 'dest_airport': 'NRT', 'depart': '2026-12-03',
+                'return': '2026-12-09', 'price': price, **changes}
+        return booking_quote(response(fare), fare, {fare['dest_airport']})[0]
+
+    def test_cold_start_records_the_low_without_an_alert(self):
+        lows, marked = records.compare({}, [self.quote(8000)], 100)
+        self.assertFalse(marked[0]['is_new_record'])
+        low = lows['TPE|TYO']
+        self.assertEqual((low['price_twd'], low['depart_date'], low['return_date'], low['airline']),
+                         (8000, '2026-12-03', '2026-12-09', 'CI'))
+        self.assertTrue(low['observed_at'])
+
+    def test_only_a_material_drop_is_a_record(self):
+        lows, _ = records.compare({}, [self.quote(8000)], 100)
+        for price, expected in [(8500, False), (8000, False), (7901, False), (7900, True), (6000, True)]:
+            with self.subTest(price=price):
+                after, marked = records.compare(lows, [self.quote(price)], 100)
+                self.assertEqual(marked[0]['is_new_record'], expected)
+                self.assertEqual(after['TPE|TYO']['price_twd'], min(8000, price))
+                if expected:
+                    self.assertEqual((marked[0]['previous_record'], marked[0]['record_saving']), (8000, 8000 - price))
+
+    def test_airports_of_one_city_share_a_low_but_origins_do_not(self):
+        lows, _ = records.compare({}, [self.quote(8000)], 100)
+        _, marked = records.compare(lows, [self.quote(7000, dest_airport='HND')], 100)
+        self.assertTrue(marked[0]['is_new_record'])
+        _, marked = records.compare(lows, [self.quote(7000, origin_airport='RMQ')], 100)
+        self.assertFalse(marked[0]['is_new_record'])
+
+    def test_corrupt_low_is_rejected(self):
+        good = records.compare({}, [self.quote(8000)], 100)[0]
+        for change in ({'price_twd': 0}, {'price_twd': '8000'}, {'depart_date': 'bad'}, {'observed_at': '2026-10-23'}):
+            broken = {'TPE|TYO': {**good['TPE|TYO'], **change}}
+            with self.subTest(change=change), self.assertRaises(ServiceError):
+                records.validate({records.LOWS: broken})
+        with self.assertRaises(ServiceError):
+            records.validate({records.LOWS: {'bad-key': good['TPE|TYO']}})
+
+    def test_existing_verified_monitors_seed_lows_once(self):
+        watchlist = {'TPE|HND|2026-12-03|2026-12-09': {'price': 9000, 'at': '2026-10-20T01:00:00+00:00', 'flights': ['JL 1', 'JL 2']},
+                     'TPE|NRT|2026-12-05|2026-12-09': {'price': 8000, 'at': '2026-10-21T01:00:00+00:00', 'flights': ['CI 1', 'CI 2']}}
+        lows = records.seed({}, watchlist)
+        self.assertEqual((lows['TPE|TYO']['price_twd'], lows['TPE|TYO']['airline']), (8000, 'CI'))
+        self.assertEqual(records.seed(lows, {}), lows)
+
+    def test_cache_low_is_read_from_the_existing_history_not_a_second_copy(self):
+        history = {'routes': {'TPE|TYO': {'best': {'price': 5000, 'at': '2026-10-20T10:00+08:00', 'depart': '2026-12-01', 'return': '2026-12-05'}}}}
+        self.assertEqual(price_history.cache_all_time_low(history, 'TPE|TYO'),
+                         {'price_twd': 5000, 'observed_at': '2026-10-20T10:00+08:00',
+                          'depart_date': '2026-12-01', 'return_date': '2026-12-05'})
+        self.assertIsNone(price_history.cache_all_time_low(history, 'RMQ|TYO'))
+
+
+class QuotaTests(unittest.TestCase):
+    DAY = '2026-10-23'
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.directory = Path(temp.name)
+        self.limits = {'month_limit': 240, 'day_limit': 8, 'run_limit': 3, 'core_destinations': ['SEL'],
+                       'record_jump_threshold_ratio': 1.05, 'jump_daily_limit': 1, 'core_recheck_days': 7}
+
+    def fare(self, dest, price, **changes):
+        return {'origin_airport': 'TPE', 'dest_airport': dest, 'dest': dest, 'depart': '2026-12-03',
+                'return': '2026-12-09', 'price': price, **changes}
+
+    def verify(self, fares, lows, budget=3, day=DAY):
+        class Stub:
+            used = 0
+            def available(self):
+                return budget - self.used
+            def verify(self, fare):
+                self.used += 3
+                return None, 'no-option-with-included-checked-bag'
+        stub = Stub()
+        stub.day = day
+        with patch.object(s, 'Provider', return_value=stub):
+            _, audit = s.verify_candidates(fares, self.directory, self.limits, lows)
+        return [(r['city'], r['tier']) for r in audit['records']], audit
+
+    def test_jump_then_core_then_rotation(self):
+        fares = [self.fare('NRT', 9000), self.fare('ICN', 9000), self.fare('KUL', 5000)]
+        order, _ = self.verify(fares, {'TPE|KUL': 5000, 'TPE|TYO': 5000}, budget=9)
+        self.assertEqual(order, [('KUL', 'jump'), ('SEL', 'core'), ('TYO', 'rotation')])
+
+    def test_threshold_and_cold_start(self):
+        fares = [self.fare('KUL', 5251), self.fare('BKK', 4000)]
+        order, _ = self.verify(fares, {'TPE|KUL': 5000}, budget=6)
+        self.assertNotIn('jump', [tier for _, tier in order])
+        order, _ = self.verify([self.fare('KUL', 5250)], {'TPE|KUL': 5000}, day='2026-10-24')
+        self.assertEqual(order, [('KUL', 'jump')])
+
+    def test_deepest_jump_wins(self):
+        fares = [self.fare('BKK', 5000), self.fare('KUL', 4000)]
+        order, _ = self.verify(fares, {'TPE|BKK': 5000, 'TPE|KUL': 5000})
+        self.assertEqual(order, [('KUL', 'jump')])
+
+    def test_daily_jump_cap_leaves_quota_for_core_and_rotation(self):
+        fares = [self.fare('KUL', 4000), self.fare('BKK', 4500), self.fare('ICN', 9000), self.fare('NRT', 9000)]
+        lows = {'TPE|KUL': 5000, 'TPE|BKK': 5000}
+        self.assertEqual(self.verify(fares, lows)[0], [('KUL', 'jump')])
+        self.assertEqual(self.verify(fares, lows)[0], [('SEL', 'core')])
+        # A new day allows one more jump; the core city was visited recently.
+        self.assertEqual(self.verify(fares, lows, budget=6, day='2026-10-24')[0], [('KUL', 'jump'), ('TYO', 'rotation')])
+
+    def test_a_route_checked_today_does_not_jump_again(self):
+        self.limits['jump_daily_limit'] = 2
+        fares = [self.fare('KUL', 4000), self.fare('KUL', 4100, depart='2026-12-04')]
+        self.assertEqual(self.verify(fares, {'TPE|KUL': 5000})[0], [('KUL', 'jump')])
+        self.assertEqual(self.verify(fares, {'TPE|KUL': 5000})[0], [('KUL', 'rotation')])
+
+    def test_revisiting_the_jumped_itinerary_does_not_refund_the_daily_cap(self):
+        kul = self.fare('KUL', 4000)
+        lows = {'TPE|KUL': 5000, 'TPE|BKK': 5000}
+        self.assertEqual(self.verify([kul], lows)[0], [('KUL', 'jump')])
+        self.assertEqual(self.verify([kul], lows)[0], [('KUL', 'rotation')])
+        self.assertEqual(self.verify([self.fare('BKK', 4000)], lows)[0], [('BKK', 'rotation')])
+
+    def test_core_is_due_again_after_the_window(self):
+        self.verify([self.fare('ICN', 9000)], {})
+        self.assertEqual(self.verify([self.fare('ICN', 9000)], {}, day='2026-10-29')[0], [('SEL', 'rotation')])
+        self.verify([self.fare('ICN', 9000)], {}, day='2026-10-29')
+        self.assertEqual(self.verify([self.fare('ICN', 9000)], {}, day='2026-11-06')[0], [('SEL', 'core')])
+
+    def test_core_revisits_the_verified_itinerary_so_history_accumulates(self):
+        key = 'RMQ|ICN|2026-12-04|2026-12-09'
+        save_json(self.directory/'verification_audit.json', {'visits': {}, 'watchlist': {
+            key: {'price': 8000, 'at': '2026-10-01T00:00:00+00:00', 'flights': ['TW 1', 'TW 2']}}})
+        fares = [self.fare('ICN', 5000), self.fare('ICN', None, origin_airport='RMQ', depart='2026-12-04', candidate_kind='monitor')]
+        _, audit = self.verify(fares, {})
+        self.assertEqual(audit['records'][0]['candidate'], key)
+
+    def test_real_ledger_never_exceeds_run_or_day_limit(self):
+        account = {'plan_monthly_price': 0, 'total_searches_left': 250, 'this_month_usage': 0,
+                   'searches_per_month': 250, 'plan_renewal_date': '2026-11-23'}
+        calls = []
+        def request(url, **kwargs):
+            if '/account.json?' in url:
+                return account
+            calls.append(url)
+            return {'search_metadata': {'status': 'Success'}, 'best_flights': [
+                {'price': 8000, 'flights': [{}], 'departure_token': 'a', 'booking_token': 'b'}]}
+        cities = ['KUL', 'BKK', 'ICN', 'NRT', 'HAN', 'PUS']
+        fares, lows = [self.fare(c, 4000) for c in cities], {'TPE|'+c: 5000 for c in ('KUL', 'BKK', 'HAN', 'PUS')}
+        real = s.Provider
+        with patch.dict(os.environ, {'SERPAPI_KEY': 'fixture'}), patch.object(s, 'Provider', lambda a, b: real(a, b, request=request)):
+            for _ in range(5):
+                before = len(calls)
+                s.verify_candidates(fares, self.directory, self.limits, lows)
+                self.assertLessEqual(len(calls)-before, self.limits['run_limit'])
+        self.assertLessEqual(len(calls), self.limits['day_limit'])
+        self.assertEqual(len(calls), 6)
+
+    def test_documented_no_result_response_is_an_answer_not_a_failure(self):
+        account = {'plan_monthly_price': 0, 'total_searches_left': 250, 'this_month_usage': 0,
+                   'searches_per_month': 250, 'plan_renewal_date': '2026-11-23'}
+        def verify(error, status='Success'):
+            def request(url, **kwargs):
+                return account if '/account.json?' in url else {'search_metadata': {'status': status}, 'error': error}
+            with patch.dict(os.environ, {'SERPAPI_KEY': 'fixture'}):
+                return s.Provider(self.directory, self.limits, request=request).verify(d.label_fare(self.fare('KUL', 1)))
+        self.assertEqual(verify("Google Flights hasn't returned any results for this query."), (None, 'no-outbound-results'))
+        for error, status in [('Invalid API key', 'Success'), ("Google Flights hasn't returned any results for this query.", 'Error')]:
+            with self.assertRaises(ServiceError):
+                verify(error, status)
+
+
+class RecordRunTests(unittest.TestCase):
+    """Whole-run behaviour: alerts, dedupe, persistence and suspected flags."""
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.data = Path(temp.name)/'data'
+        self.config = copy.deepcopy(f.CONFIG)
+        self.config['origins'] = ['TPE']
+        env = patch.dict(os.environ, {'TRAVELPAYOUTS_TOKEN': 'x', 'DISCORD_WEBHOOK_URL': WEBHOOK, 'GITHUB_EVENT_NAME': '',
+                                      'GITHUB_RUN_ID': '', 'GITHUB_RUN_ATTEMPT': ''})
+        env.start()
+        self.addCleanup(env.stop)
+        self.entries = []
+
+    def scan(self, price, day='2026-10-23', mode='alert', cache_price=None, verified=True, hour=10, fail=False):
+        today = dt.date.fromisoformat(day)
+        paths = {n: self.data/v for n, v in [('BASELINE_FILE', 'b.json'), ('SEEN_FILE', 's.json'), ('STATE_FILE', 't.json'), ('LAST_RUN_FILE', 'l.json')]}
+        self.entries = []
+        def send(heading, entries, footer, on_sent):
+            if fail:
+                raise ServiceError('POST HTTP 404')
+            self.entries = [text for key, text in entries if not key.startswith('manual-review|')]
+            on_sent([key for key, _ in entries])
+        def verify(plans, directory, limits, lows=None):
+            fare = next(p for p in plans if p['candidate_kind'] == 'cache')
+            quote = booking_quote(response({**fare, 'price': price}), fare, {fare['dest_airport']})[0]
+            return ([quote] if verified else []), {'candidate_count': 1, 'attempted': int(verified), 'queries': 0}
+        stamp = dt.datetime(today.year, today.month, today.day, hour, 17, tzinfo=f.TZ)
+        class Clock(dt.datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return stamp.astimezone(tz)
+        row = {'origin': 'TPE', 'origin_airport': 'TPE', 'destination': 'TYO', 'destination_airport': 'NRT', 'price': cache_price or price,
+               'departure_at': '2026-12-20T10:00:00+08:00', 'return_at': '2026-12-25T18:00:00+09:00', 'transfers': 0,
+               'return_transfers': 0, 'airline': 'IT', 'flight_number': 200}
+        with patch.multiple(f, ROOT=self.data.parent, DATA_DIR=self.data, CONFIG=self.config, TODAY=today, TODAY_S=day, CATALOG={},
+                            FETCH_STATS={}, load_catalog=lambda dry: [], verify_candidates=verify, deliver=send, current_hour=lambda: hour,
+                            ready_to_send=lambda fare: 'verification' in fare,
+                            deliver_dashboard=lambda html: {'message_id': '1', 'filename': 'flight-prices.html'}, **paths):
+            fare = f.normalize_fare(row, 'TPE', 'twd')
+            with patch.object(f, 'fetch_direct_fares', return_value=([fare], [])), patch.object(f.dt, 'datetime', Clock), \
+                    contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                return f.main(['--mode', mode])
+
+    def low(self):
+        return load_json(self.data/'b.json', {})[records.LOWS]['TPE|TYO']['price_twd']
+
+    def report(self):
+        return load_json(self.data/'manual_review.json', {})
+
+    def test_record_alert_beats_dedupe_only_when_broken_again(self):
+        self.scan(8000)
+        self.assertEqual(self.entries, [])
+        self.scan(7950, '2026-10-24')
+        self.assertEqual(self.entries, [])
+        self.scan(7500, '2026-10-25')
+        self.assertIn('🏆 破紀錄新低', self.entries[0])
+        self.assertIn('原最低紀錄 NT$7,950 → 本次新低 NT$7,500（再省 NT$450）', self.entries[0])
+        self.scan(7500, '2026-10-26')
+        self.assertEqual(self.entries, [])
+        self.scan(7400, '2026-10-26', hour=20)
+        self.assertIn('原最低紀錄 NT$7,500 → 本次新低 NT$7,400', self.entries[0])
+        self.assertEqual(self.low(), 7400)
+        # 2026-12-20 (Sun) to 12-25 (holiday): four leave days; the fixture flies 09:00 both ways.
+        self.assertIn('請假 4 天（行憲紀念日連假）｜連假可飛', self.entries[0])
+
+    def test_failed_delivery_keeps_the_old_record_so_the_alert_is_retried(self):
+        self.scan(8000)
+        self.assertEqual(self.scan(7000, '2026-10-24', fail=True), 1)
+        self.assertEqual(self.low(), 8000)
+        self.scan(7000, '2026-10-24', hour=20)
+        self.assertIn('🏆 破紀錄新低', self.entries[0])
+        self.assertEqual(self.low(), 7000)
+
+    def test_later_run_on_the_same_day_keeps_todays_baseline(self):
+        self.scan(8000)
+        before = {k: v for k, v in load_json(self.data/'b.json', {}).items() if '|' in k}
+        self.assertEqual(len(before), 1)
+        self.scan(8000, hour=12, verified=False)
+        after = {k: v for k, v in load_json(self.data/'b.json', {}).items() if '|' in k}
+        self.assertEqual(after, before)
+
+    def test_unverified_cache_record_is_flagged_all_day_and_cleared_by_a_check(self):
+        def flag():
+            return self.report()['route_comparisons'][0]['current'].get('suspected_record_low')
+        self.scan(8000, verified=False)
+        self.assertFalse(flag())
+        self.scan(8000, '2026-10-24', cache_price=7950, verified=False)
+        self.assertFalse(flag())
+        for hour in (8, 12):
+            self.scan(8000, '2026-10-25', cache_price=7000, verified=False, hour=hour)
+            self.assertTrue(flag())
+        self.assertIn('⚡ 疑似破紀錄（待確認托運）', (self.data/'manual_review.md').read_text(encoding='utf-8'))
+        save_json(self.data/'verification_audit.json', {'visits': {'TPE|NRT|2026-12-20|2026-12-25': {'at': 'x', 'day': '2026-10-25', 'count': 1}}})
+        self.scan(8000, '2026-10-25', cache_price=7000, verified=False, hour=20)
+        self.assertFalse(flag())
+
+
+class ConfigTests(unittest.TestCase):
+    def setUp(self):
+        self.config = copy.deepcopy(f.CONFIG)
+        patcher = patch.object(f, 'CONFIG', self.config)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def test_defaults_are_valid_and_bad_values_are_not(self):
+        f.validate_config()
+        cases = [('verification', 'core_destinations', ['tyo']), ('verification', 'core_destinations', ['ZZZ']),
+                 ('verification', 'record_jump_threshold_ratio', 0.9), ('verification', 'jump_daily_limit', -1),
+                 ('verification', 'core_recheck_days', 0), ('ranking', 'min_record_drop_twd', 0)]
+        for section, key, value in cases:
+            with self.subTest(key=key, value=value):
+                original = self.config[section][key]
+                self.config[section][key] = value
+                with self.assertRaises(ServiceError):
+                    f.validate_config()
+                self.config[section][key] = original
+
+    def test_cache_only_origin_is_observed_but_never_planned_for_serpapi(self):
+        self.config['cache_only_origins'] = ['KHH']
+        f.validate_config()
+        row = {'origin': 'KHH', 'origin_airport': 'KHH', 'destination': 'TYO', 'destination_airport': 'NRT', 'price': 5000,
+               'departure_at': (f.TODAY+dt.timedelta(days=30)).isoformat(), 'return_at': (f.TODAY+dt.timedelta(days=35)).isoformat(),
+               'transfers': 0, 'return_transfers': 0, 'airline': 'IT', 'flight_number': 1}
+        fare = f.normalize_fare(row, 'KHH', 'twd')
+        self.assertEqual(fare['origin_airport'], 'KHH')
+        plans = d.build_search_plans([fare], self.config, f.TODAY, f.trip_ok)
+        self.assertEqual({p['origin_airport'] for p in plans}, {'TPE', 'RMQ'})
+        report = f.manual_review.build_report([fare], '2026-10-23T10:17+08:00', name=str, airline_name=str)
+        state, _ = price_history.observe({}, report)
+        price_history.validate(state)
+        self.assertIn('KHH|TYO', state['routes'])
+
+    def test_cache_only_origin_must_be_supported_and_separate(self):
+        for value in (['TPE'], ['LAX'], 'KHH'):
+            self.config['cache_only_origins'] = value
+            with self.subTest(value=value), self.assertRaises(ServiceError):
+                f.validate_config()
+
+
+if __name__ == '__main__':
+    unittest.main()

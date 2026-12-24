@@ -49,7 +49,7 @@ class PublicSiteTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / 'site'
             build(report, output)
-            self.assertEqual({p.name for p in output.iterdir()}, {'index.html', '_headers'})
+            self.assertEqual({p.name for p in output.iterdir()}, {'index.html', 'deals.xml', '_headers'})
             html = (output / 'index.html').read_text(encoding='utf-8')
             self.assertNotIn('</script><script>alert(1)', html)
             self.assertNotIn('private-run', html)

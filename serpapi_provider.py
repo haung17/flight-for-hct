@@ -9,6 +9,8 @@ from runtime import ServiceError, load_json, save_json, request_json
 from verification import booking_quote
 from destination_search import DestinationQueue, label_fare, fare_identity, coverage, BY_CODE, STATUS_TEXT
 
+NO_RESULTS = re.compile(r"Google(?: Flights)? hasn't returned any results for this query\.?")
+
 CITY_AIRPORTS = {'TYO': ['NRT', 'HND'], 'OSA': ['KIX', 'ITM'], 'SPK': ['CTS', 'OKD'],
                  'SEL': ['ICN', 'GMP'], 'BKK': ['BKK', 'DMK'], 'JKT': ['CGK', 'HLP'],
                  'NYC': ['JFK', 'EWR', 'LGA'], 'CHI': ['ORD', 'MDW'], 'YTO': ['YYZ', 'YTZ'],
@@ -67,6 +69,10 @@ class Provider:
         save_json(self.path, self.ledger)
         query = {**params, 'engine': 'google_flights', 'api_key': self.key, 'no_cache': 'true'}
         payload = self.request('https://serpapi.com/search.json?' + urllib.parse.urlencode(query), attempts=1, timeout=60)
+        # A completed search without flights is an answer about this route, not an outage.
+        if (isinstance(payload, dict) and isinstance(payload.get('error'), str) and NO_RESULTS.fullmatch(payload['error'])
+                and isinstance(payload.get('search_metadata'), dict) and payload['search_metadata'].get('status') == 'Success'):
+            return {'search_metadata': payload['search_metadata']}
         if (not isinstance(payload, dict) or payload.get('error')
                 or not isinstance(payload.get('search_metadata'), dict)
                 or payload['search_metadata'].get('status') != 'Success'):
@@ -105,7 +111,7 @@ class Provider:
         return booking_quote(booking, candidate, set(airports))
 
 
-def verify_candidates(fares, directory, config):
+def verify_candidates(fares, directory, config, lows=None):
     audit_path = directory / 'verification_audit.json'
     previous = load_json(audit_path, {})
     visits = previous.get('visits', {})
@@ -141,12 +147,16 @@ def verify_candidates(fares, directory, config):
     plans = list(unique.values())
     queue = DestinationQueue(plans, {**previous, 'watchlist':watchlist})
     provider = Provider(directory, config)
+    queue.prioritize(lows or {}, config, provider.day, visits)
     while queue.remaining and provider.available() >= 3:
         candidate = queue.choose()
+        tier = candidate.pop('_tier')
         key = fare_identity(candidate)
         old = visits.get(key, {})
+        # A later visit on the same day must not hand back the daily jump allowance.
+        spent = 'jump' if old.get('day') == provider.day and old.get('tier') == 'jump' else tier
         stamp = dt.datetime.now(dt.timezone.utc).isoformat()
-        visits[key] = {'at': stamp, 'day':provider.day, 'count':old.get('count',0)+1}
+        visits[key] = {'at': stamp, 'day':provider.day, 'count':old.get('count',0)+1, 'tier':spent}
         # Rotation and visit progress survive a timeout or interrupted request.
         save_json(audit_path, {'visits':visits, 'watchlist':watchlist, 'rotation':queue.rotation})
         try:
@@ -158,7 +168,7 @@ def verify_candidates(fares, directory, config):
         records.append({'candidate':key, 'at':stamp, 'status':reason, 'status_text':STATUS_TEXT.get(reason,reason),
                         'group':candidate['destination_group'], 'city':candidate['destination_city'],
                         'city_name':candidate['destination_label'], 'origin':candidate['origin_airport'],
-                        'kind':candidate['candidate_kind']})
+                        'kind':candidate['candidate_kind'], 'tier':tier})
         if quote:
             quote.pop('_visit',None)
             quote.pop('_preferred_flights',None)
@@ -185,6 +195,6 @@ def verify_candidates(fares, directory, config):
              'watchlist':watchlist, 'rotation':queue.rotation, 'groups':coverage(plans,records),
              'unverified_candidates':len(plans)-len(verified), 'records':records,
              'skip_reason':'不足完整三次查核額度，保留待查計畫' if not records and plans else '',
-             'coverage':'六群組與各城市輪替；搜尋計畫沒有票價，未核對不推票'}
+             'coverage':'疑似破紀錄優先、核心城市次之，其餘依群組與城市輪替；搜尋計畫沒有票價，未核對不推票'}
     save_json(audit_path,audit)
     return verified,audit

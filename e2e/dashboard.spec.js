@@ -53,7 +53,7 @@ test.describe('HAPPY PATH', () => {
     }
     await status.selectOption('');
     const sort = page.getByRole('combobox', { name: '排序', exact: true });
-    await expect(sort.locator('option')).toHaveCount(4);
+    await expect(sort.locator('option')).toHaveCount(6);
     await sort.selectOption('price-desc');
     await expect(results(page, info).first()).toContainText('首爾');
     await sort.selectOption('price');

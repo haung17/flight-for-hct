@@ -13,14 +13,17 @@ import urllib.parse
 from pathlib import Path
 
 from runtime import ServiceError, load_env, load_json, save_json, request_json, run_lock
-from discord_notify import deliver, webhook_url, deliver_dashboard
+from discord_notify import deliver, webhook_url, deliver_dashboard, record_line
 from serpapi_provider import verify_candidates
 from verification import ready_to_send
 from schedule_context import scheduled_time
 import manual_review
+import price_history
+import trip_tags
+import verified_records
 from price_history import with_history
-from price_dashboard import render as render_dashboard
-from destination_search import (CITIES, BY_CODE, GROUPS, AIRPORT_NAMES, build_search_plans, coverage, validate_catalog)
+from price_dashboard import prepare, render as render_dashboard
+from destination_search import (CITIES, BY_CODE, GROUPS, AIRPORT_NAMES, build_search_plans, coverage, validate_catalog, visited_routes)
 
 ROOT = Path(__file__).resolve().parent
 load_env(ROOT / ".env")
@@ -84,7 +87,20 @@ def validate_config():
         raise ServiceError("此版本只支援 one_way=false 與 currency=twd")
     if not CONFIG.get("origins") or any(o not in {"TPE", "RMQ"} for o in CONFIG["origins"]):
         raise ServiceError("origins 僅支援 TPE（桃園）、RMQ（台中）")
+    cache_only = CONFIG.get("cache_only_origins", [])
+    if not isinstance(cache_only, list) or any(o not in {"KHH", "TSA"} for o in cache_only):
+        raise ServiceError("cache_only_origins 僅支援 KHH（高雄）、TSA（松山），或 [] 表示停用")
     verification = CONFIG.get("verification", {})
+    known = {c["id"] for c in CITIES} | set(city_to_region())
+    core = verification.get("core_destinations", [])
+    if not isinstance(core, list) or any(c not in known for c in core) or len(core) != len(set(core)):
+        raise ServiceError("verification.core_destinations 應為不重複的已設定城市代碼，或 [] 表示停用")
+    ratio = verification.get("record_jump_threshold_ratio", 1.05)
+    if type(ratio) not in (int, float) or not 1 <= ratio <= 1.5:
+        raise ServiceError("verification.record_jump_threshold_ratio 應為 1–1.5")
+    for key, default, lo, hi in (("jump_daily_limit", 1, 0, 2), ("core_recheck_days", 7, 1, 30)):
+        if type(verification.get(key, default)) is not int or not lo <= verification.get(key, default) <= hi:
+            raise ServiceError(f"verification.{key} 應為 {lo}–{hi} 的整數")
     for key, upper in (("month_limit", 240), ("day_limit", 8), ("run_limit", 6)):
         value = verification.get(key)
         if type(value) is not int or not 3 <= value <= upper:
@@ -134,6 +150,9 @@ def validate_config():
         raise ServiceError("ranking.min_drop 或 top_n 設定錯誤")
     if not 1 <= ranking.get("min_history_days", 0) <= 30 or ranking.get("min_saving", -1) < 0:
         raise ServiceError("ranking 的歷史天數或最低節省金額設定錯誤")
+    drop = ranking.get("min_record_drop_twd", 100)
+    if type(drop) is not int or drop < 1:
+        raise ServiceError("ranking.min_record_drop_twd 應為正整數")
     if not ranking["min_drop"] <= ranking.get("big_drop", 0) < 1:
         raise ServiceError("ranking.big_drop 應大於等於 min_drop 且小於 1")
     if type(CONFIG.get("diversity", {}).get("max_per_country")) is not int or CONFIG["diversity"]["max_per_country"] < 1:
@@ -149,6 +168,10 @@ def name(code):
 
 def country(code):
     return CITY.get(code, ("", CATALOG.get(code, {}).get("country_code", "")))[1]
+
+
+def all_origins():
+    return [*CONFIG["origins"], *CONFIG.get("cache_only_origins", [])]
 
 
 def nation_of(code):
@@ -278,12 +301,12 @@ def normalize_fare(t, origin, payload_currency=None):
     origin_code = t.get("origin") or origin
     if not isinstance(origin_code, str):
         return None
-    if origin_code != origin or origin not in CONFIG["origins"]:
+    if origin_code != origin or origin not in all_origins():
         return None
     origin_airport = t.get("origin_airport") or origin_code
     if not isinstance(origin_airport, str):
         return None
-    if origin_airport != origin or origin_airport not in {"TPE", "RMQ"}:
+    if origin_airport != origin:
         return None
     dest_airport = t.get("destination_airport") or dest
     if not re.fullmatch(r"[A-Z]{3}", str(dest_airport or "")):
@@ -342,7 +365,7 @@ def fetch_direct_fares(token):
     global FETCH_STATS
     fares, errors, seen = [], [], set()
     stats = {"requests": 0, "successful_queries": 0, "failed_queries": 0, "rejected": 0, "truncated": 0}
-    for origin in CONFIG["origins"]:
+    for origin in all_origins():
         for month in months_ahead():
             for page in range(1, CONFIG["max_pages"] + 1):
                 params = {"origin": origin, "departure_at": month, "direct": str(CONFIG["max_transfers"] == 0).lower(),
@@ -400,7 +423,7 @@ def update_baseline(baseline, groups, keep_days=30):
     for key in set(baseline) | set(groups):
         if len(key.split("|")) != 11 or key.split("|")[2] < TODAY_S:
             continue
-        rows = [r for r in baseline.get(key, []) if cutoff <= r["d"] <= TODAY_S and r["d"] != TODAY_S]
+        rows = [r for r in baseline.get(key, []) if cutoff <= r["d"] <= TODAY_S and (r["d"] != TODAY_S or key not in groups)]
         if key in groups:
             prices = groups[key]
             rows.append({"d": TODAY_S, "med": int(statistics.median(prices)), "min": min(prices), "n": len(prices)})
@@ -465,9 +488,9 @@ def rank_deals(fares, groups, baseline, learning=None):
         d = {**f, "base": int(base) if base else None, "drop": drop, "n": n, "how": how,
              "tag": tag, "low_sample": base is None, "is_drop": is_drop}
         route = route_of(f)
-        if route not in best or (not is_drop, d["price"]) < (not best[route]["is_drop"], best[route]["price"]):
+        if route not in best or (not d.get("is_new_record"), not is_drop, d["price"]) < (not best[route].get("is_new_record"), not best[route]["is_drop"], best[route]["price"]):
             best[route] = d
-    return sorted(best.values(), key=lambda d: (not d["is_drop"], -d["drop"] if d["is_drop"] else 0, d["price"]))
+    return sorted(best.values(), key=lambda d: (not d.get("is_new_record"), not d["is_drop"], -d["drop"] if d["is_drop"] else 0, d["price"]))
 
 
 def diversify(ranked, top_n):
@@ -490,6 +513,12 @@ def skyscanner_link(f):
     return "https://www.skyscanner.com.tw/transport/flights/" + path + "?adults=1&cabinclass=economy"
 
 
+def decision_fields(d):
+    legs = d.get("verification", {}).get("itinerary")
+    times = [leg["departure_time"] for leg in legs] if legs else [d.get("departure_at"), d.get("return_at")]
+    return trip_tags.public_fields(d["depart"], d["return"], *times)
+
+
 def deal_lines(i, d):
     from_label = name(d["origin_airport"]) if d["airport_confirmed"] else name(d["origin"]) + "（機場待確認）"
     status = "雙向直飛" if d["transfers"] == d["return_transfers"] == 0 else f"去程轉機 {d['transfers']} 次／回程轉機 {d['return_transfers']} 次"
@@ -498,7 +527,10 @@ def deal_lines(i, d):
            f"單人來回 NT${d['price']:,}｜{status}",
            f"實際機場 {name(d['origin_airport'])} {d['origin_airport']} ⇄ {name(d['dest_airport'])} {d['dest_airport']}",
            f"{d['depart']} 出發 → {d['return']} 回程起飛｜含首尾 {d['days']} 天",
+           trip_tags.label_line(decision_fields(d)),
            f"{d['flight']}｜經濟艙"]
+    if d.get("is_new_record"):
+        out.insert(1, record_line(d))
     if d["base"]:
         out.append(f"相同可辨識條件歷史中位數 NT${d['base']:,}（{d['n']} 個觀測日）；差額 {d['base'] - d['price']:+,}，低 {d['drop']:.0%}")
     else:
@@ -517,6 +549,9 @@ def deal_lines(i, d):
 
 
 def fresh_deal(d, seen, mode):
+    # Each record is measured against the updated low, so it can only repeat by dropping again.
+    if d.get("is_new_record"):
+        return True
     record = seen.get(mode + "|" + comparison_key(d))
     if not record:
         return True
@@ -617,6 +652,9 @@ def run(args):
         raise ServiceError("缺少 TRAVELPAYOUTS_TOKEN；請依 README 在本機 .env 設定")
     audit = {"candidate_count": 0, "attempted": 0, "verified": 0, "queries": 0}
     review_fares = []
+    history = load_json(DATA_DIR/'destination_history.json',{}) if not args.demo else {}
+    price_history.validate(history)
+    lows, new_lows, audit_state, sections = {}, {}, {}, {}
     if args.demo:
         fares, errors, baseline, seen = demo_fares(), [], {}, {}
         review_fares = list(fares)
@@ -626,7 +664,8 @@ def run(args):
         errors += fetch_errors
         review_fares = list(fares)
         candidate_count = len(fares)
-        plans = build_search_plans(fares,CONFIG,TODAY,trip_ok,load_json(DATA_DIR/'verification_audit.json',{}))
+        audit_state = load_json(DATA_DIR/'verification_audit.json',{})
+        plans = build_search_plans(fares,CONFIG,TODAY,trip_ok,audit_state)
         group_coverage = coverage(plans)
         try:
             if mode == 'manual-review' or (mode == "alert" and hour not in CONFIG['schedule']['verification_hours']):
@@ -642,7 +681,8 @@ def run(args):
                 # Reserve one three-request chain for the daily digest and another
                 # for the evening check, rather than spending the quota at midnight.
                 limits = {**CONFIG["verification"], "run_limit": min(3, CONFIG["verification"]["run_limit"])}
-                fares, audit = verify_candidates(plans, DATA_DIR, limits)
+                fares, audit = verify_candidates(plans, DATA_DIR, limits,
+                                                 {key:route['best']['price'] for key,route in history.get('routes',{}).items()})
             if audit.get("failed"):
                 errors.append(f"{audit['failed']} 組即時查核失敗，詳見 verification_audit.json")
         except ServiceError as exc:
@@ -651,14 +691,18 @@ def run(args):
         fares = [f for f in fares if ready_to_send(f) and (CONFIG.get("budgets", {}).get(f["dest"], CONFIG.get("max_price")) is None
                  or f["price"] <= CONFIG.get("budgets", {}).get(f["dest"], CONFIG.get("max_price")))]
         baseline, seen = load_json(BASELINE_FILE, {}), load_json(SEEN_FILE, {})
+        baseline, sections = verified_records.split(baseline)
         validate_state(baseline, seen, state)
+        verified_records.validate(sections)
+        lows = verified_records.seed(sections.get(verified_records.LOWS, {}), audit_state.get('watchlist', {}))
+        new_lows, fares = verified_records.compare(lows, fares, CONFIG["ranking"].get("min_record_drop_twd", 100))
         cutoff = (TODAY - dt.timedelta(days=CONFIG["dedupe_days"])).isoformat()
         seen = {key: record for key, record in seen.items() if record["date"] >= cutoff}
     groups = group_today(fares)
     ranked = rank_deals(fares, groups, baseline)
     fresh = [d for d in ranked if fresh_deal(d, seen, mode)]
     if mode == "alert":
-        fresh = [d for d in fresh if d["is_drop"]]
+        fresh = [d for d in fresh if d["is_drop"] or d.get("is_new_record")]
     top = diversify(fresh, CONFIG["ranking"]["top_n"])
     prefix = "【示範假資料／未發送】" if args.demo else ("【預覽／未發送】" if dry else "")
     heading = prefix + f"✈ 台灣出發來回機票{ {'daily':'日報','manual-review':'手動比價清單'}.get(mode,'降價快報')} {TODAY_S}"
@@ -666,9 +710,16 @@ def run(args):
     review = manual_review.build_report(review_fares, at, name=name, airline_name=airline_name,
                                         errors=errors, run_id=os.environ.get('GITHUB_RUN_ID',''),
                                         run_attempt=os.environ.get('GITHUB_RUN_ATTEMPT',''))
-    history = load_json(DATA_DIR/'destination_history.json',{}) if not args.demo else {}
     previous_review = load_json(DATA_DIR/'manual_review.json',{}) if not args.demo else {}
     history, review = with_history(history,review,previous_review)
+    checked = visited_routes(load_json(DATA_DIR/'verification_audit.json',{}).get('visits',{}), TODAY_S) if not args.demo else set()
+    price_history.mark_suspected(review, TODAY_S, CONFIG['ranking'].get('min_record_drop_twd',100), checked)
+    deals = [verified_records.public_deal(d, origin_name=name(d['origin_airport']), city_name=d.get('destination_label') or name(d['dest']),
+                                          airline=airline_name(d['airline']))
+             for d in ranked if d.get('verification') and (d['is_drop'] or d.get('is_new_record'))]
+    deals = verified_records.keep_deals(sections.get(verified_records.DEALS, []), deals, TODAY_S)
+    review['verified_deals'] = deals
+    review = prepare(review)
     dashboard = render_dashboard(review)
     review_entries = manual_review.entries(review) if mode in {'daily','manual-review'} else []
     if not dry:
@@ -720,7 +771,11 @@ def run(args):
             "history_routes":len(review['history_routes']),"history_new_lows":review['history_new_lows'],
             "dashboard_sent":False}
     if mode != 'manual-review':
-        save_json(BASELINE_FILE, update_baseline(baseline, groups))
+        baseline = update_baseline(baseline, groups)
+        # A record waiting for delivery keeps its old low, so a failed alert is retried.
+        waiting = {d['record_route'] for d in top if d['is_new_record']}
+        lows = {key: lows[key] if key in waiting else low for key, low in new_lows.items()}
+        save_json(BASELINE_FILE, {**baseline, verified_records.LOWS: lows, verified_records.DEALS: deals})
     record_run(info)
     problem = "partial-data" if errors else None
     notify_problem = problem and (state.get("problem") != problem or state.get("problem_date") != TODAY_S)
@@ -741,6 +796,10 @@ def run(args):
         verified_keys = [key for key in keys if key in selected]
         for key in verified_keys:
             seen[key] = {"date": TODAY_S, "price": selected[key]["price"]}
+            if selected[key]['is_new_record']:
+                lows[selected[key]['record_route']] = new_lows[selected[key]['record_route']]
+        if any(selected[key]['is_new_record'] for key in verified_keys):
+            save_json(BASELINE_FILE, {**baseline, verified_records.LOWS: lows, verified_records.DEALS: deals})
         if verified_keys:
             save_json(SEEN_FILE, seen)
         info["sent"] += len(verified_keys)
