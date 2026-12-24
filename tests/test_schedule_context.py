@@ -53,8 +53,10 @@ class WorkflowReportTests(unittest.TestCase):
     def test_summary_distinguishes_acknowledged_summary_from_ticket_count(self):
         env={'GITHUB_RUN_ID':'123','GITHUB_RUN_ATTEMPT':'1','SCAN_OUTCOME':'success'}
         info={'run_id':'123','run_attempt':'1','status':'sent','sent':0,'discord_acknowledged':True,
-              'verification':{'queries':3,'attempted':1},'errors':[]}
+              'verification':{'queries':3,'attempted':1},'errors':[],
+              'fetch':{'requests':346,'failed_queries':2,'skipped_queries':5}}
         text=report(info,env)
+        self.assertIn('快取查詢：346 次請求；7 筆沒有結果（失敗 2、時間不足 5）',text)
         self.assertIn('Discord 送達確認：有',text)
         self.assertIn('已送票價卡片：0 筆',text)
         self.assertIn('即時查核：1 組；SerpAPI：3 次',text)

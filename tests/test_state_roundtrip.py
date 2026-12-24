@@ -63,11 +63,12 @@ class StateRoundTripTests(unittest.TestCase):
         cls.git(source, 'add', 'data')
         cls.git(source, 'commit', '-q', '-m', 'state')
         cls.git(cls.base, 'clone', '-q', '--bare', str(source), str(cls.remote))
-        # The second run only collects prices; the others also spend three searches on one check.
-        cls.run_schedule(DAY1, 2, [fare(TOKYO, 8800, 'JX'), fare(OSAKA, 11000, 'CI')], 8500)
-        cls.run_schedule(DAY1, 4, [fare(TOKYO, 9100, 'JX')])
-        cls.run_schedule(DAY1, 12, [fare(TOKYO, 9200, 'JX')], 12000)
-        cls.run_schedule(DAY2, 2, [fare(TOKYO, 8700, 'JX')], 8300)
+        # The second run only collects prices, and one of its requests times out; the others also
+        # spend three searches on one check. Peach is always the cheapest to Tokyo on the same dates.
+        cls.run_schedule(DAY1, 2, [fare(TOKYO, 7000, 'MM'), fare(TOKYO, 8800, 'JX'), fare(OSAKA, 11000, 'CI')], 8500)
+        cls.run_schedule(DAY1, 4, [fare(TOKYO, 7100, 'MM'), fare(TOKYO, 9100, 'JX')], timeout='2027-03-02')
+        cls.run_schedule(DAY1, 12, [fare(TOKYO, 7200, 'MM'), fare(TOKYO, 9200, 'JX')], 12000)
+        cls.run_schedule(DAY2, 2, [fare(TOKYO, 6900, 'MM'), fare(TOKYO, 8700, 'JX')], 8300)
 
     @classmethod
     def git(cls, folder, *args):
@@ -81,14 +82,14 @@ class StateRoundTripTests(unittest.TestCase):
         return done.stdout
 
     @classmethod
-    def run_schedule(cls, day, utc_hour, fares, checked_price=None):
+    def run_schedule(cls, day, utc_hour, fares, checked_price=None, timeout=None):
         number = len(cls.requests)+1
         machine, runner = cls.base/f'run{number}', cls.base/f'runner{number}'
         cls.git(cls.base, 'clone', '-q', '-b', 'main', str(cls.remote), str(machine))
         runner.mkdir()
         now = dt.datetime.fromisoformat(f'{day}T{utc_hour:02}:17:30+00:00')
         world, log = runner/'world.json', runner/'requests.log'
-        world.write_text(json.dumps({'now': now.isoformat(), 'fares': fares, 'checked_price': checked_price, 'log': str(log)}), encoding='utf-8')
+        world.write_text(json.dumps({'now': now.isoformat(), 'fares': fares, 'checked_price': checked_price, 'timeout': timeout, 'log': str(log)}), encoding='utf-8')
         env = {'RUNNER_TEMP': runner.as_posix(), 'FLIGHT_FAKE_WORLD': str(world), 'GITHUB_RUN_ID': str(number), 'GITHUB_RUN_ATTEMPT': '1',
                'FLIGHT_SCHEDULE_CRON': f'17 {utc_hour} * * *', 'FLIGHT_RUN_CREATED_AT': now.isoformat()}
         for step in (RESTORE, SEARCH, SAVE):
@@ -119,7 +120,7 @@ class StateRoundTripTests(unittest.TestCase):
 
     def test_destination_history_keeps_every_day_and_route(self):
         routes = self.saved('destination_history.json')['routes']
-        self.assertEqual({d: p['price'] for d, p in routes['TPE|TYO']['daily'].items()}, {DAY1: 8800, DAY2: 8700})
+        self.assertEqual({d: p['price'] for d, p in routes['TPE|TYO']['daily'].items()}, {DAY1: 7000, DAY2: 6900})
         self.assertEqual(len(routes['TPE|TYO']['receipts']), 4)
         self.assertEqual(routes['TPE|OSA']['best']['price'], 11000)
 
@@ -131,6 +132,11 @@ class StateRoundTripTests(unittest.TestCase):
             self.assertLessEqual({d: p for d, p in days.items() if d >= '2026-01-12'}.items(), state['daily'][route].items(), route)
         # The Osaka trip was only seen by the first run.
         self.assertLessEqual({('NRT', 8700), ('KIX', 11000)}, {(t['destination'], t['price']) for t in state['seen']})
+
+    def test_one_timeout_is_counted_and_the_run_still_succeeds(self):
+        second = json.loads(self.git(self.remote, 'show', 'flight-state~2:data/last_run.json'))
+        self.assertEqual((second['run_id'], second['status'], second['errors']), ('2', 'no-new-alerts', []))
+        self.assertEqual(second['fetch']['failed_queries'], 1)
 
     def test_quota_ledger_counts_the_searches_of_every_run(self):
         self.assertEqual([run.count('serpapi.com/search.json') for run in self.requests], [3, 0, 3, 3])
@@ -174,7 +180,7 @@ class StateRoundTripTests(unittest.TestCase):
             self.assertEqual({r['key']: sorted(r['daily']) for r in source['history_routes']}, {'TPE|TYO': [DAY1, DAY2], 'TPE|OSA': [DAY1]})
             self.assertLessEqual({'NRT', 'KIX'}, {d['destination'] for d in source['bag_dates']})
             self.assertEqual({d['destination'] for d in source['verified_fares']}, {'NRT', 'KIX'})
-        self.assertIn('| TPE → 東京 | NT$8,700 | NT$8,800 | -100 | 創觀測新低 |', self.saved('manual_review.md'))
+        self.assertIn('| TPE → 東京 | NT$6,900 | NT$7,000 | -100 | 創觀測新低 |', self.saved('manual_review.md'))
 
 
 if __name__ == '__main__':

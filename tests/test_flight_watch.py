@@ -27,7 +27,6 @@ class WatchTests(unittest.TestCase):
         root = Path(self.tmp.name)
         config = copy.deepcopy(f.CONFIG)
         config["origins"] = ["TPE"]
-        config["extra_markets"] = []
         config["destinations"] = []
         updates = {"ROOT": root, "DATA_DIR": root / "data", "CONFIG": config,
                    "TODAY": dt.date(2026, 10, 23), "TODAY_S": "2026-10-23", "CATALOG": {}, "FETCH_STATS": {}}
@@ -141,7 +140,8 @@ class WatchTests(unittest.TestCase):
         second = self.row(price=6000)
         with patch.object(f, "months_ahead", return_value=["2026-11"]), patch.object(f, "request_json", side_effect=[
             {"success": True, "currency": "twd", "data": [first, second]},
-            {"success": True, "currency": "twd", "data": [first]}]) as get:
+            {"success": True, "currency": "twd", "data": [first]},
+            {"success": True, "currency": "twd", "data": [second]}]) as get:
             fares, errors = f.fetch_direct_fares("private-test-value")
         self.assertEqual(len(fares), 2)
         self.assertFalse(errors)
@@ -156,7 +156,8 @@ class WatchTests(unittest.TestCase):
             fares, errors = f.fetch_direct_fares("test")
         self.assertEqual(len(fares), 1)
         self.assertIn("截斷", errors[0])
-        self.assertEqual(f.FETCH_STATS["truncated"], 1)
+        # Both the month and the exact dates were cut off.
+        self.assertEqual((len(errors), f.FETCH_STATS["truncated"]), (1, 2))
         for payload in ({"success": False, "error": "secret response"}, {"success": True, "currency": "usd", "data": []}):
             with patch.object(f, "months_ahead", return_value=["2026-11"]), patch.object(f, "request_json", return_value=payload):
                 fares, errors = f.fetch_direct_fares("test")
@@ -520,6 +521,12 @@ class WatchTests(unittest.TestCase):
         for flags in (["--demo", "--test-discord"], ["--dry-run", "--test-discord"]):
             with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
                 f.parse_args(flags)
+
+    def test_excluded_countries_must_be_two_letter_codes(self):
+        f.validate_config()
+        for bad in ("AU", ["au"], ["AUS"], [61]):
+            with self.subTest(bad=bad), patch.dict(f.CONFIG, {"excluded_countries": bad}), self.assertRaises(runtime.ServiceError):
+                f.validate_config()
 
     def test_bad_date_settings_and_unhashable_airport_data_are_rejected(self):
         for change in ({"destination": []}, {"origin": ["TPE"]}, {"origin_airport": ["TPE"]}):
