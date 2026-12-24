@@ -95,11 +95,6 @@ class HistoryTests(unittest.TestCase):
         seed = load_json(ROOT/'bag_history_seed.json', {})
         self.assertGreater(len(bags.observe(seed, [], AT)['daily']), 20)
 
-    def test_best_per_route_ignores_prices_older_than_two_days(self):
-        old = rows(fare(price=5000, depart='2027-04-01', **{'return': '2027-04-05'}), at='2026-12-20T12:00+08:00')
-        report = {'at': AT, 'bag_dates': [*old, *rows(fare(price=8000), fare('BR', 7000))]}
-        self.assertEqual([r['price'] for r in bags.cheapest(report)], [7000])
-
 
 class PublicBagTests(unittest.TestCase):
     def test_public_rows_have_known_fields_and_official_sources_only(self):
@@ -111,6 +106,8 @@ class PublicBagTests(unittest.TestCase):
         clean = public_site.public_report(report)['bag_dates'][0]
         self.assertEqual((clean['price'], clean['group_id'], clean['rule_source']), (9000, 'JP', bags.RULES['CI']['source']))
         self.assertNotIn('private-', json.dumps(clean))
+        # Nobody checked this ticket, so it must not carry a time of checking.
+        self.assertEqual((clean['observed_at'], 'checked_at' in clean), (AT, False))
         self.assertIsNone(public_site.public_report({**report, 'bag_dates': [{**row, 'rule_source': 'https://evil.test/'}]})['bag_dates'][0]['rule_source'])
         for change in ({'price': 0}, {'depart': 'x'}, {'observed_at': 'x'}):
             with self.subTest(change=change), self.assertRaises(ValueError):

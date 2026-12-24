@@ -63,7 +63,7 @@ test.describe('HAPPY PATH', () => {
 
   test('responsive results remain readable with usable booking links', async ({ page }, info) => {
     await expect(page.locator('#cards')).toBeVisible({ visible: isMobile(info) });
-    await expect(page.locator('.table-wrap')).toBeVisible({ visible: !isMobile(info) });
+    await expect(page.getByRole('table', { name: '機票觀測資料', exact: true })).toBeVisible({ visible: !isMobile(info) });
     for (const view of ['目的地總覽', '各地三組日期', '歷史最低紀錄']) {
       await page.getByRole('button', { name: view, exact: true }).click();
       await noOverflow(page);

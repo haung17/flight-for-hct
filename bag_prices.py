@@ -15,8 +15,6 @@ RULES = load_json(Path(__file__).with_name('baggage_rules.json'), {})['airlines'
 SOURCES = {rule['source'] for rule in RULES.values()}
 TZ = dt.timezone(dt.timedelta(hours=8))
 SEEN_DAYS, KEEP_DAYS = 30, 365
-# The source itself only keeps prices found within 48 hours.
-FRESH = dt.timedelta(hours=48)
 
 
 def day_of(at):
@@ -107,13 +105,3 @@ def published(state, at):
         status = 'higher' if price > low else 'first' if not others else 'new-low' if price < min(others) else 'equal'
         result.append({**row, **stats, 'hist_low_price': low, 'hist_low_day': low_day, 'hist_status': status})
     return result
-
-
-def cheapest(report):
-    """The best recent cached fare of each route, cheapest first."""
-    best, now = {}, timestamp(report['at'])
-    for row in report.get('bag_dates', []):
-        route = row['origin']+'|'+row['city_id']
-        if now-timestamp(row['observed_at']) <= FRESH and (route not in best or row['price'] < best[route]['price']):
-            best[route] = row
-    return sorted(best.values(), key=lambda r: r['price'])

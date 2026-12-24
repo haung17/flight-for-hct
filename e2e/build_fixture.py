@@ -66,7 +66,9 @@ def bag(origin, city, name, price, depart, back, observed, tier=None, position=N
                 hist_percentile=position, price_tier=tier, hist_low_price=low or price, hist_low_day='2026-10-20', hist_status=status, **{'return': back})
 
 
+# Not verified: cheaper than every checked fare and in a city of its own, so any mixing changes a headline number.
 current['bag_dates'] = [
+    bag('TPE', 'HKG', '香港', 4500, '2026-12-19', '2026-12-22', '2026-10-28T10:17+08:00'),
     bag('TPE', 'TYO', '東京', 8800, '2026-12-02', '2026-12-05', '2026-10-28T10:17+08:00', '低檔', 20, 8000, 'higher'),
     bag('TPE', 'TYO', '東京', 9900, '2026-12-10', '2026-12-13', '2026-10-28T10:17+08:00', '合理', 48, 8000, 'higher'),
     bag('TPE', 'OSA', '大阪', 6500, '2026-12-10', '2026-12-13', '2026-10-23T10:17+08:00', status='new-low')]
@@ -74,6 +76,7 @@ incomplete = copy.deepcopy(current)
 incomplete['source_errors'] = ['PRIVATE_ERROR_DETAIL']
 incomplete['cities'][0]['name'] = '<img src=x onerror=alert(1)>'
 incomplete['verified_deals'][0]['seller'] = '<img src=x onerror=alert(2)>'
+incomplete['bag_dates'][0]['city_name'] = '<img src=x onerror=alert(3)>'
 stale = copy.deepcopy(current)
 stale['at'] = '2026-10-25T10:17+08:00'
 output = Path('e2e-site')

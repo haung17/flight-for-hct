@@ -11,8 +11,7 @@ test.beforeEach(async ({ page }) => {
 test('every observed route is drawn, including ones absent this run', async ({ page }) => {
   await expect(page.getByRole('button', { name: '圖表總覽', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(rows(page)).toHaveCount(5);
-  await expect(page.locator('.table-wrap')).toBeHidden();
-  await expect(page.locator('#cards')).toBeHidden();
+  await expect(page.locator('.table-wrap:visible, .cards:visible')).toHaveCount(0);
   await expect(rows(page).filter({ hasText: '大阪' })).toContainText('本輪未觀測');
   const tokyo = rows(page).filter({ hasText: 'TPE → TYO' });
   await expect(tokyo).toContainText('最低 NT$5,000');

@@ -62,11 +62,13 @@ class SiteLinkTests(unittest.TestCase):
         discord.deliver_site(self.REPORT,url=WEBHOOK,request=request)
         self.assertEqual(len(calls),1)
         text=json.dumps(calls[0],ensure_ascii=False)
-        for expected in ('https://flight-for-hct.pages.dev/?view=bags','view=compare','view=charts','TPE → 釜山 NT$5,532','2027-01-02 ～ 2027-01-06','查核 2026-12-21','31 個城市','101 條航線','TPE → 克拉克 NT$6,805｜星宇','2026-12-24 12:49','價格來自快取'):
+        for expected in ('https://flight-for-hct.pages.dev/?view=bags','view=compare','view=charts','TPE → 釜山 NT$5,532','2027-01-02 ～ 2027-01-06','查核 2026-12-21','已驗證含來回托運','31 個城市','101 條航線','2026-12-24 12:49'):
             self.assertIn(expected,text)
         self.assertNotIn('tag=連假',text)
-        # Fares without a confirmed bag are useless to this reader.
+        # Fares without a confirmed bag are useless to this reader, an airline's rule included.
         self.assertNotIn('馬尼拉',text)
+        for inferred in ('克拉克','6,805','航空規定'):
+            self.assertNotIn(inferred,text)
         self.assertNotIn('RMQ',text)
         # A six-week-old check is no longer a price to act on.
         self.assertNotIn('大邱',text)
