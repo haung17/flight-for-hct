@@ -420,6 +420,20 @@ class WatchTests(unittest.TestCase):
         self.assertFalse(f.STATE_FILE.exists())
         self.assertEqual(runtime.load_json(f.LAST_RUN_FILE, {})["status"], "delivery-failed")
 
+    def test_a_failed_baggage_check_never_holds_back_the_snapshot(self):
+        snapshot, lost = f.DATA_DIR/'manual_review.json', '沒有結果'
+        failed_check = ([], {'candidate_count': 1, 'attempted': 1, 'queries': 1, 'failed': 1})
+        for name, city_errors, fare_errors, check, kept in (
+                ('city list lost', [lost], [], {}, True), ('fares lost', [], [lost], {}, True),
+                ('one check failed', [], [], {'return_value': failed_check}, False),
+                ('no check possible', [], [], {'side_effect': runtime.ServiceError('SerpAPI')}, False)):
+            runtime.save_json(snapshot, {'at': 'earlier'})
+            f.STATE_FILE.unlink(missing_ok=True)
+            with self.subTest(name), patch.object(f, 'load_catalog', return_value=city_errors), patch.object(f, 'fetch_direct_fares', return_value=([self.fare()], fare_errors)), patch.object(f, 'deliver'), self.quiet():
+                with patch.object(f, 'verify_candidates', **check) if check else contextlib.nullcontext():
+                    self.assertEqual(f.main(['--mode', 'daily']), 1)
+                self.assertEqual(runtime.load_json(snapshot, {})['at'] == 'earlier', kept)
+
     def test_manual_review_preserves_verified_slot_and_history_without_serpapi(self):
         fare = self.fare()
         state = {'last_daily':f.TODAY_S, 'delivered_slots':[f.TODAY_S+'|20'], 'problem':'partial-data'}
