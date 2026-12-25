@@ -2,9 +2,9 @@
 
 
 
-擷取時間：2026-12-25T14:06+08:00
+擷取時間：2026-12-25T17:01+08:00
 
-有效快取候選 560 筆；18 個城市；40 組日期。
+有效快取候選 617 筆；18 個城市；41 組日期。
 
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
@@ -34,8 +34,8 @@
 | TPE → 名古屋 | NT$9,658 | NT$7,740 | +1,918 | 高於歷史最低 | 2027-06-11 ～ 2027-06-18 |
 | TPE → 福岡 | NT$9,761 | NT$6,183 | +3,578 | 高於歷史最低 | 2027-04-14 ～ 2027-04-19 |
 | TPE → 北海道札幌 | NT$10,384 | NT$9,017 | +1,367 | 高於歷史最低 | 2027-01-01 ～ 2027-01-09 |
+| TPE → 清邁 | NT$12,420 | NT$7,696 | +4,724 | 高於歷史最低 | 2027-02-18 ～ 2027-02-28 |
 | TPE → 峇里島 | NT$12,573 | NT$9,063 | +3,510 | 高於歷史最低 | 2027-01-05 ～ 2027-01-11 |
-| TPE → 清邁 | NT$13,992 | NT$7,696 | +6,296 | 高於歷史最低 | 2027-05-07 ～ 2027-05-12 |
 
 
 
@@ -180,21 +180,21 @@
 來源標示雙向直飛；快取觀測時間：2026-12-24
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+SGN+round+trip+2027-03-01+return+2027-03-04+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/sgn/270301/270304/?adults=1&cabinclass=economy&preferdirects=true)
 
-**2. 單人經濟艙來回參考 NT$10,053**
+**2. 單人經濟艙來回參考 NT$7,708**
+台北桃園 TPE ⇄ SGN
+去程起飛：2027-06-01 07:45 UTC+0800；回程起飛：2027-06-04 13:30 UTC+0700
+來源航空：越南航空｜去程班號：VN 571｜回程班號未提供
+請假 4 天
+來源標示雙向直飛；快取觀測時間：2026-12-25
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+SGN+round+trip+2027-06-01+return+2027-06-04+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/sgn/270601/270604/?adults=1&cabinclass=economy&preferdirects=true)
+
+**3. 單人經濟艙來回參考 NT$10,053**
 台北桃園 TPE ⇄ SGN
 去程起飛：2027-02-18 19:00 UTC+0800；回程起飛：2027-02-21 13:35 UTC+0700
 來源航空：越捷｜去程班號：VJ 843｜回程班號未提供
 請假 2 天｜請假≤2天
 來源標示雙向直飛；快取觀測時間：2026-12-23
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+SGN+round+trip+2027-02-18+return+2027-02-21+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/sgn/270218/270221/?adults=1&cabinclass=economy&preferdirects=true)
-
-**3. 單人經濟艙來回參考 NT$10,086**
-台北桃園 TPE ⇄ SGN
-去程起飛：2027-02-17 19:00 UTC+0800；回程起飛：2027-02-20 13:35 UTC+0700
-來源航空：越捷｜去程班號：VJ 843｜回程班號未提供
-請假 3 天
-來源標示雙向直飛；快取觀測時間：2026-12-23
-[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+SGN+round+trip+2027-02-17+return+2027-02-20+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/sgn/270217/270220/?adults=1&cabinclass=economy&preferdirects=true)
 
 
 
@@ -408,6 +408,27 @@
 
 
 
+**手動比價｜清邁 CNX｜僅找到 2 組不同日期，未湊滿 3 組**
+快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
+
+**1. 單人經濟艙來回參考 NT$12,420**
+台北桃園 TPE ⇄ CNX
+去程起飛：2027-02-18 18:55 UTC+0800；回程起飛：2027-02-28 00:20 UTC+0700
+來源航空：泰亞航｜去程班號：FD 243｜回程班號未提供
+請假 7 天（228連假）｜連假可飛、紅眼班機
+來源標示雙向直飛；快取觀測時間：2026-12-25
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+CNX+round+trip+2027-02-18+return+2027-02-28+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/cnx/270218/270228/?adults=1&cabinclass=economy&preferdirects=true)
+
+**2. 單人經濟艙來回參考 NT$13,992**
+台北桃園 TPE ⇄ CNX
+去程起飛：2027-05-07 07:40 UTC+0800；回程起飛：2027-05-12 11:35 UTC+0700
+來源航空：長榮｜去程班號：BR 257｜回程班號未提供
+請假 4 天
+來源標示雙向直飛；快取觀測時間：2026-12-24
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+CNX+round+trip+2027-05-07+return+2027-05-12+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/cnx/270507/270512/?adults=1&cabinclass=economy&preferdirects=true)
+
+
+
 **手動比價｜峇里島 DPS｜3 組最低參考價日期**
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
@@ -434,16 +455,3 @@
 請假 7 天｜早去晚回
 來源標示雙向直飛；快取觀測時間：2026-12-23
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+DPS+round+trip+2027-01-23+return+2027-02-02+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/dps/270123/270202/?adults=1&cabinclass=economy&preferdirects=true)
-
-
-
-**手動比價｜清邁 CNX｜僅找到 1 組不同日期，未湊滿 3 組**
-快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
-
-**1. 單人經濟艙來回參考 NT$13,992**
-台北桃園 TPE ⇄ CNX
-去程起飛：2027-05-07 07:40 UTC+0800；回程起飛：2027-05-12 11:35 UTC+0700
-來源航空：長榮｜去程班號：BR 257｜回程班號未提供
-請假 4 天
-來源標示雙向直飛；快取觀測時間：2026-12-24
-[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+CNX+round+trip+2027-05-07+return+2027-05-12+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/cnx/270507/270512/?adults=1&cabinclass=economy&preferdirects=true)
