@@ -35,11 +35,13 @@ def listed(script):
 
 @unittest.skipUnless(BASH and Path(BASH).exists() and shutil.which('git'), 'Git and Bash are needed for workflow integration')
 class ScheduledRuns(unittest.TestCase):
+    STATE = LEGACY
+
     @classmethod
     def setUpClass(cls):
         temp = tempfile.TemporaryDirectory(prefix='flight-watch-rounds-')
         cls.addClassCleanup(temp.cleanup)
-        cls.base, cls.steps, cls.requests, cls.left_behind = Path(temp.name), scripts(), [], []
+        cls.base, cls.steps, cls.requests, cls.left_behind, cls.summaries = Path(temp.name), scripts(), [], [], []
         cls.remote = cls.base/'remote.git'
         clean = {k: v for k, v in os.environ.items() if not k.startswith(('GIT_', 'GITHUB_', 'FLIGHT_', 'MODE'))}
         cls.env = {**clean, 'GIT_AUTHOR_NAME': 'test', 'GIT_AUTHOR_EMAIL': 'test@example.invalid',
@@ -58,7 +60,7 @@ class ScheduledRuns(unittest.TestCase):
         cls.git(source, 'commit', '-q', '-m', 'source')
         cls.git(source, 'switch', '-q', '--orphan', 'flight-state')
         (source/'data').mkdir()
-        for name, content in LEGACY.items():
+        for name, content in cls.STATE.items():
             (source/'data'/name).write_text(json.dumps(content), encoding='utf-8')
         cls.git(source, 'add', 'data')
         cls.git(source, 'commit', '-q', '-m', 'state')
@@ -76,18 +78,20 @@ class ScheduledRuns(unittest.TestCase):
         return done.stdout
 
     @classmethod
-    def run_schedule(cls, day, utc_hour, fares, checked_price=None, timeout=None, search_exit=0):
+    def run_schedule(cls, day, utc_hour, fares, checked_price=None, timeout=None, search_exit=0, return_flight='CI 101'):
         number = len(cls.requests)+1
         machine, runner = cls.base/f'run{number}', cls.base/f'runner{number}'
         cls.git(cls.base, 'clone', '-q', '-b', 'main', str(cls.remote), str(machine))
         runner.mkdir()
         now = dt.datetime.fromisoformat(f'{day}T{utc_hour:02}:17:30+00:00')
         world, log = runner/'world.json', runner/'requests.log'
-        world.write_text(json.dumps({'now': now.isoformat(), 'fares': fares, 'checked_price': checked_price, 'timeout': timeout, 'log': str(log)}), encoding='utf-8')
+        world.write_text(json.dumps({'now': now.isoformat(), 'fares': fares, 'checked_price': checked_price, 'return_flight': return_flight,
+                                     'timeout': timeout, 'log': str(log)}), encoding='utf-8')
         env = {'RUNNER_TEMP': runner.as_posix(), 'FLIGHT_FAKE_WORLD': str(world), 'GITHUB_RUN_ID': str(number), 'GITHUB_RUN_ATTEMPT': '1',
                'FLIGHT_SCHEDULE_CRON': f'17 {utc_hour} * * *', 'FLIGHT_RUN_CREATED_AT': now.isoformat()}
         for step in (RESTORE, SEARCH, SAVE):
             cls.execute(machine, [BASH, '-c', cls.steps[step]], search_exit if step == SEARCH else 0, **env)
+        cls.summaries.append(cls.execute(machine, [sys.executable, 'workflow_report.py'], **env))
         cls.requests.append(log.read_text(encoding='utf-8').split())
         cls.left_behind.append({p.name for p in (machine/'data').iterdir()}-cls.saved_names())
 
@@ -95,8 +99,9 @@ class ScheduledRuns(unittest.TestCase):
     def saved_names(cls):
         return set(cls.git(cls.remote, 'ls-tree', '--name-only', 'flight-state:data').split())
 
-    def saved(self, name):
-        text = self.git(self.remote, 'show', 'flight-state:data/'+name)
+    @classmethod
+    def saved(cls, name):
+        text = cls.git(cls.remote, 'show', 'flight-state:data/'+name)
         return json.loads(text) if name.endswith('.json') else text
 
 
@@ -151,7 +156,7 @@ class StateRoundTripTests(ScheduledRuns):
     def test_audit_remembers_what_was_checked(self):
         audit = self.saved('verification_audit.json')
         # Osaka went first, close to its lowest price in the seed; that evening the saved visit left Tokyo.
-        self.assertEqual({k.split('|')[1]: (v['day'], v['count']) for k, v in audit['visits'].items()}, {'NRT': (DAY2, 2), 'KIX': (DAY1, 1)})
+        self.assertEqual({k.split('|')[1]: (v['day'], v['count'], v['passed']) for k, v in audit['visits'].items()}, {'NRT': (DAY2, 2, True), 'KIX': (DAY1, 1, True)})
         self.assertEqual({k.split('|')[1]: v['price'] for k, v in audit['watchlist'].items()}, {'NRT': 8300, 'KIX': 12000})
         self.assertEqual(audit['rotation']['cities'], {'TYO': 2, 'OSA': 1})
         # Tokyo jumped ahead the next day. Its low for airlines with a bag is known only from the saved bag history.

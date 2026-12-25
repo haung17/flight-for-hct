@@ -2,6 +2,7 @@ import datetime as dt
 import unittest
 from unittest.mock import patch
 
+from destination_search import STATUS_TEXT
 from runtime import ServiceError
 from schedule_context import scheduled_time, TZ
 from workflow_report import report, notify_failure
@@ -60,6 +61,16 @@ class WorkflowReportTests(unittest.TestCase):
         self.assertIn('Discord 送達確認：有',text)
         self.assertIn('已送票價卡片：0 筆',text)
         self.assertIn('即時查核：1 組；SerpAPI：3 次',text)
+
+    def test_summary_says_how_each_check_ended(self):
+        def summary(*statuses):
+            checks=[{'origin':'TPE','city_name':'東京','flights':['CI 100'],'status':s,'status_text':STATUS_TEXT.get(s,s)} for s in statuses]
+            return report({'run_id':'123','run_attempt':'1','verification':{'queries':2,'attempted':len(checks),'records':checks}},
+                          {'GITHUB_RUN_ID':'123','GITHUB_RUN_ATTEMPT':'1'})
+        self.assertIn('本輪查核：TPE→東京（CI 100）：找不到同航空的直飛回程，已提早停止',summary('no-same-airline-return'))
+        self.assertIn('本輪查核：TPE→東京（CI 100）：這組日期未取得直飛回程',summary('no-return-results'))
+        self.assertIn('本輪查核：TPE→東京（CI 100）：SerpAPI 查價失敗；TPE→東京（CI 100）：已核對含雙向托運',summary('SerpAPI 查價失敗','verified'))
+        self.assertNotIn('本輪查核',summary())
 
     def test_old_state_or_attempt_cannot_claim_a_successful_run(self):
         env={'GITHUB_RUN_ID':'123','GITHUB_RUN_ATTEMPT':'2','SCAN_OUTCOME':'failure'}

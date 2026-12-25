@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 import sys
 
+from destination_search import describe_checks
 from discord_notify import deliver
 from runtime import ServiceError, load_json
 import manual_review
@@ -22,12 +23,14 @@ def report(info, env):
     labels = {'sent':'已送達摘要', 'no-new-alerts':'候選掃描完成，沒有新降價通知',
               'already-delivered':'原時段已送達，本次沒有重複查詢', 'outside-schedule':'未查詢：不在本機執行時段',
               'partial':'來源不完整，請查看錯誤', 'delivery-failed':'Discord 發送失敗', 'pending':'本輪尚未完成'}
+    checks = ['本輪查核：' + describe_checks(audit['records'])] if audit.get('records') else []
     lines += ['', f"結果：{labels.get(info.get('status'), '未完成／未知狀態')}",
               f"實際執行：{info.get('at', '未記錄')}",
               f"原排程：{info.get('scheduled_for') or '手動／本機'}",
               f"快取查詢：{fetch.get('requests', 0)} 次請求；{failed+skipped} 筆沒有結果（失敗 {failed}、時間不足 {skipped}）",
               f"候選票價：{audit.get('cache_candidates', audit.get('candidate_count', 0))} 筆",
               f"即時查核：{audit.get('attempted', 0)} 組；SerpAPI：{audit.get('queries', 0)} 次",
+              *checks,
               f"合格票價：{info.get('fares', 0)} 筆；已送票價卡片：{info.get('sent', 0)} 筆",
               f"手動比價：{info.get('review_cities', 0)} 城市／{info.get('review_options', 0)} 組日期；參考城市卡片已送 {info.get('review_sent', 0)}／{info.get('review_selected', 0)} 張（托運未確認）",
               f"Discord 送達確認：{'有' if info.get('discord_acknowledged') else '本輪無'}",

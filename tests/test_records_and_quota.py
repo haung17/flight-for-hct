@@ -130,13 +130,23 @@ class QuotaTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.directory = Path(temp.name)
         self.limits = {'month_limit': 240, 'day_limit': 8, 'run_limit': 3, 'core_destinations': ['SEL'],
-                       'record_jump_threshold_ratio': 1.05, 'jump_daily_limit': 1, 'core_recheck_days': 7}
+                       'record_jump_threshold_ratio': 1.05, 'jump_daily_limit': 1, 'core_recheck_days': 7, 'core_retry_days': 2}
+        self.answer = self.without_bag
 
     def fare(self, airport, price, **changes):
         return {'origin_airport': 'TPE', 'dest_airport': airport, 'dest': airport, 'depart': '2026-12-03',
                 'return': '2026-12-09', 'price': price, **changes}
 
+    @staticmethod
+    def without_bag(fare):
+        return None, 'no-option-with-included-checked-bag'
+
+    @staticmethod
+    def with_bag(fare):
+        return {**fare, 'verification': {'itinerary': [{'flight_number': 'CI 100'}, {'flight_number': 'CI 101'}]}}, 'verified'
+
     def verify(self, fares, lows, budget=3, day=DAY, bag_lows=None):
+        answer = self.answer
         class Stub:
             used, flights = 0, ['CI 100', 'CI 101']
             def available(self):
@@ -144,7 +154,7 @@ class QuotaTests(unittest.TestCase):
             def verify(self, fare):
                 self.used += 3
                 self.asked = fare
-                return None, 'no-option-with-included-checked-bag'
+                return answer(fare)
         self.stub = stub = Stub()
         stub.day = day
         with patch.object(s, 'Provider', return_value=stub):
@@ -225,8 +235,10 @@ class QuotaTests(unittest.TestCase):
         self.assertEqual(verify(0, unnumbered=True)[1], ['', ''])
         # No return with the same airline: stop before the third request of both checks, even for flights chosen before.
         for candidate in ({}, {'_preferred_flights': ['CI 100', 'IT 201']}):
-            self.assertEqual(verify(0, back=['IT 201', 'BR 401'], **candidate), ((None, 'mixed-airlines'), ['CI 100'], 4))
-        self.assertIn('mixed-airlines', d.STATUS_TEXT)
+            self.assertEqual(verify(0, back=['IT 201', 'BR 401'], **candidate), ((None, 'no-same-airline-return'), ['CI 100'], 4))
+        self.assertEqual(d.STATUS_TEXT['no-same-airline-return'], '找不到同航空的直飛回程，已提早停止')
+        # A booking page that joins two airlines keeps its own code and wording.
+        self.assertEqual(d.STATUS_TEXT['mixed-airlines'], '去回程不同航空，無法確認雙向托運')
         # China Airlines is on the list, but this booking option names no checked bag.
         self.assertEqual(verify(0)[0], (None, 'no-option-with-included-checked-bag'))
 
@@ -276,11 +288,58 @@ class QuotaTests(unittest.TestCase):
         self.assertEqual(self.verify([kul], lows)[0], [('KUL', 'rotation')])
         self.assertEqual(self.verify([self.fare('BKK', 4000)], lows)[0], [('BKK', 'rotation')])
 
-    def test_core_is_due_again_after_the_window(self):
-        self.verify([self.fare('ICN', 9000)], {})
-        self.assertEqual(self.verify([self.fare('ICN', 9000)], {}, day='2026-10-29')[0], [('SEL', 'rotation')])
-        self.verify([self.fare('ICN', 9000)], {}, day='2026-10-29')
-        self.assertEqual(self.verify([self.fare('ICN', 9000)], {}, day='2026-11-06')[0], [('SEL', 'core')])
+    def core_check(self, day, seoul):
+        """Departure of the Seoul trip checked that day, or None when Seoul rests and Kuala Lumpur gets the turn."""
+        (order,), audit = self.verify([*seoul, self.fare('KUL', 9000)], {}, day=day)
+        self.assertIn(order, [('SEL', 'core'), ('KUL', 'rotation')])
+        return audit['records'][0]['candidate'].split('|')[2] if order[0] == 'SEL' else None
+
+    def test_core_city_without_proof_rests_two_days_and_then_tries_other_dates(self):
+        seoul = [self.fare('ICN', 7000, depart='2026-12-01'), self.fare('ICN', 8000, depart='2026-12-03'), self.fare('ICN', 9000, depart='2026-12-05')]
+        checked = [self.core_check(f'2026-10-{day}', seoul) for day in range(23, 32)]
+        # Once every date has failed, the one that failed longest ago comes first, not the cheapest.
+        self.assertEqual(checked, ['2026-12-01', None, '2026-12-03', None, '2026-12-05', None, '2026-12-01', None, '2026-12-03'])
+
+    def test_core_city_with_a_verified_bag_rests_a_week_and_then_the_same_ticket_is_checked(self):
+        cheaper, verified = self.fare('ICN', 5000, depart='2026-12-04'), self.fare('ICN', 9000)
+        self.answer = self.with_bag
+        self.assertEqual(self.core_check('2026-10-23', [verified]), '2026-12-03')
+        self.assertIsNone(self.core_check('2026-10-29', [cheaper, verified]))
+        self.answer = self.without_bag
+        self.assertEqual(self.core_check('2026-10-30', [cheaper, verified]), '2026-12-03')
+        # That ticket has lost its proof, so it is no longer the first one to ask for.
+        self.assertIsNone(self.core_check('2026-10-31', [cheaper, verified]))
+        self.assertEqual(self.core_check('2026-11-01', [cheaper, verified]), '2026-12-04')
+
+    def test_only_checks_from_airports_still_searched_let_a_core_city_rest(self):
+        taichung, taoyuan = self.fare('ICN', 9000, origin_airport='RMQ'), self.fare('ICN', 9000)
+        self.verify([taichung], {})
+        self.assertEqual(self.verify([taichung, taoyuan], {})[0], [('SEL', 'rotation')])
+        self.verify([taichung], {}, day='2026-11-23')
+        self.assertEqual(self.verify([taoyuan], {}, day='2026-11-23')[0], [('SEL', 'core')])
+
+    def test_the_same_dates_at_another_airport_of_the_city_are_not_new_dates(self):
+        # One search covers Kansai and Kobe, so it would only repeat the check that just failed.
+        self.limits['core_destinations'] = ['OSA']
+        self.verify([self.fare('UKB', 7000)], {})
+        _, audit = self.verify([self.fare('KIX', 7500), self.fare('KIX', 9000, depart='2026-12-05')], {}, day='2026-10-25')
+        self.assertEqual(audit['records'][0]['candidate'], 'TPE|KIX|2026-12-05|2026-12-09')
+
+    def test_the_latest_check_of_the_same_dates_decides_even_at_another_airport(self):
+        self.limits['core_destinations'] = ['OSA']
+        self.verify([self.fare('UKB', 7000)], {})
+        self.answer = self.with_bag
+        self.verify([self.fare('KIX', 7500)], {}, day='2026-10-25')
+        self.assertEqual(self.verify([self.fare('KIX', 7500)], {}, day='2026-10-31')[0], [('OSA', 'rotation')])
+
+    def test_a_check_that_was_interrupted_counts_as_not_passed(self):
+        def interrupted(fare):
+            raise KeyboardInterrupt
+        self.answer = interrupted
+        with self.assertRaises(KeyboardInterrupt):
+            self.verify([self.fare('ICN', 9000)], {})
+        visits = load_json(self.directory/'verification_audit.json', {})['visits']
+        self.assertEqual([v['passed'] for v in visits.values()], [False])
 
     def test_core_revisits_the_verified_itinerary_so_history_accumulates(self):
         key = 'RMQ|ICN|2026-12-04|2026-12-09'
@@ -447,7 +506,7 @@ class ConfigTests(unittest.TestCase):
         f.validate_config()
         cases = [('verification', 'core_destinations', ['tyo']), ('verification', 'core_destinations', ['ZZZ']),
                  ('verification', 'record_jump_threshold_ratio', 0.9), ('verification', 'jump_daily_limit', -1),
-                 ('verification', 'core_recheck_days', 0), ('ranking', 'min_record_drop_twd', 0)]
+                 ('verification', 'core_recheck_days', 0), ('verification', 'core_retry_days', 0), ('ranking', 'min_record_drop_twd', 0)]
         for section, key, value in cases:
             with self.subTest(key=key, value=value):
                 original = self.config[section][key]
