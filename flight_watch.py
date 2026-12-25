@@ -103,7 +103,8 @@ def validate_config():
     ratio = verification.get("record_jump_threshold_ratio", 1.05)
     if type(ratio) not in (int, float) or not 1 <= ratio <= 1.5:
         raise ServiceError("verification.record_jump_threshold_ratio 應為 1–1.5")
-    for key, default, lo, hi in (("jump_daily_limit", 1, 0, 2), ("core_recheck_days", 7, 1, 30), ("core_retry_days", 2, 1, 30)):
+    for key, default, lo, hi in (("jump_daily_limit", 1, 0, 2), ("jump_recheck_days", 7, 1, 30), ("jump_min_drop_twd", 300, 1, 10000),
+                                 ("core_recheck_days", 7, 1, 30), ("core_retry_days", 2, 1, 30)):
         if type(verification.get(key, default)) is not int or not lo <= verification.get(key, default) <= hi:
             raise ServiceError(f"verification.{key} 應為 {lo}–{hi} 的整數")
     for key, upper in (("month_limit", 240), ("day_limit", 8), ("run_limit", 6)):
