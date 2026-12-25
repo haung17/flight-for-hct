@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-25T09:01:51.166571+00:00",
+  "at": "2026-12-25T18:43:42.536935+00:00",
   "visits": {
     "TPE|AKL|2027-03-29|2027-04-10": {
       "at": "2026-10-30T08:39:06.545840+00:00",
@@ -19,16 +19,6 @@
     "TPE|PEK|2026-12-28|2027-01-06": {
       "at": "2026-11-08T08:58:51.963685+00:00",
       "day": "2026-11-08",
-      "count": 1
-    },
-    "RMQ|PEN|2026-12-25|2026-12-30": {
-      "at": "2026-11-09T22:18:57.609192+00:00",
-      "day": "2026-11-10",
-      "count": 1
-    },
-    "TPE|CNX|2026-12-25|2026-12-30": {
-      "at": "2026-11-10T09:49:26.369167+00:00",
-      "day": "2026-11-10",
       "count": 1
     },
     "RMQ|PQC|2026-12-26|2026-12-31": {
@@ -426,10 +416,21 @@
       "count": 1,
       "tier": "core",
       "slot": "TPE|OSA"
+    },
+    "TPE|FUK|2027-01-07|2027-01-09": {
+      "at": "2026-12-25T18:43:20.508983+00:00",
+      "day": "2026-12-26",
+      "count": 1,
+      "tier": "jump",
+      "slot": "TPE|FUK",
+      "passed": false,
+      "answered": true,
+      "low": 8684,
+      "bag_low": 12319
     }
   },
-  "candidate_count": 187,
-  "cache_candidates": 170,
+  "candidate_count": 156,
+  "cache_candidates": 138,
   "attempted": 1,
   "verified": 0,
   "queries": 3,
@@ -509,14 +510,6 @@
         "CI 772"
       ]
     },
-    "TPE|IAH|2026-12-25|2027-01-05": {
-      "price": 57070,
-      "at": "2026-12-12T16:53:48.533684+00:00",
-      "flights": [
-        "BR 52",
-        "BR 51"
-      ]
-    },
     "TPE|CGK|2027-01-21|2027-01-28": {
       "price": 12671,
       "at": "2026-12-18T08:14:03.031726+00:00",
@@ -577,7 +570,7 @@
   },
   "rotation": {
     "groups": {
-      "JP": 21,
+      "JP": 22,
       "KR": 19,
       "MY": 19,
       "TH": 19,
@@ -607,7 +600,7 @@
       "TAE": 4,
       "CXR": 4,
       "BJS": 1,
-      "FUK": 1,
+      "FUK": 2,
       "PQC": 3,
       "BNE": 1,
       "NGO": 1,
@@ -712,17 +705,18 @@
       "RMQ|CTU": 1,
       "RMQ|TYO": 1,
       "TPE|SIN": 1,
-      "TPE|OSA": 1
+      "TPE|OSA": 1,
+      "TPE|FUK": 1
     },
     "origins": {
-      "TPE": 64,
+      "TPE": 65,
       "RMQ": 53
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 102,
+      "cache_candidates": 87,
       "cities": [
         "FUK",
         "NGO",
@@ -737,7 +731,7 @@
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 17,
+      "cache_candidates": 13,
       "cities": [
         "CJU",
         "PUS",
@@ -749,7 +743,7 @@
     },
     "MY": {
       "name": "馬來西亞",
-      "cache_candidates": 1,
+      "cache_candidates": 0,
       "cities": [
         "KUL"
       ],
@@ -771,7 +765,7 @@
     },
     "VN": {
       "name": "越南",
-      "cache_candidates": 11,
+      "cache_candidates": 13,
       "cities": [
         "DAD",
         "HAN",
@@ -783,7 +777,7 @@
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 36,
+      "cache_candidates": 22,
       "cities": [
         "CEB",
         "DPS",
@@ -797,25 +791,25 @@
       "verified": 0
     }
   },
-  "unverified_candidates": 187,
+  "unverified_candidates": 156,
   "records": [
     {
-      "candidate": "TPE|KIX|2027-02-15|2027-02-22",
-      "at": "2026-12-25T09:01:41.765567+00:00",
+      "candidate": "TPE|FUK|2027-01-07|2027-01-09",
+      "at": "2026-12-25T18:43:20.508983+00:00",
       "status": "no-option-with-included-checked-bag",
       "status_text": "未找到明確含雙向托運的訂票選項",
       "group": "JP",
-      "city": "OSA",
-      "city_name": "大阪／神戶",
+      "city": "FUK",
+      "city_name": "福岡",
       "origin": "TPE",
       "kind": "cache",
-      "tier": "core",
+      "tier": "jump",
       "flights": [
-        "JX 824",
-        "JX 821"
+        "JX 840",
+        "JX 843"
       ]
     }
   ],
   "skip_reason": "",
-  "coverage": "疑似破紀錄優先、核心城市次之，其餘依群組與城市輪替；搜尋計畫沒有票價，未核對不推票"
+  "coverage": "疑似破紀錄優先，其次核心城市，再來其他城市，後兩者都從最久沒查的開始；搜尋計畫沒有票價，未核對不推票"
 }
