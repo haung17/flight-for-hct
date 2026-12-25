@@ -226,7 +226,8 @@ class DestinationQueue:
 
     def take(self, chosen, tier):
         r, origin, city = self.rotation, chosen['origin_airport'], chosen['destination_city']
-        lowest = self.history.lowest_prices(chosen, [f for f in self.remaining if route_slot(f) == route_slot(chosen) and f['candidate_kind'] == 'cache'])
+        offers = [f for f in self.remaining if route_slot(f) == route_slot(chosen) and f['candidate_kind'] == 'cache']
+        lowest = self.history.lowest_prices(chosen, offers)
         # One route slot per run; dates/airport aliases must not buy extra turns.
         self.remaining = [f for f in self.remaining if route_slot(f)!=route_slot(chosen)]
         for bucket,key in [('groups',chosen['destination_group']),('cities',city),('routes',origin+'|'+city),('origins',origin)]:
