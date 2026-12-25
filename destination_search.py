@@ -156,6 +156,12 @@ def build_search_plans(fares, config, today, trip_check, previous=None):
     return plans
 
 
+def longest_ago(fares, last_day):
+    """Fares for which it happened longest ago. Those for which it never did, with '' as their day, come before all others."""
+    first = min(map(last_day, fares))
+    return [fare for fare in fares if last_day(fare) == first]
+
+
 class DestinationQueue:
     def __init__(self, plans, previous, history):
         self.remaining = list(plans)
@@ -191,16 +197,11 @@ class DestinationQueue:
             pool = [f for f in self.remaining if f['destination_city']==city]
             if pool:
                 self.core_due.remove(city)
-                pool = self.longest_without_failure(pool)
+                pool = longest_ago(pool, self.history.last_failure)
                 # The same itinerary must be seen again for its history to accumulate.
                 monitored = [f for f in pool if fare_identity(f) in self.watchlist]
                 return self.take(self.select(monitored or pool), 'core')
-        return self.take(self.select(self.remaining), 'rotation')
-
-    def longest_without_failure(self, pool):
-        """Trips that never failed a check or passed since; if there are none, those that failed longest ago."""
-        oldest = min(map(self.history.last_failure, pool))
-        return [f for f in pool if self.history.last_failure(f) == oldest]
+        return self.take(self.select(longest_ago(self.remaining, self.history.last_check)), 'rotation')
 
     def select(self, candidates):
         r = self.rotation

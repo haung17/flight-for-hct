@@ -36,6 +36,7 @@ def listed(script):
 @unittest.skipUnless(BASH and Path(BASH).exists() and shutil.which('git'), 'Git and Bash are needed for workflow integration')
 class ScheduledRuns(unittest.TestCase):
     STATE = LEGACY
+    SETTINGS = {}  # replace those of the real config.json
 
     @classmethod
     def setUpClass(cls):
@@ -55,6 +56,8 @@ class ScheduledRuns(unittest.TestCase):
         source.mkdir()
         for path in [*ROOT.glob('*.py'), *ROOT.glob('*.json'), *ROOT.glob('*.html')]:
             shutil.copy(path, source)
+        config = json.loads((source/'config.json').read_text(encoding='utf-8'))
+        (source/'config.json').write_text(json.dumps({**config, **cls.SETTINGS}), encoding='utf-8')
         cls.git(source, 'init', '-q', '-b', 'main')
         cls.git(source, 'add', '.')
         cls.git(source, 'commit', '-q', '-m', 'source')

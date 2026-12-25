@@ -7,7 +7,7 @@ import urllib.parse
 
 from runtime import ServiceError, load_json, save_json, request_json
 from verification import booking_quote
-from check_history import CheckHistory
+from check_history import CheckHistory, without_departed
 from destination_search import BAG_AIRLINES, DestinationQueue, label_fare, fare_identity, read_rotation, route_slot, coverage, BY_CODE, STATUS_TEXT
 
 NO_RESULTS = re.compile(r"Google(?: Flights)? hasn't returned any results for this query\.?")
@@ -207,8 +207,7 @@ def verify_candidates(fares, directory, config, lows=None, bag_lows=None):
         if slot not in keep or value['price'] < keep[slot][1]['price']:
             keep[slot] = (key,value)
     watchlist = dict(keep.values())
-    # Visits for past departures do not affect future rotation; prune them.
-    visits = {k:v for k,v in visits.items() if k.split('|')[2] >= provider.day}
+    visits = without_departed(visits, provider.day)
     audit = {'at':dt.datetime.now(dt.timezone.utc).isoformat(), 'visits':visits,
              'candidate_count':len(plans), 'cache_candidates':sum(p['candidate_kind']=='cache' for p in plans),
              'attempted':len(records), 'verified':len(verified), 'queries':provider.used,
@@ -216,6 +215,6 @@ def verify_candidates(fares, directory, config, lows=None, bag_lows=None):
              'watchlist':watchlist, 'rotation':queue.rotation, 'groups':coverage(plans,records),
              'unverified_candidates':len(plans)-len(verified), 'records':records,
              'skip_reason':'不足完整三次查核額度，保留待查計畫' if not records and plans else '',
-             'coverage':'疑似破紀錄優先、核心城市次之，其餘依群組與城市輪替；搜尋計畫沒有票價，未核對不推票'}
+             'coverage':'疑似破紀錄優先、核心城市次之，其餘從最久沒查的城市開始；搜尋計畫沒有票價，未核對不推票'}
     save_json(audit_path,audit)
     return verified,audit
