@@ -14,7 +14,7 @@
 
 ## 自動化與交付
 
-`destination_history.json`、`manual_review.json`、`manual_review.md`、`flight-prices.html` 由 workflow 的明確允許清單還原／保存至私有 `flight-state` 分支。搜尋完成即保留真實價格觀測；Discord 附件或卡片失敗時仍保存觀測，但不把該時段標記為完整送達。
+`destination_history.json`、`manual_review.json`、`manual_review.md`、`flight-prices.html` 由 workflow 的明確允許清單還原／保存至私有 `flight-state` 分支。搜尋完成即保留真實價格觀測；來源不完整的一輪只更新歷史，後三個檔案保留上一份完整的；Discord 附件或卡片失敗時仍保存觀測，但不把該時段標記為完整送達。
 
 Discord 附件依 [官方 multipart 上傳規格](https://github.com/discord/discord-api-docs/blob/main/developers/reference.mdx) 發送，只有收到訊息 ID 與正確檔名的 attachment ID 才記為送達；沿用既有不盲目重試 POST 的處理。HTML 僅嵌入價格與歷史資料，無憑證或外部資料請求，對嵌入 JSON 及畫面文字跳脫。
 

@@ -1,4 +1,4 @@
-"""Four scheduled runs over two days, each on a fresh machine that only remembers what was saved.
+"""Scheduled runs over two days, each on a fresh machine that only remembers what was saved.
 
 Every run executes the workflow's own restore, search and save scripts, in a new clone and a new
 Python process. Only HTTP and the clock are fake (tests/offline/sitecustomize.py)."""
@@ -34,7 +34,7 @@ def listed(script):
 
 
 @unittest.skipUnless(BASH and Path(BASH).exists() and shutil.which('git'), 'Git and Bash are needed for workflow integration')
-class StateRoundTripTests(unittest.TestCase):
+class ScheduledRuns(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         temp = tempfile.TemporaryDirectory(prefix='flight-watch-rounds-')
@@ -63,26 +63,20 @@ class StateRoundTripTests(unittest.TestCase):
         cls.git(source, 'add', 'data')
         cls.git(source, 'commit', '-q', '-m', 'state')
         cls.git(cls.base, 'clone', '-q', '--bare', str(source), str(cls.remote))
-        # The second run only collects prices, and one of its requests times out; the others also
-        # spend three searches on one check. Peach is always the cheapest to Tokyo on the same dates.
-        cls.run_schedule(DAY1, 2, [fare(TOKYO, 7000, 'MM'), fare(TOKYO, 8800, 'JX'), fare(OSAKA, 11000, 'CI')], 12000)
-        cls.run_schedule(DAY1, 4, [fare(TOKYO, 7100, 'MM'), fare(TOKYO, 9100, 'JX')], timeout='2027-03-02')
-        cls.run_schedule(DAY1, 12, [fare(TOKYO, 7200, 'MM'), fare(TOKYO, 9200, 'JX')], 8500)
-        cls.run_schedule(DAY2, 2, [fare(TOKYO, 6900, 'MM'), fare(TOKYO, 8700, 'JX')], 8300)
 
     @classmethod
     def git(cls, folder, *args):
         return cls.execute(folder, ['git', *args])
 
     @classmethod
-    def execute(cls, folder, command, **env):
+    def execute(cls, folder, command, expected_exit=0, **env):
         done = subprocess.run(command, cwd=folder, env={**cls.env, **env}, text=True, encoding='utf-8', capture_output=True)
-        if done.returncode:
-            raise AssertionError(f'{command[0]} failed in {folder.name}\n{done.stdout[-1500:]}\n{done.stderr[-1500:]}')
+        if done.returncode != expected_exit:
+            raise AssertionError(f'{command[0]} exited with {done.returncode} in {folder.name}\n{done.stdout[-1500:]}\n{done.stderr[-1500:]}')
         return done.stdout
 
     @classmethod
-    def run_schedule(cls, day, utc_hour, fares, checked_price=None, timeout=None):
+    def run_schedule(cls, day, utc_hour, fares, checked_price=None, timeout=None, search_exit=0):
         number = len(cls.requests)+1
         machine, runner = cls.base/f'run{number}', cls.base/f'runner{number}'
         cls.git(cls.base, 'clone', '-q', '-b', 'main', str(cls.remote), str(machine))
@@ -93,7 +87,7 @@ class StateRoundTripTests(unittest.TestCase):
         env = {'RUNNER_TEMP': runner.as_posix(), 'FLIGHT_FAKE_WORLD': str(world), 'GITHUB_RUN_ID': str(number), 'GITHUB_RUN_ATTEMPT': '1',
                'FLIGHT_SCHEDULE_CRON': f'17 {utc_hour} * * *', 'FLIGHT_RUN_CREATED_AT': now.isoformat()}
         for step in (RESTORE, SEARCH, SAVE):
-            cls.execute(machine, [BASH, '-c', cls.steps[step]], **env)
+            cls.execute(machine, [BASH, '-c', cls.steps[step]], search_exit if step == SEARCH else 0, **env)
         cls.requests.append(log.read_text(encoding='utf-8').split())
         cls.left_behind.append({p.name for p in (machine/'data').iterdir()}-cls.saved_names())
 
@@ -104,6 +98,18 @@ class StateRoundTripTests(unittest.TestCase):
     def saved(self, name):
         text = self.git(self.remote, 'show', 'flight-state:data/'+name)
         return json.loads(text) if name.endswith('.json') else text
+
+
+class StateRoundTripTests(ScheduledRuns):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        # The second run only collects prices, and one of its requests times out; the others also
+        # spend three searches on one check. Peach is always the cheapest to Tokyo on the same dates.
+        cls.run_schedule(DAY1, 2, [fare(TOKYO, 7000, 'MM'), fare(TOKYO, 8800, 'JX'), fare(OSAKA, 11000, 'CI')], 12000)
+        cls.run_schedule(DAY1, 4, [fare(TOKYO, 7100, 'MM'), fare(TOKYO, 9100, 'JX')], timeout='2027-03-02')
+        cls.run_schedule(DAY1, 12, [fare(TOKYO, 7200, 'MM'), fare(TOKYO, 9200, 'JX')], 8500)
+        cls.run_schedule(DAY2, 2, [fare(TOKYO, 6900, 'MM'), fare(TOKYO, 8700, 'JX')], 8300)
 
     def test_every_listed_file_is_written_and_every_written_file_is_listed(self):
         restored, saved = listed(self.steps[RESTORE]), listed(self.steps[SAVE])
@@ -183,6 +189,42 @@ class StateRoundTripTests(unittest.TestCase):
             self.assertLessEqual({'NRT', 'KIX'}, {d['destination'] for d in source['bag_dates']})
             self.assertEqual({d['destination'] for d in source['verified_fares']}, {'NRT', 'KIX'})
         self.assertIn('| TPE → 東京 | NT$6,900 | NT$7,000 | -100 | 創觀測新低 |', self.saved('manual_review.md'))
+
+
+class IncompleteRunTests(ScheduledRuns):
+    SNAPSHOT = {'manual_review.json', 'manual_review.md', 'flight-prices.html'}
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        february = fare('TPE|NRT|2027-02-15|2027-02-20', 9500, 'JX')
+        cls.complete = [february, fare(TOKYO, 7000, 'MM'), fare(OSAKA, 11000, 'CI')]
+        cls.run_schedule(DAY1, 2, cls.complete, 12000)
+        cls.before = cls.saved_versions()
+        # All of March is lost, and with it Osaka and the cheapest trip to Tokyo; February got cheaper.
+        cls.run_schedule(DAY1, 12, [{**february, 'price': 6500}, *cls.complete[1:]], 8500, timeout='2027-03', search_exit=1)
+        cls.after = cls.saved_versions()
+
+    @classmethod
+    def saved_versions(cls):
+        rows = cls.git(cls.remote, 'ls-tree', 'flight-state:data').splitlines()
+        return {name: details for details, name in (row.split('\t') for row in rows)}
+
+    def test_the_last_complete_snapshot_stays(self):
+        self.assertEqual({name: self.after[name] for name in self.SNAPSHOT}, {name: self.before[name] for name in self.SNAPSHOT})
+        self.assertEqual({c['id'] for c in self.saved('manual_review.json')['cities']}, {'TYO', 'OSA'})
+
+    def test_everything_else_the_run_learned_is_saved(self):
+        self.assertEqual(self.saved('last_run.json')['status'], 'partial')
+        self.assertEqual(self.saved('verification_budget.json')['days'], {DAY1: 6})
+        self.assertEqual(self.saved('destination_history.json')['routes']['TPE|TYO']['best']['price'], 6500)
+        self.assertEqual({d['destination'] for d in self.saved('verified_baseline.json')['verified_fares']}, {'NRT', 'KIX'})
+
+    def test_the_next_complete_run_shows_the_fare_checked_meanwhile(self):
+        saved = self.git(self.remote, 'rev-parse', 'flight-state').strip()
+        self.addCleanup(self.git, self.remote, 'update-ref', 'refs/heads/flight-state', saved)
+        self.run_schedule(DAY2, 0, self.complete)
+        self.assertEqual({d['destination'] for d in self.saved('manual_review.json')['verified_fares']}, {'NRT', 'KIX'})
 
 
 if __name__ == '__main__':

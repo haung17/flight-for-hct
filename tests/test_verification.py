@@ -87,6 +87,13 @@ class EvidenceTests(unittest.TestCase):
             p['booking_options'][0]['together'].update(change)
             self.assertIsNone(booking_quote(p, self.fare, {'NRT'})[0])
 
+    def test_one_bag_line_proves_nothing_when_the_airlines_differ(self):
+        quote, _ = booking_quote(self.payload, self.fare, {'NRT'})
+        self.payload['selected_flights'][1]['flights'][0]['flight_number'] = 'IT 201'
+        self.assertEqual(booking_quote(self.payload, self.fare, {'NRT'}), (None, 'mixed-airlines'))
+        quote['verification']['itinerary'][1]['flight_number'] = 'IT 201'
+        self.assertFalse(ready_to_send(quote))
+
     def test_stale_evidence_and_tampered_route_cannot_send(self):
         now = dt.datetime.now(dt.timezone.utc)
         quote, _ = booking_quote(self.payload, self.fare, {'NRT'}, now=now)

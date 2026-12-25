@@ -14,7 +14,8 @@ BAG_AIRLINES = set(load_json(Path(__file__).with_name('baggage_rules.json'), {})
 AIRPORT_NAMES = DESTINATIONS.get('airport_names',{})
 BY_CODE = {code: city for city in CITIES for code in [city['id'], *city['airports']]}
 STATUS_TEXT = {'verified':'已核對含雙向托運', 'no-outbound-results':'這組日期未取得直飛去程',
-               'no-return-results':'這組日期未取得直飛回程', 'itinerary-unconfirmed':'去回航班或機場無法核對',
+               'no-return-results':'這組日期未取得直飛回程', 'mixed-airlines':'去回程不同航空，無法確認雙向托運',
+               'itinerary-unconfirmed':'去回航班或機場無法核對',
                'currency-or-passengers-unconfirmed':'幣別或旅客數無法核對',
                'booking-context-missing':'缺少可核對的訂票行程連結',
                'no-option-with-included-checked-bag':'未找到明確含雙向托運的訂票選項',

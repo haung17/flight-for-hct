@@ -389,8 +389,9 @@ def normalize_fare(t, origin, payload_currency=None):
 
 # One run asks about 350 questions; the service allows 600 a minute.
 REQUEST_GAP = 0.15
-# The rest of a run needs about 40 seconds, so the whole run stays within three minutes.
-FETCH_SECONDS = 100
+# Usually about 50 seconds are enough. A hung request alone costs 21, so a few of them must fit in as well.
+# The rest of a run needs about 40 seconds: even with a slow source it ends after little more than three minutes.
+FETCH_SECONDS = 150
 # Losing more than this share of the answers is a reported problem; one lost answer never is.
 # A lost month hides the cheapest tickets, a lost date pair only the dearer airlines of those dates.
 LOST_MONTHS, LOST_DATES = 0.1, 0.3
@@ -744,6 +745,7 @@ def run(args):
         errors = load_catalog(dry)
         fares, fetch_errors = fetch_direct_fares(token)
         errors += fetch_errors
+        source_complete = not errors
         review_fares = list(fares)
         candidate_count = len(fares)
         bag_state = load_json(bag_file, {}) or load_json(BAG_SEED_FILE, {})
@@ -827,9 +829,8 @@ def run(args):
     if not dry:
         save_json(DATA_DIR/'destination_history.json',history)
         save_json(bag_file, bag_state)
-        save_json(DATA_DIR/'manual_review.json', review)
-        (DATA_DIR/'manual_review.md').write_text(manual_review.markdown(review), encoding='utf-8')
-        (DATA_DIR/'flight-prices.html').write_text(dashboard,encoding='utf-8')
+        if source_complete:
+            save_snapshot(review, dashboard)
     footer = (f"查詢時間：{at}｜快取候選 {audit.get('cache_candidates',audit['candidate_count'])} 筆，查核 {audit['attempted']} 組，"
               f"通過含托運驗證 {len(fares)} 筆，選出 {len(top)} 筆。\n"
               f"本輪 SerpAPI 查詢 {audit['queries']} 次；免費額度內輪流抽查，未覆蓋所有航班／平台，非全市場最低價。")
@@ -933,6 +934,13 @@ def run(args):
     record_run(info)
     print("Discord 已確認收到本次通知")
     return 1 if errors else 0
+
+
+def save_snapshot(review, dashboard):
+    """What the website publishes. Each run replaces all of it, unlike the histories."""
+    save_json(DATA_DIR/'manual_review.json', review)
+    (DATA_DIR/'manual_review.md').write_text(manual_review.markdown(review), encoding='utf-8')
+    (DATA_DIR/'flight-prices.html').write_text(dashboard, encoding='utf-8')
 
 
 def main(argv=None):

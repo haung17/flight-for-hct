@@ -109,12 +109,17 @@ class DealBookTests(unittest.TestCase):
         with self.assertRaises(ServiceError):
             records.validate({records.CHECKS: [{**kept[0], 'price': 0}]})
 
+    def test_a_check_without_proof_for_both_airlines_leaves_the_history(self):
+        busan = deal(city_id='PUS', price=12405, checked_at='2026-10-31T08:25:04.142151+00:00')
+        self.assertEqual([c['price'] for c in records.add_checks([busan, deal()], [])], [7400])
+
     def test_recovered_history_is_valid_and_complete(self):
         entries = json.loads((ROOT/'verified_checks_seed.json').read_text(encoding='utf-8'))
+        self.assertEqual([key for key, check in entries if len({flight[:2] for flight in check['flights']}) > 1], [])
         fares = records.recover_fares(entries, {}, name=str, airline_name=str)
         kept = records.add_checks([], fares)
         records.validate({records.CHECKS: kept})
-        self.assertEqual((len(kept), len({(c['origin'], c['city_id']) for c in kept})), (26, 23))
+        self.assertEqual((len(kept), len({(c['origin'], c['city_id']) for c in kept})), (25, 22))
 
     def test_older_checks_are_recovered_from_the_monitor_list(self):
         watchlist = {'RMQ|TFU|2027-06-01|2027-06-08': {'price': 21338, 'at': '2026-12-24T04:41:54+00:00', 'flights': ['GJ 8302', 'GJ 8301']}}
