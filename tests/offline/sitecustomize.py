@@ -14,12 +14,13 @@ class Reply(io.BytesIO):
     headers = {}
 
 
-def google_flights(query, price):
+def google_flights(query, price, return_flight):
     from test_verification import response
     page = response({'origin_airport': query['departure_id'], 'dest_airport': query['arrival_id'].split(',')[0],
                      'depart': query['outbound_date'], 'return': query['return_date'], 'price': price})
     outbound, back = page['selected_flights']
     if 'booking_token' not in query:
+        back['flights'][0]['flight_number'] = return_flight
         page['best_flights'] = [{**(back if 'departure_token' in query else outbound), 'price': price,
                                  'departure_token': 'outbound', 'booking_token': 'return'}]
     return page
@@ -50,7 +51,7 @@ def install(world):
             answer = {'plan_monthly_price': 0, 'total_searches_left': 250, 'this_month_usage': 0,
                       'searches_per_month': 250, 'plan_renewal_date': '2027-02-01'}
         elif place == 'serpapi.com/search.json':
-            answer = google_flights(query, world['checked_price'])
+            answer = google_flights(query, world['checked_price'], world['return_flight'])
         elif place.startswith('discord.com/api/webhooks/'):
             answer = {'id': '1', 'attachments': [{'id': '1', 'filename': 'flight-prices.html'}]}
         else:

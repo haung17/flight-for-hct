@@ -26,7 +26,7 @@ import verified_records
 import bag_prices
 from price_history import with_history
 from price_dashboard import prepare, render as render_dashboard
-from destination_search import (CITIES, BY_CODE, GROUPS, AIRPORT_NAMES, build_search_plans, coverage, validate_catalog, visited_routes)
+from destination_search import (CITIES, BY_CODE, GROUPS, AIRPORT_NAMES, build_search_plans, coverage, describe_checks, validate_catalog, visited_routes)
 
 ROOT = Path(__file__).resolve().parent
 load_env(ROOT / ".env")
@@ -103,7 +103,7 @@ def validate_config():
     ratio = verification.get("record_jump_threshold_ratio", 1.05)
     if type(ratio) not in (int, float) or not 1 <= ratio <= 1.5:
         raise ServiceError("verification.record_jump_threshold_ratio 應為 1–1.5")
-    for key, default, lo, hi in (("jump_daily_limit", 1, 0, 2), ("core_recheck_days", 7, 1, 30)):
+    for key, default, lo, hi in (("jump_daily_limit", 1, 0, 2), ("core_recheck_days", 7, 1, 30), ("core_retry_days", 2, 1, 30)):
         if type(verification.get(key, default)) is not int or not lo <= verification.get(key, default) <= hi:
             raise ServiceError(f"verification.{key} 應為 {lo}–{hi} 的整數")
     for key, upper in (("month_limit", 240), ("day_limit", 8), ("run_limit", 6)):
@@ -838,7 +838,7 @@ def run(args):
         footer += '\n各地快取候選：' + '、'.join(f"{g['name']} {g['cache_candidates']}" for g in audit['groups'].values())
         footer += '\n已排入城市／出發機場查詢計畫；沒有快取不代表沒有航班，尚未查核不代表含行李。'
     if audit.get('records'):
-        footer += '\n本輪查核：' + '；'.join(f"{r['origin']}→{r['city_name']}{'（'+' / '.join(r['flights'])+'）' if r['flights'] else ''}：{r.get('status_text',r['status'])}" for r in audit['records'])
+        footer += '\n本輪查核：' + describe_checks(audit['records'])
     if audit.get("skip_reason"):
         footer += "\n" + audit["skip_reason"]
     if not fares:

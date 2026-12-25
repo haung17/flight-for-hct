@@ -14,7 +14,8 @@ BAG_AIRLINES = set(load_json(Path(__file__).with_name('baggage_rules.json'), {})
 AIRPORT_NAMES = DESTINATIONS.get('airport_names',{})
 BY_CODE = {code: city for city in CITIES for code in [city['id'], *city['airports']]}
 STATUS_TEXT = {'verified':'已核對含雙向托運', 'no-outbound-results':'這組日期未取得直飛去程',
-               'no-return-results':'這組日期未取得直飛回程', 'mixed-airlines':'去回程不同航空，無法確認雙向托運',
+               'no-return-results':'這組日期未取得直飛回程', 'no-same-airline-return':'找不到同航空的直飛回程，已提早停止',
+               'mixed-airlines':'去回程不同航空，無法確認雙向托運',
                'itinerary-unconfirmed':'去回航班或機場無法核對',
                'currency-or-passengers-unconfirmed':'幣別或旅客數無法核對',
                'booking-context-missing':'缺少可核對的訂票行程連結',
@@ -79,6 +80,17 @@ def slot_of(identity, saved=None):
 
 def visited_routes(visits, day):
     return {slot_of(key, visit) for key, visit in visits.items() if visit.get('day') == day}
+
+
+def trip_of(identity, saved):
+    """City and dates. One search covers every airport of a city, so another airport is not another trip."""
+    return (slot_of(identity, saved), *identity.split('|')[2:])
+
+
+def is_resting(visit, day, settings):
+    # Files saved before results were recorded have no 'passed'; at worst such a city is checked once too often.
+    days = settings.get('core_recheck_days', 7) if visit.get('passed') else settings.get('core_retry_days', 2)
+    return visit.get('day', '') > (dt.date.fromisoformat(day)-dt.timedelta(days=days)).isoformat()
 
 
 def read_rotation(previous):
@@ -156,6 +168,7 @@ class DestinationQueue:
         self.rotation = read_rotation(previous)
         self.watchlist = previous.get('watchlist', {})
         self.lows, self.bag_lows, self.jumps_left, self.checked, self.core_due, self.threshold = {}, {}, 0, set(), [], 1
+        self.last_checks = {}
 
     def prioritize(self, lows, settings, day, visits, bag_lows=None):
         """Enable the jump and core tiers. Their caps keep rotation from starving."""
@@ -164,9 +177,11 @@ class DestinationQueue:
         used = sum(v.get('day') == day and v.get('tier') == 'jump' for v in visits.values())
         self.jumps_left = max(0, settings.get('jump_daily_limit', 1)-used)
         self.checked = visited_routes(visits, day)
-        since = (dt.date.fromisoformat(day)-dt.timedelta(days=settings.get('core_recheck_days', 7)-1)).isoformat()
-        recent = {slot_of(k, v).split('|')[1] for k, v in visits.items() if v.get('day', '') >= since}
-        self.core_due = [c for c in settings.get('core_destinations', []) if c not in recent]
+        self.last_checks = {trip_of(k, v): v for k, v in sorted(visits.items(), key=lambda item: item[1]['at'])}
+        searched = {route_slot(f) for f in self.remaining}
+        resting = {slot.split('|')[1] for (slot, *_), visit in self.last_checks.items()
+                   if slot in searched and is_resting(visit, day, settings)}
+        self.core_due = [c for c in settings.get('core_destinations', []) if c not in resting]
 
     def jump_ratio(self, fare):
         # An airline that includes a bag costs more, so it is compared with its own kind.
@@ -188,10 +203,21 @@ class DestinationQueue:
             pool = [f for f in self.remaining if f['destination_city']==city]
             if pool:
                 self.core_due.remove(city)
+                pool = self.longest_without_failure(pool)
                 # The same itinerary must be seen again for its history to accumulate.
                 monitored = [f for f in pool if fare_identity(f) in self.watchlist]
                 return self.take(self.select(monitored or pool), 'core')
         return self.take(self.select(self.remaining), 'rotation')
+
+    def longest_without_failure(self, pool):
+        """Trips that never failed a check or passed since; if there are none, those that failed longest ago."""
+        oldest = min(map(self.last_failure, pool))
+        return [f for f in pool if self.last_failure(f) == oldest]
+
+    def last_failure(self, fare):
+        """Day of its last check if that failed, else '', which sorts before every day."""
+        visit = self.last_checks.get((route_slot(fare), fare['depart'], fare['return']), {})
+        return '' if visit.get('passed') else visit.get('day', '')
 
     def select(self, candidates):
         r = self.rotation
@@ -221,6 +247,11 @@ class DestinationQueue:
         for bucket,key in [('groups',chosen['destination_group']),('cities',city),('routes',origin+'|'+city),('origins',origin)]:
             r[bucket][key] = r[bucket].get(key,0)+1
         return {**chosen, '_tier':tier}
+
+
+def describe_checks(records):
+    """How each check of a run ended, in the same words for Discord and the Actions summary."""
+    return '；'.join(f"{r['origin']}→{r['city_name']}{'（'+' / '.join(r['flights'])+'）' if r['flights'] else ''}：{r.get('status_text',r['status'])}" for r in records)
 
 
 def coverage(plans, records=None):

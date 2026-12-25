@@ -117,7 +117,7 @@ class Provider:
             return None, 'no-return-results'
         same = [o for o in returning if number(o)[:2] == number(outgoing)[:2]]
         if not same:
-            return None, 'mixed-airlines'
+            return None, 'no-same-airline-return'
         incoming = next((o for o in same if len(preferred) == 2 and number(o) == preferred[1]), same[index % len(same)])
         self.flights.append(number(incoming))
         booking = self.search({**params, 'booking_token': incoming['booking_token']})
@@ -171,7 +171,7 @@ def verify_candidates(fares, directory, config, lows=None, bag_lows=None):
         spent = 'jump' if old.get('day') == provider.day and old.get('tier') == 'jump' else tier
         stamp = dt.datetime.now(dt.timezone.utc).isoformat()
         visits[key] = {'at': stamp, 'day':provider.day, 'count':old.get('count',0)+1, 'tier':spent,
-                       'slot':route_slot(candidate)}
+                       'slot':route_slot(candidate), 'passed':False}
         # Rotation and visit progress survive a timeout or interrupted request.
         save_json(audit_path, {'visits':visits, 'watchlist':watchlist, 'rotation':queue.rotation})
         try:
@@ -189,6 +189,7 @@ def verify_candidates(fares, directory, config, lows=None, bag_lows=None):
         if quote:
             quote = {k:v for k,v in quote.items() if not k.startswith('_')}
             verified.append(quote)
+            visits[key]['passed'] = True
             watchlist[fare_identity(quote)] = {'price':quote['price'], 'at':stamp, 'slot':route_slot(candidate),
                               'flights':[s['flight_number'] for s in quote['verification']['itinerary']]}
     # Retain a monitor for EACH city/origin, without giving it priority over other cities.
