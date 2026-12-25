@@ -185,9 +185,8 @@ class DestinationQueue:
         used = sum(v.get('day') == day and v.get('tier') == 'jump' for v in visits.values())
         self.jumps_left = max(0, settings.get('jump_daily_limit', 1)-used)
         self.checked = visited_routes(visits, day)
-        # A check that got no answer gives the route no rest. Visits saved before that was recorded count as answered.
-        self.recent_visits = {k: v for k, v in visits.items()
-                              if v.get('answered', True) and checked_within(v, day, settings.get('jump_recheck_days', 7))}
+        # A check that got no answer gives the route no rest.
+        self.recent_visits = {k: v for k, v in visits.items() if v.get('answered') and checked_within(v, day, settings.get('jump_recheck_days', 7))}
         self.min_drop = settings.get('jump_min_drop_twd', 300)
         self.last_checks = {trip_of(k, v): v for k, v in sorted(visits.items(), key=lambda item: item[1]['at'])}
         searched = {route_slot(f) for f in self.remaining}
@@ -202,12 +201,10 @@ class DestinationQueue:
         return fare['price']/low
 
     def is_worth_another_jump(self, fare):
-        """Not checked lately, or clearly cheaper than its route was at every recent check."""
-        visits = [visit for identity, visit in self.recent_visits.items() if slot_of(identity, visit) == route_slot(fare)]
-        own_kind = [visit[price_kind(fare)] for visit in visits if price_kind(fare) in visit]
-        whole_route = [visit['low'] for visit in visits if 'low' in visit]
-        # Files saved before prices were recorded cannot show a drop.
-        return not visits or fare['price'] <= min(own_kind or whole_route, default=-math.inf)-self.min_drop
+        """Clearly cheaper than its kind of airline was at every recent check, or none of those checks saw that kind."""
+        kind = price_kind(fare)
+        seen = [visit[kind] for identity, visit in self.recent_visits.items() if slot_of(identity, visit) == route_slot(fare) and kind in visit]
+        return fare['price'] <= min(seen, default=math.inf)-self.min_drop
 
     def choose(self):
         if not self.remaining:

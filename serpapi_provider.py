@@ -175,10 +175,10 @@ def verify_candidates(fares, directory, config, lows=None, bag_lows=None):
         # Rotation and visit progress survive a timeout or interrupted request.
         save_json(audit_path, {'visits':visits, 'watchlist':watchlist, 'rotation':queue.rotation})
         try:
-            preferred = watchlist.get(key, {}).get('flights', [])
-            # A jump checks the airline whose price caused it.
-            first = {candidate.get('airline')} if tier == 'jump' else BAG_AIRLINES
-            quote, reason = provider.verify({**candidate, '_visit':old.get('count',0), '_preferred_flights':preferred, '_first':first})
+            # A jump checks the airline whose price caused it, even if another flight is next in turn on these dates.
+            turn = {'_first':{candidate.get('airline')}} if tier == 'jump' else {
+                '_first':BAG_AIRLINES, '_visit':old.get('count',0), '_preferred_flights':watchlist.get(key, {}).get('flights', [])}
+            quote, reason = provider.verify({**candidate, **turn})
             visits[key]['answered'] = True
         except ServiceError as exc:
             quote, reason = None, str(exc)

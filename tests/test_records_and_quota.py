@@ -281,12 +281,20 @@ class QuotaTests(unittest.TestCase):
         self.assertEqual([(v['low'], v['bag_low']) for v in audit['visits'].values()], [(5000, 9000)])
         self.assertEqual(self.verify(fares, {'TPE|KUL': 5000}, day='2026-10-24')[0], [('BKK', 'rotation')])
 
-    def test_an_airline_not_offered_before_must_make_the_route_300_cheaper(self):
-        for before, after in (('CI', 'AK'), ('AK', 'CI')):
-            for price, tier in ((4701, 'rotation'), (4700, 'jump')):
-                with self.subTest(airline=after, price=price):
-                    offered = {23: [self.fare('KUL', 5000, airline=before)], 24: [self.fare('KUL', price, airline=after)]}
-                    self.assertEqual(self.tiers(offered, bag_lows={'TPE|KUL': 5000}), ['jump', tier])
+    def test_a_cheap_airline_not_offered_before_must_make_the_route_300_cheaper(self):
+        for price, tier in ((4701, 'rotation'), (4700, 'jump')):
+            with self.subTest(price=price):
+                offered = {23: [self.fare('KUL', 5000, airline='CI')], 24: [self.fare('KUL', price, airline='AK')]}
+                self.assertEqual(self.tiers(offered, bag_lows={'TPE|KUL': 5000}), ['jump', tier])
+
+    def test_a_cheap_airline_never_holds_back_a_low_of_one_that_includes_a_bag(self):
+        cheap = self.fare('KUL', 5500, airline='AK')
+        # A run without checks may have saved this low already, and the same offer often costs a few dollars more the next time.
+        for low, depart in ((11000, '2026-12-03'), (9795, '2026-12-05')):
+            with self.subTest(low=low, depart=depart):
+                offers = [cheap, self.fare('KUL', 9800, airline='CI', depart=depart)]
+                # The jump saves the price of the airline with a bag, so on the 26th it is not new any more.
+                self.assertEqual(self.tiers({23: [cheap], 25: offers, 26: offers}, bag_lows={'TPE|KUL': low}), ['rotation', 'jump', 'rotation'])
 
     def test_an_airline_that_includes_a_bag_must_become_cheaper_than_itself(self):
         def offer(price):
@@ -294,13 +302,14 @@ class QuotaTests(unittest.TestCase):
         self.assertEqual(self.tiers({23: offer(9000), 24: offer(8701), 25: offer(8401)}, bag_lows={'TPE|KUL': 9000}), ['jump', 'rotation', 'jump'])
         self.assertEqual((self.stub.asked['airline'], self.stub.asked['price']), ('CI', 8401))
 
-    def test_a_check_saved_without_prices_cannot_show_a_drop(self):
+    def test_a_check_without_a_price_to_compare_with_lets_the_route_jump_once(self):
+        kul, lows = [self.fare('KUL', 5000)], {'TPE|KUL': 5000}
+        # No fare was known when these dates were checked.
+        self.assertEqual(self.tiers({23: [self.fare('KUL', None, candidate_kind='probe')], 24: kul, 25: kul}), ['rotation', 'jump', 'rotation'])
+        # Saved by a version that did not record prices yet.
         save_json(self.directory/'verification_audit.json', {'visits': {
             'TPE|KUL|2026-12-04|2026-12-09': {'at': '2026-10-22T00:00:00+00:00', 'day': '2026-10-22', 'count': 1}}})
-        kul = [self.fare('KUL', 1000)]
-        self.assertEqual(self.verify(kul, {'TPE|KUL': 5000})[0], [('KUL', 'rotation')])
-        # The check of the 23rd did save its price, so a later drop shows although the older visit still counts.
-        self.assertEqual(self.verify([self.fare('KUL', 700)], {'TPE|KUL': 5000}, day='2026-10-24')[0], [('KUL', 'jump')])
+        self.assertEqual([self.verify(kul, lows, day=day)[0] for day in ('2026-10-23', '2026-10-24')], [[('KUL', 'jump')], [('KUL', 'rotation')]])
 
     def test_a_check_that_got_no_answer_does_not_make_the_route_rest(self):
         kul, lows = [self.fare('KUL', 5000)], {'TPE|KUL': 5000}
