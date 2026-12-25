@@ -8,7 +8,7 @@ from pathlib import Path
 import tempfile
 import unittest
 import urllib.parse
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import destination_search as d
 import flight_watch as f
@@ -170,7 +170,7 @@ class QuotaTests(unittest.TestCase):
         fares = [self.fare('KUL', 5251), self.fare('BKK', 4000)]
         order, _ = self.verify(fares, {'TPE|KUL': 5000}, budget=6)
         self.assertNotIn('jump', [tier for _, tier in order])
-        order, _ = self.verify([self.fare('KUL', 5250)], {'TPE|KUL': 5000}, day='2026-10-24')
+        order, _ = self.verify([self.fare('KUL', 5250)], {'TPE|KUL': 5000}, day='2026-10-30')
         self.assertEqual(order, [('KUL', 'jump')])
 
     def test_deepest_jump_wins(self):
@@ -183,8 +183,8 @@ class QuotaTests(unittest.TestCase):
         lows = {'TPE|KUL': 5000, 'TPE|BKK': 5000}
         self.assertEqual(self.verify(fares, lows)[0], [('KUL', 'jump')])
         self.assertEqual(self.verify(fares, lows)[0], [('SEL', 'core')])
-        # A new day allows one more jump; the core city was visited recently.
-        self.assertEqual(self.verify(fares, lows, budget=6, day='2026-10-24')[0], [('KUL', 'jump'), ('TYO', 'rotation')])
+        # A new day allows one more jump, for another route; the core city was visited recently.
+        self.assertEqual(self.verify(fares, lows, budget=6, day='2026-10-24')[0], [('BKK', 'jump'), ('TYO', 'rotation')])
 
     def test_a_cheaper_airline_on_the_same_dates_does_not_hide_one_that_includes_a_bag(self):
         other_dates = self.fare('KUL', 3000, airline='AK', depart='2026-12-04')
@@ -246,7 +246,81 @@ class QuotaTests(unittest.TestCase):
         self.limits['jump_daily_limit'] = 2
         fares = [self.fare('KUL', 4000), self.fare('KUL', 4100, depart='2026-12-04')]
         self.assertEqual(self.verify(fares, {'TPE|KUL': 5000})[0], [('KUL', 'jump')])
-        self.assertEqual(self.verify(fares, {'TPE|KUL': 5000})[0], [('KUL', 'rotation')])
+        self.assertEqual(self.verify([self.fare('KUL', 3000)], {'TPE|KUL': 5000})[0], [('KUL', 'rotation')])
+
+    def tiers(self, fares, low=5000, **lows):
+        """How Kuala Lumpur, the only city offered, gets its check on each day of October."""
+        with tempfile.TemporaryDirectory() as folder, patch.object(self, 'directory', Path(folder)):
+            return [self.verify(offered, {'TPE|KUL': low}, day=f'2026-10-{day}', **lows)[0][0][1] for day, offered in fares.items()]
+
+    def test_a_route_checked_in_the_last_week_does_not_jump_again(self):
+        kul = [self.fare('KUL', 5000)]
+        self.assertEqual(self.tiers({23: kul, 29: kul}), ['jump', 'rotation'])
+        self.assertEqual(self.tiers({23: kul, 30: kul}), ['jump', 'jump'])
+        # A week after the jump, but only six days after the last check.
+        self.assertEqual(self.tiers({23: kul, 24: kul, 30: kul}), ['jump', 'rotation', 'rotation'])
+
+    def test_a_resting_route_jumps_again_once_it_is_300_cheaper(self):
+        kul = [self.fare('KUL', 5000)]
+        self.assertEqual(self.tiers({23: kul, 25: [self.fare('KUL', 4701)]}), ['jump', 'rotation'])
+        self.assertEqual(self.tiers({23: kul, 25: [self.fare('KUL', 4700)]}), ['jump', 'jump'])
+
+    def test_a_price_that_went_up_and_came_back_is_not_a_drop(self):
+        kul = [self.fare('KUL', 5000)]
+        # A check of the same dates replaces their record; a check of other dates adds one.
+        for depart in ('2026-12-03', '2026-12-05'):
+            with self.subTest(depart=depart):
+                self.assertEqual(self.tiers({23: kul, 25: [self.fare('KUL', 5600, depart=depart)], 27: kul}), ['jump', 'rotation', 'rotation'])
+
+    def test_a_drop_is_measured_from_the_lowest_price_of_the_route_not_of_the_checked_ticket(self):
+        # The more expensive airline is checked, because it includes a bag. Prices of another route do not count.
+        fares = [self.fare('KUL', 5000, airline='AK'), self.fare('KUL', 9000, airline='CI'),
+                 self.fare('BKK', 3000, airline='AK'), self.fare('BKK', 4000, airline='CI')]
+        _, audit = self.verify(fares, {})
+        self.assertEqual(self.stub.asked['price'], 9000)
+        self.assertEqual([(v['low'], v['bag_low']) for v in audit['visits'].values()], [(5000, 9000)])
+        self.assertEqual(self.verify(fares, {'TPE|KUL': 5000}, day='2026-10-24')[0], [('BKK', 'rotation')])
+
+    def test_a_cheap_airline_not_offered_before_must_make_the_route_300_cheaper(self):
+        for price, tier in ((4701, 'rotation'), (4700, 'jump')):
+            with self.subTest(price=price):
+                offered = {23: [self.fare('KUL', 5000, airline='CI')], 24: [self.fare('KUL', price, airline='AK')]}
+                self.assertEqual(self.tiers(offered, bag_lows={'TPE|KUL': 5000}), ['jump', tier])
+
+    def test_a_cheap_airline_never_holds_back_a_low_of_one_that_includes_a_bag(self):
+        cheap = self.fare('KUL', 5500, airline='AK')
+        # A run without checks may have saved this low already, and the same offer often costs a few dollars more the next time.
+        for low, depart in ((11000, '2026-12-03'), (9795, '2026-12-05')):
+            with self.subTest(low=low, depart=depart):
+                offers = [cheap, self.fare('KUL', 9800, airline='CI', depart=depart)]
+                # The jump saves the price of the airline with a bag, so on the 26th it is not new any more.
+                self.assertEqual(self.tiers({23: [cheap], 25: offers, 26: offers}, bag_lows={'TPE|KUL': low}), ['rotation', 'jump', 'rotation'])
+
+    def test_an_airline_that_includes_a_bag_must_become_cheaper_than_itself(self):
+        def offer(price):
+            return [self.fare('KUL', 5000, airline='AK'), self.fare('KUL', price, airline='CI')]
+        self.assertEqual(self.tiers({23: offer(9000), 24: offer(8701), 25: offer(8401)}, bag_lows={'TPE|KUL': 9000}), ['jump', 'rotation', 'jump'])
+        self.assertEqual((self.stub.asked['airline'], self.stub.asked['price']), ('CI', 8401))
+
+    def test_a_check_without_a_price_to_compare_with_lets_the_route_jump_once(self):
+        kul, lows = [self.fare('KUL', 5000)], {'TPE|KUL': 5000}
+        # No fare was known when these dates were checked.
+        self.assertEqual(self.tiers({23: [self.fare('KUL', None, candidate_kind='probe')], 24: kul, 25: kul}), ['rotation', 'jump', 'rotation'])
+        # Saved by a version that did not record prices yet.
+        save_json(self.directory/'verification_audit.json', {'visits': {
+            'TPE|KUL|2026-12-04|2026-12-09': {'at': '2026-10-22T00:00:00+00:00', 'day': '2026-10-22', 'count': 1}}})
+        self.assertEqual([self.verify(kul, lows, day=day)[0] for day in ('2026-10-23', '2026-10-24')], [[('KUL', 'jump')], [('KUL', 'rotation')]])
+
+    def test_a_check_that_got_no_answer_does_not_make_the_route_rest(self):
+        kul, lows = [self.fare('KUL', 5000)], {'TPE|KUL': 5000}
+        for interruption in (ServiceError('timeout'), KeyboardInterrupt()):
+            with self.subTest(interruption=repr(interruption)), tempfile.TemporaryDirectory() as folder, patch.object(self, 'directory', Path(folder)):
+                self.answer = Mock(side_effect=interruption)
+                with contextlib.suppress(KeyboardInterrupt):
+                    self.verify(kul, lows)
+                self.answer = self.without_bag
+                self.assertEqual(self.verify(kul, lows, day='2026-10-24')[0], [('KUL', 'jump')])
+                self.assertEqual(self.verify(kul, lows, day='2026-10-25')[0], [('KUL', 'rotation')])
 
     def test_city_outside_the_catalog_does_not_jump_twice_a_day(self):
         self.limits['jump_daily_limit'] = 2
@@ -506,7 +580,8 @@ class ConfigTests(unittest.TestCase):
         f.validate_config()
         cases = [('verification', 'core_destinations', ['tyo']), ('verification', 'core_destinations', ['ZZZ']),
                  ('verification', 'record_jump_threshold_ratio', 0.9), ('verification', 'jump_daily_limit', -1),
-                 ('verification', 'core_recheck_days', 0), ('verification', 'core_retry_days', 0), ('ranking', 'min_record_drop_twd', 0)]
+                 ('verification', 'core_recheck_days', 0), ('verification', 'core_retry_days', 0),
+                 ('verification', 'jump_recheck_days', 0), ('verification', 'jump_min_drop_twd', 0), ('ranking', 'min_record_drop_twd', 0)]
         for section, key, value in cases:
             with self.subTest(key=key, value=value):
                 original = self.config[section][key]

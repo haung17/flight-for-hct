@@ -197,6 +197,25 @@ class BudgetTests(unittest.TestCase):
         self.assertEqual(stub.preferred, ['CI 100','CI 101'])
         self.assertEqual(len(quotes),1)
 
+    def test_on_dates_checked_before_only_a_jump_sticks_to_the_airline_that_caused_it(self):
+        key = 'TPE|NRT|2026-12-03|2026-12-09'
+        fare = {'origin_airport': 'TPE', 'dest_airport': 'NRT', 'depart': '2026-12-03', 'return': '2026-12-09', 'price': 9800, 'airline': 'CI'}
+        def request(url, **kwargs):
+            if '/account.json?' in url:
+                return self.account
+            # Without a flight back, each check ends once the flight out has been chosen.
+            offers = [] if 'departure_token=' in url else [('IT 200', 5500), ('CI 100', 9800)]
+            return {'search_metadata': {'status': 'Success'}, 'best_flights': [
+                {'price': price, 'departure_token': 'next', 'flights': [{'flight_number': number}]} for number, price in offers]}
+        verified = {key: {'price': 5600, 'at': '2026-10-21T02:17:30+00:00', 'flights': ['IT 200', 'IT 201']}}
+        for low, watchlist, check in ((9800, {}, ('jump', ['CI 100'])), (9800, verified, ('jump', ['CI 100'])), (9000, {}, ('rotation', ['IT 200']))):
+            with self.subTest(low=low, watchlist=watchlist):
+                save_json(self.directory/'verification_audit.json', {
+                    'visits': {key: {'at': '2026-10-21T02:17:30+00:00', 'day': '2026-10-21', 'count': 1}}, 'watchlist': watchlist})
+                with patch('serpapi_provider.Provider', lambda *settings: Provider(*settings, request=request)):
+                    _, audit = verify_candidates([fare], self.directory, self.config, bag_lows={'TPE|TYO': low})
+                self.assertEqual([(r['tier'], r['flights']) for r in audit['records']], [check])
+
     def test_corrupt_rotation_state_stops_before_api(self):
         save_json(self.directory/'verification_audit.json', {'visits':{'invalid-key':{'count':1,'at':'2026-10-23'}}})
         with patch('serpapi_provider.Provider', side_effect=AssertionError('network')), self.assertRaises(ServiceError):

@@ -51,6 +51,8 @@ def install(world):
             answer = {'plan_monthly_price': 0, 'total_searches_left': 250, 'this_month_usage': 0,
                       'searches_per_month': 250, 'plan_renewal_date': '2027-02-01'}
         elif place == 'serpapi.com/search.json':
+            if world['checked_price'] is None:
+                raise TimeoutError()
             answer = google_flights(query, world['checked_price'], world['return_flight'])
         elif place.startswith('discord.com/api/webhooks/'):
             answer = {'id': '1', 'attachments': [{'id': '1', 'filename': 'flight-prices.html'}]}

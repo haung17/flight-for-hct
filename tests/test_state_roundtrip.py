@@ -159,7 +159,8 @@ class StateRoundTripTests(ScheduledRuns):
         self.assertEqual({k.split('|')[1]: (v['day'], v['count'], v['passed']) for k, v in audit['visits'].items()}, {'NRT': (DAY2, 2, True), 'KIX': (DAY1, 1, True)})
         self.assertEqual({k.split('|')[1]: v['price'] for k, v in audit['watchlist'].items()}, {'NRT': 8300, 'KIX': 12000})
         self.assertEqual(audit['rotation']['cities'], {'TYO': 2, 'OSA': 1})
-        # Tokyo jumped ahead the next day. Its low for airlines with a bag is known only from the saved bag history.
+        self.assertEqual({k.split('|')[1]: (v['low'], v['bag_low']) for k, v in audit['visits'].items()}, {'NRT': (6900, 8700), 'KIX': (11000, 11000)})
+        # Tokyo jumped ahead the next day, 500 below its last check. Its low for airlines with a bag is known only from the saved bag history.
         self.assertEqual([(r['city'], r['tier'], r['flights']) for r in audit['records']], [('TYO', 'jump', ['CI 100', 'CI 101'])])
 
     def test_verified_baseline_keeps_medians_lows_and_checks(self):
