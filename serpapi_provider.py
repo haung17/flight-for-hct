@@ -215,6 +215,6 @@ def verify_candidates(fares, directory, config, lows=None, bag_lows=None):
              'watchlist':watchlist, 'rotation':queue.rotation, 'groups':coverage(plans,records),
              'unverified_candidates':len(plans)-len(verified), 'records':records,
              'skip_reason':'不足完整三次查核額度，保留待查計畫' if not records and plans else '',
-             'coverage':'疑似破紀錄優先、核心城市次之，其餘從最久沒查的城市開始；搜尋計畫沒有票價，未核對不推票'}
+             'coverage':'疑似破紀錄優先，其次核心城市，再來其他城市，後兩者都從最久沒查的開始；搜尋計畫沒有票價，未核對不推票'}
     save_json(audit_path,audit)
     return verified,audit

@@ -1,4 +1,4 @@
-"""How long a core city rests, over scheduled runs that start from a file saved before results were recorded."""
+"""Which core city is next and how long it rests, over scheduled runs that start from a file saved before results were recorded."""
 import unittest
 
 from test_state_roundtrip import ScheduledRuns, fare
@@ -20,8 +20,8 @@ class CoreRecheckTests(ScheduledRuns):
     def setUpClass(cls):
         super().setUpClass()
         cls.checks = []
-        for day, price, return_flight in [('2027-01-11', 30000, OTHER_AIRLINE), ('2027-01-12', 34000, SAME_AIRLINE),
-                                          ('2027-01-13', 38000, OTHER_AIRLINE), ('2027-01-18', 42000, OTHER_AIRLINE)]:
+        for day, price, return_flight in [('2027-01-11', 30000, OTHER_AIRLINE), ('2027-01-12', 34000, SAME_AIRLINE), ('2027-01-13', 38000, SAME_AIRLINE),
+                                          ('2027-01-14', 42000, OTHER_AIRLINE), ('2027-01-18', 46000, OTHER_AIRLINE)]:
             # Prices rise with every run, so that no fare jumps the queue as a new low.
             fares = [fare(OSAKA, price, 'CI'), fare(OSAKA_LATER, price+1000, 'CI'), fare(TOKYO, price, 'JX'), fare(TOKYO_LATER, price+1000, 'JX')]
             cls.run_schedule(day, 2, fares, price, return_flight=return_flight)
@@ -31,21 +31,26 @@ class CoreRecheckTests(ScheduledRuns):
         # Only Taichung had checked Osaka. Tokyo rests two days, not seven, and then tries other dates.
         self.assertEqual([(c['candidate'], c['tier']) for c in self.checks[:2]], [(OSAKA, 'core'), (TOKYO_LATER, 'core')])
 
+    def test_the_core_city_checked_longest_ago_comes_first(self):
+        # On the 13th Osaka is due again, but it was checked on the 11th and Seoul on the 10th.
+        self.assertEqual([(c['city'], c['tier']) for c in self.checks[2:3]], [('SEL', 'core')])
+        self.assertEqual([(c['candidate'], c['tier']) for c in self.checks[3:4]], [(OSAKA_LATER, 'core')])
+
     def test_a_saved_result_decides_how_long_the_city_rests(self):
-        self.assertEqual([(c['candidate'], c['tier']) for c in self.checks[2:3]], [(OSAKA_LATER, 'core')])
-        # On the 18th Tokyo passed six days ago and still rests. Both Osaka dates with a known price have failed by then.
-        self.assertEqual([(c['city'], c['kind'], c['tier']) for c in self.checks[3:]], [('OSA', 'probe', 'core')])
+        # On the 18th Osaka was checked last, but Tokyo and Seoul passed less than a week ago. Both Osaka dates with a known price have failed by then.
+        self.assertEqual([(c['city'], c['kind'], c['tier']) for c in self.checks[4:]], [('OSA', 'probe', 'core')])
 
     def test_results_are_added_and_old_visits_stay_as_they_were(self):
         visits = self.saved('verification_audit.json')['visits']
         self.assertEqual({k: v for k, v in visits.items() if k in OLD_VISITS}, OLD_VISITS)
         self.assertEqual({(k.split('|')[1], v['day']): v['passed'] for k, v in visits.items() if k not in OLD_VISITS},
-                         {('KIX', '2027-01-11'): False, ('NRT', '2027-01-12'): True, ('KIX', '2027-01-13'): False, ('KIX', '2027-01-18'): False})
+                         {('KIX', '2027-01-11'): False, ('NRT', '2027-01-12'): True, ('ICN', '2027-01-13'): True,
+                          ('KIX', '2027-01-14'): False, ('KIX', '2027-01-18'): False})
 
     def test_the_actions_summary_says_why_each_check_ended(self):
         stopped = '即時查核：1 組；SerpAPI：2 次\n\n本輪查核：TPE→大阪／神戶（CI 100）：找不到同航空的直飛回程，已提早停止\n'
-        passed = '即時查核：1 組；SerpAPI：3 次\n\n本輪查核：TPE→東京（CI 100 / CI 101）：已核對含雙向托運\n'
-        for summary, expected in zip(self.summaries, [stopped, passed, stopped, stopped], strict=True):
+        tokyo, seoul = (f'即時查核：1 組；SerpAPI：3 次\n\n本輪查核：TPE→{city}（CI 100 / CI 101）：已核對含雙向托運\n' for city in ('東京', '首爾仁川／金浦'))
+        for summary, expected in zip(self.summaries, [stopped, tokyo, seoul, stopped, stopped], strict=True):
             self.assertIn(expected, summary)
 
 

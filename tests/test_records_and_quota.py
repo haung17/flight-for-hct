@@ -436,6 +436,24 @@ class QuotaTests(unittest.TestCase):
         self.assertIsNone(self.core_check('2026-10-31', [cheaper, verified]))
         self.assertEqual(self.core_check('2026-11-01', [cheaper, verified]), '2026-12-04')
 
+    def test_seoul_gets_its_turn_although_tokyo_and_osaka_keep_failing(self):
+        self.limits['core_destinations'] = ['TYO', 'OSA', 'SEL']
+        fares = [self.fare(airport, 9000) for airport in ('NRT', 'KIX', 'ICN')]
+        checks = [self.verify(fares, {}, day=f'2026-10-{day:02}')[0] for day in range(1, 8)]
+        # A failed city is due again after two days, so on the 3rd Tokyo could already take Seoul's first turn.
+        self.assertEqual(checks, [[(city, 'core')] for city in ('TYO', 'OSA', 'SEL', 'TYO', 'OSA', 'SEL', 'TYO')])
+
+    def test_only_checks_from_airports_still_searched_are_turns_of_a_core_city(self):
+        self.limits['core_destinations'] = ['TYO', 'OSA']
+        tokyo, osaka = self.fare('NRT', 9000), self.fare('KIX', 9000)
+        from_taichung = {**tokyo, 'origin_airport': 'RMQ'}
+        # Both are due on the 5th. Tokyo was checked after Osaka, but only from Taichung.
+        for searched, first in (([tokyo, from_taichung, osaka], 'OSA'), ([tokyo, osaka], 'TYO')):
+            with self.subTest(first=first), tempfile.TemporaryDirectory() as folder, patch.object(self, 'directory', Path(folder)):
+                self.city_order([osaka], (1,))
+                self.city_order([from_taichung], (3,))
+                self.assertEqual(self.city_order(searched, (5,)), [first])
+
     def test_only_checks_from_airports_still_searched_let_a_core_city_rest(self):
         taichung, taoyuan = self.fare('ICN', 9000, origin_airport='RMQ'), self.fare('ICN', 9000)
         self.verify([taichung], {})

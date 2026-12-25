@@ -176,7 +176,13 @@ class DestinationQueue:
         self.threshold = settings.get('record_jump_threshold_ratio', 1.05)
         self.jumps_left = max(0, settings.get('jump_daily_limit', 1)-self.history.jumps_today)
         resting = {f['destination_city'] for f in self.remaining if self.history.is_resting(route_slot(f))}
-        self.core_due = [c for c in settings.get('core_destinations', []) if c not in resting]
+        due = [c for c in settings.get('core_destinations', []) if c not in resting]
+        # The order of the settings only breaks ties. A city that keeps failing would otherwise take the turns of those after it.
+        self.core_due = sorted(due, key=self.find_last_check_of_city)
+
+    def find_last_check_of_city(self, city):
+        """From any airport still searched, as one such check is also enough to let a core city rest."""
+        return max((self.history.last_check(f) for f in self.remaining if f['destination_city'] == city), default='')
 
     def jump_ratio(self, fare):
         low = self.lows[price_kind(fare)].get(route_slot(fare))

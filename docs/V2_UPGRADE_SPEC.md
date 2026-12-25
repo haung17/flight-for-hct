@@ -2,7 +2,7 @@
 
 這份規格書整理了 `haung17/flight-for-hct` 的三階段重構與升級需求，涵蓋架構整理、雙軌「破紀錄新低價」警報、SerpAPI 混合配額、台灣連假與時段決策標籤，以及零相依前端儀表板與公開站升級。
 
-> **實作差異（2026-12-24）**：`site_template.html` 沒有任何程式引用，已刪除；下文提到它的需求都實作在 `dashboard_template.html`，RSS 連結由 `public_site.py` 加入。插隊另加每日上限 `jump_daily_limit` 與休息天數 `jump_recheck_days`（休息中的路線要再便宜至少 `jump_min_drop_twd` 才能插隊），核心城市另加 `core_recheck_days`（查核通過後休幾天）與 `core_retry_days`（沒通過休幾天，並先換日期）；「疑似破紀錄」標示改為低於舊紀錄至少 `min_record_drop_twd`，`1.05` 只用於排隊。常規輪替改為最久沒查的城市先查，不再讓各國輪流。
+> **實作差異（2026-12-24）**：`site_template.html` 沒有任何程式引用，已刪除；下文提到它的需求都實作在 `dashboard_template.html`，RSS 連結由 `public_site.py` 加入。插隊另加每日上限 `jump_daily_limit` 與休息天數 `jump_recheck_days`（休息中的路線要再便宜至少 `jump_min_drop_twd` 才能插隊），核心城市另加 `core_recheck_days`（查核通過後休幾天）與 `core_retry_days`（沒通過休幾天，並先換日期）；「疑似破紀錄」標示改為低於舊紀錄至少 `min_record_drop_twd`，`1.05` 只用於排隊。核心城市與常規輪替都改為最久沒查的城市先查，不再照清單順序或讓各國輪流。
 
 ## 全域約束與工程原則（執行前必讀）
 
