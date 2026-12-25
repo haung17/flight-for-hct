@@ -115,8 +115,10 @@ class Provider:
                      or o['flights'][0].get('departure_airport', {}).get('id') in (None, landed)]
         if not returning:
             return None, 'no-return-results'
-        same = [o for o in returning if number(o)[:2] == number(outgoing)[:2]] or returning
-        incoming = next((o for o in returning if len(preferred) == 2 and number(o) == preferred[1]), same[index % len(same)])
+        same = [o for o in returning if number(o)[:2] == number(outgoing)[:2]]
+        if not same:
+            return None, 'mixed-airlines'
+        incoming = next((o for o in same if len(preferred) == 2 and number(o) == preferred[1]), same[index % len(same)])
         self.flights.append(number(incoming))
         booking = self.search({**params, 'booking_token': incoming['booking_token']})
         return booking_quote(booking, candidate, set(airports))

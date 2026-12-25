@@ -42,7 +42,7 @@ def install(world):
         if place == 'api.travelpayouts.com/data/en/cities.json':
             answer = [{'code': 'TYO', 'name': 'Tokyo', 'country_code': 'JP'}, {'code': 'OSA', 'name': 'Osaka', 'country_code': 'JP'}]
         elif place == 'api.travelpayouts.com/aviasales/v3/prices_for_dates':
-            if query.get('return_at') and query['departure_at'] == world['timeout']:
+            if world['timeout'] and query['departure_at'].startswith(world['timeout']):
                 raise TimeoutError()
             answer = {'success': True, 'currency': 'twd', 'data': cached_fares(query, world['fares'])}
         elif place == 'serpapi.com/account.json':

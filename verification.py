@@ -82,6 +82,10 @@ def selected_itinerary(payload, candidate, airports):
     return result
 
 
+def one_airline(itinerary):
+    return len({leg['flight_number'][:2] for leg in itinerary}) == 1
+
+
 def booking_quote(payload, candidate, airports, now=None):
     """Normalize only bookable, combined round-trip offers with their own bag proof."""
     now = now or dt.datetime.now(dt.timezone.utc)
@@ -90,6 +94,9 @@ def booking_quote(payload, candidate, airports, now=None):
     itinerary = selected_itinerary(payload, candidate, airports)
     if not itinerary:
         return None, 'itinerary-unconfirmed'
+    # A combined ticket has one baggage line and never says whether it covers the other airline.
+    if not one_airline(itinerary):
+        return None, 'mixed-airlines'
     params = payload.get('search_parameters', {})
     metadata = payload.get('search_metadata', {})
     if not isinstance(params, dict) or not isinstance(metadata, dict):
@@ -157,6 +164,7 @@ def ready_to_send(fare, now=None):
                 and proof['currency'] == 'TWD' and proof['adults'] == 1
                 and fare['origin_airport'] in {'TPE', 'RMQ'}
                 and bool(checked_bag(proof['policy']))
+                and one_airline(proof['itinerary'])
                 and proof['outbound_baggage'] == proof['return_baggage'] == checked_bag(proof['policy'])
                 and selected_itinerary({'selected_flights': [{'flights': [{
                     'departure_airport': {'id': s['departure'], 'time': s['departure_time']},

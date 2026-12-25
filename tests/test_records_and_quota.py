@@ -217,14 +217,16 @@ class QuotaTests(unittest.TestCase):
                 provider = s.Provider(Path(directory), {**self.limits, 'run_limit': 6}, request=request)
                 # Two checks in one run: each notes only its own flights.
                 provider.verify(fare)
-                return provider.verify(fare), provider.flights
+                return provider.verify(fare), provider.flights, provider.used
         # Airlines on the list first, then every other one on later visits; the return stays with the same airline.
         self.assertEqual([verify(n)[1] for n in range(4)], [['CI 100', 'CI 101'], ['BR 400', 'BR 401'], ['IT 200', 'IT 201'], ['MM 300', 'MM 301']])
         self.assertEqual(verify(0, _first={'IT'})[1], ['IT 200', 'IT 201'])
         self.assertEqual(verify(0, _preferred_flights=['MM 300', 'MM 301'])[1], ['MM 300', 'MM 301'])
         self.assertEqual(verify(0, unnumbered=True)[1], ['', ''])
-        # No return with the same airline: another one is still checked.
-        self.assertEqual(verify(0, back=['IT 201', 'BR 401'])[1], ['CI 100', 'IT 201'])
+        # No return with the same airline: stop before the third request of both checks, even for flights chosen before.
+        for candidate in ({}, {'_preferred_flights': ['CI 100', 'IT 201']}):
+            self.assertEqual(verify(0, back=['IT 201', 'BR 401'], **candidate), ((None, 'mixed-airlines'), ['CI 100'], 4))
+        self.assertIn('mixed-airlines', d.STATUS_TEXT)
         # China Airlines is on the list, but this booking option names no checked bag.
         self.assertEqual(verify(0)[0], (None, 'no-option-with-included-checked-bag'))
 

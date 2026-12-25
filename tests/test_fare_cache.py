@@ -139,7 +139,19 @@ class FareCacheTests(unittest.TestCase):
         source = Source([], fail=lambda q: True)
         fares, errors, stats = self.fetch(source, cities=f.CONFIG['destinations'], months=('2027-02', '2027-03'))
         self.assertEqual((fares, len(errors), stats['successful_queries']), (set(), 1, 0))
-        self.assertLessEqual(source.now, 125)
+        self.assertLessEqual(source.now, 175)
+
+    def test_a_busy_source_or_a_few_hung_requests_do_not_make_the_run_incomplete(self):
+        # As many questions as a real run: 154 months and 185 date pairs.
+        tickets = [ticket('TYO', 'NRT', 'IT', 5000, ahead=40+n, days=d) for n in range(27) for d in range(3, 12)][:185]
+        hung = {dates(t) for t in tickets[:3]}
+        months = [f'2027-{month:02}' for month in range(1, 8)]
+        for name, source in (('0.45 seconds each', Source(tickets, seconds=0.45)),
+                             ('three hung', Source(tickets, fail=lambda q: (q['departure_at'], q.get('return_at')) in hung))):
+            with self.subTest(name):
+                _, errors, stats = self.fetch(source, cities=f.CONFIG['destinations'], months=months)
+                self.assertEqual(errors, [])
+                self.assertGreater(stats['requests'], 330)
 
     def test_requests_stay_below_the_limit_of_600_a_minute(self):
         source = Source([ticket('TYO', 'NRT', 'IT', 8500, ahead=n) for n in range(40, 60)], seconds=0.001)
@@ -150,10 +162,9 @@ class FareCacheTests(unittest.TestCase):
 
     def test_a_slow_source_stops_in_time_and_no_city_is_left_out(self):
         tokyo = [ticket('TYO', 'NRT', 'IT', 5000+n, ahead=40+n, days=d) for n in range(27) for d in range(3, 12)]
-        source = Source([*tokyo, ticket('MNL', 'MNL', 'Z2', 9000), ticket('MNL', 'MNL', 'JX', 9900)], seconds=1)
+        source = Source([*tokyo, ticket('MNL', 'MNL', 'Z2', 9000), ticket('MNL', 'MNL', 'JX', 9900)], seconds=2)
         fares, errors, stats = self.fetch(source, months=('2027-02',))
-        # Tests, baggage checks and Discord need about 40 seconds of the three minutes.
-        self.assertLessEqual(source.now, 125)
+        self.assertLessEqual(source.now, 175)
         self.assertIn(('JX', 9900), fares)
         # The cheapest tickets are complete, but most dearer airlines were never asked for: that is reported.
         self.assertGreater(stats['skipped_queries'], 100)

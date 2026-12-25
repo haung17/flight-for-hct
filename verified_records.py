@@ -15,6 +15,8 @@ FARES = 'verified_fares'
 # Every successful check, departed trips included, to compare prices within a route.
 CHECKS = 'verified_checks'
 CHECK_FIELDS = ('origin', 'origin_name', 'city_id', 'city_name', 'destination', 'depart', 'return', 'price', 'airline', 'checked_at')
+# Checked before both flights had to be of one airline: Jin Air out, STARLUX back, one baggage line.
+WITHDRAWN_CHECKS = {('PUS', '2026-10-31T08:25:04.142151+00:00')}
 SECTIONS = {LOWS, DEALS, FARES, CHECKS}
 
 
@@ -103,9 +105,11 @@ def recover_fares(entries, aliases, *, name, airline_name):
 
 
 def add_checks(saved, found, limit=2000):
-    """Append successful checks; the same check seen twice counts once."""
+    """Append successful checks; the same check seen twice counts once, a withdrawn one never."""
     checks = {}
     for item in [*saved, *found]:
+        if (item['city_id'], item['checked_at']) in WITHDRAWN_CHECKS:
+            continue
         item = {field: item[field] for field in CHECK_FIELDS}
         checks[tuple(item[k] for k in ('origin', 'city_id', 'destination', 'depart', 'return', 'checked_at'))] = item
     return sorted(checks.values(), key=lambda c: aware(c['checked_at']))[-limit:]
