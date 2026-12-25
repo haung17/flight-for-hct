@@ -7,7 +7,8 @@ import urllib.parse
 
 from runtime import ServiceError, load_json, save_json, request_json
 from verification import booking_quote
-from destination_search import BAG_AIRLINES, DestinationQueue, label_fare, fare_identity, route_slot, coverage, BY_CODE, STATUS_TEXT
+from check_history import CheckHistory
+from destination_search import BAG_AIRLINES, DestinationQueue, label_fare, fare_identity, read_rotation, route_slot, coverage, BY_CODE, STATUS_TEXT
 
 NO_RESULTS = re.compile(r"Google(?: Flights)? hasn't returned any results for this query\.?")
 
@@ -159,9 +160,11 @@ def verify_candidates(fares, directory, config, lows=None, bag_lows=None):
         except (KeyError, TypeError, ValueError):
             raise ServiceError('舊版查核紀錄無法轉為監控清單，已保留原檔') from None
     plans = list(unique.values())
-    queue = DestinationQueue(plans, {**previous, 'watchlist':watchlist})
+    # A damaged file must stop the run before the first request.
+    rotation = read_rotation(previous)
     provider = Provider(directory, config)
-    queue.prioritize(lows or {}, config, provider.day, visits, bag_lows)
+    queue = DestinationQueue(plans, {'rotation':rotation, 'watchlist':watchlist}, CheckHistory(visits, config, provider.day))
+    queue.prioritize(lows or {}, config, bag_lows)
     while queue.remaining and provider.available() >= 3:
         candidate = queue.choose()
         tier, lowest = candidate.pop('_tier'), candidate.pop('_lowest')

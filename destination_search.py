@@ -82,20 +82,6 @@ def visited_routes(visits, day):
     return {slot_of(key, visit) for key, visit in visits.items() if visit.get('day') == day}
 
 
-def trip_of(identity, saved):
-    """City and dates. One search covers every airport of a city, so another airport is not another trip."""
-    return (slot_of(identity, saved), *identity.split('|')[2:])
-
-
-def checked_within(visit, day, days):
-    return visit.get('day', '') > (dt.date.fromisoformat(day)-dt.timedelta(days=days)).isoformat()
-
-
-def is_resting(visit, day, settings):
-    # Files saved before results were recorded have no 'passed'; at worst such a city is checked once too often.
-    return checked_within(visit, day, settings.get('core_recheck_days', 7) if visit.get('passed') else settings.get('core_retry_days', 2))
-
-
 def price_kind(fare):
     # An airline that includes a bag costs more, so it is compared with its own kind.
     return 'bag_low' if fare.get('airline') in BAG_AIRLINES else 'low'
@@ -171,40 +157,26 @@ def build_search_plans(fares, config, today, trip_check, previous=None):
 
 
 class DestinationQueue:
-    def __init__(self, plans, previous):
+    def __init__(self, plans, previous, history):
         self.remaining = list(plans)
         self.rotation = read_rotation(previous)
         self.watchlist = previous.get('watchlist', {})
-        self.lows, self.jumps_left, self.checked, self.core_due, self.threshold = {'low': {}, 'bag_low': {}}, 0, set(), [], 1
-        self.last_checks, self.recent_visits, self.min_drop = {}, {}, 0
+        self.history = history
+        self.lows, self.jumps_left, self.core_due, self.threshold = {'low': {}, 'bag_low': {}}, 0, [], 1
 
-    def prioritize(self, lows, settings, day, visits, bag_lows=None):
+    def prioritize(self, lows, settings, bag_lows=None):
         """Enable the jump and core tiers. Their caps keep rotation from starving."""
         self.lows = {'low': lows, 'bag_low': bag_lows or {}}
         self.threshold = settings.get('record_jump_threshold_ratio', 1.05)
-        used = sum(v.get('day') == day and v.get('tier') == 'jump' for v in visits.values())
-        self.jumps_left = max(0, settings.get('jump_daily_limit', 1)-used)
-        self.checked = visited_routes(visits, day)
-        # A check that got no answer gives the route no rest.
-        self.recent_visits = {k: v for k, v in visits.items() if v.get('answered') and checked_within(v, day, settings.get('jump_recheck_days', 7))}
-        self.min_drop = settings.get('jump_min_drop_twd', 300)
-        self.last_checks = {trip_of(k, v): v for k, v in sorted(visits.items(), key=lambda item: item[1]['at'])}
-        searched = {route_slot(f) for f in self.remaining}
-        resting = {slot.split('|')[1] for (slot, *_), visit in self.last_checks.items()
-                   if slot in searched and is_resting(visit, day, settings)}
+        self.jumps_left = max(0, settings.get('jump_daily_limit', 1)-self.history.jumps_today)
+        resting = {f['destination_city'] for f in self.remaining if self.history.is_resting(route_slot(f))}
         self.core_due = [c for c in settings.get('core_destinations', []) if c not in resting]
 
     def jump_ratio(self, fare):
         low = self.lows[price_kind(fare)].get(route_slot(fare))
-        if not low or fare['candidate_kind'] != 'cache' or route_slot(fare) in self.checked or not self.is_worth_another_jump(fare):
+        if not low or fare['candidate_kind'] != 'cache' or not self.history.is_worth_another_jump(fare):
             return math.inf
         return fare['price']/low
-
-    def is_worth_another_jump(self, fare):
-        """Clearly cheaper than its kind of airline was at every recent check, or none of those checks saw that kind."""
-        kind = price_kind(fare)
-        seen = [visit[kind] for identity, visit in self.recent_visits.items() if slot_of(identity, visit) == route_slot(fare) and kind in visit]
-        return fare['price'] <= min(seen, default=math.inf)-self.min_drop
 
     def choose(self):
         if not self.remaining:
@@ -227,13 +199,8 @@ class DestinationQueue:
 
     def longest_without_failure(self, pool):
         """Trips that never failed a check or passed since; if there are none, those that failed longest ago."""
-        oldest = min(map(self.last_failure, pool))
-        return [f for f in pool if self.last_failure(f) == oldest]
-
-    def last_failure(self, fare):
-        """Day of its last check if that failed, else '', which sorts before every day."""
-        visit = self.last_checks.get((route_slot(fare), fare['depart'], fare['return']), {})
-        return '' if visit.get('passed') else visit.get('day', '')
+        oldest = min(map(self.history.last_failure, pool))
+        return [f for f in pool if self.history.last_failure(f) == oldest]
 
     def select(self, candidates):
         r = self.rotation
@@ -258,20 +225,12 @@ class DestinationQueue:
 
     def take(self, chosen, tier):
         r, origin, city = self.rotation, chosen['origin_airport'], chosen['destination_city']
-        lowest = self.lowest_prices(chosen)
+        lowest = self.history.lowest_prices(chosen, [f for f in self.remaining if route_slot(f) == route_slot(chosen) and f['candidate_kind'] == 'cache'])
         # One route slot per run; dates/airport aliases must not buy extra turns.
         self.remaining = [f for f in self.remaining if route_slot(f)!=route_slot(chosen)]
         for bucket,key in [('groups',chosen['destination_group']),('cities',city),('routes',origin+'|'+city),('origins',origin)]:
             r[bucket][key] = r[bucket].get(key,0)+1
         return {**chosen, '_tier':tier, '_lowest':lowest}
-
-    def lowest_prices(self, chosen):
-        """What the route costs now, with any airline and with one that includes a bag, to tell a later drop from the same price."""
-        offers = [f for f in self.remaining if route_slot(f) == route_slot(chosen) and f['candidate_kind'] == 'cache']
-        prices = {'low': [f['price'] for f in offers], 'bag_low': [f['price'] for f in offers if price_kind(f) == 'bag_low']}
-        # Saving this visit replaces the last one of the same trip, whose lower price must not be forgotten.
-        replaced = self.recent_visits.get(fare_identity(chosen), {})
-        return {kind: min([*found, replaced.get(kind, math.inf)]) for kind, found in prices.items() if found or kind in replaced}
 
 
 def describe_checks(records):
