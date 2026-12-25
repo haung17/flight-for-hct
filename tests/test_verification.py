@@ -217,9 +217,11 @@ class BudgetTests(unittest.TestCase):
                 self.assertEqual([(r['tier'], r['flights']) for r in audit['records']], [check])
 
     def test_corrupt_rotation_state_stops_before_api(self):
-        save_json(self.directory/'verification_audit.json', {'visits':{'invalid-key':{'count':1,'at':'2026-10-23'}}})
-        with patch('serpapi_provider.Provider', side_effect=AssertionError('network')), self.assertRaises(ServiceError):
-            verify_candidates([], self.directory, self.config)
+        for damaged in ({'visits': {'invalid-key': {'count': 1, 'at': '2026-10-23'}}}, {'rotation': {'groups': {}}}):
+            with self.subTest(damaged=damaged):
+                save_json(self.directory/'verification_audit.json', damaged)
+                with patch('serpapi_provider.Provider', side_effect=AssertionError('network')), self.assertRaises(ServiceError):
+                    verify_candidates([], self.directory, self.config)
 
     def test_documented_three_stage_chain_and_no_key_in_saved_evidence(self):
         candidate = {'origin_airport': 'TPE', 'dest_airport': 'NRT', 'depart': '2026-12-03', 'return': '2026-12-09', 'price': 8000}

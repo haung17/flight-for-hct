@@ -8,6 +8,8 @@ NO_ANSWER = NOT_OFFERED = None
 
 
 class JumpRestTests(ScheduledRuns):
+    # Seoul, which nobody has checked yet, would take the ordinary check of the 14th.
+    SETTINGS = {'destinations': ['TYO', 'OSA']}
     STATE = {'verification_audit.json': {'visits': {TOKYO: {'at': '2027-01-10T02:17:30+00:00', 'day': '2027-01-10', 'count': 1,
                                                             'tier': 'jump', 'slot': 'TPE|TYO', 'passed': False}}, 'watchlist': {},
                                          'rotation': {'groups': {}, 'cities': {}, 'routes': {}, 'origins': {}}},

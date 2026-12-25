@@ -11,6 +11,7 @@ import destination_search as d
 import flight_watch as f
 import price_dashboard as board
 import public_site
+from check_history import CheckHistory
 from price_history import observe
 from runtime import ServiceError, load_json
 
@@ -143,4 +144,4 @@ class ScopeTests(unittest.TestCase):
     def test_quota_goes_to_airlines_that_include_a_bag_first(self):
         base = dict(days=5, country_code='JP', candidate_kind='cache')
         plans = [d.label_fare(fare('IT', 5000, **base)), d.label_fare(fare('CI', 9000, depart='2027-02-11', **base))]
-        self.assertEqual(d.DestinationQueue(plans, {}).choose()['airline'], 'CI')
+        self.assertEqual(d.DestinationQueue(plans, {}, CheckHistory({}, {}, '2026-12-24')).choose()['airline'], 'CI')

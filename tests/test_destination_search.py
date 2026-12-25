@@ -12,6 +12,7 @@ import urllib.parse
 import destination_search as d
 import flight_watch as f
 import serpapi_provider as s
+from check_history import CheckHistory
 from runtime import load_json, save_json, ServiceError
 from test_verification import response
 from verification import ready_to_send
@@ -91,7 +92,7 @@ class DestinationTests(unittest.TestCase):
         groups=[]
         cities=[]
         for _ in range(12):
-            q=d.DestinationQueue(plans,previous)
+            q=d.DestinationQueue(plans,previous,CheckHistory({},{},f.TODAY_S))
             chosen=q.choose()
             groups.append(chosen['destination_group'])
             cities.append(chosen['destination_city'])
@@ -106,7 +107,7 @@ class DestinationTests(unittest.TestCase):
         previous={}
         origins=[]
         for _ in range(4):
-            q=d.DestinationQueue(self.plans(previous=previous),previous)
+            q=d.DestinationQueue(self.plans(previous=previous),previous,CheckHistory({},{},f.TODAY_S))
             origins.append(q.choose()['origin_airport'])
             previous={'rotation':q.rotation}
         self.assertEqual(origins,['TPE','RMQ','TPE','RMQ'])

@@ -16,6 +16,7 @@ import price_history
 import runtime
 import serpapi_provider as s
 import verified_records as records
+from check_history import without_departed
 from runtime import ServiceError, load_json, save_json
 from test_verification import response
 from verification import booking_quote
@@ -322,6 +323,56 @@ class QuotaTests(unittest.TestCase):
                 self.assertEqual(self.verify(kul, lows, day='2026-10-24')[0], [('KUL', 'jump')])
                 self.assertEqual(self.verify(kul, lows, day='2026-10-25')[0], [('KUL', 'rotation')])
 
+    def city_order(self, fares, days):
+        """City that gets the only check on each of these days of October."""
+        return [self.verify(fares, {}, day=f'2026-10-{day:02}')[0][0][0] for day in days]
+
+    def test_the_city_checked_longest_ago_comes_first_not_the_one_with_fewest_turns(self):
+        kul, bkk, nrt = (self.fare(airport, 5000) for airport in ('KUL', 'BKK', 'NRT'))
+        self.city_order([kul], (1, 2))
+        self.city_order([bkk], (3,))
+        self.city_order([nrt], (4,))
+        self.assertEqual(self.city_order([nrt, bkk, kul], range(5, 9)), ['KUL', 'BKK', 'TYO', 'KUL'])
+
+    def test_a_city_never_checked_comes_before_all_others(self):
+        kul, nrt, fuk = (self.fare(airport, 5000) for airport in ('KUL', 'NRT', 'FUK'))
+        self.city_order([kul], (1,))
+        # Japan has had the most turns, none of them for Fukuoka.
+        self.city_order([nrt], (2, 3))
+        self.assertEqual(self.city_order([kul, nrt, fuk], (4, 5)), ['FUK', 'KUL'])
+
+    def test_every_check_is_a_turn_whatever_led_to_it_and_however_it_ended(self):
+        han, bkk, icn, kul = (self.fare(airport, 5000) for airport in ('HAN', 'BKK', 'ICN', 'KUL'))
+        tiers = [self.verify([han], {}, day='2026-10-01')[0], self.verify([bkk], {'TPE|BKK': 5000}, day='2026-10-02')[0]]
+        self.answer = self.with_bag
+        tiers.append(self.verify([icn], {}, day='2026-10-03')[0])
+        self.answer = Mock(side_effect=ServiceError('timeout'))
+        tiers.append(self.verify([kul], {}, day='2026-10-04')[0])
+        self.assertEqual(tiers, [[('HAN', 'rotation')], [('BKK', 'jump')], [('SEL', 'core')], [('KUL', 'rotation')]])
+        self.answer = self.without_bag
+        self.assertEqual(self.city_order([han, bkk, icn, kul], range(5, 9)), ['HAN', 'BKK', 'SEL', 'KUL'])
+
+    def test_a_check_from_an_airport_no_longer_searched_is_not_a_turn(self):
+        kul, bkk = self.fare('KUL', 5000), self.fare('BKK', 5000)
+        self.city_order([kul], (1,))
+        self.city_order([{**bkk, 'origin_airport': 'RMQ'}], (2,))
+        self.assertEqual(self.city_order([kul, bkk], (3,)), ['BKK'])
+
+    def test_a_city_keeps_its_place_after_the_checked_trip_has_left(self):
+        kul, bkk, han = (self.fare(airport, 5000) for airport in ('KUL', 'BKK', 'HAN'))
+        left = {**kul, 'depart': '2026-10-10', 'return': '2026-10-14'}
+        self.city_order([bkk], (1,))
+        self.city_order([left], (2,))
+        # This run is the first one after that departure.
+        self.city_order([han], (11,))
+        self.assertEqual(self.city_order([kul, bkk], (12, 13)), ['BKK', 'KUL'])
+
+    def test_trips_that_have_left_are_forgotten_unless_they_were_the_last_check_of_their_route(self):
+        left, leaves_today, later = 'TPE|KUL|2026-10-22|2026-10-26', 'TPE|KUL|2026-10-23|2026-10-27', 'TPE|KUL|2026-12-03|2026-12-09'
+        last_of_its_route = 'TPE|BKK|2026-10-22|2026-10-26'
+        visits = {left: {'day': '2026-10-01'}, leaves_today: {'day': '2026-10-02'}, later: {'day': '2026-10-03'}, last_of_its_route: {'day': '2026-10-01'}}
+        self.assertEqual(set(without_departed(visits, '2026-10-23')), {leaves_today, later, last_of_its_route})
+
     def test_city_outside_the_catalog_does_not_jump_twice_a_day(self):
         self.limits['jump_daily_limit'] = 2
         fares = [self.fare('TFU', 4000, dest='CTU'), self.fare('TFU', 4100, dest='CTU', depart='2026-12-04')]
@@ -384,6 +435,24 @@ class QuotaTests(unittest.TestCase):
         # That ticket has lost its proof, so it is no longer the first one to ask for.
         self.assertIsNone(self.core_check('2026-10-31', [cheaper, verified]))
         self.assertEqual(self.core_check('2026-11-01', [cheaper, verified]), '2026-12-04')
+
+    def test_seoul_gets_its_turn_although_tokyo_and_osaka_keep_failing(self):
+        self.limits['core_destinations'] = ['TYO', 'OSA', 'SEL']
+        fares = [self.fare(airport, 9000) for airport in ('NRT', 'KIX', 'ICN')]
+        checks = [self.verify(fares, {}, day=f'2026-10-{day:02}')[0] for day in range(1, 8)]
+        # A failed city is due again after two days, so on the 3rd Tokyo could already take Seoul's first turn.
+        self.assertEqual(checks, [[(city, 'core')] for city in ('TYO', 'OSA', 'SEL', 'TYO', 'OSA', 'SEL', 'TYO')])
+
+    def test_only_checks_from_airports_still_searched_are_turns_of_a_core_city(self):
+        self.limits['core_destinations'] = ['TYO', 'OSA']
+        tokyo, osaka = self.fare('NRT', 9000), self.fare('KIX', 9000)
+        from_taichung = {**tokyo, 'origin_airport': 'RMQ'}
+        # Both are due on the 5th. Tokyo was checked after Osaka, but only from Taichung.
+        for searched, first in (([tokyo, from_taichung, osaka], 'OSA'), ([tokyo, osaka], 'TYO')):
+            with self.subTest(first=first), tempfile.TemporaryDirectory() as folder, patch.object(self, 'directory', Path(folder)):
+                self.city_order([osaka], (1,))
+                self.city_order([from_taichung], (3,))
+                self.assertEqual(self.city_order(searched, (5,)), [first])
 
     def test_only_checks_from_airports_still_searched_let_a_core_city_rest(self):
         taichung, taoyuan = self.fare('ICN', 9000, origin_airport='RMQ'), self.fare('ICN', 9000)
