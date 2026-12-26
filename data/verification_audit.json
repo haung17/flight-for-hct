@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-26T08:39:59.211904+00:00",
+  "at": "2026-12-26T17:41:53.894353+00:00",
   "visits": {
     "TPE|AKL|2027-03-29|2027-04-10": {
       "at": "2026-10-30T08:39:06.545840+00:00",
@@ -438,10 +438,21 @@
       "answered": true,
       "low": 8549,
       "bag_low": 12566
+    },
+    "TPE|SGN|2027-03-22|2027-03-25": {
+      "at": "2026-12-26T17:41:33.572145+00:00",
+      "day": "2026-12-27",
+      "count": 1,
+      "tier": "jump",
+      "slot": "TPE|SGN",
+      "passed": true,
+      "answered": true,
+      "low": 6429,
+      "bag_low": 8751
     }
   },
-  "candidate_count": 168,
-  "cache_candidates": 150,
+  "candidate_count": 117,
+  "cache_candidates": 99,
   "attempted": 1,
   "verified": 1,
   "queries": 3,
@@ -451,41 +462,40 @@
     {
       "origin": "TPE",
       "origin_airport": "TPE",
-      "dest": "TYO",
-      "dest_airport": "NRT",
-      "region": "日本",
-      "price": 15829,
-      "airline": "CI",
-      "flight": "CI 106 / CI 105",
-      "depart": "2027-01-13",
-      "return": "2027-01-20",
-      "departure_at": "2027-01-13T15:00:00+08:00",
-      "return_at": "2027-01-20T13:00:00+09:00",
+      "dest": "SGN",
+      "dest_airport": "SGN",
+      "region": "東南亞",
+      "price": 9006,
+      "airline": "BR",
+      "flight": "BR 391 / BR 382",
+      "depart": "2027-03-22",
+      "return": "2027-03-25",
+      "departure_at": "2027-03-22T09:10:00+08:00",
+      "return_at": "2027-03-25T01:55:00+07:00",
       "transfers": 0,
       "return_transfers": 0,
       "cabin": "economy",
       "currency": "twd",
       "market": "tw",
-      "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAhpKEgoyMDI3LTAxLTEzIh8KA1RQRRIKMjAyNy0wMS0xMxoDTlJUKgJDSTIDMTA2KABqBwgBEgNUUEVyBwgBEgNOUlRyBwgBEgNITkQaShIKMjAyNy0wMS0yMCIfCgNOUlQSCjIwMjctMDEtMjAaA1RQRSoCQ0kyAzEwNSgAagcIARIDTlJUagcIARIDSE5EcgcIARIDVFBFQAFIAXABmAEB&tfu=EgIIAQ",
-      "found_at": "2026-12-26T08:39:59.210601+00:00",
+      "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAhpBEgoyMDI3LTAzLTIyIh8KA1RQRRIKMjAyNy0wMy0yMhoDU0dOKgJCUjIDMzkxKABqBwgBEgNUUEVyBwgBEgNTR04aQRIKMjAyNy0wMy0yNSIfCgNTR04SCjIwMjctMDMtMjUaA1RQRSoCQlIyAzM4MigAagcIARIDU0dOcgcIARIDVFBFQAFIAXABmAEB&tfu=EgIIAQ",
+      "found_at": "2026-12-26T17:41:53.892845+00:00",
       "expires_at": null,
-      "source_search_date": "2026-12-24",
+      "source_search_date": "2026-12-25",
       "airport_confirmed": true,
-      "country_code": "JP",
-      "destination_label": "東京",
-      "days": 8,
-      "destination_group": "JP",
-      "destination_city": "TYO",
+      "country_code": "VN",
+      "destination_label": "胡志明市",
+      "days": 4,
+      "destination_group": "VN",
+      "destination_city": "SGN",
       "search_airports": [
-        "NRT",
-        "HND"
+        "SGN"
       ],
       "candidate_kind": "cache",
       "verification": {
         "provider": "serpapi-google-flights",
-        "checked_at": "2026-12-26T08:39:59.210601+00:00",
-        "search_id": "6b2f7d5d7f8321bf8ef83c29",
-        "source_at": "2026-12-26T08:39:57+00:00",
+        "checked_at": "2026-12-26T17:41:53.892845+00:00",
+        "search_id": "6b2ffc5d4814e56d2bb5d45e",
+        "source_at": "2026-12-26T17:41:49+00:00",
         "seller": "ly.com",
         "fare_name": "票種名稱未提供",
         "currency": "TWD",
@@ -493,19 +503,19 @@
         "itinerary": [
           {
             "departure": "TPE",
-            "arrival": "NRT",
-            "departure_time": "2027-01-13 16:25",
-            "arrival_time": "2027-01-13 20:30",
-            "flight_number": "CI 106",
-            "airline": "China Airlines"
+            "arrival": "SGN",
+            "departure_time": "2027-03-22 09:10",
+            "arrival_time": "2027-03-22 11:35",
+            "flight_number": "BR 391",
+            "airline": "EVA Air"
           },
           {
-            "departure": "NRT",
+            "departure": "SGN",
             "arrival": "TPE",
-            "departure_time": "2027-01-20 17:45",
-            "arrival_time": "2027-01-20 20:55",
-            "flight_number": "CI 105",
-            "airline": "China Airlines"
+            "departure_time": "2027-03-25 01:55",
+            "arrival_time": "2027-03-25 06:10",
+            "flight_number": "BR 382",
+            "airline": "EVA Air"
           }
         ],
         "outbound_baggage": "1st checked bag free",
@@ -657,6 +667,15 @@
         "CI 106",
         "CI 105"
       ]
+    },
+    "TPE|SGN|2027-03-22|2027-03-25": {
+      "price": 9006,
+      "at": "2026-12-26T17:41:33.572145+00:00",
+      "slot": "TPE|SGN",
+      "flights": [
+        "BR 391",
+        "BR 382"
+      ]
     }
   },
   "rotation": {
@@ -665,7 +684,7 @@
       "KR": 19,
       "MY": 19,
       "TH": 19,
-      "VN": 19,
+      "VN": 20,
       "OTHER": 20
     },
     "cities": {
@@ -679,7 +698,7 @@
       "PUS": 4,
       "PEN": 6,
       "CNX": 6,
-      "SGN": 4,
+      "SGN": 5,
       "CAN": 1,
       "SPK": 1,
       "CJU": 4,
@@ -735,7 +754,7 @@
       "RMQ|PUS": 2,
       "TPE|PEN": 3,
       "RMQ|CNX": 3,
-      "TPE|SGN": 2,
+      "TPE|SGN": 3,
       "TPE|CAN": 1,
       "RMQ|SPK": 1,
       "RMQ|CJU": 2,
@@ -800,14 +819,14 @@
       "TPE|FUK": 1
     },
     "origins": {
-      "TPE": 66,
+      "TPE": 67,
       "RMQ": 53
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 95,
+      "cache_candidates": 62,
       "cities": [
         "FUK",
         "NGO",
@@ -817,12 +836,12 @@
         "TYO"
       ],
       "planned_routes": 6,
-      "attempted": 1,
-      "verified": 1
+      "attempted": 0,
+      "verified": 0
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 14,
+      "cache_candidates": 3,
       "cities": [
         "CJU",
         "PUS",
@@ -844,7 +863,7 @@
     },
     "TH": {
       "name": "泰國",
-      "cache_candidates": 6,
+      "cache_candidates": 10,
       "cities": [
         "BKK",
         "CNX",
@@ -856,48 +875,46 @@
     },
     "VN": {
       "name": "越南",
-      "cache_candidates": 13,
+      "cache_candidates": 9,
       "cities": [
         "DAD",
         "HAN",
         "SGN"
       ],
       "planned_routes": 3,
-      "attempted": 0,
-      "verified": 0
+      "attempted": 1,
+      "verified": 1
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 22,
+      "cache_candidates": 15,
       "cities": [
-        "CEB",
-        "DPS",
         "HKG",
         "MFM",
         "MNL",
         "SIN"
       ],
-      "planned_routes": 6,
+      "planned_routes": 4,
       "attempted": 0,
       "verified": 0
     }
   },
-  "unverified_candidates": 167,
+  "unverified_candidates": 116,
   "records": [
     {
-      "candidate": "TPE|NRT|2027-01-13|2027-01-20",
-      "at": "2026-12-26T08:39:32.877045+00:00",
+      "candidate": "TPE|SGN|2027-03-22|2027-03-25",
+      "at": "2026-12-26T17:41:33.572145+00:00",
       "status": "verified",
       "status_text": "已核對含雙向托運",
-      "group": "JP",
-      "city": "TYO",
-      "city_name": "東京",
+      "group": "VN",
+      "city": "SGN",
+      "city_name": "胡志明市",
       "origin": "TPE",
       "kind": "cache",
-      "tier": "core",
+      "tier": "jump",
       "flights": [
-        "CI 106",
-        "CI 105"
+        "BR 391",
+        "BR 382"
       ]
     }
   ],
