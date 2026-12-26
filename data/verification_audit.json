@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-25T18:43:42.536935+00:00",
+  "at": "2026-12-26T08:39:59.211904+00:00",
   "visits": {
     "TPE|AKL|2027-03-29|2027-04-10": {
       "at": "2026-10-30T08:39:06.545840+00:00",
@@ -427,16 +427,98 @@
       "answered": true,
       "low": 8684,
       "bag_low": 12319
+    },
+    "TPE|NRT|2027-01-13|2027-01-20": {
+      "at": "2026-12-26T08:39:32.877045+00:00",
+      "day": "2026-12-26",
+      "count": 1,
+      "tier": "core",
+      "slot": "TPE|TYO",
+      "passed": true,
+      "answered": true,
+      "low": 8549,
+      "bag_low": 12566
     }
   },
-  "candidate_count": 156,
-  "cache_candidates": 138,
+  "candidate_count": 168,
+  "cache_candidates": 150,
   "attempted": 1,
-  "verified": 0,
+  "verified": 1,
   "queries": 3,
   "remaining_run_budget": 0,
   "failed": 0,
-  "quotes": [],
+  "quotes": [
+    {
+      "origin": "TPE",
+      "origin_airport": "TPE",
+      "dest": "TYO",
+      "dest_airport": "NRT",
+      "region": "日本",
+      "price": 15829,
+      "airline": "CI",
+      "flight": "CI 106 / CI 105",
+      "depart": "2027-01-13",
+      "return": "2027-01-20",
+      "departure_at": "2027-01-13T15:00:00+08:00",
+      "return_at": "2027-01-20T13:00:00+09:00",
+      "transfers": 0,
+      "return_transfers": 0,
+      "cabin": "economy",
+      "currency": "twd",
+      "market": "tw",
+      "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAhpKEgoyMDI3LTAxLTEzIh8KA1RQRRIKMjAyNy0wMS0xMxoDTlJUKgJDSTIDMTA2KABqBwgBEgNUUEVyBwgBEgNOUlRyBwgBEgNITkQaShIKMjAyNy0wMS0yMCIfCgNOUlQSCjIwMjctMDEtMjAaA1RQRSoCQ0kyAzEwNSgAagcIARIDTlJUagcIARIDSE5EcgcIARIDVFBFQAFIAXABmAEB&tfu=EgIIAQ",
+      "found_at": "2026-12-26T08:39:59.210601+00:00",
+      "expires_at": null,
+      "source_search_date": "2026-12-24",
+      "airport_confirmed": true,
+      "country_code": "JP",
+      "destination_label": "東京",
+      "days": 8,
+      "destination_group": "JP",
+      "destination_city": "TYO",
+      "search_airports": [
+        "NRT",
+        "HND"
+      ],
+      "candidate_kind": "cache",
+      "verification": {
+        "provider": "serpapi-google-flights",
+        "checked_at": "2026-12-26T08:39:59.210601+00:00",
+        "search_id": "6b2f7d5d7f8321bf8ef83c29",
+        "source_at": "2026-12-26T08:39:57+00:00",
+        "seller": "ly.com",
+        "fare_name": "票種名稱未提供",
+        "currency": "TWD",
+        "adults": 1,
+        "itinerary": [
+          {
+            "departure": "TPE",
+            "arrival": "NRT",
+            "departure_time": "2027-01-13 16:25",
+            "arrival_time": "2027-01-13 20:30",
+            "flight_number": "CI 106",
+            "airline": "China Airlines"
+          },
+          {
+            "departure": "NRT",
+            "arrival": "TPE",
+            "departure_time": "2027-01-20 17:45",
+            "arrival_time": "2027-01-20 20:55",
+            "flight_number": "CI 105",
+            "airline": "China Airlines"
+          }
+        ],
+        "outbound_baggage": "1st checked bag free",
+        "return_baggage": "1st checked bag free",
+        "bag_scope": "together",
+        "policy": [
+          "1 free carry-on",
+          "1st checked bag free"
+        ],
+        "seller_checkout_checked": false
+      }
+    }
+  ],
   "watchlist": {
     "TPE|PEK|2026-12-28|2027-01-06": {
       "price": 12050,
@@ -566,11 +648,20 @@
         "CI 755",
         "CI 754"
       ]
+    },
+    "TPE|NRT|2027-01-13|2027-01-20": {
+      "price": 15829,
+      "at": "2026-12-26T08:39:32.877045+00:00",
+      "slot": "TPE|TYO",
+      "flights": [
+        "CI 106",
+        "CI 105"
+      ]
     }
   },
   "rotation": {
     "groups": {
-      "JP": 22,
+      "JP": 23,
       "KR": 19,
       "MY": 19,
       "TH": 19,
@@ -578,7 +669,7 @@
       "OTHER": 20
     },
     "cities": {
-      "TYO": 2,
+      "TYO": 3,
       "SEL": 5,
       "KUL": 7,
       "BKK": 7,
@@ -634,7 +725,7 @@
       "SIN": 1
     },
     "routes": {
-      "TPE|TYO": 1,
+      "TPE|TYO": 2,
       "RMQ|SEL": 3,
       "TPE|KUL": 3,
       "RMQ|BKK": 4,
@@ -709,14 +800,14 @@
       "TPE|FUK": 1
     },
     "origins": {
-      "TPE": 65,
+      "TPE": 66,
       "RMQ": 53
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 87,
+      "cache_candidates": 95,
       "cities": [
         "FUK",
         "NGO",
@@ -727,11 +818,11 @@
       ],
       "planned_routes": 6,
       "attempted": 1,
-      "verified": 0
+      "verified": 1
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 13,
+      "cache_candidates": 14,
       "cities": [
         "CJU",
         "PUS",
@@ -753,7 +844,7 @@
     },
     "TH": {
       "name": "泰國",
-      "cache_candidates": 3,
+      "cache_candidates": 6,
       "cities": [
         "BKK",
         "CNX",
@@ -791,22 +882,22 @@
       "verified": 0
     }
   },
-  "unverified_candidates": 156,
+  "unverified_candidates": 167,
   "records": [
     {
-      "candidate": "TPE|FUK|2027-01-07|2027-01-09",
-      "at": "2026-12-25T18:43:20.508983+00:00",
-      "status": "no-option-with-included-checked-bag",
-      "status_text": "未找到明確含雙向托運的訂票選項",
+      "candidate": "TPE|NRT|2027-01-13|2027-01-20",
+      "at": "2026-12-26T08:39:32.877045+00:00",
+      "status": "verified",
+      "status_text": "已核對含雙向托運",
       "group": "JP",
-      "city": "FUK",
-      "city_name": "福岡",
+      "city": "TYO",
+      "city_name": "東京",
       "origin": "TPE",
       "kind": "cache",
-      "tier": "jump",
+      "tier": "core",
       "flights": [
-        "JX 840",
-        "JX 843"
+        "CI 106",
+        "CI 105"
       ]
     }
   ],
