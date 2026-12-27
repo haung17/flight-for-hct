@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-27T08:50:36.095896+00:00",
+  "at": "2026-12-27T18:04:22.698779+00:00",
   "visits": {
     "TPE|AKL|2027-03-29|2027-04-10": {
       "at": "2026-10-30T08:39:06.545840+00:00",
@@ -460,10 +460,21 @@
       "answered": true,
       "low": 9208,
       "bag_low": 10873
+    },
+    "TPE|BKK|2027-02-28|2027-03-04": {
+      "at": "2026-12-27T18:03:51.019841+00:00",
+      "day": "2026-12-28",
+      "count": 1,
+      "tier": "jump",
+      "slot": "TPE|BKK",
+      "passed": true,
+      "answered": true,
+      "low": 7212,
+      "bag_low": 9801
     }
   },
-  "candidate_count": 156,
-  "cache_candidates": 139,
+  "candidate_count": 104,
+  "cache_candidates": 86,
   "attempted": 1,
   "verified": 1,
   "queries": 3,
@@ -473,41 +484,41 @@
     {
       "origin": "TPE",
       "origin_airport": "TPE",
-      "dest": "SEL",
-      "dest_airport": "ICN",
-      "region": "韓國",
-      "price": 11054,
-      "airline": "BR",
-      "flight": "BR 170 / BR 169",
-      "depart": "2027-02-25",
-      "return": "2027-03-01",
-      "departure_at": "2027-02-25T15:40:00+08:00",
-      "return_at": "2027-03-01T00:30:00+09:00",
+      "dest": "BKK",
+      "dest_airport": "BKK",
+      "region": "東南亞",
+      "price": 9650,
+      "airline": "CI",
+      "flight": "CI 837 / CI 834",
+      "depart": "2027-02-28",
+      "return": "2027-03-04",
+      "departure_at": "2027-02-28T22:30:00+08:00",
+      "return_at": "2027-03-04T10:55:00+07:00",
       "transfers": 0,
       "return_transfers": 0,
       "cabin": "economy",
       "currency": "twd",
       "market": "tw",
-      "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAhpKEgoyMDI3LTAyLTI1Ih8KA1RQRRIKMjAyNy0wMi0yNRoDSUNOKgJCUjIDMTcwKABqBwgBEgNUUEVyBwgBEgNJQ05yBwgBEgNHTVAaShIKMjAyNy0wMy0wMSIfCgNJQ04SCjIwMjctMDMtMDEaA1RQRSoCQlIyAzE2OSgAagcIARIDSUNOagcIARIDR01QcgcIARIDVFBFQAFIAXABmAEB&tfu=EgIIAQ",
-      "found_at": "2026-12-27T08:50:36.094401+00:00",
+      "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAhpKEgoyMDI3LTAyLTI4Ih8KA1RQRRIKMjAyNy0wMi0yOBoDQktLKgJDSTIDODM3KABqBwgBEgNUUEVyBwgBEgNCS0tyBwgBEgNETUsaShIKMjAyNy0wMy0wNCIfCgNCS0sSCjIwMjctMDMtMDQaA1RQRSoCQ0kyAzgzNCgAagcIARIDQktLagcIARIDRE1LcgcIARIDVFBFQAFIAXABmAEB&tfu=EgIIAQ",
+      "found_at": "2026-12-27T18:04:22.697256+00:00",
       "expires_at": null,
       "source_search_date": "2026-12-27",
       "airport_confirmed": true,
-      "country_code": "KR",
-      "destination_label": "首爾仁川／金浦",
+      "country_code": "TH",
+      "destination_label": "曼谷",
       "days": 5,
-      "destination_group": "KR",
-      "destination_city": "SEL",
+      "destination_group": "TH",
+      "destination_city": "BKK",
       "search_airports": [
-        "ICN",
-        "GMP"
+        "BKK",
+        "DMK"
       ],
       "candidate_kind": "cache",
       "verification": {
         "provider": "serpapi-google-flights",
-        "checked_at": "2026-12-27T08:50:36.094401+00:00",
-        "search_id": "6b30d15214e5c22b0264936b",
-        "source_at": "2026-12-27T08:50:26+00:00",
+        "checked_at": "2026-12-27T18:04:22.697256+00:00",
+        "search_id": "6b31531394c42be3a231090f",
+        "source_at": "2026-12-27T18:04:03+00:00",
         "seller": "ly.com",
         "fare_name": "票種名稱未提供",
         "currency": "TWD",
@@ -515,19 +526,19 @@
         "itinerary": [
           {
             "departure": "TPE",
-            "arrival": "ICN",
-            "departure_time": "2027-02-25 07:05",
-            "arrival_time": "2027-02-25 10:30",
-            "flight_number": "BR 170",
-            "airline": "EVA Air"
+            "arrival": "BKK",
+            "departure_time": "2027-02-28 22:30",
+            "arrival_time": "2027-03-01 01:35",
+            "flight_number": "CI 837",
+            "airline": "China Airlines"
           },
           {
-            "departure": "ICN",
+            "departure": "BKK",
             "arrival": "TPE",
-            "departure_time": "2027-03-01 11:40",
-            "arrival_time": "2027-03-01 13:30",
-            "flight_number": "BR 169",
-            "airline": "EVA Air"
+            "departure_time": "2027-03-04 10:55",
+            "arrival_time": "2027-03-04 15:25",
+            "flight_number": "CI 834",
+            "airline": "China Airlines"
           }
         ],
         "outbound_baggage": "1st checked bag free",
@@ -697,6 +708,15 @@
         "BR 170",
         "BR 169"
       ]
+    },
+    "TPE|BKK|2027-02-28|2027-03-04": {
+      "price": 9650,
+      "at": "2026-12-27T18:03:51.019841+00:00",
+      "slot": "TPE|BKK",
+      "flights": [
+        "CI 837",
+        "CI 834"
+      ]
     }
   },
   "rotation": {
@@ -704,7 +724,7 @@
       "JP": 23,
       "KR": 20,
       "MY": 19,
-      "TH": 19,
+      "TH": 20,
       "VN": 20,
       "OTHER": 20
     },
@@ -712,7 +732,7 @@
       "TYO": 3,
       "SEL": 6,
       "KUL": 7,
-      "BKK": 7,
+      "BKK": 8,
       "HAN": 4,
       "AKL": 1,
       "OKA": 1,
@@ -786,7 +806,7 @@
       "RMQ|OSA": 1,
       "RMQ|TAE": 2,
       "RMQ|KUL": 4,
-      "TPE|BKK": 3,
+      "TPE|BKK": 4,
       "TPE|CXR": 2,
       "TPE|BJS": 1,
       "RMQ|FUK": 1,
@@ -840,14 +860,14 @@
       "TPE|FUK": 1
     },
     "origins": {
-      "TPE": 68,
+      "TPE": 69,
       "RMQ": 53
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 85,
+      "cache_candidates": 51,
       "cities": [
         "FUK",
         "NGO",
@@ -862,15 +882,15 @@
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 5,
+      "cache_candidates": 6,
       "cities": [
         "CJU",
         "PUS",
         "SEL"
       ],
       "planned_routes": 3,
-      "attempted": 1,
-      "verified": 1
+      "attempted": 0,
+      "verified": 0
     },
     "MY": {
       "name": "馬來西亞",
@@ -884,19 +904,19 @@
     },
     "TH": {
       "name": "泰國",
-      "cache_candidates": 19,
+      "cache_candidates": 17,
       "cities": [
         "BKK",
         "CNX",
         "HKT"
       ],
       "planned_routes": 3,
-      "attempted": 0,
-      "verified": 0
+      "attempted": 1,
+      "verified": 1
     },
     "VN": {
       "name": "越南",
-      "cache_candidates": 9,
+      "cache_candidates": 1,
       "cities": [
         "DAD",
         "HAN",
@@ -908,7 +928,7 @@
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 21,
+      "cache_candidates": 11,
       "cities": [
         "HKG",
         "MFM",
@@ -920,22 +940,22 @@
       "verified": 0
     }
   },
-  "unverified_candidates": 155,
+  "unverified_candidates": 103,
   "records": [
     {
-      "candidate": "TPE|ICN|2027-02-25|2027-03-01",
-      "at": "2026-12-27T08:50:22.511644+00:00",
+      "candidate": "TPE|BKK|2027-02-28|2027-03-04",
+      "at": "2026-12-27T18:03:51.019841+00:00",
       "status": "verified",
       "status_text": "已核對含雙向托運",
-      "group": "KR",
-      "city": "SEL",
-      "city_name": "首爾仁川／金浦",
+      "group": "TH",
+      "city": "BKK",
+      "city_name": "曼谷",
       "origin": "TPE",
       "kind": "cache",
-      "tier": "core",
+      "tier": "jump",
       "flights": [
-        "BR 170",
-        "BR 169"
+        "CI 837",
+        "CI 834"
       ]
     }
   ],
