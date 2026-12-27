@@ -1,9 +1,25 @@
 {
+  "TPE-NRT|2027-01|2027-01-13|2027-01-20|CI|CI 106 / CI 105#241293bd7a4a152e|0|0|economy|twd|tw": [
+    {
+      "d": "2026-12-26",
+      "med": 15829,
+      "min": 15829,
+      "n": 1
+    }
+  ],
   "TPE-SIN|2027-05|2027-05-31|2027-06-03|CI|CI 755 / CI 754#f14b49c565fff993|0|0|economy|twd|tw": [
     {
       "d": "2026-12-25",
       "med": 10951,
       "min": 10951,
+      "n": 1
+    }
+  ],
+  "TPE-ICN|2027-02|2027-02-25|2027-03-01|BR|BR 170 / BR 169#241293bd7a4a152e|0|0|economy|twd|tw": [
+    {
+      "d": "2026-12-27",
+      "med": 11054,
+      "min": 11054,
       "n": 1
     }
   ],
@@ -15,16 +31,34 @@
       "n": 1
     }
   ],
-  "TPE-NRT|2027-01|2027-01-13|2027-01-20|CI|CI 106 / CI 105#241293bd7a4a152e|0|0|economy|twd|tw": [
-    {
-      "d": "2026-12-26",
-      "med": 15829,
-      "min": 15829,
-      "n": 1
-    }
-  ],
   "verified_deals": [],
   "verified_fares": [
+    {
+      "origin": "TPE",
+      "origin_name": "台北桃園",
+      "city_id": "SEL",
+      "city_name": "首爾仁川／金浦",
+      "destination": "ICN",
+      "depart": "2027-02-25",
+      "return": "2027-03-01",
+      "price": 11054,
+      "airline": "長榮",
+      "flight": "BR 170 / BR 169",
+      "departure_time": "2027-02-25 07:05",
+      "return_time": "2027-03-01 11:40",
+      "seller": "ly.com",
+      "baggage": "1st checked bag free",
+      "checked_at": "2026-12-27T08:50:36.094401+00:00",
+      "is_new_record": false,
+      "previous_record": null,
+      "record_saving": 0,
+      "base": null,
+      "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAhpKEgoyMDI3LTAyLTI1Ih8KA1RQRRIKMjAyNy0wMi0yNRoDSUNOKgJCUjIDMTcwKABqBwgBEgNUUEVyBwgBEgNJQ05yBwgBEgNHTVAaShIKMjAyNy0wMy0wMSIfCgNJQ04SCjIwMjctMDMtMDEaA1RQRSoCQlIyAzE2OSgAagcIARIDSUNOagcIARIDR01QcgcIARIDVFBFQAFIAXABmAEB&tfu=EgIIAQ",
+      "links": {
+        "google": "https://www.google.com/travel/flights?q=TPE+to+ICN+round+trip+2027-02-25+return+2027-03-01+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD",
+        "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/icn/270225/270301/?adults=1&cabinclass=economy&preferdirects=true"
+      }
+    },
     {
       "origin": "TPE",
       "origin_name": "台北桃園",
@@ -830,6 +864,18 @@
       "price": 9006,
       "airline": "長榮",
       "checked_at": "2026-12-26T17:41:53.892845+00:00"
+    },
+    {
+      "origin": "TPE",
+      "origin_name": "台北桃園",
+      "city_id": "SEL",
+      "city_name": "首爾仁川／金浦",
+      "destination": "ICN",
+      "depart": "2027-02-25",
+      "return": "2027-03-01",
+      "price": 11054,
+      "airline": "長榮",
+      "checked_at": "2026-12-27T08:50:36.094401+00:00"
     }
   ],
   "verified_all_time_low": {
@@ -964,6 +1010,13 @@
       "observed_at": "2026-12-26T17:41:53.892845+00:00",
       "depart_date": "2027-03-22",
       "return_date": "2027-03-25",
+      "airline": "BR"
+    },
+    "TPE|SEL": {
+      "price_twd": 11054,
+      "observed_at": "2026-12-27T08:50:36.094401+00:00",
+      "depart_date": "2027-02-25",
+      "return_date": "2027-03-01",
       "airline": "BR"
     }
   }

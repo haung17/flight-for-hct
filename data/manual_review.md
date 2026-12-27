@@ -2,9 +2,9 @@
 
 
 
-擷取時間：2026-12-27T13:50+08:00
+擷取時間：2026-12-27T16:50+08:00
 
-有效快取候選 431 筆；15 個城市；32 組日期。
+有效快取候選 483 筆；15 個城市；34 組日期。
 
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
@@ -30,9 +30,9 @@
 | TPE → 福岡 | NT$8,684 | NT$6,183 | +2,501 | 高於歷史最低 | 2027-01-10 ～ 2027-01-12 |
 | TPE → 東京 | NT$9,059 | NT$6,428 | +2,631 | 高於歷史最低 | 2027-05-25 ～ 2027-05-31 |
 | TPE → 首爾仁川／金浦 | NT$9,208 | NT$5,648 | +3,560 | 高於歷史最低 | 2027-02-25 ～ 2027-03-01 |
+| TPE → 新加坡 | NT$9,240 | NT$6,604 | +2,636 | 高於歷史最低 | 2027-05-31 ～ 2027-06-03 |
 | TPE → 名古屋 | NT$9,773 | NT$7,740 | +2,033 | 高於歷史最低 | 2027-06-11 ～ 2027-06-18 |
 | TPE → 清邁 | NT$12,420 | NT$7,696 | +4,724 | 高於歷史最低 | 2027-02-18 ～ 2027-02-28 |
-| TPE → 新加坡 | NT$12,847 | NT$6,604 | +6,243 | 高於歷史最低 | 2027-01-31 ～ 2027-02-04 |
 
 
 
@@ -77,12 +77,12 @@
 來源標示雙向直飛；快取觀測時間：2026-12-26
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+HKG+round+trip+2027-01-19+return+2027-01-23+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/hkg/270119/270123/?adults=1&cabinclass=economy&preferdirects=true)
 
-**3. 單人經濟艙來回參考 NT$4,645**
+**3. 單人經濟艙來回參考 NT$4,618**
 台北桃園 TPE ⇄ HKG
-去程起飛：2027-02-27 21:15 UTC+0800；回程起飛：2027-03-02 11:25 UTC+0800
+去程起飛：2027-02-27 21:15 UTC+0800；回程起飛：2027-03-02 12:10 UTC+0800
 來源航空：香港快運｜去程班號：UO 117｜回程班號未提供
 請假 1 天（228連假）｜連假可飛、請假≤2天
-來源標示雙向直飛；快取觀測時間：2026-12-26
+來源標示雙向直飛；快取觀測時間：2026-12-27
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+HKG+round+trip+2027-02-27+return+2027-03-02+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/hkg/270227/270302/?adults=1&cabinclass=economy&preferdirects=true)
 
 
@@ -192,7 +192,7 @@
 
 
 
-**手動比價｜曼谷 BKK｜僅找到 2 組不同日期，未湊滿 3 組**
+**手動比價｜曼谷 BKK｜3 組最低參考價日期**
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
 **1. 單人經濟艙來回參考 NT$7,212**
@@ -210,6 +210,14 @@
 請假 5 天｜紅眼班機
 來源標示雙向直飛；快取觀測時間：2026-12-26
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+BKK+round+trip+2027-01-04+return+2027-01-08+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/bkk/270104/270108/?adults=1&cabinclass=economy&preferdirects=true)
+
+**3. 單人經濟艙來回參考 NT$9,339**
+台北桃園 TPE ⇄ DMK
+去程起飛：2027-04-16 14:10 UTC+0800；回程起飛：2027-04-18 07:25 UTC+0700
+來源航空：泰獅航｜去程班號：SL 381｜回程班號未提供
+請假 1 天
+來源標示雙向直飛；快取觀測時間：2026-12-27
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+DMK+round+trip+2027-04-16+return+2027-04-18+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/dmk/270416/270418/?adults=1&cabinclass=economy&preferdirects=true)
 
 
 
@@ -321,6 +329,27 @@
 
 
 
+**手動比價｜新加坡 SIN｜僅找到 2 組不同日期，未湊滿 3 組**
+快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
+
+**1. 單人經濟艙來回參考 NT$9,240**
+台北桃園 TPE ⇄ SIN
+去程起飛：2027-05-31 01:35 UTC+0800；回程起飛：2027-06-03 12:25 UTC+0800
+來源航空：酷航｜去程班號：TR 873｜回程班號未提供
+請假 4 天｜紅眼班機
+來源標示雙向直飛；快取觀測時間：2026-12-27
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+SIN+round+trip+2027-05-31+return+2027-06-03+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/sin/270531/270603/?adults=1&cabinclass=economy&preferdirects=true)
+
+**2. 單人經濟艙來回參考 NT$12,847**
+台北桃園 TPE ⇄ SIN
+去程起飛：2027-01-31 00:10 UTC+0800；回程起飛：2027-02-04 12:20 UTC+0800
+來源航空：酷航｜去程班號：TR 875｜回程班號未提供
+請假 3 天（春節連假）｜連假可飛、紅眼班機
+來源標示雙向直飛；快取觀測時間：2026-12-25
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+SIN+round+trip+2027-01-31+return+2027-02-04+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/sin/270131/270204/?adults=1&cabinclass=economy&preferdirects=true)
+
+
+
 **手動比價｜名古屋 NGO｜僅找到 1 組不同日期，未湊滿 3 組**
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
@@ -352,16 +381,3 @@
 請假 4 天
 來源標示雙向直飛；快取觀測時間：2026-12-26
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+CNX+round+trip+2027-04-18+return+2027-04-22+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/cnx/270418/270422/?adults=1&cabinclass=economy&preferdirects=true)
-
-
-
-**手動比價｜新加坡 SIN｜僅找到 1 組不同日期，未湊滿 3 組**
-快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
-
-**1. 單人經濟艙來回參考 NT$12,847**
-台北桃園 TPE ⇄ SIN
-去程起飛：2027-01-31 00:10 UTC+0800；回程起飛：2027-02-04 12:20 UTC+0800
-來源航空：酷航｜去程班號：TR 875｜回程班號未提供
-請假 3 天（春節連假）｜連假可飛、紅眼班機
-來源標示雙向直飛；快取觀測時間：2026-12-25
-[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+SIN+round+trip+2027-01-31+return+2027-02-04+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/sin/270131/270204/?adults=1&cabinclass=economy&preferdirects=true)
