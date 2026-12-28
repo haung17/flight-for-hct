@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-27T18:04:22.698779+00:00",
+  "at": "2026-12-28T09:48:58.321861+00:00",
   "visits": {
     "TPE|AKL|2027-03-29|2027-04-10": {
       "at": "2026-10-30T08:39:06.545840+00:00",
@@ -471,87 +471,27 @@
       "answered": true,
       "low": 7212,
       "bag_low": 9801
+    },
+    "TPE|UKB|2027-03-01|2027-03-04": {
+      "at": "2026-12-28T09:48:52.860775+00:00",
+      "day": "2026-12-28",
+      "count": 1,
+      "tier": "core",
+      "slot": "TPE|OSA",
+      "passed": false,
+      "answered": true,
+      "low": 7722,
+      "bag_low": 13511
     }
   },
-  "candidate_count": 104,
-  "cache_candidates": 86,
+  "candidate_count": 153,
+  "cache_candidates": 134,
   "attempted": 1,
-  "verified": 1,
+  "verified": 0,
   "queries": 3,
   "remaining_run_budget": 0,
   "failed": 0,
-  "quotes": [
-    {
-      "origin": "TPE",
-      "origin_airport": "TPE",
-      "dest": "BKK",
-      "dest_airport": "BKK",
-      "region": "東南亞",
-      "price": 9650,
-      "airline": "CI",
-      "flight": "CI 837 / CI 834",
-      "depart": "2027-02-28",
-      "return": "2027-03-04",
-      "departure_at": "2027-02-28T22:30:00+08:00",
-      "return_at": "2027-03-04T10:55:00+07:00",
-      "transfers": 0,
-      "return_transfers": 0,
-      "cabin": "economy",
-      "currency": "twd",
-      "market": "tw",
-      "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAhpKEgoyMDI3LTAyLTI4Ih8KA1RQRRIKMjAyNy0wMi0yOBoDQktLKgJDSTIDODM3KABqBwgBEgNUUEVyBwgBEgNCS0tyBwgBEgNETUsaShIKMjAyNy0wMy0wNCIfCgNCS0sSCjIwMjctMDMtMDQaA1RQRSoCQ0kyAzgzNCgAagcIARIDQktLagcIARIDRE1LcgcIARIDVFBFQAFIAXABmAEB&tfu=EgIIAQ",
-      "found_at": "2026-12-27T18:04:22.697256+00:00",
-      "expires_at": null,
-      "source_search_date": "2026-12-27",
-      "airport_confirmed": true,
-      "country_code": "TH",
-      "destination_label": "曼谷",
-      "days": 5,
-      "destination_group": "TH",
-      "destination_city": "BKK",
-      "search_airports": [
-        "BKK",
-        "DMK"
-      ],
-      "candidate_kind": "cache",
-      "verification": {
-        "provider": "serpapi-google-flights",
-        "checked_at": "2026-12-27T18:04:22.697256+00:00",
-        "search_id": "6b31531394c42be3a231090f",
-        "source_at": "2026-12-27T18:04:03+00:00",
-        "seller": "ly.com",
-        "fare_name": "票種名稱未提供",
-        "currency": "TWD",
-        "adults": 1,
-        "itinerary": [
-          {
-            "departure": "TPE",
-            "arrival": "BKK",
-            "departure_time": "2027-02-28 22:30",
-            "arrival_time": "2027-03-01 01:35",
-            "flight_number": "CI 837",
-            "airline": "China Airlines"
-          },
-          {
-            "departure": "BKK",
-            "arrival": "TPE",
-            "departure_time": "2027-03-04 10:55",
-            "arrival_time": "2027-03-04 15:25",
-            "flight_number": "CI 834",
-            "airline": "China Airlines"
-          }
-        ],
-        "outbound_baggage": "1st checked bag free",
-        "return_baggage": "1st checked bag free",
-        "bag_scope": "together",
-        "policy": [
-          "1 free carry-on",
-          "1st checked bag free"
-        ],
-        "seller_checkout_checked": false
-      }
-    }
-  ],
+  "quotes": [],
   "watchlist": {
     "TPE|PEK|2026-12-28|2027-01-06": {
       "price": 12050,
@@ -721,7 +661,7 @@
   },
   "rotation": {
     "groups": {
-      "JP": 23,
+      "JP": 24,
       "KR": 20,
       "MY": 19,
       "TH": 20,
@@ -747,7 +687,7 @@
       "HKT": 6,
       "DAD": 4,
       "AMS": 1,
-      "OSA": 2,
+      "OSA": 3,
       "TAE": 4,
       "CXR": 4,
       "BJS": 1,
@@ -856,18 +796,18 @@
       "RMQ|CTU": 1,
       "RMQ|TYO": 1,
       "TPE|SIN": 1,
-      "TPE|OSA": 1,
+      "TPE|OSA": 2,
       "TPE|FUK": 1
     },
     "origins": {
-      "TPE": 69,
+      "TPE": 70,
       "RMQ": 53
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 51,
+      "cache_candidates": 71,
       "cities": [
         "FUK",
         "NGO",
@@ -877,12 +817,12 @@
         "TYO"
       ],
       "planned_routes": 6,
-      "attempted": 0,
+      "attempted": 1,
       "verified": 0
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 6,
+      "cache_candidates": 14,
       "cities": [
         "CJU",
         "PUS",
@@ -904,19 +844,19 @@
     },
     "TH": {
       "name": "泰國",
-      "cache_candidates": 17,
+      "cache_candidates": 26,
       "cities": [
         "BKK",
         "CNX",
         "HKT"
       ],
       "planned_routes": 3,
-      "attempted": 1,
-      "verified": 1
+      "attempted": 0,
+      "verified": 0
     },
     "VN": {
       "name": "越南",
-      "cache_candidates": 1,
+      "cache_candidates": 5,
       "cities": [
         "DAD",
         "HAN",
@@ -928,34 +868,35 @@
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 11,
+      "cache_candidates": 18,
       "cities": [
+        "DPS",
         "HKG",
         "MFM",
         "MNL",
         "SIN"
       ],
-      "planned_routes": 4,
+      "planned_routes": 5,
       "attempted": 0,
       "verified": 0
     }
   },
-  "unverified_candidates": 103,
+  "unverified_candidates": 153,
   "records": [
     {
-      "candidate": "TPE|BKK|2027-02-28|2027-03-04",
-      "at": "2026-12-27T18:03:51.019841+00:00",
-      "status": "verified",
-      "status_text": "已核對含雙向托運",
-      "group": "TH",
-      "city": "BKK",
-      "city_name": "曼谷",
+      "candidate": "TPE|UKB|2027-03-01|2027-03-04",
+      "at": "2026-12-28T09:48:52.860775+00:00",
+      "status": "no-option-with-included-checked-bag",
+      "status_text": "未找到明確含雙向托運的訂票選項",
+      "group": "JP",
+      "city": "OSA",
+      "city_name": "大阪／神戶",
       "origin": "TPE",
       "kind": "cache",
-      "tier": "jump",
+      "tier": "core",
       "flights": [
-        "CI 837",
-        "CI 834"
+        "JX 824",
+        "JX 823"
       ]
     }
   ],
