@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-30T09:21:17.803585+00:00",
+  "at": "2026-12-30T19:29:46.279659+00:00",
   "visits": {
     "TPE|AKL|2027-03-29|2027-04-10": {
       "at": "2026-10-30T08:39:06.545840+00:00",
@@ -505,10 +505,21 @@
       "answered": true,
       "low": 5060,
       "bag_low": 8955
+    },
+    "TPE|HKG|2027-03-23|2027-03-30": {
+      "at": "2026-12-30T19:29:40.968123+00:00",
+      "day": "2026-12-31",
+      "count": 1,
+      "tier": "jump",
+      "slot": "TPE|HKG",
+      "passed": true,
+      "answered": true,
+      "low": 4333,
+      "bag_low": 7707
     }
   },
-  "candidate_count": 167,
-  "cache_candidates": 146,
+  "candidate_count": 128,
+  "cache_candidates": 107,
   "attempted": 1,
   "verified": 1,
   "queries": 3,
@@ -518,60 +529,60 @@
     {
       "origin": "TPE",
       "origin_airport": "TPE",
-      "dest": "OKA",
-      "dest_airport": "OKA",
-      "region": "日本",
-      "price": 14548,
-      "airline": "CI",
-      "flight": "CI 122 / CI 123",
-      "depart": "2027-01-29",
-      "return": "2027-02-06",
-      "departure_at": "2027-01-29T16:50:00+08:00",
-      "return_at": "2027-02-06T09:45:00+09:00",
+      "dest": "HKG",
+      "dest_airport": "HKG",
+      "region": "港澳",
+      "price": 8242,
+      "airline": "CX",
+      "flight": "CX 407 / CX 400",
+      "depart": "2027-03-23",
+      "return": "2027-03-30",
+      "departure_at": "2027-03-23T12:25:00+08:00",
+      "return_at": "2027-03-30T13:10:00+08:00",
       "transfers": 0,
       "return_transfers": 0,
       "cabin": "economy",
       "currency": "twd",
       "market": "tw",
-      "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAho_EgoyMDI3LTAxLTI5Ih8KA1RQRRIKMjAyNy0wMS0yORoDT0tBKgJDSTIDMTIyagcIARIDVFBFcgcIARIDT0tBGj8SCjIwMjctMDItMDYiHwoDT0tBEgoyMDI3LTAyLTA2GgNUUEUqAkNJMgMxMjNqBwgBEgNPS0FyBwgBEgNUUEVAAUgBcAGYAQE&tfu=EgIIAQ",
-      "found_at": "2026-12-30T09:21:17.802481+00:00",
+      "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAho_EgoyMDI3LTAzLTIzIh8KA1RQRRIKMjAyNy0wMy0yMxoDSEtHKgJDWDIDNDA3agcIARIDVFBFcgcIARIDSEtHGj8SCjIwMjctMDMtMzAiHwoDSEtHEgoyMDI3LTAzLTMwGgNUUEUqAkNYMgM0MDBqBwgBEgNIS0dyBwgBEgNUUEVAAUgBcAGYAQE&tfu=EgIIAQ",
+      "found_at": "2026-12-30T19:29:46.278028+00:00",
       "expires_at": null,
-      "source_search_date": "2026-12-29",
+      "source_search_date": "2026-12-30",
       "airport_confirmed": true,
-      "country_code": "JP",
-      "destination_label": "沖繩那霸",
-      "days": 9,
-      "destination_group": "JP",
-      "destination_city": "OKA",
+      "country_code": "HK",
+      "destination_label": "香港",
+      "days": 8,
+      "destination_group": "OTHER",
+      "destination_city": "HKG",
       "search_airports": [
-        "OKA"
+        "HKG"
       ],
       "candidate_kind": "cache",
       "verification": {
         "provider": "serpapi-google-flights",
-        "checked_at": "2026-12-30T09:21:17.802481+00:00",
-        "search_id": "6b34cd0c477874948a832414",
-        "source_at": "2026-12-30T09:21:16+00:00",
-        "seller": "Trip.com",
+        "checked_at": "2026-12-30T19:29:46.278028+00:00",
+        "search_id": "6b355ba825bc2c4f3f61e350",
+        "source_at": "2026-12-30T19:29:44+00:00",
+        "seller": "ly.com",
         "fare_name": "票種名稱未提供",
         "currency": "TWD",
         "adults": 1,
         "itinerary": [
           {
             "departure": "TPE",
-            "arrival": "OKA",
-            "departure_time": "2027-01-29 16:50",
-            "arrival_time": "2027-01-29 19:25",
-            "flight_number": "CI 122",
-            "airline": "China Airlines"
+            "arrival": "HKG",
+            "departure_time": "2027-03-23 08:20",
+            "arrival_time": "2027-03-23 10:30",
+            "flight_number": "CX 407",
+            "airline": "Cathay Pacific"
           },
           {
-            "departure": "OKA",
+            "departure": "HKG",
             "arrival": "TPE",
-            "departure_time": "2027-02-06 20:25",
-            "arrival_time": "2027-02-06 21:05",
-            "flight_number": "CI 123",
-            "airline": "China Airlines"
+            "departure_time": "2027-03-30 13:10",
+            "arrival_time": "2027-03-30 15:10",
+            "flight_number": "CX 400",
+            "airline": "Cathay Pacific"
           }
         ],
         "outbound_baggage": "1st checked bag free",
@@ -752,6 +763,15 @@
         "BR 805",
         "BR 806"
       ]
+    },
+    "TPE|HKG|2027-03-23|2027-03-30": {
+      "price": 8242,
+      "at": "2026-12-30T19:29:40.968123+00:00",
+      "slot": "TPE|HKG",
+      "flights": [
+        "CX 407",
+        "CX 400"
+      ]
     }
   },
   "rotation": {
@@ -761,7 +781,7 @@
       "MY": 19,
       "TH": 20,
       "VN": 20,
-      "OTHER": 21
+      "OTHER": 22
     },
     "cities": {
       "TYO": 3,
@@ -807,7 +827,7 @@
       "KIJ": 1,
       "CTU": 2,
       "HIJ": 1,
-      "HKG": 1,
+      "HKG": 2,
       "AOJ": 1,
       "HOU": 1,
       "IBR": 1,
@@ -879,7 +899,7 @@
       "RMQ|KIJ": 1,
       "TPE|CTU": 1,
       "RMQ|HIJ": 1,
-      "TPE|HKG": 1,
+      "TPE|HKG": 2,
       "RMQ|AOJ": 1,
       "TPE|HOU": 1,
       "RMQ|IBR": 1,
@@ -898,14 +918,14 @@
       "TPE|MFM": 1
     },
     "origins": {
-      "TPE": 73,
+      "TPE": 74,
       "RMQ": 53
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 58,
+      "cache_candidates": 52,
       "cities": [
         "FUK",
         "NGO",
@@ -915,12 +935,12 @@
         "TYO"
       ],
       "planned_routes": 6,
-      "attempted": 1,
-      "verified": 1
+      "attempted": 0,
+      "verified": 0
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 21,
+      "cache_candidates": 15,
       "cities": [
         "CJU",
         "PUS",
@@ -932,7 +952,7 @@
     },
     "MY": {
       "name": "馬來西亞",
-      "cache_candidates": 2,
+      "cache_candidates": 3,
       "cities": [
         "KUL"
       ],
@@ -942,7 +962,7 @@
     },
     "TH": {
       "name": "泰國",
-      "cache_candidates": 15,
+      "cache_candidates": 11,
       "cities": [
         "BKK",
         "CNX",
@@ -954,7 +974,7 @@
     },
     "VN": {
       "name": "越南",
-      "cache_candidates": 12,
+      "cache_candidates": 6,
       "cities": [
         "DAD",
         "HAN",
@@ -966,36 +986,35 @@
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 38,
+      "cache_candidates": 20,
       "cities": [
         "CEB",
         "DPS",
         "HKG",
-        "MFM",
         "MNL",
         "SIN"
       ],
-      "planned_routes": 6,
-      "attempted": 0,
-      "verified": 0
+      "planned_routes": 5,
+      "attempted": 1,
+      "verified": 1
     }
   },
-  "unverified_candidates": 166,
+  "unverified_candidates": 127,
   "records": [
     {
-      "candidate": "TPE|OKA|2027-01-29|2027-02-06",
-      "at": "2026-12-30T09:21:09.972381+00:00",
+      "candidate": "TPE|HKG|2027-03-23|2027-03-30",
+      "at": "2026-12-30T19:29:40.968123+00:00",
       "status": "verified",
       "status_text": "已核對含雙向托運",
-      "group": "JP",
-      "city": "OKA",
-      "city_name": "沖繩那霸",
+      "group": "OTHER",
+      "city": "HKG",
+      "city_name": "香港",
       "origin": "TPE",
       "kind": "cache",
       "tier": "jump",
       "flights": [
-        "CI 122",
-        "CI 123"
+        "CX 407",
+        "CX 400"
       ]
     }
   ],
