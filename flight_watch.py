@@ -390,9 +390,10 @@ def normalize_fare(t, origin, payload_currency=None):
 
 # One run asks about 350 questions; the service allows 600 a minute.
 REQUEST_GAP = 0.15
-# Usually about 50 seconds are enough. A hung request alone costs 21, so a few of them must fit in as well.
-# The rest of a run needs about 40 seconds: even with a slow source it ends after little more than three minutes.
-FETCH_SECONDS = 150
+# Usually about 50 seconds are enough. On 2026-12-27 a request took about 2 on average, 700 for a whole run, and
+# a limit of 150 turned that slow run into a failed one. A few hung requests of 21 seconds each must fit in as well.
+# daily.yml cancels the job after 30 minutes: half of them stay free for the rest of the run.
+FETCH_SECONDS = 900
 # Losing more than this share of the answers is a reported problem; one lost answer never is.
 # A lost month hides the cheapest tickets, a lost date pair only the dearer airlines of those dates.
 LOST_MONTHS, LOST_DATES = 0.1, 0.3
