@@ -2,9 +2,9 @@
 
 
 
-擷取時間：2027-01-01T17:46+08:00
+擷取時間：2027-01-01T20:54+08:00
 
-有效快取候選 619 筆；18 個城市；44 組日期。
+有效快取候選 623 筆；19 個城市；45 組日期。
 
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
@@ -29,6 +29,7 @@
 | TPE → 大阪／神戶 | NT$7,108 | NT$5,683 | +1,425 | 高於歷史最低 | 2027-04-12 ～ 2027-04-19 |
 | TPE → 東京 | NT$7,619 | NT$6,428 | +1,191 | 高於歷史最低 | 2027-05-19 ～ 2027-05-25 |
 | TPE → 河內 | NT$8,116 | NT$5,577 | +2,539 | 高於歷史最低 | 2027-06-09 ～ 2027-06-14 |
+| TPE → 清邁 | NT$8,211 | NT$7,696 | +515 | 高於歷史最低 | 2027-02-18 ～ 2027-02-27 |
 | TPE → 新加坡 | NT$8,662 | NT$6,604 | +2,058 | 高於歷史最低 | 2027-05-31 ～ 2027-06-03 |
 | TPE → 福岡 | NT$9,058 | NT$6,183 | +2,875 | 高於歷史最低 | 2027-02-21 ～ 2027-02-26 |
 | TPE → 峴港 | NT$10,106 | NT$5,310 | +4,796 | 高於歷史最低 | 2027-06-01 ～ 2027-06-04 |
@@ -324,6 +325,19 @@
 請假 3 天（端午節）｜連假可飛
 來源標示雙向直飛；快取觀測時間：2026-12-31
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+HAN+round+trip+2027-06-09+return+2027-06-14+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/han/270609/270614/?adults=1&cabinclass=economy&preferdirects=true)
+
+
+
+**手動比價｜清邁 CNX｜僅找到 1 組不同日期，未湊滿 3 組**
+快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
+
+**1. 單人經濟艙來回參考 NT$8,211**
+台北桃園 TPE ⇄ CNX
+去程起飛：2027-02-18 18:55 UTC+0800；回程起飛：2027-02-27 01:40 UTC+0700
+來源航空：泰亞航｜去程班號：FD 243｜回程班號未提供
+請假 7 天（228連假）｜連假可飛、紅眼班機
+來源標示雙向直飛；快取觀測時間：2027-01-01
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+CNX+round+trip+2027-02-18+return+2027-02-27+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/cnx/270218/270227/?adults=1&cabinclass=economy&preferdirects=true)
 
 
 
