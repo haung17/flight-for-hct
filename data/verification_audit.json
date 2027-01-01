@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T19:49:46.111815+00:00",
+  "at": "2027-01-01T09:46:57.006526+00:00",
   "visits": {
     "TPE|AKL|2027-03-29|2027-04-10": {
       "at": "2026-10-30T08:39:06.545840+00:00",
@@ -533,10 +533,21 @@
       "answered": true,
       "low": 6197,
       "bag_low": 8385
+    },
+    "TPE|MNL|2027-03-02|2027-03-08": {
+      "at": "2027-01-01T09:46:53.109875+00:00",
+      "day": "2027-01-01",
+      "count": 1,
+      "tier": "rotation",
+      "slot": "TPE|MNL",
+      "passed": true,
+      "answered": true,
+      "low": 3876,
+      "bag_low": 8033
     }
   },
-  "candidate_count": 154,
-  "cache_candidates": 134,
+  "candidate_count": 186,
+  "cache_candidates": 167,
   "attempted": 1,
   "verified": 1,
   "queries": 3,
@@ -546,59 +557,59 @@
     {
       "origin": "TPE",
       "origin_airport": "TPE",
-      "dest": "SGN",
-      "dest_airport": "SGN",
+      "dest": "MNL",
+      "dest_airport": "MNL",
       "region": "東南亞",
-      "price": 8654,
+      "price": 8338,
       "airline": "BR",
-      "flight": "BR 391 / BR 382",
-      "depart": "2027-06-09",
-      "return": "2027-06-14",
-      "departure_at": "2027-06-09T09:20:00+08:00",
-      "return_at": "2027-06-14T15:45:00+07:00",
+      "flight": "BR 277 / BR 272",
+      "depart": "2027-03-02",
+      "return": "2027-03-08",
+      "departure_at": "2027-03-02T15:30:00+08:00",
+      "return_at": "2027-03-08T12:50:00+08:00",
       "transfers": 0,
       "return_transfers": 0,
       "cabin": "economy",
       "currency": "twd",
       "market": "tw",
-      "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAho_EgoyMDI3LTA2LTA5Ih8KA1RQRRIKMjAyNy0wNi0wORoDU0dOKgJCUjIDMzkxagcIARIDVFBFcgcIARIDU0dOGj8SCjIwMjctMDYtMTQiHwoDU0dOEgoyMDI3LTA2LTE0GgNUUEUqAkJSMgMzODJqBwgBEgNTR05yBwgBEgNUUEVAAUgBcAGYAQE&tfu=EgIIAQ",
-      "found_at": "2026-12-31T19:49:46.110561+00:00",
+      "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAho_EgoyMDI3LTAzLTAyIh8KA1RQRRIKMjAyNy0wMy0wMhoDTU5MKgJCUjIDMjc3agcIARIDVFBFcgcIARIDTU5MGj8SCjIwMjctMDMtMDgiHwoDTU5MEgoyMDI3LTAzLTA4GgNUUEUqAkJSMgMyNzJqBwgBEgNNTkxyBwgBEgNUUEVAAUgBcAGYAQE&tfu=EgIIAQ",
+      "found_at": "2027-01-01T09:46:57.005545+00:00",
       "expires_at": null,
-      "source_search_date": "2026-12-31",
+      "source_search_date": "2026-12-30",
       "airport_confirmed": true,
-      "country_code": "VN",
-      "destination_label": "胡志明市",
-      "days": 6,
-      "destination_group": "VN",
-      "destination_city": "SGN",
+      "country_code": "PH",
+      "destination_label": "馬尼拉",
+      "days": 7,
+      "destination_group": "OTHER",
+      "destination_city": "MNL",
       "search_airports": [
-        "SGN"
+        "MNL"
       ],
       "candidate_kind": "cache",
       "verification": {
         "provider": "serpapi-google-flights",
-        "checked_at": "2026-12-31T19:49:46.110561+00:00",
-        "search_id": "6b36b1d832a8e3c637288f83",
-        "source_at": "2026-12-31T19:49:44+00:00",
-        "seller": "ly.com",
+        "checked_at": "2027-01-01T09:46:57.005545+00:00",
+        "search_id": "6b37760f1f3d9a6032894e6f",
+        "source_at": "2027-01-01T09:46:55+00:00",
+        "seller": "EVA Air",
         "fare_name": "票種名稱未提供",
         "currency": "TWD",
         "adults": 1,
         "itinerary": [
           {
             "departure": "TPE",
-            "arrival": "SGN",
-            "departure_time": "2027-06-09 09:20",
-            "arrival_time": "2027-06-09 11:40",
-            "flight_number": "BR 391",
+            "arrival": "MNL",
+            "departure_time": "2027-03-02 15:30",
+            "arrival_time": "2027-03-02 17:50",
+            "flight_number": "BR 277",
             "airline": "EVA Air"
           },
           {
-            "departure": "SGN",
+            "departure": "MNL",
             "arrival": "TPE",
-            "departure_time": "2027-06-14 01:50",
-            "arrival_time": "2027-06-14 06:15",
-            "flight_number": "BR 382",
+            "departure_time": "2027-03-08 12:50",
+            "arrival_time": "2027-03-08 15:00",
+            "flight_number": "BR 272",
             "airline": "EVA Air"
           }
         ],
@@ -798,6 +809,15 @@
         "CI 172",
         "CI 157"
       ]
+    },
+    "TPE|MNL|2027-03-02|2027-03-08": {
+      "price": 8338,
+      "at": "2027-01-01T09:46:53.109875+00:00",
+      "slot": "TPE|MNL",
+      "flights": [
+        "BR 277",
+        "BR 272"
+      ]
     }
   },
   "rotation": {
@@ -807,7 +827,7 @@
       "MY": 19,
       "TH": 20,
       "VN": 21,
-      "OTHER": 22
+      "OTHER": 23
     },
     "cities": {
       "TYO": 3,
@@ -864,7 +884,8 @@
       "LAX": 1,
       "KKJ": 1,
       "SIN": 1,
-      "MFM": 1
+      "MFM": 1,
+      "MNL": 1
     },
     "routes": {
       "TPE|TYO": 2,
@@ -941,17 +962,18 @@
       "TPE|OSA": 3,
       "TPE|FUK": 1,
       "TPE|OKA": 2,
-      "TPE|MFM": 1
+      "TPE|MFM": 1,
+      "TPE|MNL": 1
     },
     "origins": {
-      "TPE": 76,
+      "TPE": 77,
       "RMQ": 53
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 61,
+      "cache_candidates": 79,
       "cities": [
         "FUK",
         "NGO",
@@ -966,7 +988,7 @@
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 18,
+      "cache_candidates": 21,
       "cities": [
         "CJU",
         "PUS",
@@ -988,7 +1010,7 @@
     },
     "TH": {
       "name": "泰國",
-      "cache_candidates": 15,
+      "cache_candidates": 21,
       "cities": [
         "BKK",
         "CNX",
@@ -1007,39 +1029,40 @@
         "SGN"
       ],
       "planned_routes": 3,
-      "attempted": 1,
-      "verified": 1
+      "attempted": 0,
+      "verified": 0
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 24,
+      "cache_candidates": 30,
       "cities": [
+        "CEB",
         "DPS",
         "HKG",
         "MNL",
         "SIN"
       ],
-      "planned_routes": 4,
-      "attempted": 0,
-      "verified": 0
+      "planned_routes": 5,
+      "attempted": 1,
+      "verified": 1
     }
   },
-  "unverified_candidates": 153,
+  "unverified_candidates": 185,
   "records": [
     {
-      "candidate": "TPE|SGN|2027-06-09|2027-06-14",
-      "at": "2026-12-31T19:49:28.537908+00:00",
+      "candidate": "TPE|MNL|2027-03-02|2027-03-08",
+      "at": "2027-01-01T09:46:53.109875+00:00",
       "status": "verified",
       "status_text": "已核對含雙向托運",
-      "group": "VN",
-      "city": "SGN",
-      "city_name": "胡志明市",
+      "group": "OTHER",
+      "city": "MNL",
+      "city_name": "馬尼拉",
       "origin": "TPE",
       "kind": "cache",
-      "tier": "jump",
+      "tier": "rotation",
       "flights": [
-        "BR 391",
-        "BR 382"
+        "BR 277",
+        "BR 272"
       ]
     }
   ],
