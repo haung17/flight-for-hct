@@ -2,9 +2,9 @@
 
 
 
-擷取時間：2027-01-02T17:14+08:00
+擷取時間：2027-01-02T19:39+08:00
 
-有效快取候選 517 筆；17 個城市；39 組日期。
+有效快取候選 529 筆；18 個城市；41 組日期。
 
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
@@ -32,6 +32,7 @@
 | TPE → 河內 | NT$8,116 | NT$5,577 | +2,539 | 高於歷史最低 | 2027-06-09 ～ 2027-06-14 |
 | TPE → 清邁 | NT$8,211 | NT$7,696 | +515 | 高於歷史最低 | 2027-02-18 ～ 2027-02-27 |
 | TPE → 新加坡 | NT$9,476 | NT$6,604 | +2,872 | 高於歷史最低 | 2027-05-31 ～ 2027-06-03 |
+| TPE → 福岡 | NT$9,632 | NT$6,183 | +3,449 | 高於歷史最低 | 2027-05-26 ～ 2027-05-30 |
 | TPE → 峴港 | NT$10,106 | NT$5,310 | +4,796 | 高於歷史最低 | 2027-06-01 ～ 2027-06-04 |
 | TPE → 吉隆坡 | NT$10,402 | NT$6,725 | +3,677 | 高於歷史最低 | 2027-06-09 ～ 2027-06-14 |
 | TPE → 北海道札幌 | NT$11,185 | NT$9,017 | +2,168 | 高於歷史最低 | 2027-04-08 ～ 2027-04-13 |
@@ -381,6 +382,27 @@
 
 
 
+**手動比價｜福岡 FUK｜僅找到 2 組不同日期，未湊滿 3 組**
+快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
+
+**1. 單人經濟艙來回參考 NT$9,632**
+台北桃園 TPE ⇄ FUK
+去程起飛：2027-05-26 12:00 UTC+0800；回程起飛：2027-05-30 16:20 UTC+0900
+來源航空：亞航｜去程班號：AK 1510｜回程班號未提供
+請假 3 天
+來源標示雙向直飛；快取觀測時間：2027-01-02
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+FUK+round+trip+2027-05-26+return+2027-05-30+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/fuk/270526/270530/?adults=1&cabinclass=economy&preferdirects=true)
+
+**2. 單人經濟艙來回參考 NT$10,576**
+台北桃園 TPE ⇄ FUK
+去程起飛：2027-04-13 12:00 UTC+0800；回程起飛：2027-04-17 16:20 UTC+0900
+來源航空：亞航｜去程班號：AK 1510｜回程班號未提供
+請假 4 天
+來源標示雙向直飛；快取觀測時間：2027-01-02
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+FUK+round+trip+2027-04-13+return+2027-04-17+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/fuk/270413/270417/?adults=1&cabinclass=economy&preferdirects=true)
+
+
+
 **手動比價｜峴港 DAD｜3 組最低參考價日期**
 快取參考價｜雙向托運未確認｜非保證可訂總價，請開啟連結核對含行李結帳價。
 
@@ -392,21 +414,21 @@
 來源標示雙向直飛；快取觀測時間：2026-12-31
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+DAD+round+trip+2027-06-01+return+2027-06-04+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/dad/270601/270604/?adults=1&cabinclass=economy&preferdirects=true)
 
-**2. 單人經濟艙來回參考 NT$13,384**
+**2. 單人經濟艙來回參考 NT$10,981**
+台北桃園 TPE ⇄ DAD
+去程起飛：2027-01-09 16:50 UTC+0800；回程起飛：2027-01-13 13:00 UTC+0700
+來源航空：台灣虎航｜去程班號：IT 551｜回程班號未提供
+請假 3 天
+來源標示雙向直飛；快取觀測時間：2027-01-02
+[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+DAD+round+trip+2027-01-09+return+2027-01-13+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/dad/270109/270113/?adults=1&cabinclass=economy&preferdirects=true)
+
+**3. 單人經濟艙來回參考 NT$13,384**
 台北桃園 TPE ⇄ DAD
 去程起飛：2027-06-09 15:45 UTC+0800；回程起飛：2027-06-14 18:45 UTC+0700
 來源航空：星宇｜去程班號：JX 703｜回程班號未提供
 請假 3 天（端午節）｜連假可飛
 來源標示雙向直飛；快取觀測時間：2026-12-31
 [Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+DAD+round+trip+2027-06-09+return+2027-06-14+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/dad/270609/270614/?adults=1&cabinclass=economy&preferdirects=true)
-
-**3. 單人經濟艙來回參考 NT$14,841**
-台北桃園 TPE ⇄ DAD
-去程起飛：2027-01-17 15:20 UTC+0800；回程起飛：2027-01-30 19:50 UTC+0700
-來源航空：星宇｜去程班號：JX 703｜回程班號未提供
-請假 10 天
-來源標示雙向直飛；快取觀測時間：2026-12-31
-[Google Flights 查詢](https://www.google.com/travel/flights?q=TPE+to+DAD+round+trip+2027-01-17+return+2027-01-30+1+adult+economy+nonstop+TWD&hl=zh-TW&curr=TWD) · [Skyscanner 查詢](https://www.skyscanner.com.tw/transport/flights/tpe/dad/270117/270130/?adults=1&cabinclass=economy&preferdirects=true)
 
 
 
