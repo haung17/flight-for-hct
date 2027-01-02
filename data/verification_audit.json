@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T19:52:58.507587+00:00",
+  "at": "2027-01-02T09:14:14.122458+00:00",
   "visits": {
     "TPE|AKL|2027-03-29|2027-04-10": {
       "at": "2026-10-30T08:39:06.545840+00:00",
@@ -409,15 +409,15 @@
       "bag_low": 12319
     },
     "TPE|NRT|2027-01-13|2027-01-20": {
-      "at": "2026-12-26T08:39:32.877045+00:00",
-      "day": "2026-12-26",
-      "count": 1,
+      "at": "2027-01-02T09:14:02.022244+00:00",
+      "day": "2027-01-02",
+      "count": 2,
       "tier": "core",
       "slot": "TPE|TYO",
       "passed": true,
       "answered": true,
-      "low": 8549,
-      "bag_low": 12566
+      "low": 7785,
+      "bag_low": 14113
     },
     "TPE|SGN|2027-03-22|2027-03-25": {
       "at": "2026-12-26T17:41:33.572145+00:00",
@@ -552,8 +552,8 @@
       "bag_low": 7288
     }
   },
-  "candidate_count": 122,
-  "cache_candidates": 99,
+  "candidate_count": 155,
+  "cache_candidates": 136,
   "attempted": 1,
   "verified": 1,
   "queries": 3,
@@ -563,60 +563,61 @@
     {
       "origin": "TPE",
       "origin_airport": "TPE",
-      "dest": "MFM",
-      "dest_airport": "MFM",
-      "region": "港澳",
-      "price": 7496,
-      "airline": "BR",
-      "flight": "BR 805 / BR 802",
-      "depart": "2027-01-11",
-      "return": "2027-01-19",
-      "departure_at": "2027-01-11T16:30:00+08:00",
-      "return_at": "2027-01-19T13:15:00+08:00",
+      "dest": "TYO",
+      "dest_airport": "NRT",
+      "region": "日本",
+      "price": 18820,
+      "airline": "CI",
+      "flight": "CI 106 / CI 105",
+      "depart": "2027-01-13",
+      "return": "2027-01-20",
+      "departure_at": "2027-01-13T15:00:00+08:00",
+      "return_at": "2027-01-20T20:10:00+09:00",
       "transfers": 0,
       "return_transfers": 0,
       "cabin": "economy",
       "currency": "twd",
       "market": "tw",
-      "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAho_EgoyMDI3LTAxLTExIh8KA1RQRRIKMjAyNy0wMS0xMRoDTUZNKgJCUjIDODA1agcIARIDVFBFcgcIARIDTUZNGj8SCjIwMjctMDEtMTkiHwoDTUZNEgoyMDI3LTAxLTE5GgNUUEUqAkJSMgM4MDJqBwgBEgNNRk1yBwgBEgNUUEVAAUgBcAGYAQE&tfu=EgIIAQ",
-      "found_at": "2027-01-01T19:52:58.506383+00:00",
+      "link": "https://www.google.com/travel/flights?hl=en&gl=tw&curr=TWD&tfs=CBwQAhpIEgoyMDI3LTAxLTEzIh8KA1RQRRIKMjAyNy0wMS0xMxoDTlJUKgJDSTIDMTA2agcIARIDVFBFcgcIARIDTlJUcgcIARIDSE5EGkgSCjIwMjctMDEtMjAiHwoDTlJUEgoyMDI3LTAxLTIwGgNUUEUqAkNJMgMxMDVqBwgBEgNOUlRqBwgBEgNITkRyBwgBEgNUUEVAAUgBcAGYAQE&tfu=EgIIAQ",
+      "found_at": "2027-01-02T09:14:14.121198+00:00",
       "expires_at": null,
-      "source_search_date": "2027-01-01",
+      "source_search_date": "2026-12-31",
       "airport_confirmed": true,
-      "country_code": "MO",
-      "destination_label": "澳門",
-      "days": 9,
-      "destination_group": "OTHER",
-      "destination_city": "MFM",
+      "country_code": "JP",
+      "destination_label": "東京",
+      "days": 8,
+      "destination_group": "JP",
+      "destination_city": "TYO",
       "search_airports": [
-        "MFM"
+        "NRT",
+        "HND"
       ],
       "candidate_kind": "cache",
       "verification": {
         "provider": "serpapi-google-flights",
-        "checked_at": "2027-01-01T19:52:58.506383+00:00",
-        "search_id": "6b3804191bd4f0576c8c5dc5",
-        "source_at": "2027-01-01T19:52:57+00:00",
-        "seller": "Trip.com",
+        "checked_at": "2027-01-02T09:14:14.121198+00:00",
+        "search_id": "6b38bfe4dd17b1fac66bc3fa",
+        "source_at": "2027-01-02T09:14:12+00:00",
+        "seller": "China Airlines",
         "fare_name": "票種名稱未提供",
         "currency": "TWD",
         "adults": 1,
         "itinerary": [
           {
             "departure": "TPE",
-            "arrival": "MFM",
-            "departure_time": "2027-01-11 16:30",
-            "arrival_time": "2027-01-11 18:25",
-            "flight_number": "BR 805",
-            "airline": "EVA Air"
+            "arrival": "NRT",
+            "departure_time": "2027-01-13 16:25",
+            "arrival_time": "2027-01-13 20:30",
+            "flight_number": "CI 106",
+            "airline": "China Airlines"
           },
           {
-            "departure": "MFM",
+            "departure": "NRT",
             "arrival": "TPE",
-            "departure_time": "2027-01-19 13:15",
-            "arrival_time": "2027-01-19 14:55",
-            "flight_number": "BR 802",
-            "airline": "EVA Air"
+            "departure_time": "2027-01-20 17:45",
+            "arrival_time": "2027-01-20 20:55",
+            "flight_number": "CI 105",
+            "airline": "China Airlines"
           }
         ],
         "outbound_baggage": "1st checked bag free",
@@ -745,8 +746,8 @@
       ]
     },
     "TPE|NRT|2027-01-13|2027-01-20": {
-      "price": 15829,
-      "at": "2026-12-26T08:39:32.877045+00:00",
+      "price": 18820,
+      "at": "2027-01-02T09:14:02.022244+00:00",
       "slot": "TPE|TYO",
       "flights": [
         "CI 106",
@@ -828,7 +829,7 @@
   },
   "rotation": {
     "groups": {
-      "JP": 27,
+      "JP": 28,
       "KR": 20,
       "MY": 19,
       "TH": 20,
@@ -836,7 +837,7 @@
       "OTHER": 24
     },
     "cities": {
-      "TYO": 3,
+      "TYO": 4,
       "SEL": 6,
       "KUL": 7,
       "BKK": 8,
@@ -894,7 +895,7 @@
       "MNL": 1
     },
     "routes": {
-      "TPE|TYO": 2,
+      "TPE|TYO": 3,
       "RMQ|SEL": 3,
       "TPE|KUL": 3,
       "RMQ|BKK": 4,
@@ -972,14 +973,14 @@
       "TPE|MNL": 1
     },
     "origins": {
-      "TPE": 78,
+      "TPE": 79,
       "RMQ": 53
     }
   },
   "groups": {
     "JP": {
       "name": "日本",
-      "cache_candidates": 50,
+      "cache_candidates": 72,
       "cities": [
         "FUK",
         "NGO",
@@ -989,12 +990,12 @@
         "TYO"
       ],
       "planned_routes": 6,
-      "attempted": 0,
-      "verified": 0
+      "attempted": 1,
+      "verified": 1
     },
     "KR": {
       "name": "韓國",
-      "cache_candidates": 7,
+      "cache_candidates": 13,
       "cities": [
         "CJU",
         "PUS",
@@ -1040,7 +1041,7 @@
     },
     "OTHER": {
       "name": "其他國際",
-      "cache_candidates": 16,
+      "cache_candidates": 25,
       "cities": [
         "CEB",
         "HKG",
@@ -1049,26 +1050,26 @@
         "SIN"
       ],
       "planned_routes": 5,
-      "attempted": 1,
-      "verified": 1
+      "attempted": 0,
+      "verified": 0
     }
   },
-  "unverified_candidates": 121,
+  "unverified_candidates": 154,
   "records": [
     {
-      "candidate": "TPE|MFM|2027-01-11|2027-01-19",
-      "at": "2027-01-01T19:52:48.425908+00:00",
+      "candidate": "TPE|NRT|2027-01-13|2027-01-20",
+      "at": "2027-01-02T09:14:02.022244+00:00",
       "status": "verified",
       "status_text": "已核對含雙向托運",
-      "group": "OTHER",
-      "city": "MFM",
-      "city_name": "澳門",
+      "group": "JP",
+      "city": "TYO",
+      "city_name": "東京",
       "origin": "TPE",
       "kind": "cache",
-      "tier": "jump",
+      "tier": "core",
       "flights": [
-        "BR 805",
-        "BR 802"
+        "CI 106",
+        "CI 105"
       ]
     }
   ],
